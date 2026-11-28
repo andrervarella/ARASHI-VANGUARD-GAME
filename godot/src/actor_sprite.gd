@@ -3,6 +3,7 @@ extends AnimatedSprite2D
 
 var meta := {}
 var facing := 1
+var time_mult := 1.0   # câmera lenta (Sino do Vazio)
 
 func setup(set_name: String) -> void:
 	var s := Game.sprite_set(set_name)
@@ -21,7 +22,7 @@ func play_anim(an: String, restart := false, speed := 1.0) -> void:
 		if restart:
 			frame = 0
 		_apply()
-	speed_scale = speed
+	speed_scale = speed * time_mult
 
 func set_facing(f: int) -> void:
 	facing = 1 if f >= 0 else -1

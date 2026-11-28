@@ -2,13 +2,26 @@
 
 > Leitura obrigatória de quem chega. Se divergir do Git, vale o Git.
 
-- Atualizado em: 2026-11-16 (America/Sao_Paulo)
+- Atualizado em: 2026-11-28 (America/Sao_Paulo)
 - Fonte de verdade: https://github.com/andrervarella/ARASHI-VANGUARD-GAME
 - Branch canônica: `main` (só docs antigos até o dono aprovar o PR) · **Branch de trabalho: `dev`** (tem tudo)
-- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.16 · fases 1 e 2**, versão visível na tela-título e na pausa)
+- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.17 · fases 1 a 4**, versão visível na tela-título e na pausa)
 - Método: Prompt Mestre Universal **V4.4** (`andrervarella/PROMPT-MESTRE-CRIACAO-DE-GAMES-GAMES`)
-- Estágio: **demo jogável das fases 1 e 2 (T-015)**, aguardando o dono jogar no celular
+- Estágio: **demo jogável das fases 1 a 4 (T-025)**, aguardando o dono jogar no celular
 - Quem está com a vez: dono (jogar e dar retorno)
+
+## v0.17 (28/11) — Fase 3 Mosteiro de Wu e Fase 4 Porto de Qinglong (DEC-029)
+- **Escopo pedido pelo dono:** só as duas próximas fases e os dois chefes, para revisar com calma. Abrem no Refúgio depois de Baku e Xui; a ordem entre elas é livre.
+- **Mosteiro de Wu (Preguiça):** fundo e chão PixelLab; névoa da apatia no chão (Ren anda a 50%); sinos grandes que espantam a névoa por 10 s e atordoam quem está perto; inimigo novo **monge sonâmbulo** (lento, cajado longo) e a variante **monge do sino** (faz brotar névoa sob Ren e medita, dano dobrado), que ensina o Wu.
+- **Porto de Qinglong (Avareza):** fundo e chão PixelLab; cais com vãos de água; **baús da cobiça** (dão cura e Ruptura, mas chamam dois ladrões); inimigo novo **ladrão de relíquias** (rápido, rouba Ruptura) e a variante **ladrão da mão de jade** (puxa Ren e fica curvado, dano dobrado), que ensina o Kairen.
+- **Chefe Wu:** Sino do Vazio (névoa sob Ren + onda sonora) → três golpes de cajado bem avisados → meditação longa (dano dobrado). Fase 2: dois campos de névoa e ritmo mais curto. A Marcha Imóvel: anda devagar sem parar.
+- **Chefe Kairen:** mãos espectrais que puxam (defesa ou rolamento escapam) → relíquias em arco (a Bocarra de Jade engole) → recua e se curva para recolher (dano dobrado); garra rápida se Ren encosta. Fase 2: três mãos, duas levas e um ladrão chamado de vez em quando.
+- **Poderes novos:** Sino do Vazio (Wu, 35 de Ruptura: inimigos e projéteis em câmera lenta 5 s; chefe 2,5 s; elemento: sininho no cinto) e Mão Coletora (Kairen, 30: puxa e atordoa inimigos, recolhe itens e projéteis; elemento: braçadeira de jade).
+- **Itens (1 de 3):** Wu — Rosário de Sinos (chute +1), Incensário da Apatia (imune à névoa e sem perda de Ruptura ao levar dano), Sandálias da Névoa (rolamento maior e esquiva mais fácil). Kairen — Luva de Alcance (katana +25%), Talismã de Apropriação (aparo perfeito cura 1), Anel da Coleta Infinita (+12 de Ruptura por inimigo).
+- **História:** um aliado descendente de artesão por fase (Yuna, neta do fundidor de sinos; Velho Jun, cordoeiro) dá a pista de que os selos foram feitos pelo povo; falas de Wu, Kairen, Tetsu e do vulto. A tela de "dois chefes" deixou de ser o fim e aponta para as duas terras; a nova tela de "quatro chefes" encerra a demo com a fumaça sobre o Refúgio.
+- **Fica para a próxima rodada (pedido do dono, uma etapa por vez):** o ataque das famílias à vila e a morte do Tetsu protegendo o Luke (gatilho de 4 chefes, docs/13).
+- **Arte dos chefes:** das fichas oficiais AV-FIC-004 (Kairen) e AV-FIC-007 (Wu) no Drive, redesenhadas em pixel art limpa no estilo do sprite do Ren (o dono recusou a primeira versão, granulada).
+- **Músicas:** fase e chefe de cada terra (PixelLab), na variável secreta MUSIC_URLS_4.
 
 ## v0.16 (17/11) — masmorra, Duelo do Ferreiro, golpe com retrato, Luke ao resgate (DEC-028)
 - **Masmorra (novo começo):** depois da abertura, Ren está numa cela das Sete Casas (fundo novo PixelLab + porta de grades). O cão corre até a mesa do carcereiro, traz o molho de chaves na boca, Ren abre a cela e o segue escada acima até a cidade em chamas. O cercado de madeira saiu.

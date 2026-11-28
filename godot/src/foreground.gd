@@ -35,7 +35,7 @@ func _draw() -> void:
 	_grass()
 
 func _sil(a := 0.9) -> Color:
-	var c: Color = {"torii": Color(0.10, 0.03, 0.05), "palacio": Color(0.07, 0.03, 0.06), "vila": Color(0.03, 0.05, 0.06)}.get(theme, Color(0.07, 0.04, 0.03))
+	var c: Color = {"torii": Color(0.10, 0.03, 0.05), "palacio": Color(0.07, 0.03, 0.06), "vila": Color(0.03, 0.05, 0.06), "mosteiro": Color(0.05, 0.04, 0.08), "porto": Color(0.03, 0.04, 0.05)}.get(theme, Color(0.07, 0.04, 0.03))
 	return Color(c.r, c.g, c.b, a)
 
 func _top(x: float, i: int) -> void:
@@ -53,6 +53,22 @@ func _top(x: float, i: int) -> void:
 			draw_line(Vector2(x, y0 - 40), Vector2(x, y0 + 90), Color(0.5, 0.36, 0.12, 0.9), 4.0)
 			draw_circle(Vector2(x, y0 + 96), 10.0, Color(0.5, 0.36, 0.12, 0.95))
 			draw_colored_polygon(PackedVector2Array([Vector2(x - 10, y0 + 100), Vector2(x + 10, y0 + 100), Vector2(x + 16, y0 + 170), Vector2(x - 16, y0 + 170)]), Color(0.35, 0.03, 0.06, 0.92))
+		"mosteiro":
+			# corda de bandeirolas de oração com sininhos (a preguiça reza sem acreditar)
+			draw_line(Vector2(x - 220, y0 - 10), Vector2(x + 220, y0 + 40), _sil(), 3.0)
+			for k in range(6):
+				var p := Vector2(x - 190 + k * 76, y0 - 4 + k * 8)
+				var fc: Color = [Color(0.32, 0.2, 0.42, 0.92), Color(0.42, 0.38, 0.3, 0.92)][k % 2]
+				draw_colored_polygon(PackedVector2Array([p, p + Vector2(30, 4), p + Vector2(26, 50), p + Vector2(14, 40), p + Vector2(2, 52)]), fc)
+			draw_line(Vector2(x + 40, y0 + 22), Vector2(x + 40, y0 + 70), _sil(), 2.0)
+			draw_colored_polygon(PackedVector2Array([Vector2(x + 30, y0 + 92), Vector2(x + 34, y0 + 70), Vector2(x + 46, y0 + 70), Vector2(x + 50, y0 + 92)]), Color(0.45, 0.32, 0.12, 0.95))
+		"porto":
+			# rede de pesca e cordame pendendo das vigas do cais
+			draw_line(Vector2(x - 200, y0 - 30), Vector2(x + 200, y0 - 30), _sil(), 12.0)
+			for k in range(7):
+				draw_line(Vector2(x - 150 + k * 30, y0 - 24), Vector2(x - 140 + k * 26, y0 + 110 - absf(k - 3) * 14), _sil(0.75), 2.0)
+			for r in range(4):
+				draw_line(Vector2(x - 150, y0 + 6 + r * 26), Vector2(x + 30, y0 + 10 + r * 24), _sil(0.7), 2.0)
 		"vila":
 			draw_line(Vector2(x - 180, y0 + 10), Vector2(x + 60, y0 + 50), _sil(), 9.0)
 			for k in range(6):

@@ -68,6 +68,7 @@ var hit_count_t := 0.0
 var charge_t := 0.0
 var _charge_lvl := 0
 var _jade_fx: Node2D
+var slow_t := 0.0             # névoa da apatia (Wu): Ren fica lento
 
 func _ready() -> void:
 	collision_layer = 2
@@ -160,9 +161,11 @@ func _process(dt: float) -> void:
 			set_carmesim(false, 0.0, true)
 	if _hand_fire and _hand_fire.emitting:
 		_hand_fire.position = Vector2(0, -6)
-	if Game.data["equipado"] == "jade":
+	if Game.data["equipado"] in ["jade", "vazio", "coleta"]:
 		_orb_t += dt
 		queue_redraw()
+	if spr:
+		spr.self_modulate = Color(0.78, 0.68, 1.0) if slow_t > 0.0 else Color.WHITE
 
 # Ruptura (DEC-022): enche jogando bem — aparo, esquiva no limite, combo completo.
 # Quase nada sozinha; levar dano tira. O Sino do Templo acelera os ganhos.
@@ -175,7 +178,13 @@ func dmg_bonus() -> int:
 	return (1 if Game.has_item("fio") else 0) + (2 if carmesim else 0)
 
 func speed() -> float:
-	return SPEED * (1.15 if Game.has_item("sandalia") else 1.0) * (1.2 if carmesim else 1.0)
+	return SPEED * (1.15 if Game.has_item("sandalia") else 1.0) * (1.2 if carmesim else 1.0) * (0.5 if slow_t > 0.0 else 1.0)
+
+# névoa da apatia: o Incensário da Apatia deixa Ren imune
+func apply_slow(t: float) -> void:
+	if Game.has_item("incensario"):
+		return
+	slow_t = maxf(slow_t, t)
 
 # ---------------- Forma Carmesim ----------------
 func set_carmesim(on: bool, dur := 12.0, tire := false) -> void:
@@ -231,6 +240,7 @@ func _inp(k: String):
 
 func _physics_process(dt: float) -> void:
 	invuln = maxf(0.0, invuln - dt)
+	slow_t = maxf(0.0, slow_t - dt)
 	if hit_count > 0:
 		hit_count_t -= dt
 		if hit_count_t <= 0.0:
@@ -282,7 +292,7 @@ func _physics_process(dt: float) -> void:
 			return
 		"roll":
 			roll_t -= dt
-			velocity.x = roll_dir * 640.0 * (0.4 + 0.6 * clampf(roll_t / 0.4, 0.0, 1.0))
+			velocity.x = roll_dir * (770.0 if Game.has_item("sandalia_nevoa") else 640.0) * (0.4 + 0.6 * clampf(roll_t / 0.4, 0.0, 1.0)) * (0.7 if slow_t > 0.0 else 1.0)
 			velocity.y = minf(velocity.y + GRAVITY * dt, FALL_MAX)
 			move_and_slide()
 			spr.play_anim("roll" if spr.has_anim("roll") else "crouch")
@@ -437,7 +447,7 @@ func _start_roll(dir: float) -> void:
 	if dir != 0.0:
 		facing = roll_dir
 		spr.set_facing(facing)
-	invuln = maxf(invuln, 0.42)
+	invuln = maxf(invuln, 0.55 if Game.has_item("sandalia_nevoa") else 0.42)
 	_set_crouch(true)
 	spr.play_anim("roll" if spr.has_anim("roll") else "crouch", true, 1.6)
 	Game.sfx("jump", -6.0, 0.15)
@@ -529,7 +539,7 @@ func _start_kick(on_floor: bool) -> void:
 	if crouching:
 		atk_kind = "low"
 	var c: Array = KCHAIN[2 if not on_floor else kchain - 1]
-	atk_dmg = int(c[5]) + dmg_bonus()
+	atk_dmg = int(c[5]) + dmg_bonus() + (1 if Game.has_item("contas") else 0)
 	atk_len = c[2]
 	atk_from = c[3]
 	atk_to = c[4]
@@ -613,7 +623,7 @@ func _start_attack(on_floor: bool) -> void:
 	atk_len = c[2]
 	atk_from = c[3]
 	atk_to = c[4]
-	atk_reach = c[6]
+	atk_reach = c[6] * (1.25 if Game.has_item("luva") else 1.0)
 	atk_lunge = c[7] if atk_kind == "stand" else 0.0
 	spr.play_anim(c[0] if atk_kind == "stand" else "attack", true, c[1])
 	Game.sfx(["slash1", "slash2", "slash3", "slash1", "slash3"][combo - 1], -4.0)
@@ -789,7 +799,7 @@ func _use_power() -> void:
 		return
 	ki -= cost
 	Game.sfx("power", -2.0)
-	_cutin({"furia": "GOLPE DA FÚRIA", "jade": "BOCARRA DE JADE", "carmesim": "FORMA CARMESIM"}.get(p, ""))
+	_cutin({"furia": "GOLPE DA FÚRIA", "jade": "BOCARRA DE JADE", "carmesim": "FORMA CARMESIM", "vazio": "SINO DO VAZIO", "coleta": "MÃO COLETORA"}.get(p, ""))
 	match p:
 		"furia":
 			state = "dash"
@@ -813,6 +823,48 @@ func _use_power() -> void:
 			add_child(_jade_fx)
 			level.shake(5.0)
 			load("res://src/fx.gd").spawn(self, "ring", Vector2(0, -70), {"col": Color(0.2, 0.9, 0.5), "r": 150.0, "life": 0.4})
+		"vazio":
+			# uma badalada: tudo em volta entra na câmera lenta da apatia, menos Ren
+			Game.sfx("sino", 2.0, 0.0)
+			Game.sfx("sino", -4.0, 0.0)
+			level.shake(4.0)
+			for k in range(3):
+				get_tree().create_timer(k * 0.12).timeout.connect(func():
+					load("res://src/fx.gd").spawn(level, "ring", global_position + Vector2(0, -80), {"col": Color(0.65, 0.5, 1.0), "r": 260.0 + k * 140.0, "life": 0.55}))
+			for f in get_tree().get_nodes_in_group("foes"):
+				if is_instance_valid(f) and absf(f.global_position.x - global_position.x) < 1000.0:
+					f.slow_t = 2.5 if f.get("is_boss") else 5.0
+			for s in get_tree().get_nodes_in_group("enemy_shot"):
+				s.slow_t = 5.0
+		"coleta":
+			# mãos de jade puxam os inimigos próximos e recolhem itens e projéteis
+			Game.sfx("absorb", -2.0)
+			level.shake(5.0)
+			var hand := global_position + Vector2(facing * 30.0, -80.0)
+			var MF = load("res://src/mao_fx.gd")
+			for f in get_tree().get_nodes_in_group("foes"):
+				if not is_instance_valid(f) or f.get("dead"):
+					continue
+				var d: float = f.global_position.distance_to(global_position)
+				if d > 560.0:
+					continue
+				MF.spawn(level, hand, f.global_position + Vector2(0, -f.h * 0.5), Color(0.35, 1.0, 0.6), 0.45)
+				if f.get("is_boss"):
+					f.add_posture(40.0)
+					continue
+				var tx: float = global_position.x + facing * 110.0
+				if not f.test_move(f.global_transform, Vector2(tx - f.global_position.x, -4.0)):
+					create_tween().tween_property(f, "global_position:x", tx, 0.28).set_delay(0.12)
+				f.stun_t = maxf(f.stun_t, 1.7)
+				f.add_posture(20.0)
+			for s in get_tree().get_nodes_in_group("enemy_shot"):
+				if s.global_position.distance_to(global_position) < 380.0:
+					MF.spawn(level, hand, s.global_position, Color(0.35, 1.0, 0.6), 0.3)
+					s.queue_free()
+			for pk in get_tree().get_nodes_in_group("pickup"):
+				if pk.global_position.distance_to(global_position) < 700.0:
+					MF.spawn(level, hand, pk.global_position, Color(1.0, 0.85, 0.4), 0.4)
+					pk.magnet = true
 
 # chamado pelos projéteis inimigos
 func absorbs(p: Vector2) -> bool:
@@ -832,6 +884,22 @@ func absorbs(p: Vector2) -> bool:
 	return true
 
 func _draw() -> void:
+	if Game.data["equipado"] == "vazio" and state != "dead":
+		# sininho de bronze balançando no cinto (elemento do poder de Wu)
+		var sw := sin(_orb_t * 5.0) * 0.35
+		var top := Vector2(-facing * 10.0, -74.0)
+		var b := top + Vector2(sin(sw), cos(sw)) * 14.0
+		draw_line(top, b, Color(0.25, 0.18, 0.12), 2.0)
+		draw_colored_polygon(PackedVector2Array([b + Vector2(-6, 0), b + Vector2(6, 0), b + Vector2(8, 11), b + Vector2(-8, 11)]), Color(0.72, 0.52, 0.22))
+		draw_circle(b + Vector2(0, 12), 2.0, Color(0.95, 0.85, 0.5))
+		draw_circle(b + Vector2(0, 5), 14.0, Color(0.6, 0.45, 1.0, 0.08))
+	elif Game.data["equipado"] == "coleta" and state != "dead":
+		# braçadeira com mãos de jade no antebraço (elemento do poder de Kairen)
+		var c := Vector2(facing * 14.0, -84.0)
+		var pul := 0.5 + 0.5 * sin(_orb_t * 3.0)
+		draw_rect(Rect2(c + Vector2(-6, -5), Vector2(12, 10)), Color(0.55, 0.4, 0.15))
+		draw_rect(Rect2(c + Vector2(-5, -3), Vector2(10, 6)), Color(0.2, 0.75 + 0.2 * pul, 0.5))
+		draw_circle(c, 16.0, Color(0.35, 1.0, 0.6, 0.06 + 0.06 * pul))
 	if Game.data["equipado"] == "jade" and state != "dead":
 		# três contas de jade orbitando, discretas
 		for i in range(3):
@@ -873,6 +941,9 @@ func take_damage(n: int, src_x: float, src: Node = null, heavy := false) -> void
 				src.parried()
 			if src and src.has_method("add_posture"):
 				src.add_posture(34.0)
+			if Game.has_item("talisma") and hp < Game.hp_max():
+				heal(1)
+				load("res://src/fx.gd").spawn(level, "text", global_position + Vector2(0, -175), {"txt": "+1", "col": Color(1, 0.4, 0.4), "life": 0.6})
 			invuln = 0.25
 			return
 		var cost := 20.0 if heavy else 10.0
@@ -889,7 +960,8 @@ func take_damage(n: int, src_x: float, src: Node = null, heavy := false) -> void
 		n = int(ceil(n / 2.0))
 		guarding = false
 	hp -= n
-	gain_ki(-10.0)
+	if not Game.has_item("incensario"):
+		gain_ki(-10.0)
 	if level and level.get("no_death") and hp < 2:
 		hp = 2
 	hp_changed.emit()

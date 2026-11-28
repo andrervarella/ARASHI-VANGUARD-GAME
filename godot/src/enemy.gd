@@ -1,5 +1,5 @@
 extends "res://src/foe.gd"
-# Inimigos comuns. kind: guarda | oni | servo | espirito
+# Inimigos comuns. kind: guarda | oni | servo | espirito | monge (Wu) | ladrao (Kairen)
 
 var kind := "guarda"
 var home_x := 0.0
@@ -11,6 +11,7 @@ var _bob := 0.0
 var _toque_hit := false
 var hold := false
 var variant := ""            # oni "salto": ensina a pergunta de Baku · servo "arremesso": ensina a Bocarra de Jade
+                             # monge "sino": ensina a névoa de Wu · ladrao "puxao": ensina as mãos de Kairen
 
 func _ready() -> void:
 	home_x = position.x
@@ -24,6 +25,12 @@ func _ready() -> void:
 		"servo":
 			hp = 5; w = 56; h = 128
 			setup_sprite("servo", "walk")
+		"monge":
+			hp = 6; w = 56; h = 140
+			setup_sprite("monge", "walk")
+		"ladrao":
+			hp = 4; w = 52; h = 128
+			setup_sprite("ladrao", "walk")
 		"espirito":
 			hp = 2; w = 50; h = 110
 			uses_gravity = false
@@ -58,10 +65,18 @@ func ai(dt: float) -> void:
 	if variant == "arremesso":
 		_servo_arremesso(dt, dx, near)
 		return
+	if variant == "sino":
+		_monge_sino(dt, dx, near)
+		return
+	if variant == "puxao":
+		_ladrao_puxao(dt, dx, near)
+		return
 	match kind:
 		"guarda": _guarda(dt, dx, near)
 		"oni": _oni(dt, dx, near)
 		"servo": _servo(dt, dx, near)
+		"monge": _monge(dt, dx, near)
+		"ladrao": _ladrao(dt, dx, near)
 		"espirito": _espirito(dt, dx, dy)
 
 func _walk_to(target_vx: float, dt: float) -> void:
@@ -322,5 +337,183 @@ func _servo_arremesso(dt: float, dx: float, near: bool) -> void:
 				var v := Vector2((tgt.x - src.x) / tt, (tgt.y - src.y - 0.5 * 1200.0 * tt * tt) / tt)
 				shoot(src, v, {"grav": 1200.0, "kind": "food", "radius": 15.0, "dmg": 1, "col": [Color(0.8, 0.2, 0.2), Color(0.9, 0.6, 0.1), Color(0.5, 0.75, 0.2)].pick_random()})
 				Game.sfx("slash1", -12.0)
+				state = "chase"
+				cd = randf_range(2.0, 2.8)
+
+
+# ---- Mosteiro de Wu (v0.17) ----
+# Monge sonâmbulo: anda devagar, de olhos fechados; o cajado alcança longe, mas o golpe demora.
+func _monge(dt: float, dx: float, near: bool) -> void:
+	match state:
+		"patrol": _patrol(dt)
+		"chase":
+			if not near:
+				state = "patrol"
+				return
+			if absf(dx) > 210.0:
+				_walk_to(signf(dx) * 70.0, dt)
+			else:
+				face_player()
+				_walk_to(0.0, dt)
+				if cd <= 0.0:
+					state = "windup"
+					t = 0.0
+					telegraph_t = 0.75
+					spr.play_anim(_anim_attack(), true, 0.5)
+		"windup":
+			velocity.x = 0.0
+			telegraph_t -= dt
+			if spr.frame >= 3:
+				spr.pause()
+			if t >= 0.75:
+				state = "strike"
+				t = 0.0
+				_hit_done = false
+				Game.sfx("slash3", -8.0)
+				spr.play()
+				spr.speed_scale = 1.6
+		"strike":
+			if not _hit_done and t < 0.25:
+				var r := Rect2(global_position + Vector2(0 if facing > 0 else -250, -150), Vector2(250, 120))
+				var pl := player()
+				if pl and r.intersects(pl.hurt_rect()):
+					_hit_done = true
+					pl.take_damage(2, global_position.x, self)
+			if t > 0.7:
+				spr.speed_scale = 1.0
+				state = "chase"
+				cd = randf_range(1.6, 2.4)
+
+# Monge do sino: de longe, toca o sininho e a névoa da apatia brota sob os pés de Ren;
+# depois fecha os olhos para meditar (dano dobrado). Mesma pergunta de Wu: sai da névoa e pune.
+var _alvo_x := 0.0
+func _monge_sino(dt: float, dx: float, near: bool) -> void:
+	match state:
+		"patrol": _patrol(dt)
+		"chase":
+			if not near:
+				state = "patrol"
+				return
+			var want := 0.0
+			if absf(dx) > 520.0:
+				want = signf(dx) * 70.0
+			elif absf(dx) < 260.0:
+				want = -signf(dx) * 60.0
+			_walk_to(want, dt)
+			face_player()
+			if cd <= 0.0:
+				state = "windup"
+				t = 0.0
+				telegraph_t = 0.6
+				_alvo_x = player().global_position.x
+				spr.play_anim(_anim_attack(), true, 0.6)
+				Game.sfx("sino", -12.0, 0.1)
+		"windup":
+			velocity.x = 0.0
+			telegraph_t -= dt
+			if t > 0.15 and t < 0.6:
+				load("res://src/fx.gd").spawn(level, "ring", Vector2(_alvo_x, level.GY - 20), {"col": Color(0.6, 0.45, 0.95), "r": 60.0 + t * 120.0, "life": 0.12})
+			if t >= 0.6:
+				level.add_fog(_alvo_x - 170.0, _alvo_x + 170.0, 3.5)
+				Game.sfx("sino", -6.0, 0.0)
+				state = "ofegante"
+				t = 0.0
+				spr.play_anim("walk")
+				spr.pause()
+		"ofegante":
+			# meditando: olhos fechados, indefeso
+			velocity.x = 0.0
+			spr.position.y = sin(t * 3.0) * 1.5
+			if t > 1.4:
+				spr.position.y = 0.0
+				state = "chase"
+				cd = randf_range(2.4, 3.2)
+
+# ---- Porto de Qinglong (v0.17) ----
+# Ladrão de relíquias: rápido, dá um bote com os braços e rouba Ruptura se acertar.
+func _ladrao(dt: float, dx: float, near: bool) -> void:
+	match state:
+		"patrol": _patrol(dt)
+		"chase":
+			if not near:
+				state = "patrol"
+				return
+			if absf(dx) > 170.0:
+				_walk_to(signf(dx) * 185.0, dt)
+			else:
+				face_player()
+				_walk_to(0.0, dt)
+				if cd <= 0.0:
+					state = "windup"
+					t = 0.0
+					telegraph_t = 0.38
+					spr.play_anim(_anim_attack(), true, 0.0)
+					spr.pause()
+		"windup":
+			velocity.x = 0.0
+			telegraph_t -= dt
+			if t >= 0.38:
+				state = "strike"
+				t = 0.0
+				_hit_done = false
+				velocity.x = facing * 520.0
+				Game.sfx("slash1", -8.0)
+				spr.play_anim(_anim_attack(), false, 1.4)
+		"strike":
+			velocity.x = move_toward(velocity.x, 0.0, 1500.0 * dt)
+			if not _hit_done and t < 0.28:
+				var r := Rect2(global_position + Vector2(0 if facing > 0 else -150, -120), Vector2(150, 90))
+				var pl := player()
+				if pl and r.intersects(pl.hurt_rect()):
+					_hit_done = true
+					var hp0: int = pl.hp
+					pl.take_damage(1, global_position.x, self)
+					if pl.hp < hp0:
+						pl.gain_ki(-15.0)
+						load("res://src/fx.gd").spawn(level, "text", pl.global_position + Vector2(0, -175), {"txt": "Ruptura roubada!", "col": Color(1, 0.8, 0.3), "life": 0.7})
+			if t > 0.6:
+				state = "chase"
+				cd = randf_range(1.0, 1.6)
+
+# Ladrão da mão de jade: de longe, lança uma mão espectral que puxa Ren para perto;
+# depois se curva para recolher o braço (dano dobrado). Mesma pergunta de Kairen.
+func _ladrao_puxao(dt: float, dx: float, near: bool) -> void:
+	match state:
+		"patrol": _patrol(dt)
+		"chase":
+			if not near:
+				state = "patrol"
+				return
+			var want := 0.0
+			if absf(dx) > 560.0:
+				want = signf(dx) * 150.0
+			elif absf(dx) < 300.0:
+				want = -signf(dx) * 120.0
+			_walk_to(want, dt)
+			face_player()
+			if cd <= 0.0 and absf(dx) < 620.0:
+				state = "windup"
+				t = 0.0
+				telegraph_t = 0.5
+				spr.play_anim(_anim_attack(), true, 0.0)
+				spr.pause()
+		"windup":
+			velocity.x = 0.0
+			telegraph_t -= dt
+			if t >= 0.5:
+				var src := global_position + Vector2(facing * 50.0, -95)
+				shoot(src, Vector2(facing * 560.0, 0), {"kind": "mao", "radius": 22.0, "dmg": 1, "life": 1.3, "puxa": 700.0, "col": Color(0.35, 1.0, 0.6), "absorbable": true})
+				Game.sfx("whisper", -6.0)
+				spr.play_anim(_anim_attack(), false, 1.2)
+				state = "ofegante"
+				t = 0.0
+		"ofegante":
+			velocity.x = 0.0
+			if t > 0.5:
+				spr.play_anim("walk")
+				spr.pause()
+				spr.position.y = 4.0
+			if t > 1.5:
+				spr.position.y = 0.0
 				state = "chase"
 				cd = randf_range(2.0, 2.8)

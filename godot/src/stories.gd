@@ -50,7 +50,17 @@ const S := {
 			{"img": "baku2", "txt": "Nas noites mais escuras, algo dentro dele anseia por sair. Algo vermelho como a lua daquela noite: a Forma Carmesim."},
 			{"img": "ren_luke", "txt": "E só uma presença consegue trazê-lo de volta: o pequeno cão do pingente de jade."},
 			{"img": "ren_vs_shin", "txt": "E no fim do caminho, sob a mesma lua, alguém o espera. Alguém que um dia também carregou os sete pecados no peito."},
-			{"img": "mapa", "txt": "FIM DA DEMONSTRAÇÃO\nFases 1 e 2 concluídas. Obrigado por jogar!", "titulo": true},
+			{"img": "mapa", "txt": "Dois caminhos se abrem no mapa: o Mosteiro de Wu, na montanha, e o Porto de Qinglong, no mar."},
+		],
+	},
+	"quatro_chefes": {
+		"musica": "vila",
+		"quadros": [
+			{"img": "wu", "txt": "A Preguiça adormeceu de novo no seu sino. A Avareza largou, enfim, as mãos que roubou."},
+			{"img": "kairen", "txt": "E nos dois selos, a mesma verdade: aço de ferreiro, sino de fundidor, corda de cordoeiro. Os selos nunca foram das Casas."},
+			{"img": "familias", "txt": "As Sete Casas também sabem contar. Quatro fragmentos voltaram a dormir... e o ferreiro que os devolve conhece o segredo delas."},
+			{"img": "ren_luke", "txt": "Ao longe, sobre o Refúgio, sobe uma fumaça que não é de forja."},
+			{"img": "mapa", "txt": "FIM DA DEMONSTRAÇÃO\nFases 1 a 4 concluídas. Obrigado por jogar!", "titulo": true},
 		],
 	},
 }

@@ -24,6 +24,7 @@ var posture := 0.0
 var posture_max := 140.0
 var _posture_idle := 0.0
 var broken_t := 0.0
+var slow_t := 0.0            # Sino do Vazio (poder de Wu): câmera lenta
 var _jit_until := 0
 const GRAVITY := 2700.0
 
@@ -149,6 +150,8 @@ func _process(_dt: float) -> void:
 func die() -> void:
 	dead = true
 	remove_from_group("foes")
+	if not is_boss and Game.has_item("anel") and player():
+		player().gain_ki(12.0)
 	Game.sfx("foe_die", -6.0)
 	load("res://src/fx.gd").spawn(level, "ring", global_position + Vector2(0, -h / 2.0), {"col": Color(1, 0.3, 0.2), "r": 90.0, "life": 0.4})
 	var r := randf()
@@ -187,10 +190,25 @@ func _physics_process(dt: float) -> void:
 			spr.play()
 		_push_bodies()
 		return
-	ai(dt)
+	# câmera lenta do Sino do Vazio: o inimigo pensa, cai e anda a 35%
+	var f := 1.0
+	if slow_t > 0.0:
+		slow_t -= dt
+		f = 0.35
+		spr.time_mult = 0.35
+		spr.self_modulate = Color(0.75, 0.65, 1.0)
+		if slow_t <= 0.0:
+			spr.time_mult = 1.0
+			spr.self_modulate = Color.WHITE
+	ai(dt * f)
 	if uses_gravity:
-		velocity.y = minf(velocity.y + GRAVITY * dt, 1500.0)
-	move_and_slide()
+		velocity.y = minf(velocity.y + GRAVITY * dt * f, 1500.0)
+	if f < 1.0:
+		velocity *= f
+		move_and_slide()
+		velocity /= f
+	else:
+		move_and_slide()
 	_push_bodies()
 
 # Caixas de empurrão (estilo KOF): corpos não se atravessam, mas encostar não causa dano.

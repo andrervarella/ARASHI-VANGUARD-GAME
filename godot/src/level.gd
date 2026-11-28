@@ -185,6 +185,17 @@ func _build_vignette() -> void:
 			pt.scale_amount_min = 18
 			pt.scale_amount_max = 40
 			pt.color = Color(0.6, 0.35, 0.75, 0.10)
+		"nevoa_violeta":
+			# a névoa da apatia rasteja pelo chão do mosteiro
+			pt.amount = 30
+			pt.position = Vector2(0, 820)
+			pt.direction = Vector2(1, -0.15)
+			pt.gravity = Vector2(14, -6)
+			pt.initial_velocity_min = 10
+			pt.initial_velocity_max = 30
+			pt.scale_amount_min = 30
+			pt.scale_amount_max = 60
+			pt.color = Color(0.55, 0.4, 0.8, 0.08)
 		"chuva":
 			pt.amount = 140
 			pt.lifetime = 1.2
@@ -269,6 +280,11 @@ func _build_world() -> void:
 		spawn_pickup(pk[2], Vector2(pk[0], GY - pk[1] - 50.0))
 	for a in D.get("altares", []):
 		_add_altar(a)
+	# terras 3 e 4: névoa e sinos (Wu), baús da cobiça (Kairen), aliado artesão
+	if D.has("nevoas") or D.has("baus") or D.has("aliado"):
+		terra = load("res://src/terra.gd").new()
+		add_child(terra)
+		terra.setup(self)
 	# hub
 	for n in D.get("npcs", []):
 		_add_npc(n[0], n[1])
@@ -282,6 +298,15 @@ func _build_world() -> void:
 		_setup_masmorra()
 
 var _luke_caged := Vector2.ZERO
+var terra: Node2D = null
+
+# névoa da apatia criada em luta (Wu, monge do sino)
+func add_fog(x0: float, x1: float, life: float) -> void:
+	if terra == null:
+		terra = load("res://src/terra.gd").new()
+		add_child(terra)
+		terra.setup(self)
+	terra.add_fog(x0, x1, life)
 
 func spawn_enemy(kind: String, x: float, y: float, variant := "") -> Node:
 	var e = load("res://src/enemy.gd").new()
@@ -384,6 +409,14 @@ func _talk_tetsu() -> void:
 	var id := "tetsu_1"
 	if not Game.seen("tetsu_1"):
 		id = "tetsu_1"
+	elif v.has("wu") and not Game.seen("tetsu_wu"):
+		id = "tetsu_wu"
+	elif v.has("kairen") and not Game.seen("tetsu_kairen"):
+		id = "tetsu_kairen"
+	elif v.has("xui") and not Game.seen("tetsu_3"):
+		id = "tetsu_3"
+	elif v.has("xui") and v.size() < 4:
+		id = "tetsu_r3"
 	elif v.has("xui"):
 		id = "tetsu_3"
 	elif v.has("baku"):
@@ -410,12 +443,15 @@ func _door_state(d: Array) -> String:
 	var target: String = d[1]
 	if target == "":
 		return "breve"
-	var boss_of := {"torii": "baku", "palacio": "xui"}
+	var boss_of := {"torii": "baku", "palacio": "xui", "mosteiro": "wu", "porto": "kairen"}
 	if Game.data["vencidos"].has(boss_of.get(target, "")):
 		return "vencido"
 	if target == "torii" and not Game.seen("tetsu_1"):
 		return "selado"
 	if target == "palacio" and not Game.data["vencidos"].has("baku"):
+		return "selado"
+	# terras 3 e 4 (ordem livre entre elas): abrem depois de Baku e Xui
+	if target in ["mosteiro", "porto"] and not (Game.data["vencidos"].has("baku") and Game.data["vencidos"].has("xui")):
 		return "selado"
 	return "aberto"
 
@@ -425,6 +461,8 @@ func _enter_door(d: Array) -> void:
 		"selado":
 			if d[1] == "torii":
 				toast("Fala primeiro com o mestre Tetsu.")
+			elif d[1] in ["mosteiro", "porto"]:
+				toast("Este caminho ainda está selado. Liberta primeiro as terras de Baku e Xui.")
 			else:
 				toast("Este caminho ainda está selado. Derrota Baku primeiro.")
 		"vencido":
@@ -892,6 +930,12 @@ func _event(id: String) -> void:
 			_whisper(id)
 		"memoria_porta":
 			_memory_gate()
+		"aliado_mosteiro", "aliado_porto":
+			# o aliado só fala sozinho na primeira passagem; depois, ATACAR perto dele
+			if Game.seen(id):
+				return
+			Game.mark(id)
+			say(id)
 		"intro_vila":
 			if not Game.seen("intro_vila"):
 				Game.mark("intro_vila")
@@ -1634,7 +1678,7 @@ func _build_foreground() -> void:
 	fg.level = self
 	fg.GY = GY
 	fg.largura = float(D["largura"])
-	fg.theme = level_id if level_id in ["torii", "palacio", "vila"] else "ferreiros"
+	fg.theme = level_id if level_id in ["torii", "palacio", "vila", "mosteiro", "porto"] else "ferreiros"
 	add_child(fg)
 
 func _exit_tree() -> void:

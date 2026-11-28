@@ -6,15 +6,24 @@ var level: Node
 var _t := 0.0
 var base_y := 0.0
 
+var magnet := false
+
 func _ready() -> void:
 	base_y = position.y
 	z_index = 5
+	add_to_group("pickup")
 
 func _process(dt: float) -> void:
 	_t += dt
-	position.y = base_y + sin(_t * 3.0) * 6.0
-	queue_redraw()
 	var p = level.player if level else null
+	if magnet and p:
+		# Mão Coletora: o item voa até Ren
+		var tgt: Vector2 = p.global_position + Vector2(0, -70)
+		global_position = global_position.move_toward(tgt, 1100.0 * dt)
+		base_y = position.y
+	else:
+		position.y = base_y + sin(_t * 3.0) * 6.0
+	queue_redraw()
 	if p and p.state != "dead" and p.hurt_rect().grow(20).has_point(global_position):
 		match kind:
 			"cura": p.heal(2); level.toast("+2 de vigor")

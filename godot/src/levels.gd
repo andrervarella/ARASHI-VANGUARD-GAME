@@ -91,6 +91,64 @@ const L := {
 		],
 		"chefe": "xui", "arena": [7050.0, 8150.0],
 	},
+	"mosteiro": {
+		"bg_chao": 0.862,
+		"nevoa_chao": Color(0.16, 0.10, 0.22),
+		"nome": "Fase 3 — Mosteiro de Wu",
+		"bg": "mosteiro", "musica": "fase_mosteiro", "amb": "amb_water", "particulas": "nevoa_violeta",
+		"chao": Color(0.11, 0.09, 0.14), "borda": Color(0.34, 0.28, 0.40),
+		"largura": 8200.0, "inicio": 200.0, "luke_inicio": true,
+		"ground": [[0, 2200], [2420, 4600], [4850, 8200]],
+		"plats": [[2200, 170, 240], [2700, 260, 260], [3100, 400, 240], [4620, 190, 240], [5500, 240, 300], [5900, 330, 300]],
+		"blocks": [[1500, 120, 160, 120, "pedra"], [3820, 130, 170, 130, "pedra"]],
+		# névoa da apatia: Ren fica lento dentro dela; o sino grande a dissipa por um tempo
+		"nevoas": [[1000.0, 1450.0], [2900.0, 3500.0], [5150.0, 5700.0], [6250.0, 6750.0]],
+		"sinos": [880.0, 2780.0, 5050.0, 6150.0],
+		"foes": [["monge", 1200], ["espirito", 1900, 320], ["guarda", 2600], ["monge", 3300], ["monge", 4100], ["espirito", 4400, 300], ["monge", 5400], ["guarda", 6000], ["monge", 6500]],
+		"prompts": [[150, "Fase 3 — Mosteiro de Wu"], [900, "A névoa violeta deixa Ren lento. Toque ATACAR perto do sino para dissipá-la."]],
+		"events": [[40, "intro_mosteiro"], [3650, "aliado_mosteiro"]],
+		"breakables": [[2380, 110, 100, "caixa", "caixa_1"], [4700, 110, 100, "caixa", "caixa_2"], [1700, 90, 120, "jaula", "jaula_1"], [3600, 90, 120, "jaula", "jaula_2"], [6820, 90, 120, "jaula", "jaula_3"]],
+		"pickups": [[3150, 490, "cura"], [4650, 290, "ki"], [6600, 60, "cura"], [5950, 420, "vida"]],
+		"altares": [5000.0],
+		"emboscadas": [{"x": 4150.0, "x0": 3700.0, "x1": 4560.0, "ondas": [[["monge", 4500, 0, "sino"], ["guarda", 3760]], [["espirito", 4100, 300], ["monge", 4520]]]}],
+		"decor": [["estatua_monge", 600, 170], ["lanterna_pedra", 2000, 130], ["estatua_monge", 4300, 170], ["lanterna_pedra", 5300, 130], ["lanterna_pedra", 6900, 130]],
+		"aliado": [3700.0, "velho_verde"],
+		# "sino" = monge que toca o sino e cria a névoa ao redor: ensina a pergunta de Wu
+		"arranjos": [
+			[["monge", 1200], ["espirito", 1900, 320], ["guarda", 2600], ["monge", 3300, 0, "sino"], ["monge", 4100], ["espirito", 4400, 300], ["monge", 5400, 0, "sino"], ["guarda", 6000], ["monge", 6500]],
+			[["guarda", 1200], ["monge", 1900, 0, "sino"], ["espirito", 2700, 300], ["monge", 3300], ["monge", 4100, 0, "sino"], ["guarda", 4450], ["espirito", 5400, 320], ["monge", 6000], ["monge", 6500, 0, "sino"]],
+		],
+		"chefe": "wu", "arena": [7050.0, 8150.0],
+	},
+	"porto": {
+		"bg_chao": 0.862,
+		"nevoa_chao": Color(0.06, 0.10, 0.12),
+		"nome": "Fase 4 — Porto de Qinglong",
+		"bg": "porto", "musica": "fase_porto", "amb": "amb_water", "particulas": "chuva",
+		"chao": Color(0.12, 0.09, 0.07), "borda": Color(0.36, 0.26, 0.18),
+		"largura": 8200.0, "inicio": 200.0, "luke_inicio": true,
+		# cais com vãos de água entre um píer e outro
+		"ground": [[0, 1600], [1820, 3300], [3560, 5000], [5250, 8200]],
+		"plats": [[1610, 160, 200], [2400, 230, 260], [2800, 370, 240], [3330, 190, 220], [4300, 230, 280], [5020, 180, 220], [5800, 250, 300]],
+		"blocks": [[1150, 110, 150, 110, "caixas"], [3900, 110, 150, 110, "caixas"], [6300, 110, 150, 110, "caixas"]],
+		# baús da cobiça: abrir dá prêmio... e chama os ladrões
+		"baus": [1350.0, 4450.0, 6050.0],
+		"foes": [["ladrao", 900], ["guarda", 1400], ["ladrao", 2600], ["ladrao", 2900, 370], ["guarda", 3700], ["ladrao", 4200], ["guarda", 4700], ["ladrao", 5600], ["guarda", 6100], ["ladrao", 6500]],
+		"prompts": [[150, "Fase 4 — Porto de Qinglong"], [1250, "Um baú de tesouro... ATACAR perto dele para abrir. A cobiça cobra o seu preço."]],
+		"events": [[40, "intro_porto"], [3650, "aliado_porto"]],
+		"breakables": [[2300, 110, 100, "caixa", "caixa_1"], [5400, 110, 100, "caixa", "caixa_2"], [2050, 90, 120, "jaula", "jaula_1"], [4000, 90, 120, "jaula", "jaula_2"], [6780, 90, 120, "jaula", "jaula_3"]],
+		"pickups": [[2850, 460, "cura"], [4350, 320, "ki"], [6650, 60, "cura"], [5850, 340, "vida"]],
+		"altares": [5450.0],
+		"emboscadas": [{"x": 2700.0, "x0": 1900.0, "x1": 3250.0, "ondas": [[["ladrao", 3200], ["ladrao", 1960, 0, "puxao"]], [["guarda", 3180], ["ladrao", 2000]]]}],
+		"decor": [["caixas_porto", 500, 150], ["ancora", 2200, 140], ["caixas_porto", 3700, 150], ["ancora", 5700, 140], ["caixas_porto", 6900, 150]],
+		"aliado": [3700.0, "pescador"],
+		# "puxao" = ladrão que lança a mão de jade e puxa Ren: ensina a pergunta de Kairen
+		"arranjos": [
+			[["ladrao", 900], ["guarda", 1400], ["ladrao", 2600, 0, "puxao"], ["ladrao", 2900, 370], ["guarda", 3700], ["ladrao", 4200, 0, "puxao"], ["guarda", 4700], ["ladrao", 5600], ["guarda", 6100], ["ladrao", 6500, 0, "puxao"]],
+			[["guarda", 900], ["ladrao", 1400, 0, "puxao"], ["ladrao", 2600], ["guarda", 3000], ["ladrao", 3800, 0, "puxao"], ["ladrao", 4300], ["guarda", 4750], ["ladrao", 5650, 0, "puxao"], ["ladrao", 6150], ["guarda", 6500]],
+		],
+		"chefe": "kairen", "arena": [7050.0, 8150.0],
+	},
 	"masmorra": {
 		"bg_chao": 0.865,
 		"nevoa_chao": Color(0.12, 0.06, 0.05),
@@ -141,8 +199,8 @@ const L := {
 		"portas": [
 			[1600, "torii", "Vale das Torii", "Baku — Ira"],
 			[2080, "palacio", "Palácio de Xui", "Xui — Gula"],
-			[2560, "", "Mosteiro de Wu", "Wu — Preguiça"],
-			[3040, "", "Porto de Qinglong", "Kairen — Avareza"],
+			[2560, "mosteiro", "Mosteiro de Wu", "Wu — Preguiça"],
+			[3040, "porto", "Porto de Qinglong", "Kairen — Avareza"],
 			[3520, "", "Cidade das Lâminas", "Mei Shian — Inveja"],
 			[4000, "", "Zafir, a cidade-miragem", "Shuyin — Luxúria"],
 			[4480, "", "Corte da Lua Roxa", "Seiran — Soberba"],
@@ -261,6 +319,7 @@ const D := {
 	"tetsu_3": [
 		["tetsu", "Dois demônios tombaram. As cicatrizes já sobem pelo teu braço."],
 		["tetsu", "Quando a dor arder demais, fica junto do cão. Ele conhece o caminho de volta."],
+		["tetsu", "Agora dois caminhos se abriram: o Mosteiro de Wu, na montanha, e o Porto de Qinglong, no mar. A ordem é tua."],
 	],
 	"intro_palacio": [
 		["ren", "Cheiro de banquete... em terras onde o povo morre de fome."],
@@ -273,6 +332,85 @@ const D := {
 	"fim_xui": [
 		["xui", "Ainda... tenho... fome..."],
 		["ren", "Agora sabes o que eles sentiram."],
+	],
+	# ---- v0.17: Mosteiro de Wu (Preguiça) ----
+	"intro_mosteiro": [
+		["ren", "Um mosteiro inteiro... e ninguém acorda. Os monges andam de olhos fechados, rezando para um amanhã que não vem."],
+		["luke", "Au..."],
+		["ren", "Fica perto, pequeno. Esta névoa pesa nas pernas como chumbo."],
+	],
+	"aliado_mosteiro": [
+		["yuna", "Tu não dormes? Então és o primeiro em três luas a subir esta montanha acordado."],
+		["yuna", "Meu avô fundia os sinos deste mosteiro. Os grandes, os que nunca se calavam."],
+		["yuna", "Dizia que o sino maior foi fundido junto com uma tranca de aço, por mãos de gente simples, e entregue aos monges para guardar."],
+		["ren", "Uma tranca de aço... fundida por artesãos?"],
+		["yuna", "Depois vieram os senhores das Casas e disseram que o sino era deles. Os monges deixaram. Era mais fácil do que lutar."],
+		["yuna", "Toca os sinos pelo caminho. O som ainda espanta a névoa... por um tempo."],
+	],
+	"chefe_wu": [
+		["wu", "...Mais um. Sobes a montanha, sangras, lutas. Para quê?"],
+		["ren", "Para que o meu povo tenha um amanhã."],
+		["wu", "O amanhã é só o hoje que se repete. Eu rezei mil anos por ele. Senta-te. Descansa. Desiste comigo."],
+		["ren", "Descansa tu, monge. Eu ainda tenho trabalho na forja."],
+	],
+	"fim_wu": [
+		["wu", "Ah... então ainda há quem não desista..."],
+		["wu", "O sino da minha prisão... foi fundido por gente como tu. Eu ouvia os martelos... antes de dormir."],
+		["ren", "Gente como eu? Fala, monge!"],
+		["wu", "...Que cansaço..."],
+	],
+	"dica_wu": [
+		["tetsu", "(A voz do mestre, na memória) A névoa de Wu te prende os pés. Rola para fora dela antes do golpe do cajado."],
+		["tetsu", "Quando ele fecha os olhos e medita, está indefeso. Bate com tudo, filho."],
+	],
+	"sussurro_wu": [
+		["shin", "A preguiça também é tua agora. Sentiste? Aquela voz que diz: para, senta, deixa que o mundo queime."],
+		["shin", "Eu a ouvi por séculos. Um dia, ferreiro, vais preferir obedecer-lhe."],
+	],
+	# ---- v0.17: Porto de Qinglong (Avareza) ----
+	"intro_porto": [
+		["ren", "O porto de Qinglong. Navios cheios de ouro... e pescadores que não têm uma rede inteira."],
+		["ren", "Cada baú aqui foi tirado das mãos de alguém. Cuidado com o que abres, Ren."],
+	],
+	"aliado_porto": [
+		["jun", "Ei, ferreiro! Não toques nesse ouro. Tudo o que brilha neste cais tem dono... e o dono tem mil mãos."],
+		["jun", "Sou cordoeiro, como meu pai e o pai dele. Foram as nossas cordas que ergueram as correntes do selo de Qinglong."],
+		["jun", "Nenhum senhor das Casas puxou uma corda sequer. Mas foi o nome deles que ficou gravado no selo."],
+		["ren", "Primeiro o ferreiro, depois o fundidor de sinos, agora o cordoeiro. Os selos foram feitos pelo povo..."],
+		["jun", "E roubados pelo povo de cima. Vai. Kairen guarda as mãos dos que tentaram reclamar."],
+	],
+	"chefe_kairen": [
+		["kairen", "Que mãos fortes, ferreiro. Mãos que abrem portões... mãos que forjam."],
+		["kairen", "Dá-mas. Eu guardo-as com as outras. Nada se perde na minha coleção."],
+		["ren", "Estas mãos não são tuas. Nem as dos pescadores deste porto."],
+		["kairen", "Tudo é meu. Só ainda não o tomei."],
+	],
+	"fim_kairen": [
+		["kairen", "Não... a minha coleção... ainda falta tanto..."],
+		["kairen", "As correntes do meu selo... foram trançadas por mãos pobres. Eu as quis também. Quis todas..."],
+		["ren", "Que nunca mais tomes o que não é teu."],
+	],
+	"dica_kairen": [
+		["tetsu", "(A voz do mestre, na memória) As mãos de Kairen te puxam. Segura DEFESA ou rola quando elas brilharem."],
+		["tetsu", "Depois de atirar as relíquias, ele se curva para recolhê-las. É aí que o golpeias."],
+	],
+	"sussurro_kairen": [
+		["shin", "Quatro pecados no teu peito, ferreiro. A cobiça é a mais doce de todas: sentiste vontade de guardar este poder só para ti?"],
+		["luke", "Grrr..."],
+		["shin", "O cão sabe. Ele sempre sabe. Volta ao teu refúgio... enquanto ainda há um refúgio."],
+	],
+	"tetsu_wu": [
+		["tetsu", "Voltaste da montanha de Wu. Tens os olhos pesados, filho; a apatia dele gruda na alma."],
+		["ren", "Mestre, a neta do fundidor disse que o sino da prisão foi fundido por artesãos. E Wu ouvia martelos."],
+		["tetsu", "...O teu sangue de ferreiro já entende o que eu ainda não tive coragem de dizer. Quando os quatro tombarem, conto-te tudo."],
+	],
+	"tetsu_kairen": [
+		["tetsu", "O cordoeiro de Qinglong ainda vive? Então ainda há quem se lembre."],
+		["ren", "Ele disse que as correntes do selo foram trançadas pelo povo. E que as Casas puseram o nome delas no aço."],
+		["tetsu", "Paciência, filho. A verdade inteira pesa mais que a tua katana. Quando os quatro tombarem, conto-te tudo."],
+	],
+	"tetsu_r3": [
+		["tetsu", "O Mosteiro de Wu e o Porto de Qinglong esperam por ti. Escolhe o caminho; os dois sangram o povo à sua maneira."],
 	],
 	# ---- v0.13: o vilão observa (Shin-Oni ainda sem nome) ----
 	"sussurro_baku": [
@@ -379,6 +517,22 @@ const RESGATE := {
 			"Servíamos banquetes de olhos baixos. Nunca provamos uma migalha.",
 			"Ela comia enquanto nossos filhos choravam lá fora. Agora divido o pão com eles.",
 			"Guardei este bolinho de arroz do banquete... é para o teu cão.",
+		],
+	},
+	"mosteiro": {
+		"grito": "Os monges nos trancaram para a reza eterna!",
+		"falas": [
+			"Eu varria este pátio. Um dia parei e não consegui mais levantar a vassoura. Tu me acordaste.",
+			"Os sinos tocavam ao amanhecer. Faz três luas que ninguém amanhece aqui.",
+			"Obrigado, ferreiro. Vou descer a montanha antes que a névoa me alcance de novo.",
+		],
+	},
+	"porto": {
+		"grito": "Nos acorrentaram como carga, para pagar dívidas que nunca fizemos!",
+		"falas": [
+			"Devíamos uma moeda e pagamos com a rede, o barco e a casa. Agora tenho só as mãos... e tu as salvaste.",
+			"O senhor do porto contava as nossas mãos como contava moedas.",
+			"Vou pescar de novo, ferreiro. Desta vez, para os meus filhos.",
 		],
 	},
 }

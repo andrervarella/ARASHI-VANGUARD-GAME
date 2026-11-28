@@ -1,0 +1,17 @@
+{
+ "idle": {
+  "frames": [
+   "idle_00.png"
+  ],
+  "fps": 6,
+  "loop": true,
+  "anchor": [
+   83.0,
+   256
+  ],
+  "size": [
+   172,
+   256
+  ]
+ }
+}

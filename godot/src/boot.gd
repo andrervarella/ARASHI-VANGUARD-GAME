@@ -6,8 +6,12 @@ func _ready() -> void:
 	var i := a.find("--go")
 	if i != -1 and a.size() > i + 2:
 		if a.has("--power"):
-			Game.data["poderes"] = ["furia", "jade", "carmesim"]
+			Game.data["poderes"] = ["furia", "jade", "carmesim", "vazio", "coleta"]
 			Game.data["equipado"] = a[a.find("--power") + 1]
+		if a.has("--vencidos"):
+			Game.data["vencidos"] = Array(a[a.find("--vencidos") + 1].split(","))
+		if a.has("--itens"):
+			Game.data["itens"] = Array(a[a.find("--itens") + 1].split(","))
 		if a.has("--resgatados"):
 			Game.data["resgatados"] = ["torii:jaula_1", "torii:jaula_2", "torii:jaula_3", "palacio:jaula_1", "palacio:jaula_2", "palacio:jaula_3"]
 		if a.has("--x"):

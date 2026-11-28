@@ -147,3 +147,12 @@ Uma entrada por decisão relevante. Não apague: marque como substituída. Ideia
 - Dono pediu que a prisão do Ren fosse uma cela de verdade em outro cenário (masmorra), com o cão salvando-o; e aprovou Duelo do Ferreiro, golpe com retrato, Luke ao resgate, lista de golpes e música por chefe.
 - Cutscene em vídeo da masmorra fica para o Higgsfield (T-024).
 - Não feito nesta rodada: reduzir o download inicial (~66 MB; o motor sozinho tem 43 MB) e padronizar o pixel dos objetos antigos.
+
+## DEC-029 — Fases 3 e 4: Mosteiro de Wu e Porto de Qinglong (28/11/2026)
+- Dono pediu para construir só as duas próximas fases e os dois chefes, para revisar com calma antes de seguir.
+- Escolhidas Wu (Preguiça) e Kairen (Avareza) porque já têm arte oficial (fichas AV-FIC-007 e AV-FIC-004 no Drive) e porque, juntas, fecham o gatilho de 4 chefes da história.
+- Abertura: depois de Baku e Xui; ordem livre entre as duas.
+- Cada fase ensina a pergunta do chefe com uma variante de inimigo (monge do sino; ladrão da mão de jade), como em DEC-022.
+- Arte dos chefes: pixel art limpa no estilo do Ren (create_image_pro com a ficha como referência e o sprite do Ren como estilo), não a conversão direta da ficha (granulada, recusada pelo dono).
+- O evento dos 4 chefes (ataque à vila, morte do Tetsu) fica para a próxima rodada; a demo termina com uma tela-ponte.
+- Regra do dono: antes de pedir imagem nova, conferir Drive e repositório; prompts para o ChatGPT devem dizer o caminho exato do arquivo no repositório.
