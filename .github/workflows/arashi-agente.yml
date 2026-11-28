@@ -110,7 +110,13 @@ jobs:
             3. Se faltar arte, escreva o pedido em .agente/pedidos_de_arte.md (um bloco por imagem, título na
                linha "## "), com: para que serve, onde entra no jogo, tamanho, e um PROMPT COMPLETO pronto para o
                dono colar no ChatGPT (formato e uso já dentro do prompt, dizendo qual foto anexar ou que não
-               precisa de foto). Depois siga com outra parte que não dependa dessa arte.
+               precisa de foto). O prompt DEVE dizer: para que é a imagem, quais imagens gerar, e quais artes do
+               repositório usar como base (chefes, personagens, cenários já guardados em assets/ e godot/assets/),
+               com o caminho e o link direto de cada uma no formato
+               https://raw.githubusercontent.com/andrervarella/ARASHI-VANGUARD-GAME/dev/CAMINHO (o repositório é
+               público). Diga ao ChatGPT para seguir fielmente o estilo dessas artes. Liste também os mesmos
+               arquivos como "anexe estas imagens", caso o ChatGPT não consiga abrir os links.
+               Depois siga com outra parte que não dependa dessa arte.
             4. Teste: rode `godot --headless --path godot --import` e
                `godot --headless --path godot --quit-after 600`; não pode haver SCRIPT ERROR nem Parse Error.
                Nunca diga que algo foi testado se não foi.
