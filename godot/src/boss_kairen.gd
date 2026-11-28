@@ -12,6 +12,7 @@ var _cycle := 0
 var _volleys := 0
 var _hit_done := false
 var _bob := 0.0
+var _recua_dir := -1
 
 func _ready() -> void:
 	hp = 48
@@ -70,6 +71,8 @@ func ai(dt: float) -> void:
 			face_player()
 			var d := dist_x()
 			velocity.x = move_toward(velocity.x, (-facing * 90.0 if d < 260.0 else (facing * 60.0 if d > 520.0 else 0.0)), 600.0 * dt)
+			if (global_position.x < level.arena_x0 + 170.0 and velocity.x < 0.0) or (global_position.x > level.arena_x1 - 170.0 and velocity.x > 0.0):
+				velocity.x = 0.0
 			if d < 170.0 and t > 0.3:
 				state = "garra_wind"
 				t = 0.0
@@ -121,14 +124,29 @@ func ai(dt: float) -> void:
 					# recua para longe de Ren antes de se curvar para o tesouro
 					state = "recua"
 					t = 0.0
+					face_player()
+					_recua_dir = -facing
+					var atras: float = (global_position.x - level.arena_x0) if _recua_dir < 0 else (level.arena_x1 - global_position.x)
+					if atras < 360.0:
+						_recua_dir = facing
+						no_push = true
+						Game.sfx("whisper", -6.0)
 		"recua":
-			face_player()
-			velocity.x = -facing * 380.0
-			if t > 0.45 or global_position.x < level.arena_x0 + 140.0 or global_position.x > level.arena_x1 - 140.0:
+			# recua flutuando; encurralado, passa por cima de Ren para o outro lado
+			velocity.x = _recua_dir * (380.0 if not no_push else 620.0)
+			if no_push:
+				spr.position.y = -60.0 * sin(clampf(t / 0.75, 0.0, 1.0) * PI)
+			var fim := t > (0.45 if not no_push else 0.75)
+			if global_position.x < level.arena_x0 + 160.0 or global_position.x > level.arena_x1 - 160.0:
+				fim = true
+			if fim:
+				no_push = false
+				global_position.x = clampf(global_position.x, level.arena_x0 + 160.0, level.arena_x1 - 160.0)
+				face_player()
 				_recolhe()
 		"recolhe":
 			velocity.x = 0.0
-			spr.position.y = 10.0
+			spr.position.y = 0.0
 			if t > (2.3 if phase == 1 else 1.7):
 				spr.position.y = 0.0
 				state = "idle"
@@ -143,7 +161,7 @@ func ai(dt: float) -> void:
 				velocity.x = facing * 260.0
 				spr.play()
 				Game.sfx("slash2", -4.0)
-				load("res://src/fx.gd").spawn(level, "slash", global_position + Vector2(facing * 100.0, -140.0), {"dir": facing, "col": Color(0.85, 0.95, 0.9), "r": 150.0, "life": 0.2})
+				load("res://src/fx.gd").spawn(level, "slash", global_position + Vector2(facing * 100.0, -140.0), {"dir": facing, "col": Color(0.45, 0.95, 0.7), "r": 105.0, "life": 0.18})
 		"garra":
 			velocity.x = move_toward(velocity.x, 0.0, 1400.0 * dt)
 			if not _hit_done and t < 0.25:

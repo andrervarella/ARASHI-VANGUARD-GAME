@@ -1,16 +1,109 @@
 {
  "idle": {
   "frames": [
-   "idle_00.png"
+   "idle_00.png",
+   "idle_01.png",
+   "idle_02.png",
+   "idle_03.png",
+   "idle_04.png",
+   "idle_05.png",
+   "idle_06.png",
+   "idle_07.png",
+   "idle_08.png"
   ],
-  "fps": 6,
+  "fps": 7,
   "loop": true,
   "anchor": [
-   83.0,
+   122.3,
    256
   ],
   "size": [
-   172,
+   256,
+   256
+  ]
+ },
+ "maos": {
+  "frames": [
+   "maos_00.png",
+   "maos_01.png",
+   "maos_02.png",
+   "maos_03.png",
+   "maos_04.png",
+   "maos_05.png",
+   "maos_06.png",
+   "maos_07.png"
+  ],
+  "fps": 10,
+  "loop": false,
+  "anchor": [
+   122.3,
+   256
+  ],
+  "size": [
+   256,
+   256
+  ]
+ },
+ "arremesso": {
+  "frames": [
+   "arremesso_00.png",
+   "arremesso_01.png",
+   "arremesso_02.png",
+   "arremesso_03.png",
+   "arremesso_04.png",
+   "arremesso_05.png",
+   "arremesso_06.png",
+   "arremesso_07.png"
+  ],
+  "fps": 10,
+  "loop": false,
+  "anchor": [
+   122.3,
+   256
+  ],
+  "size": [
+   256,
+   256
+  ]
+ },
+ "recolhe": {
+  "frames": [
+   "recolhe_00.png",
+   "recolhe_01.png",
+   "recolhe_02.png",
+   "recolhe_03.png",
+   "recolhe_04.png",
+   "recolhe_05.png",
+   "recolhe_06.png"
+  ],
+  "fps": 9,
+  "loop": false,
+  "anchor": [
+   122.3,
+   256
+  ],
+  "size": [
+   256,
+   256
+  ]
+ },
+ "garra": {
+  "frames": [
+   "garra_00.png",
+   "garra_01.png",
+   "garra_02.png",
+   "garra_03.png",
+   "garra_04.png",
+   "garra_05.png"
+  ],
+  "fps": 10,
+  "loop": false,
+  "anchor": [
+   122.3,
+   256
+  ],
+  "size": [
+   256,
    256
   ]
  }

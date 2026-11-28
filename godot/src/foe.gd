@@ -25,6 +25,7 @@ var posture_max := 140.0
 var _posture_idle := 0.0
 var broken_t := 0.0
 var slow_t := 0.0            # Sino do Vazio (poder de Wu): câmera lenta
+var no_push := false         # flutuando por cima de Ren (Kairen): sem empurrão
 var _jit_until := 0
 const GRAVITY := 2700.0
 
@@ -215,7 +216,7 @@ func _physics_process(dt: float) -> void:
 # O rolamento passa por baixo do inimigo; pulos passam por cima.
 func _push_bodies() -> void:
 	var p := player()
-	if p == null or dead or not uses_gravity:
+	if p == null or dead or not uses_gravity or no_push:
 		return
 	if p.state in ["roll", "dead"] or p.locked:
 		return

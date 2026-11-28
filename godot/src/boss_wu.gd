@@ -66,9 +66,9 @@ func ai(dt: float) -> void:
 			velocity.x = 0.0
 		"idle":
 			# Marcha Imóvel: devagar, mas nunca para
-			spr.play_anim(_anim("walk") if spr.has_anim("walk") else _anim("idle"))
 			face_player()
 			velocity.x = facing * (45.0 if phase == 1 else 65.0) if dist_x() > 170.0 else 0.0
+			spr.play_anim(_anim("walk") if absf(velocity.x) > 1.0 else _anim("idle"))
 			if t > (1.1 if phase == 1 else 0.75):
 				_cycle += 1
 				t = 0.0
@@ -93,7 +93,7 @@ func ai(dt: float) -> void:
 		"golpe_wind":
 			velocity.x = 0.0
 			face_player()
-			if spr.animation == _anim("golpe") and spr.frame >= 2:
+			if spr.animation == _anim("golpe") and spr.frame >= 4:
 				spr.pause()
 			if t >= (0.6 if phase == 1 else 0.45):
 				state = "golpe"
