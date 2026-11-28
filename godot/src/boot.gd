@@ -25,8 +25,30 @@ func _ready() -> void:
 			_half_boss_later()
 		if a.has("--killboss"):
 			_kill_boss_later(16.0 if a.has("--halfboss") else 4.0)
+	elif _atalho_web():
+		pass
 	else:
 		Game.goto.call_deferred("title")
+
+# Link de teste para o dono: ?teste=fase3 começa no Refúgio como se Baku e Xui já tivessem
+# caído (portas do Mosteiro de Wu e do Porto de Qinglong abertas). Substitui o jogo salvo.
+func _atalho_web() -> bool:
+	if not OS.has_feature("web"):
+		return false
+	var q = JavaScriptBridge.eval("window.location.search", true)
+	if typeof(q) != TYPE_STRING or not String(q).contains("teste=fase3"):
+		return false
+	Game.new_game()
+	Game.data["vencidos"] = ["baku", "xui"]
+	Game.data["poderes"] = ["furia", "jade", "carmesim"]
+	Game.data["equipado"] = "furia"
+	Game.data["itens"] = ["coracao", "pena"]
+	Game.data["vistos"] = ["masmorra_fuga", "luke_salvo", "intro_vila", "tetsu_1", "tetsu_2", "tetsu_3", "tetsu_carmesim", "memoria", "dois_chefes", "chefe_baku", "chefe_xui", "sussurro_baku", "sussurro_xui", "dica_faro"]
+	Game.data["etapa"] = "vila"
+	Game.data["cp"] = {}
+	Game.save()
+	Game.goto.call_deferred("level", "vila")
+	return true
 
 # teste: derruba o chefe alguns segundos depois de a arena começar
 func _half_boss_later() -> void:
