@@ -1,0 +1,284 @@
+# ARASHI VANGUARD — agente construtor + revisor automático
+# PERÍODO FECHADO: roda só até 30/12/2026 (horário de Brasília). Depois disso o
+# portão desliga tudo sozinho e o projeto volta ao fluxo normal (dono + chat).
+# Regras completas: docs/AGENTE_ATE_30-12.md
+
+name: ARASHI — agente até 30/12
+
+on:
+  schedule:
+    - cron: "17 6 * * *"   # todo dia às 03:17 (Brasília)
+  workflow_dispatch:
+    inputs:
+      tarefa:
+        description: "Tarefa específica (opcional). Vazio = próxima da fila em docs/TAREFAS.md"
+        required: false
+        default: ""
+
+concurrency:
+  group: arashi-agente
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  id-token: write
+
+env:
+  DATA_FIM: "20261230"
+  MODELO_CONSTRUTOR: "claude-sonnet-5-5"
+  MODELO_REVISOR: "claude-sonnet-5-5"
+  GODOT_VERSAO: "4.4.1-stable"
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+jobs:
+  # 1) Portão de data: depois de 30/12 nada mais roda.
+  portao:
+    runs-on: ubuntu-latest
+    outputs:
+      ativo: ${{ steps.data.outputs.ativo }}
+      hoje: ${{ steps.data.outputs.hoje }}
+    steps:
+      - id: data
+        run: |
+          HOJE=$(TZ=America/Sao_Paulo date +%Y%m%d)
+          echo "hoje=$HOJE" >> "$GITHUB_OUTPUT"
+          if [ "$HOJE" -le "$DATA_FIM" ]; then
+            echo "ativo=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ativo=false" >> "$GITHUB_OUTPUT"
+            echo "Período do agente encerrado (30/12/2026). Nada a fazer."
+          fi
+
+  # 2) Construtor: faz UMA tarefa pequena numa branch própria.
+  construtor:
+    needs: portao
+    if: needs.portao.outputs.ativo == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      branch: ${{ steps.branch.outputs.nome }}
+      mudou: ${{ steps.commit.outputs.mudou }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev
+          fetch-depth: 0
+
+      - id: branch
+        run: |
+          NOME="agente/${{ needs.portao.outputs.hoje }}-${{ github.run_number }}"
+          git checkout -b "$NOME"
+          echo "nome=$NOME" >> "$GITHUB_OUTPUT"
+          mkdir -p .agente registro/agente
+          # Revisões reprovadas abertas entram como prioridade
+          gh issue list --label revisao-reprovada --state open --json number,title,body > .agente/reprovadas.json || echo "[]" > .agente/reprovadas.json
+          gh issue list --label pedido-de-arte --state open --json number,title > .agente/arte_pendente.json || echo "[]" > .agente/arte_pendente.json
+
+      - name: Instalar Godot (testes)
+        run: |
+          curl -sSL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSAO}/Godot_v${GODOT_VERSAO}_linux.x86_64.zip"
+          unzip -q godot.zip && sudo mv "Godot_v${GODOT_VERSAO}_linux.x86_64" /usr/local/bin/godot && rm godot.zip
+          godot --version
+
+      - name: Construtor (Claude)
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          claude_args: |
+            --model ${{ env.MODELO_CONSTRUTOR }}
+            --max-turns 60
+            --allowedTools "Read,Write,Edit,Glob,Grep,Bash(godot:*),Bash(python3:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(ls:*),Bash(mkdir:*),Bash(cp:*),Bash(mv:*)"
+          prompt: |
+            Você é o AGENTE CONSTRUTOR do jogo ARASHI VANGUARD (Godot 4.4, pasta godot/).
+            Hoje (AAAAMMDD): ${{ needs.portao.outputs.hoje }}. Período fechado: até 20261230.
+            Tarefa pedida pelo dono (pode estar vazia): "${{ github.event.inputs.tarefa }}"
+
+            LEIA ANTES: docs/AGENTE_ATE_30-12.md (regras deste período), CLAUDE.md, AGENTS.md,
+            docs/ESTADO_ATUAL.md, docs/TAREFAS.md, docs/DECISOES.md, docs/CONTROLES_E_CONVENCOES.md,
+            docs/10_CHEFES_E_BALANCEAMENTO.md e docs/BIBLIA_VISUAL.md.
+            Revisões reprovadas abertas: .agente/reprovadas.json (PRIORIDADE MÁXIMA: corrija isso primeiro).
+            Pedidos de arte já abertos (não repetir): .agente/arte_pendente.json
+
+            FAÇA:
+            1. Escolha UMA tarefa pequena que caiba nesta rodada (reprovada > pedida pelo dono > próxima da
+               fila rumo ao jogo completo: chefes 3 a 8, fases, final). Se não existir tarefa, crie em TAREFAS.md.
+            2. Implemente só com assets que JÁ estão no repositório. Nunca desenhe personagem por código (DEC-010).
+               Nunca use serviço pago nem gere arte (PixelLab, Fenaky etc. estão PROIBIDOS neste período).
+            3. Se faltar arte, escreva o pedido em .agente/pedidos_de_arte.md (um bloco por imagem, título na
+               linha "## "), com: para que serve, onde entra no jogo, tamanho, e um PROMPT COMPLETO pronto para o
+               dono colar no ChatGPT (formato e uso já dentro do prompt, dizendo qual foto anexar ou que não
+               precisa de foto). Depois siga com outra parte que não dependa dessa arte.
+            4. Teste: rode `godot --headless --path godot --import` e
+               `godot --headless --path godot --quit-after 600`; não pode haver SCRIPT ERROR nem Parse Error.
+               Nunca diga que algo foi testado se não foi.
+            5. Suba a versão na tela-título e na pausa para "vX.Y-teste" (versão de teste do agente).
+            6. Atualize docs/ESTADO_ATUAL.md e docs/TAREFAS.md (etapa REVISAR).
+            7. Escreva registro/agente/${{ needs.portao.outputs.hoje }}.md em português simples: o que fez,
+               o que testou, o que falta, o que o dono deve jogar e conferir.
+            8. Escreva a mensagem de commit em .agente/commit_msg.txt começando pelo ID da tarefa (ex.: "T-030: ...").
+            9. Se hoje for 20261230: NÃO comece nada novo. Faça só o RELATÓRIO FINAL em
+               registro/agente/RELATORIO_FINAL.md (o que ficou pronto, o que falta, próximos passos no fluxo normal).
+            NÃO faça commit nem push (o workflow faz). NÃO mexa na branch main nem em .github/.
+
+      - id: commit
+        run: |
+          git config user.name "Agente ARASHI (Claude)"
+          git config user.email "noreply@anthropic.com"
+          git checkout -- .github 2>/dev/null || true
+          if [ -z "$(git status --porcelain -- . ':!.agente')" ]; then
+            echo "mudou=false" >> "$GITHUB_OUTPUT"; echo "Nada mudou."; exit 0
+          fi
+          MSG=$(cat .agente/commit_msg.txt 2>/dev/null || echo "agente: rodada ${{ github.run_number }}")
+          git add -A -- . ':!.agente'
+          git commit -m "$MSG" -m "Agente automático (período até 30/12/2026). Run ${{ github.run_id }}"
+          git push origin "${{ steps.branch.outputs.nome }}"
+          echo "mudou=true" >> "$GITHUB_OUTPUT"
+
+      - name: Abrir pedidos de arte para o dono
+        if: always()
+        run: |
+          gh label create pedido-de-arte --color D93F0B --description "Arte que o agente precisa do dono" --force || true
+          [ -s .agente/pedidos_de_arte.md ] || exit 0
+          python3 - <<'PY'
+          import re, subprocess
+          txt = open('.agente/pedidos_de_arte.md', encoding='utf-8').read()
+          blocos = re.split(r'(?m)^## ', txt)
+          for b in blocos:
+              b = b.strip()
+              if not b: continue
+              titulo, _, corpo = b.partition('\n')
+              subprocess.run(['gh','issue','create','--label','pedido-de-arte',
+                              '--title', f'[ARTE] {titulo.strip()[:90]}',
+                              '--body', corpo.strip() + '\n\n_Pedido do agente automático (até 30/12)._'], check=False)
+          PY
+
+  # 3) Testes automáticos (sem IA) na branch do construtor.
+  testes:
+    needs: construtor
+    if: needs.construtor.outputs.mudou == 'true'
+    runs-on: ubuntu-latest
+    outputs:
+      ok: ${{ steps.rodar.outputs.ok }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.construtor.outputs.branch }}
+      - name: Instalar Godot
+        run: |
+          curl -sSL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSAO}/Godot_v${GODOT_VERSAO}_linux.x86_64.zip"
+          unzip -q godot.zip && sudo mv "Godot_v${GODOT_VERSAO}_linux.x86_64" /usr/local/bin/godot && rm godot.zip
+      - id: rodar
+        run: |
+          godot --headless --path godot --import > teste.log 2>&1 || true
+          timeout 120 godot --headless --path godot --quit-after 600 >> teste.log 2>&1 || true
+          if grep -E "SCRIPT ERROR|Parse Error|Failed to load script" teste.log; then
+            echo "ok=false" >> "$GITHUB_OUTPUT"; echo "TESTES FALHARAM"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"; echo "Testes headless OK"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: teste-log
+          path: teste.log
+
+  # 4) Revisor: OUTRO agente, só lê e julga (não edita o jogo).
+  revisor:
+    needs: [construtor, testes]
+    if: needs.construtor.outputs.mudou == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      veredito: ${{ steps.ler.outputs.veredito }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.construtor.outputs.branch }}
+          fetch-depth: 0
+      - run: git fetch origin dev
+      - name: Revisor (Claude)
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          claude_args: |
+            --model ${{ env.MODELO_REVISOR }}
+            --max-turns 20
+            --allowedTools "Read,Glob,Grep,Write,Bash(git diff:*),Bash(git log:*)"
+          prompt: |
+            Você é o AGENTE REVISOR do ARASHI VANGUARD. Você NÃO construiu esta mudança e NÃO edita o jogo.
+            Resultado dos testes automáticos: ok=${{ needs.testes.outputs.ok }}.
+            Veja a mudança com `git diff origin/dev...HEAD` e `git log origin/dev..HEAD`.
+            Confira contra CLAUDE.md, AGENTS.md, docs/AGENTE_ATE_30-12.md, docs/DECISOES.md,
+            docs/CONTROLES_E_CONVENCOES.md e docs/BIBLIA_VISUAL.md:
+            - bugs, código quebrado, regressões; - regras do dono (encostar não fere, nada de personagem por
+            código, controles de toque, chefes com padrão legível); - registro honesto (nada "testado" sem teste);
+            - versão marcada como "-teste".
+            Se os testes falharam (ok=false), o veredito é REPROVADO.
+            Escreva SOMENTE o arquivo .agente/revisao.md em português simples. A PRIMEIRA linha deve ser
+            exatamente "VEREDITO: APROVADO" ou "VEREDITO: REPROVADO". Depois, os problemas em lista,
+            cada um com arquivo e o que corrigir.
+      - id: ler
+        run: |
+          V=$(head -n1 .agente/revisao.md 2>/dev/null | tr -d '\r')
+          if [ "$V" = "VEREDITO: APROVADO" ]; then echo "veredito=APROVADO" >> "$GITHUB_OUTPUT"; else echo "veredito=REPROVADO" >> "$GITHUB_OUTPUT"; fi
+          mkdir -p /tmp/rev && cp .agente/revisao.md /tmp/rev/ 2>/dev/null || echo "VEREDITO: REPROVADO (revisor não escreveu parecer)" > /tmp/rev/revisao.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: revisao
+          path: /tmp/rev/revisao.md
+
+  # 5) Integrar: aprovado + testes OK => entra no dev e vira link de teste.
+  integrar:
+    needs: [construtor, testes, revisor]
+    if: needs.construtor.outputs.mudou == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: revisao
+          path: /tmp/rev
+      - name: Reprovado => abrir pendência para o construtor
+        if: needs.revisor.outputs.veredito != 'APROVADO' || needs.testes.outputs.ok != 'true'
+        run: |
+          gh label create revisao-reprovada --color B60205 --description "Construtor deve corrigir na próxima rodada" --force || true
+          gh issue create --label revisao-reprovada \
+            --title "[REVISÃO] Reprovado: ${{ needs.construtor.outputs.branch }}" \
+            --body "$(printf 'Branch: `%s`\nTestes OK: %s\n\n' '${{ needs.construtor.outputs.branch }}' '${{ needs.testes.outputs.ok }}'; cat /tmp/rev/revisao.md)"
+      - name: Aprovado => merge no dev + versão web de teste
+        if: needs.revisor.outputs.veredito == 'APROVADO' && needs.testes.outputs.ok == 'true'
+        run: |
+          set -e
+          git config user.name "Agente ARASHI (Claude)"
+          git config user.email "noreply@anthropic.com"
+          git merge --no-ff "origin/${{ needs.construtor.outputs.branch }}" -m "Merge ${{ needs.construtor.outputs.branch }} (aprovado pelo revisor)"
+          git push origin dev
+          # fecha pendências de revisão resolvidas
+          for n in $(gh issue list --label revisao-reprovada --state open --json number -q '.[].number'); do
+            gh issue close "$n" --comment "Corrigido e aprovado em ${{ needs.construtor.outputs.branch }}." || true
+          done
+          # Godot + templates web (só os arquivos Web, baixados por partes)
+          curl -sSL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSAO}/Godot_v${GODOT_VERSAO}_linux.x86_64.zip"
+          unzip -q godot.zip && sudo mv "Godot_v${GODOT_VERSAO}_linux.x86_64" /usr/local/bin/godot && rm godot.zip
+          TPL="$HOME/.local/share/godot/export_templates/${GODOT_VERSAO/-/.}"
+          python3 tools/fetch_godot_web_templates.py "https://github.com/godotengine/godot/releases/download/${GODOT_VERSAO}/Godot_v${GODOT_VERSAO}_export_templates.tpz" "$TPL"
+          godot --headless --path godot --import || true
+          mkdir -p godot/build/web
+          godot --headless --path godot --export-release "Web" build/web/index.html
+          ls -la godot/build/web
+          # publica na branch web-build (o Vercel gera o link de teste)
+          git fetch origin web-build
+          git worktree add /tmp/wb origin/web-build -B web-build
+          rm -f /tmp/wb/index.*
+          cp godot/build/web/index.* /tmp/wb/
+          cd /tmp/wb
+          git add -A
+          git commit -m "web: versão de teste do agente (${{ needs.construtor.outputs.branch }})" || exit 0
+          git push origin web-build
