@@ -1090,7 +1090,8 @@ func _add_tumulo(x: float) -> void:
 	add_child(n)
 	n.draw.connect(func():
 		var tt := prop("tumulo")
-		var h := 150.0
+		# escala real: Ren 150 px = 1,75 m → túmulo de pedras na altura do joelho e martelo de ~50 cm
+		var h := 80.0
 		var w := h * tt.get_width() / float(tt.get_height())
 		var pts := PackedVector2Array()
 		for i in range(18):
