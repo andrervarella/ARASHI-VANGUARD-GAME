@@ -1,7 +1,7 @@
 extends Node
 # Autoload "Game": progresso, troca de cenas, sprites, sons e música.
 
-const VERSION := "v0.19.1 · fases 1 a 8 · 29/11/2026"
+const VERSION := "v0.20 · jogo completo · 29/11/2026"
 const SAVE_PATH := "user://arashi_save.json"
 var FONT_SERIF: Font = load("res://assets/fonts/DejaVuSerif-Bold.ttf")
 var FONT_SANS: Font = load("res://assets/fonts/DejaVuSans-Bold.ttf")
@@ -218,7 +218,8 @@ func advance(from: String) -> void:
 		"palacio": goto("reward", "xui")
 		"mosteiro": goto("reward", "wu")
 		"porto": goto("reward", "kairen")
-		"dois_chefes", "cinco_chefes", "pos_shuyin", "pos_seiran", "seis_chefes", "sete_chefes": data["etapa"] = "vila"; save(); goto("level", "vila")
+		"sete_chefes": data["etapa"] = "fortaleza"; data["cp"] = {}; save(); goto("level", "fortaleza")
+		"dois_chefes", "cinco_chefes", "pos_shuyin", "pos_seiran", "seis_chefes": data["etapa"] = "vila"; save(); goto("level", "vila")
 		# v0.18: depois do 4º demônio, as Casas atacam o Refúgio (fase 5)
 		"quatro_chefes": data["etapa"] = "cerco"; data["cp"] = {}; save(); goto("level", "cerco")
 		"cerco": data["etapa"] = "luto"; data["cp"] = {}; save(); goto("story", "luto")
@@ -226,12 +227,16 @@ func advance(from: String) -> void:
 		"laminas": goto("reward", "mei")
 		"zafir": goto("reward", "shuyin")
 		"luaroxa": goto("reward", "seiran")
+		# v0.20: o final
+		"fortaleza": data["etapa"] = "revelacao"; save(); goto("story", "revelacao")
+		"revelacao": data["etapa"] = "trono"; data["cp"] = {}; save(); goto("level", "trono")
+		"final_bom", "final_ruim": data["etapa"] = "vila"; data["cp"] = {}; save(); goto("title")
 		_: goto("level", "vila")
 
 func continue_game() -> void:
 	var e: String = data["etapa"]
 	match e:
-		"abertura", "cicatriz", "vila_chegada", "dois_chefes", "quatro_chefes", "luto", "cinco_chefes", "pos_shuyin", "pos_seiran", "seis_chefes", "sete_chefes": goto("story", e)
+		"abertura", "cicatriz", "vila_chegada", "dois_chefes", "quatro_chefes", "luto", "cinco_chefes", "pos_shuyin", "pos_seiran", "seis_chefes", "sete_chefes", "revelacao", "final_bom", "final_ruim": goto("story", e)
 		_: goto("level", e)
 
 func fade_out(t := 0.35) -> void:

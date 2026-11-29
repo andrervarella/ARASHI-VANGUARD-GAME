@@ -252,6 +252,50 @@ const L := {
 		],
 		"chefe": "seiran", "arena": [7450.0, 8500.0],
 	},
+	# ---- v0.20: Fase final — A Fortaleza de Shin-Oni (sete salões, um por pecado) ----
+	"fortaleza": {
+		"bg_chao": 0.86,
+		"nevoa_chao": Color(0.22, 0.03, 0.04),
+		"nome": "Fase Final — A Fortaleza de Shin-Oni",
+		"bg": "fortaleza", "chao_de": "fortaleza", "musica": "fase_fortaleza", "amb": "", "particulas": "brasas",
+		"chao": Color(0.08, 0.04, 0.04), "borda": Color(0.6, 0.2, 0.15),
+		"largura": 10100.0, "inicio": 200.0, "luke_inicio": true,
+		"ground": [[0, 2100], [2350, 4700], [4950, 7200], [7450, 10100]],
+		"plats": [[2120, 190, 220], [4720, 190, 220], [7220, 190, 220], [3300, 300, 240], [5800, 300, 240], [8000, 280, 240]],
+		"blocks": [[900, 110, 160, 110, "pedra"], [6600, 120, 170, 120, "pedra"]],
+		# um salão por pecado: as mecânicas de cada terra voltam, todas juntas
+		"nevoas": [[2700.0, 3250.0]],
+		"sinos": [2600.0],
+		"baus": [4100.0],
+		"espelhos": [5300.0, 5900.0],
+		"lanternas": [6500.0, 6950.0],
+		"estandartes": [[7700.0, 7450.0, 8350.0]],
+		"foes": [["oni", 600], ["guarda", 1150, 0, "tocha"], ["oni", 1700], ["servo", 2200], ["servo", 2550, 0, "arremesso"], ["monge", 3100], ["monge", 3600, 0, "sino"], ["ladrao", 3950], ["ladrao", 4450, 0, "puxao"], ["espirito", 5150, 320], ["espirito", 5650, 360], ["veu", 6300], ["miragem", 6800], ["guardalua", 7550], ["arqueiro", 7950], ["guardalua", 8050]],
+		"prompts": [[150, "Fase Final — A Fortaleza de Shin-Oni"], [500, "Salão da IRA"], [1900, "Salão da GULA"], [2500, "Salão da PREGUIÇA"], [3800, "Salão da AVAREZA"], [4950, "Salão da INVEJA"], [6150, "Salão da LUXÚRIA"], [7350, "Salão da SOBERBA"]],
+		"events": [[40, "intro_fortaleza"], [4300, "meio_fortaleza"]],
+		"breakables": [[1500, 110, 100, "caixa", "caixa_1"], [5000, 110, 100, "caixa", "caixa_2"]],
+		"pickups": [[3330, 390, "cura"], [5830, 390, "ki"], [8030, 370, "cura"], [4740, 280, "vida"], [8550, 60, "cura"]],
+		"altares": [4300.0, 8500.0],
+		"emboscadas": [{"x": 5600.0, "x0": 4980.0, "x1": 6100.0, "ondas": [[["reflexo", 6050], ["espirito", 5100, 320]], [["veu", 6050], ["miragem", 5020]]]}],
+		"arranjos": [
+			[["oni", 600], ["guarda", 1150, 0, "tocha"], ["oni", 1700], ["servo", 2200], ["servo", 2550, 0, "arremesso"], ["monge", 3100], ["monge", 3600, 0, "sino"], ["ladrao", 3950], ["ladrao", 4450, 0, "puxao"], ["espirito", 5150, 320], ["espirito", 5650, 360], ["veu", 6300], ["miragem", 6800], ["guardalua", 7550], ["arqueiro", 7950], ["guardalua", 8050]],
+		],
+		"chefe": "shin", "arena": [8800.0, 9950.0],
+	},
+	# ---- v0.20: a escolha final (depois da revelação) ----
+	"trono": {
+		"bg_chao": 0.86,
+		"nevoa_chao": Color(0.22, 0.03, 0.04),
+		"nome": "O Trono Vazio",
+		"bg": "fortaleza", "chao_de": "fortaleza", "musica": "memoria", "amb": "", "particulas": "brasas",
+		"chao": Color(0.08, 0.04, 0.04), "borda": Color(0.6, 0.2, 0.15),
+		"largura": 1900.0, "inicio": 900.0, "luke_inicio": true,
+		"ground": [[0, 1900]],
+		"plats": [], "blocks": [], "foes": [],
+		"prompts": [], "breakables": [], "pickups": [],
+		"events": [[40, "intro_trono"]],
+		"escolha": true,
+	},
 	"masmorra": {
 		"bg_chao": 0.865,
 		"nevoa_chao": Color(0.12, 0.06, 0.05),
@@ -289,8 +333,8 @@ const L := {
 		"nome": "Refúgio de Arashi",
 		"bg": "refugio", "musica": "vila", "amb": "amb_rain", "particulas": "chuva",
 		"chao": Color(0.13, 0.11, 0.12), "borda": Color(0.40, 0.31, 0.25),
-		"largura": 4800.0, "inicio": 300.0, "luke_inicio": true, "hub": true,
-		"ground": [[0, 4800]],
+		"largura": 5400.0, "inicio": 300.0, "luke_inicio": true, "hub": true,
+		"ground": [[0, 5400]],
 		"plats": [],
 		"blocks": [],
 		"foes": [],
@@ -308,6 +352,7 @@ const L := {
 			[3520, "laminas", "Cidade das Lâminas", "Mei Shian — Inveja"],
 			[4000, "zafir", "Zafir, a miragem", "Shuyin — Luxúria"],
 			[4480, "luaroxa", "Corte da Lua Roxa", "Seiran — Soberba"],
+			[4960, "fortaleza", "Fortaleza de Shin-Oni", "Shin-Oni — os Sete"],
 		],
 	},
 }
@@ -565,6 +610,47 @@ const D := {
 	],
 	"tetsu_memoria_3": [
 		["tetsu", "(Na memória de Ren) O medo me calou a vida inteira. Não deixes que ele te cale também."],
+	],
+	# ---- v0.20: Fase final — Fortaleza de Shin-Oni ----
+	"intro_fortaleza": [
+		["ren", "Sete torres, sete salões. Cada um com o cheiro de uma terra que eu atravessei."],
+		["luke", "Grrr..."],
+		["ren", "Fica perto, Luke. Daqui não tem volta."],
+	],
+	"meio_fortaleza": [
+		["shinoni", "Já atravessaste metade do meu coração, ferreiro. Reconheces o que encontras? É o teu."],
+		["ren", "Não. É o que roubaram de nós."],
+	],
+	"chefe_shin": [
+		["shinoni", "Finalmente. O ferreiro que pôs os meus sete filhos para dormir... dentro do próprio peito."],
+		["ren", "Vim acabar com isso."],
+		["shinoni", "Acabar? Senta-te no meu lugar. As Sete Casas te obedecerão. Nenhuma cidade mais será sacrificada... se TU mandares."],
+		["ren", "Foi isso que te prometeram também?"],
+		["shinoni", "...Saca a espada."],
+	],
+	"dica_shin": [
+		["tetsu", "(A voz do mestre, na memória) Ele usa os sete. Olha a cor da aura: ela diz qual pecado vem. Tudo o que aprendeste serve aqui."],
+		["tetsu", "Quando ele se curva, ofegante, é a tua hora."],
+	],
+	"fim_shin": [
+		["shinoni", "Ugh... esse cão... o pingente..."],
+		["shinoni", "Eu tive um igual. Ele latia junto às grades... na noite em que abri o meu portão."],
+		["ren", "Você... era um ferreiro."],
+		["shinoni", "Ainda sou. Debaixo disto tudo."],
+	],
+	"intro_trono": [
+		["antigo", "Ali está a bigorna. Os sete fragmentos esperam por um martelo honesto."],
+		["antigo", "E ali, o trono. A máscara serve a quem se sentar. As Casas obedecem a quem a usa... como me obedeceram."],
+		["antigo", "Se reforjares o selo, os poderes dos demônios saem de ti para sempre. Voltas a ser só um homem."],
+		["luke", "(Luke olha para Ren e espera.)"],
+	],
+	"escolha_bom": [
+		["ren", "Eu sou ferreiro. O que o povo forjou, volta para o povo."],
+		["antigo", "...Então eu posso, enfim, descansar."],
+	],
+	"escolha_ruim": [
+		["ren", "Com este poder, ninguém mais vai ser sacrificado."],
+		["antigo", "Foi exatamente o que eu disse, há trezentos anos."],
 	],
 	# ---- v0.19: Fase 7 — Zafir (Luxúria) ----
 	"intro_zafir": [

@@ -287,7 +287,7 @@ func _draw() -> void:
 		draw_arc(pc, 28, 0, TAU, 40, GOLD, 2.5)
 		draw_arc(pc, 31, 0, TAU, 40, pcol, 2.0)
 		# uma cicatriz-marca no anel do retrato por demônio vencido (progressão visível)
-		var scar_col := {"baku": Color(1.0, 0.38, 0.08), "xui": Color(0.3, 0.9, 0.5), "wu": Color(0.65, 0.5, 0.95), "kairen": Color(0.95, 0.75, 0.3), "mei": Color(0.75, 0.45, 1.0), "shuyin": Color(1.0, 0.4, 0.62), "seiran": Color(0.6, 0.4, 1.0)}
+		var scar_col := {"baku": Color(1.0, 0.38, 0.08), "xui": Color(0.3, 0.9, 0.5), "wu": Color(0.65, 0.5, 0.95), "kairen": Color(0.95, 0.75, 0.3), "mei": Color(0.75, 0.45, 1.0), "shuyin": Color(1.0, 0.4, 0.62), "seiran": Color(0.6, 0.4, 1.0), "shin": Color(1.0, 0.2, 0.15)}
 		var vi := 0
 		for vb in Game.data["vencidos"]:
 			var ang := deg_to_rad(40.0 + vi * 26.0)

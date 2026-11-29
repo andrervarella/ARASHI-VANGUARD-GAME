@@ -36,6 +36,8 @@ Etapas: **FAZER → REVISAR → TESTAR → FECHADA** · ou **BLOQUEADA** (com mo
 | T-028 | Imagens de cena do ChatGPT (Refúgio em chamas, morte do Tetsu, túmulo) nas telas de história | PENDENTE | dono | — | dono gera | Imagens no jogo | — | — |
 | T-029 | **v0.19 (DEC-031):** Fase 7 Zafir (Shuyin, lanternas do desejo, Véu da Ilusão) e Fase 8 Corte da Lua Roxa (Seiran, estandartes, Queda do Monarca), 6 itens, histórias de 6 e 7 demônios, 4 músicas | EXECUÇÃO | Claude (Opus) | outro agente | TESTAR (dono joga) | Dono aprova no celular | EXECUTADO (EMULADO) | ver git log |
 | T-030 | ✅ v0.19.1 — Inimigos próprios de Zafir (Véu Carmesim, Guarda da Miragem) e da Lua Roxa (Guarda Real, Arqueiro da Corte) a partir das fichas do dono; pôster do Seiran; cenas "esperança" e "fortaleza" | EXECUÇÃO | dono + Claude | outro agente | TESTAR (dono joga) | Inimigos e cenas no jogo | EXECUTADO (EMULADO) | ver git log |
+| T-031 | **v0.20 (DEC-032):** Fase final Fortaleza de Shin-Oni, chefe Shin-Oni (3 fases, 7 pecados), revelação, sala da escolha e finais bom/ruim, histórias sem repetição | EXECUÇÃO | Claude (Opus) | outro agente | TESTAR (dono joga) | Dono aprova no celular | EXECUTADO (EMULADO) | ver git log |
+| T-032 | 21 imagens do dono (final A1–A10, história B1–B11) — trocar as alternativas; sprite do Ferreiro Antigo a partir da ficha A1 | PENDENTE | dono + Claude | — | dono gera | Imagens no jogo | — | — |
 | T-012 | Fichas individuais de Mei Shian, Shuyin e Seiran; novos recortes do Ren oficial | CRIATIVO | Codex/Fable | — | FAZER | Fichas aprovadas | — | — |
 
 \* Fechadas sem revisão independente e com a regra 3 do método quebrada (DEC-010); a revisão cruzada entra junto com T-005.

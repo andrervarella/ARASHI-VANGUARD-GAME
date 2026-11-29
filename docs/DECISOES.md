@@ -172,3 +172,10 @@ Uma entrada por decisão relevante. Não apague: marque como substituída. Ideia
 - História por número de demônios (docs/13): 5º = história curta do chefe vencido; 6 = esperança (aliados no Refúgio, Ren decide reforjar o selo); 7 = a fortaleza de Shin-Oni aguarda (fim da demonstração). A antiga tela de fim depois da Mei virou história curta.
 - Fichas da Shuyin (AV-FIC-010, 011) e do Seiran (AV-FIC-012) trazidas do Drive para `assets/referencias-aprovadas/chefes/`.
 - Pendente do dono: pôster do Seiran, fichas dos inimigos de Zafir e da Lua Roxa, cenas "esperança" e "fortaleza" (prompts enviados). Até chegarem, as fases usam inimigos existentes e as histórias usam imagens alternativas.
+
+## DEC-032 — Fase final, revelação e os dois finais (29/11/2026)
+- Dono pediu a última fase e a escolha entre finais. Feitos: Fortaleza de Shin-Oni (sete salões, um por pecado, com as mecânicas de todas as terras juntas) e o chefe final Shin-Oni (fichas AV-FIC-013/014 do Drive): fase 1 física (corte, rugido, erupção marcada no chão); fase 2 um pecado por ciclo, anunciado por cor e nome; fase 3 dois pecados fundidos. Ele não morre: ajoelha-se.
+- Revelação (docs/13): o demônio racha e revela um ferreiro antigo com a mesma cicatriz de Ren; ele teve um cão com o mesmo pingente (sem explicar se Luke é o mesmo espírito).
+- Escolha JOGÁVEL (docs/02 item 6): na sala do trono, ir até a bigorna (reforjar o selo; Ren devolve TODOS os poderes, um a um) ou até o trono (a máscara). Atacar duas vezes confirma. Final bom = cicatriz some, portão volta a ser só portão; final ruim = Ren vira o novo Shin-Oni, o ciclo recomeça.
+- `sete_chefes` não é mais o fim da demo: leva à fortaleza. Porta "Fortaleza de Shin-Oni" no Refúgio (abre com 7 demônios). Link `?teste=fase9`.
+- Histórias: repetições trocadas por 6 imagens que existiam sem uso; 21 imagens novas pedidas ao dono (`docs/PROMPTS_IMAGENS_FINAL_E_HISTORIA.md`). Até chegarem, cada quadro usa uma imagem alternativa existente.

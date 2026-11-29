@@ -298,6 +298,8 @@ func _build_world() -> void:
 		_add_door(d)
 	if level_id == "ferreiros" and not Game.seen("luke_salvo"):
 		_setup_prologue()
+	if D.get("escolha", false):
+		_setup_escolha()
 	if level_id == "masmorra":
 		_setup_masmorra()
 
@@ -447,9 +449,11 @@ func _door_state(d: Array) -> String:
 	var target: String = d[1]
 	if target == "":
 		return "breve"
-	var boss_of := {"torii": "baku", "palacio": "xui", "mosteiro": "wu", "porto": "kairen", "laminas": "mei", "zafir": "shuyin", "luaroxa": "seiran"}
-	if Game.data["vencidos"].has(boss_of.get(target, "")):
+	var boss_of := {"torii": "baku", "palacio": "xui", "mosteiro": "wu", "porto": "kairen", "laminas": "mei", "zafir": "shuyin", "luaroxa": "seiran", "fortaleza": "shin"}
+	if Game.data["vencidos"].has(boss_of.get(target, "")) or (target == "fortaleza" and Game.seen("shin_vencido")):
 		return "vencido"
+	if target == "fortaleza" and Game.data["vencidos"].size() < 7:
+		return "selado"
 	if target == "torii" and not Game.seen("tetsu_1"):
 		return "selado"
 	if target == "palacio" and not Game.data["vencidos"].has("baku"):
@@ -469,6 +473,8 @@ func _enter_door(d: Array) -> void:
 				toast("Fala primeiro com o mestre Tetsu.")
 			elif d[1] in ["laminas", "zafir", "luaroxa"]:
 				toast("Este caminho ainda está selado. Liberta primeiro as terras de Wu e Kairen.")
+			elif d[1] == "fortaleza":
+				toast("A fortaleza só se abre para quem carrega os sete selos.")
 			elif d[1] in ["mosteiro", "porto"]:
 				toast("Este caminho ainda está selado. Liberta primeiro as terras de Baku e Xui.")
 			else:
@@ -793,6 +799,8 @@ func _door_label(d: Array, x: float, h: float, st: String) -> void:
 
 # ---------------- ciclo ----------------
 func _process(dt: float) -> void:
+	if _escolha_t > 0.0:
+		_process_escolha(dt)
 	_update_bg()
 	queue_redraw()
 	if _shake > 0.0:
@@ -1729,6 +1737,15 @@ func _on_boss_defeated() -> void:
 		Game.save()
 		Game.advance(level_id)
 		return
+	if D["chefe"] == "shin":
+		# não se desfaz: ajoelha-se e a revelação começa (docs/13)
+		frozen = false
+		await say("fim_shin")
+		Game.mark("shin_vencido")
+		Game.data["cp"] = {}
+		Game.save()
+		Game.advance(level_id)
+		return
 	await say("fim_" + D["chefe"])
 	await _sussurro(D["chefe"])
 	Game.data["vencidos"].append(D["chefe"])
@@ -2405,3 +2422,148 @@ func _saida_masmorra() -> void:
 	tw.tween_property(cr, "color:a", 1.0, 0.8)
 	await tw.finished
 	Game.advance("masmorra")
+
+# ---------------- v0.20: a escolha final (jogável) ----------------
+# Bigorna à esquerda (reforjar o selo e abrir mão dos poderes) e trono à direita (a máscara).
+# Escolher = ir até um deles e ATACAR duas vezes (a segunda confirma).
+var _escolha_pend := ""
+var _escolha_t := 0.0
+var _escolhido := false
+
+func _setup_escolha() -> void:
+	# o ferreiro antigo, ajoelhado no meio do salão
+	var a = load("res://src/actor_sprite.gd").new()
+	a.setup("antigo" if FileAccess.file_exists("res://assets/sprites/antigo/antigo.json") else "shin")
+	if a.has_anim("ajoelhado"):
+		a.play_anim("ajoelhado")
+	elif a.has_anim("ajoelha"):
+		a.play_anim("ajoelha", true, 0.6)
+	a.position = Vector2(1080.0, GY)
+	a.set_facing(-1)
+	a.z_index = 0
+	if not FileAccess.file_exists("res://assets/sprites/antigo/antigo.json"):
+		a.scale = Vector2(0.86, 0.86)
+		a.modulate = Color(0.55, 0.5, 0.5, 0.95)
+	add_child(a)
+	for e in [["bigorna", 330.0, 170.0], ["trono", 1580.0, 300.0]]:
+		var n := Node2D.new()
+		n.position = Vector2(e[1], GY)
+		n.z_index = 0
+		add_child(n)
+		var nome: String = e[0]
+		var hh: float = e[2]
+		n.draw.connect(func():
+			var tt := prop(nome)
+			if tt == null:
+				return
+			var ww := hh * tt.get_width() / float(tt.get_height())
+			var pts := PackedVector2Array()
+			for i in range(18):
+				var ang := TAU * i / 18.0
+				pts.append(Vector2(cos(ang) * ww * 0.5, sin(ang) * 6.0 + 2.0))
+			n.draw_colored_polygon(pts, Color(0, 0, 0, 0.4))
+			var glow := Color(1, 0.6, 0.25, 0.06) if nome == "bigorna" else Color(1, 0.15, 0.1, 0.07)
+			for r in [120.0, 80.0, 45.0]:
+				n.draw_circle(Vector2(0, -hh * 0.5), r, glow)
+			n.draw_texture_rect(tt, Rect2(-ww / 2.0, -hh + 4.0, ww, hh), false))
+		n.queue_redraw()
+	_interactables.append({"rect": Rect2(150, GY - 260, 360, 260), "prompt": "ATACAR: reforjar o selo", "cb": func(): _escolhe("bom"), "pos": Vector2(330, GY - 230)})
+	_interactables.append({"rect": Rect2(1400, GY - 340, 360, 340), "prompt": "ATACAR: sentar no trono", "cb": func(): _escolhe("ruim"), "pos": Vector2(1580, GY - 330)})
+
+func _process_escolha(dt: float) -> void:
+	_escolha_t = maxf(0.0, _escolha_t - dt)
+	if _escolha_t <= 0.0:
+		_escolha_pend = ""
+
+func _escolhe(qual: String) -> void:
+	if _escolhido:
+		return
+	if _escolha_pend != qual or _escolha_t <= 0.0:
+		_escolha_pend = qual
+		_escolha_t = 4.0
+		Game.sfx("ui_ok", -6.0)
+		if qual == "bom":
+			toast("Reforjar o selo: Ren abre mão de TODOS os poderes dos demônios. Ataque de novo para confirmar.")
+		else:
+			toast("Sentar no trono: a máscara será sua. Ataque de novo para confirmar.")
+		return
+	_escolhido = true
+	frozen = false
+	player.locked = true
+	player.velocity = Vector2.ZERO
+	if qual == "bom":
+		await _final_bom()
+	else:
+		await _final_ruim()
+
+func _final_bom() -> void:
+	await say("escolha_bom")
+	player.locked = true
+	# Ren vai até a bigorna
+	player.spr.play_anim("run", true, 1.0)
+	player.spr.set_facing(-1)
+	var twb := create_tween()
+	twb.tween_property(player, "global_position:x", 480.0, maxf(0.3, absf(player.global_position.x - 480.0) / 500.0))
+	await twb.finished
+	player.spr.play_anim("idle")
+	await get_tree().create_timer(0.3).timeout
+	var FX = load("res://src/fx.gd")
+	var bx := Vector2(330.0, GY - 120.0)
+	Game.music("vila", -10.0)
+	# cada poder sai do peito de Ren como uma brasa colorida e entra na bigorna
+	var poderes: Array = Game.data.get("poderes", []).duplicate()
+	for pk in poderes:
+		var info: Dictionary = Game.POWERS.get(pk, {})
+		var col: Color = info.get("cor", Color(1, 0.6, 0.3))
+		var orb := Node2D.new()
+		orb.position = player.global_position + Vector2(0, -100)
+		orb.z_index = 40
+		add_child(orb)
+		orb.draw.connect(func():
+			orb.draw_circle(Vector2.ZERO, 30.0, Color(col.r, col.g, col.b, 0.25))
+			orb.draw_circle(Vector2.ZERO, 14.0, col)
+			orb.draw_circle(Vector2.ZERO, 6.0, Color.WHITE))
+		orb.queue_redraw()
+		FX.spawn(self, "text", player.global_position + Vector2(0, -190), {"txt": String(info.get("nome", pk)), "col": col, "life": 0.9})
+		Game.sfx("absorb", -6.0)
+		var tw := create_tween()
+		tw.tween_property(orb, "position", bx, 0.55).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		await tw.finished
+		orb.queue_free()
+		Game.sfx("anvil", -2.0)
+		FX.spawn(self, "spark", bx, {"col": col, "r": 120.0, "life": 0.35})
+		shake(4.0)
+		await get_tree().create_timer(0.2).timeout
+	Game.data["poderes"] = []
+	Game.data["equipado"] = ""
+	Game.flash(Color(1, 0.95, 0.8, 0.85), 0.8)
+	Game.sfx("victory", -2.0)
+	await get_tree().create_timer(1.2).timeout
+	Game.mark("final_bom")
+	Game.data["etapa"] = "final_bom"
+	Game.save()
+	Game.goto("story", "final_bom")
+
+func _final_ruim() -> void:
+	await say("escolha_ruim")
+	player.locked = true
+	player.spr.play_anim("run", true, 1.0)
+	player.spr.set_facing(1)
+	var tw := create_tween()
+	tw.tween_property(player, "global_position:x", 1500.0, maxf(0.3, (1500.0 - player.global_position.x) / 500.0))
+	await tw.finished
+	player.spr.play_anim("idle")
+	Game.stop_music()
+	Game.sfx("evil_laugh", 0.0)
+	Game.sfx("baku_laugh", -6.0)
+	for k in range(3):
+		load("res://src/fx.gd").spawn(self, "ring", player.global_position + Vector2(0, -100), {"col": Color(1, 0.15, 0.1), "r": 200.0 + k * 140.0, "life": 0.6})
+		shake(8.0)
+		await get_tree().create_timer(0.25).timeout
+	player.spr.modulate = Color(1, 0.35, 0.3)
+	Game.flash(Color(0.8, 0.05, 0.05, 0.9), 1.0)
+	await get_tree().create_timer(1.4).timeout
+	Game.mark("final_ruim")
+	Game.data["etapa"] = "final_ruim"
+	Game.save()
+	Game.goto("story", "final_ruim")

@@ -19,6 +19,8 @@ func _ready() -> void:
 		if a.has("--x"):
 			Game.data["cp"] = {"fase": a[i + 2], "x": float(a[a.find("--x") + 1])}
 		Game.goto.call_deferred(a[i + 1], a[i + 2])
+		if a.has("--testescolha"):
+			_test_escolha(a[a.find("--testescolha") + 1])
 		if a.has("--testpoder"):
 			_test_poder()
 		if a.has("--testcarmesim"):
@@ -43,7 +45,8 @@ func _atalho_web() -> bool:
 	if typeof(q) != TYPE_STRING or not String(q).contains("teste=fase"):
 		return false
 	var f5 := String(q).contains("teste=fase5")
-	var f7 := String(q).contains("teste=fase7")
+	var f9 := String(q).contains("teste=fase9")
+	var f7 := String(q).contains("teste=fase7") or f9
 	var f6 := String(q).contains("teste=fase6") or f7
 	Game.new_game()
 	Game.data["vencidos"] = ["baku", "xui"]
@@ -66,12 +69,19 @@ func _atalho_web() -> bool:
 		Game.data["itens"].append("manto_reflexo")
 		for v in ["cinco_chefes", "chefe_mei", "sussurro_mei", "aliado_laminas", "intro_laminas", "tetsu_ausente"]:
 			Game.data["vistos"].append(v)
+	if f9:
+		# v0.20: os sete vencidos — começa na Fortaleza de Shin-Oni (fase final)
+		Game.data["vencidos"].append_array(["shuyin", "seiran"])
+		Game.data["poderes"].append_array(["vazio", "coleta", "ilusao", "aereo"])
+		Game.data["itens"].append_array(["leque_rubro", "manto_alado"])
+		for v in ["seis_chefes", "sete_chefes", "pos_shuyin", "pos_seiran", "chefe_shuyin", "chefe_seiran", "aliado_zafir", "aliado_luaroxa"]:
+			Game.data["vistos"].append(v)
 	Game.data["equipado"] = "furia"
 	Game.data["vistos"].append_array(["masmorra_fuga", "luke_salvo", "intro_vila", "tetsu_1", "tetsu_2", "tetsu_3", "tetsu_carmesim", "memoria", "dois_chefes", "chefe_baku", "chefe_xui", "sussurro_baku", "sussurro_xui", "dica_faro"])
-	Game.data["etapa"] = "cerco" if f5 else "vila"
+	Game.data["etapa"] = "cerco" if f5 else ("fortaleza" if f9 else "vila")
 	Game.data["cp"] = {}
 	Game.save()
-	Game.goto.call_deferred("level", "cerco" if f5 else "vila")
+	Game.goto.call_deferred("level", Game.data["etapa"])
 	return true
 
 # teste: derruba o chefe alguns segundos depois de a arena começar
@@ -119,3 +129,11 @@ func _test_poder() -> void:
 		if lv and lv.get("player"):
 			lv.player.ki = 100.0
 			lv.player._use_power()
+
+# teste: escolhe o final (bom/ruim) aos 2 s, confirmando
+func _test_escolha(q: String) -> void:
+	await get_tree().create_timer(2.0).timeout
+	var lv = Game.current
+	lv._escolhe(q)
+	await get_tree().create_timer(0.3).timeout
+	lv._escolhe(q)

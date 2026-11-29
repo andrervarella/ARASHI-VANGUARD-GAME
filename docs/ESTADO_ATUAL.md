@@ -5,10 +5,16 @@
 - Atualizado em: 2026-11-28 (America/Sao_Paulo)
 - Fonte de verdade: https://github.com/andrervarella/ARASHI-VANGUARD-GAME
 - Branch canônica: `main` (só docs antigos até o dono aprovar o PR) · **Branch de trabalho: `dev`** (tem tudo)
-- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.19.1 · fases 1 a 8**, versão visível na tela-título e na pausa)
+- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.20 · jogo completo: 8 fases + fase final**, versão visível na tela-título e na pausa)
 - Método: Prompt Mestre Universal **V4.4** (`andrervarella/PROMPT-MESTRE-CRIACAO-DE-GAMES-GAMES`)
 - Estágio: **demo jogável das fases 1 a 6 (T-026/T-027)**, aguardando o dono jogar no celular
 - Quem está com a vez: dono (jogar e dar retorno)
+
+## v0.20 (29/11) — Fase final, revelação e dois finais (DEC-032)
+- Fortaleza de Shin-Oni (sete salões dos pecados), chefe Shin-Oni em 3 fases, revelação do Ferreiro Antigo, sala da escolha jogável (bigorna x trono), finais bom e ruim. Cenário, chefe, trono, bigorna e ferreiro ajoelhado feitos no PixelLab; 2 músicas novas (MUSIC_URLS_7).
+- Link de teste `?teste=fase9` (os sete vencidos, começa na fortaleza).
+- Histórias revistas para não repetir imagens; 21 prompts para o dono em docs/PROMPTS_IMAGENS_FINAL_E_HISTORIA.md.
+- Testado por render (EMULADO): fortaleza, luta, derrota → revelação → sala do trono → os dois finais. Não jogado no celular.
 
 ## v0.19.1 (29/11) — imagens do dono no jogo
 - Inimigos próprios a partir das fichas do dono: Véu Carmesim (pétalas que encantam + corte de leque) e Guarda da Miragem (glaive; some em fumaça e reaparece atrás de Ren) em Zafir; Guarda Real da Lua (estocada de yari) e Arqueiro da Corte (flechas violeta, salta para trás) na Lua Roxa.

@@ -16,7 +16,7 @@ var _video: VideoStreamPlayer
 var _bars: Array = []
 var _fill: TextureRect
 # (v0.18) cenas do dono que devem aparecer inteiras, sem corte nem zoom
-const INTEIRAS := ["cerco", "tetsu_morte", "tumulo", "wu", "kairen", "mei", "shuyin", "seiran", "esperanca", "fortaleza"]
+const INTEIRAS := ["cerco", "tetsu_morte", "tumulo", "wu", "kairen", "mei", "shuyin", "seiran", "esperanca", "fortaleza", "revelacao", "shin_memoria", "escolha", "bom_reforja", "bom_portao", "bom_epilogo", "ruim_trono", "ruim_luke", "ruim_ciclo", "selos_forjados", "seita", "luke_grades", "selos_rompidos", "tetsu_forja", "forma_carmesim", "reconstrucao", "marcas_ren", "shin_trono", "aliados_selos", "sete_marcas"]
 var _subbg: TextureRect
 
 func _ready() -> void:
