@@ -7,8 +7,9 @@ from PIL import Image
 src, nome = sys.argv[1], sys.argv[2]
 R = os.path.join(os.path.dirname(__file__), '..', 'godot', 'assets', 'sprites', nome)
 os.makedirs(R, exist_ok=True)
-meta = {}
-for spec in sys.argv[3:]:
+jp = os.path.join(R, nome + ".json")
+meta = json.load(open(jp)) if os.path.exists(jp) and "--novo" not in sys.argv else {}
+for spec in [a for a in sys.argv[3:] if a != "--novo"]:
     p = spec.split(':')
     an, fps, loop = p[0], int(p[1]), p[2] == '1'
     fr = sorted(glob.glob(os.path.join(src, '*', 'animations', an, 'east', 'frame_*.png')))

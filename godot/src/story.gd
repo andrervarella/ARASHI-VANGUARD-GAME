@@ -14,6 +14,9 @@ var _typing: Tween
 var _busy := false
 var _video: VideoStreamPlayer
 var _bars: Array = []
+var _fill: TextureRect
+# (v0.18) cenas do dono que devem aparecer inteiras, sem corte nem zoom
+const INTEIRAS := ["cerco", "tetsu_morte", "tumulo", "wu", "kairen", "mei"]
 var _subbg: TextureRect
 
 func _ready() -> void:
@@ -24,6 +27,9 @@ func _ready() -> void:
 	bg.color = Color.BLACK
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
+	_fill = _make_img()
+	_fill.modulate = Color(0.28, 0.26, 0.3)
+	_fill.visible = false
 	_img2 = _make_img()
 	_img = _make_img()
 	# faixas de cinema
@@ -65,6 +71,14 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_layout)
 	_layout()
 	_next()
+
+# Ken Burns: zoom lento e pan alternado
+func _ken_burns(dir: float) -> void:
+	_img.scale = Vector2.ONE * 1.04
+	_img.position = Vector2(-18.0 * dir, 0)
+	var kb := create_tween().set_parallel(true)
+	kb.tween_property(_img, "scale", Vector2.ONE * 1.14, 14.0).set_trans(Tween.TRANS_SINE)
+	kb.tween_property(_img, "position", Vector2(18.0 * dir, -6.0), 14.0).set_trans(Tween.TRANS_SINE)
 
 func _make_img() -> TextureRect:
 	var t := TextureRect.new()
@@ -120,13 +134,33 @@ func _next() -> void:
 	var target_mod := Color(0.42, 0.38, 0.42, 1) if dim else Color(1, 1, 1, 1)
 	var tw := create_tween()
 	tw.tween_property(_img, "modulate", target_mod, 0.8)
-	# Ken Burns: zoom lento e pan alternado
+	var inteira: bool = s.get("inteira", false) or INTEIRAS.has(String(s["img"])) and ResourceLoader.exists("res://assets/story/%s.jpg" % s["img"])
+	var vs := get_viewport().get_visible_rect().size
+	for bar in _bars:
+		bar.visible = not inteira
+	_fill.visible = inteira
+	if inteira:
+		# imagem inteira acima da legenda; o fundo escurecido da própria imagem preenche as laterais
+		_fill.texture = _img.texture
+		_img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		_img.set_anchors_preset(Control.PRESET_TOP_LEFT)
+		_img.position = Vector2.ZERO
+		_img.size = Vector2(vs.x, vs.y - 120.0)
+		_img.pivot_offset = _img.size / 2.0
+		_img.scale = Vector2.ONE
+		_img2.visible = false
+		create_tween().tween_property(_img, "scale", Vector2.ONE * 1.02, 14.0)
+	else:
+		_img2.visible = true
+		_img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		_img.set_anchors_preset(Control.PRESET_FULL_RECT)
+		_img.offset_left = 0; _img.offset_top = 0; _img.offset_right = 0; _img.offset_bottom = 0
+		_img.pivot_offset = vs / 2.0
 	var dir := 1.0 if _i % 2 == 0 else -1.0
-	_img.scale = Vector2.ONE * 1.04
-	_img.position = Vector2(-18.0 * dir, 0)
-	var kb := create_tween().set_parallel(true)
-	kb.tween_property(_img, "scale", Vector2.ONE * 1.14, 14.0).set_trans(Tween.TRANS_SINE)
-	kb.tween_property(_img, "position", Vector2(18.0 * dir, -6.0), 14.0).set_trans(Tween.TRANS_SINE)
+	if inteira:
+		pass
+	else:
+		_ken_burns(dir)
 	var txt: String = s["txt"]
 	_subbg.visible = not dim
 	if dim:

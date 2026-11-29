@@ -484,9 +484,12 @@ const D := {
 		["tetsu", "(A voz do mestre, na memória) A lança dele varre o chão: pula. A estocada atravessa: rola."],
 		["tetsu", "Depois de dois golpes ele planta a lança para respirar. Esse é o teu instante."],
 	],
+	"tetsu_ameaca": [
+		["executor", "Vencido por um ferreiro... As Casas não perdoam derrota."],
+		["executor", "Mas não volto de mãos vazias. Se não posso levar o ferreiro... levo o que ele ama."],
+	],
 	"tetsu_morte": [
-		["executor", "Se não posso levar o ferreiro... levo o que ele ama."],
-		["ren", "LUKE!"],
+		["ren", "MESTRE!"],
 		["tetsu", "...Ugh. Velho demais para correr... mas não para isto."],
 		["ren", "Mestre! Não, não, não... aguenta, por favor!"],
 		["tetsu", "Escuta, filho. Não há tempo para a história inteira, então ouve só a verdade."],

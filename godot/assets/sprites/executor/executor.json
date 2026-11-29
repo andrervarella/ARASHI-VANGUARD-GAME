@@ -110,5 +110,28 @@
    256,
    256
   ]
+ },
+ "arremessa": {
+  "frames": [
+   "arremessa_00.png",
+   "arremessa_01.png",
+   "arremessa_02.png",
+   "arremessa_03.png",
+   "arremessa_04.png",
+   "arremessa_05.png",
+   "arremessa_06.png",
+   "arremessa_07.png",
+   "arremessa_08.png"
+  ],
+  "fps": 10,
+  "loop": false,
+  "anchor": [
+   122.1,
+   256
+  ],
+  "size": [
+   256,
+   256
+  ]
  }
 }

@@ -10,6 +10,8 @@ func _ready() -> void:
 			Game.data["equipado"] = a[a.find("--power") + 1]
 		if a.has("--vencidos"):
 			Game.data["vencidos"] = Array(a[a.find("--vencidos") + 1].split(","))
+		if a.has("--vistos"):
+			Game.data["vistos"].append_array(Array(a[a.find("--vistos") + 1].split(",")))
 		if a.has("--itens"):
 			Game.data["itens"] = Array(a[a.find("--itens") + 1].split(","))
 		if a.has("--resgatados"):

@@ -985,63 +985,100 @@ func _on_broken(id: String) -> void:
 # ---------------- prisioneiros: a história contada jogando ----------------
 # ---- v0.18: o último ato do Executor e a morte do mestre Tetsu ----
 func _tetsu_morte_cena() -> void:
+	# (v0.18.1) em tempo real: o Executor ameaça, ergue-se e arremessa a naginata no Luke;
+	# Tetsu corre, entra na frente, é atingido e cai sobre o cão.
 	frozen = true
 	player.locked = true
 	player.velocity = Vector2.ZERO
 	hud.release_all()
 	var ex = boss
-	var ex_x: float = ex.global_position.x if ex and is_instance_valid(ex) else arena_x1 - 300.0
-	# Luke fica entre os dois; Tetsu entra correndo pela esquerda
-	var lx := clampf(player.global_position.x + 220.0, arena_x0 + 200.0, ex_x - 260.0)
+	var lx := clampf(player.global_position.x + 260.0, arena_x0 + 260.0, arena_x1 - 560.0)
+	# o Executor, ferido, se arrasta até ficar à vista
+	var ex_x: float = minf(ex.global_position.x, lx + 420.0) if ex and is_instance_valid(ex) else lx + 420.0
+	if ex and is_instance_valid(ex):
+		create_tween().tween_property(ex, "global_position:x", ex_x, 0.6)
 	if luke and is_instance_valid(luke):
 		luke.target = null
-		var tw0 := create_tween()
-		tw0.tween_property(luke, "global_position:x", lx, 0.5)
 		luke.spr.set_facing(1)
-	await get_tree().create_timer(0.8).timeout
+		create_tween().tween_property(luke, "global_position:x", lx, 0.6)
+	await get_tree().create_timer(0.7).timeout
+	# a ameaça vem antes do golpe
+	await say("tetsu_ameaca")
+	frozen = true
+	player.locked = true
+	if luke and is_instance_valid(luke):
+		luke.global_position.x = lx
+		luke.spr.set_facing(1)
+	Game.sfx("bark", -2.0)
+	load("res://src/fx.gd").spawn(self, "text", Vector2(lx, GY - 95), {"txt": "!", "col": Color(1, 0.85, 0.3), "life": 0.6})
+	# o Executor se ergue e arremessa
+	if ex and is_instance_valid(ex):
+		ex.spr.set_facing(-1)
+		ex.spr.play_anim("arremessa", true, 1.0)
+	Game.sfx("boss_effort", -2.0)
+	# Tetsu entra correndo pela esquerda ao mesmo tempo
 	var t = load("res://src/actor_sprite.gd").new()
 	t.setup("tetsu")
-	t.position = Vector2(arena_x0 - 80.0, GY)
+	t.position = Vector2(maxf(arena_x0 - 40.0, player.global_position.x - 260.0), GY)
 	t.set_facing(1)
-	t.play_anim("idle")
+	t.play_anim("corre", true, 1.3)
+	t.z_index = 2
 	add_child(t)
-	Game.sfx("boss_effort", -6.0)
-	shake(4.0)
-	# a lança voa na direção do cão
-	var lanca := Node2D.new()
+	var alvo_t := lx + 50.0
+	create_tween().tween_property(t, "position:x", alvo_t, 0.75)
+	await get_tree().create_timer(0.55).timeout
+	# a naginata voa (sprite de verdade, girando de leve) do Executor até onde Tetsu está chegando
+	var lanca := Sprite2D.new()
+	lanca.texture = prop("naginata")
+	lanca.flip_h = true
+	lanca.scale = Vector2(0.8, 0.8)
 	lanca.z_index = 30
+	lanca.position = Vector2(ex_x - 70.0, GY - 150.0)
 	add_child(lanca)
-	lanca.position = Vector2(ex_x - 60.0, GY - 120.0)
-	lanca.draw.connect(func():
-		lanca.draw_line(Vector2(-120, 0), Vector2(60, 0), Color(0.25, 0.15, 0.1), 7.0)
-		lanca.draw_colored_polygon(PackedVector2Array([Vector2(-120, -10), Vector2(-170, 0), Vector2(-120, 10)]), Color(0.85, 0.85, 0.9))
-		lanca.draw_line(Vector2(40, -6), Vector2(70, -26), Color(0.8, 0.1, 0.1), 4.0))
-	var tw := create_tween().set_parallel(true)
-	tw.tween_property(lanca, "position:x", lx + 70.0, 0.55).set_delay(0.25)
-	tw.tween_property(t, "position:x", lx + 40.0, 0.7)
-	await get_tree().create_timer(0.8).timeout
+	Game.sfx("slash2", 0.0)
+	var tw := create_tween()
+	tw.tween_property(lanca, "position", Vector2(alvo_t + 40.0, GY - 105.0), 0.32).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	await tw.finished
+	# impacto: Tetsu recebe o golpe no peito, protegendo o cão atrás dele
+	t.position.x = alvo_t
+	t.play_anim("golpeado", true, 1.0)
 	Game.sfx("hit_big", 0.0)
 	Game.sfx("hit2", -2.0)
-	Game.flash(Color(1, 0.2, 0.15, 0.8), 0.5)
-	shake(14.0)
-	hitstop(0.25)
-	lanca.queue_free()
-	# Tetsu cai de joelhos protegendo Luke
-	t.modulate = Color(0.9, 0.75, 0.75)
-	create_tween().tween_property(t, "rotation", -0.35, 0.6)
-	create_tween().tween_property(t, "position:y", GY + 18.0, 0.6)
+	hitstop(0.22)
+	shake(12.0)
+	Game.flash(Color(0.9, 0.1, 0.1, 0.45), 0.35)
+	load("res://src/fx.gd").spawn(self, "spark", Vector2(alvo_t + 20.0, GY - 100.0), {"col": Color(1, 0.3, 0.2), "r": 120.0, "life": 0.35})
+	# a lança fica cravada e acompanha o corpo
+	lanca.reparent(t)
+	lanca.position = Vector2(70.0, -120.0)
+	lanca.rotation = 0.45
+	lanca.scale = Vector2(0.6, 0.6)
+	if luke and is_instance_valid(luke):
+		Game.sfx_remote("ganido", 0.0, "bark")
 	if ex and is_instance_valid(ex):
-		create_tween().tween_property(ex, "modulate:a", 0.0, 1.4)
+		create_tween().tween_property(ex, "modulate:a", 0.0, 1.6).set_delay(0.6)
 	Game.stop_music()
-	await get_tree().create_timer(1.0).timeout
+	await get_tree().create_timer(0.7).timeout
+	# Tetsu cai de joelhos e tomba sobre o cão
+	t.play_anim("cai", true, 0.75)
+	create_tween().tween_property(lanca, "modulate:a", 0.0, 0.8).set_delay(0.6)
+	await get_tree().create_timer(1.6).timeout
+	t.pause()
+	t.frame = 4
 	Game.music("memoria", -12.0)
+	# Ren corre até o mestre
+	player.spr.play_anim("run", true, 1.2)
+	player.spr.set_facing(1)
+	var tw2 := create_tween()
+	tw2.tween_property(player, "global_position:x", alvo_t - 120.0, 0.6)
+	await tw2.finished
+	player.spr.play_anim("idle")
 	frozen = false
 	await say("tetsu_morte")
 	frozen = true
 	player.locked = true
-	var tw2 := create_tween()
-	tw2.tween_property(t, "rotation", -1.45, 1.2)
-	tw2.parallel().tween_property(t, "modulate", Color(0.5, 0.45, 0.5, 1), 1.2)
+	# o último suspiro: o corpo assenta no chão
+	t.play()
 	Game.sfx("bark", -14.0)
 	await get_tree().create_timer(2.4).timeout
 
@@ -1053,15 +1090,14 @@ func _add_tumulo(x: float) -> void:
 	add_child(n)
 	n.draw.connect(func():
 		var tt := prop("tumulo")
-		if tt:
-			var h := 120.0
-			var w := h * tt.get_width() / float(tt.get_height())
-			n.draw_texture_rect(tt, Rect2(-w / 2.0, -h + 4.0, w, h), false)
-		else:
-			n.draw_rect(Rect2(-50, -60, 100, 60), Color(0.3, 0.28, 0.27))
-		n.draw_line(Vector2(0, -150), Vector2(0, -40), Color(0.3, 0.2, 0.12), 6.0)
-		n.draw_rect(Rect2(-22, -168, 44, 24), Color(0.35, 0.35, 0.38))
-		n.draw_line(Vector2(0, -150), Vector2(14, -118), Color(0.8, 0.1, 0.12), 4.0))
+		var h := 150.0
+		var w := h * tt.get_width() / float(tt.get_height())
+		var pts := PackedVector2Array()
+		for i in range(18):
+			var ang := TAU * i / 18.0
+			pts.append(Vector2(cos(ang) * w * 0.45, sin(ang) * 7.0))
+		n.draw_colored_polygon(pts, Color(0, 0, 0, 0.4))
+		n.draw_texture_rect(tt, Rect2(-w / 2.0, -h + 6.0, w, h), false))
 	n.queue_redraw()
 	var k := {"n": 0}
 	_interactables.append({"rect": Rect2(x - 110, GY - 200, 220, 200), "prompt": "ATACAR: lembrar o mestre", "cb": func():
