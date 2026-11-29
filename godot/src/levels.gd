@@ -149,6 +149,57 @@ const L := {
 		],
 		"chefe": "kairen", "arena": [7050.0, 8150.0],
 	},
+	# ---- v0.18: Fase 5 — o Refúgio atacado pelas Sete Casas (gatilho de 4 demônios, docs/13) ----
+	"cerco": {
+		"bg_chao": 0.896,
+		"nevoa_chao": Color(0.30, 0.06, 0.03),
+		"nome": "Fase 5 — O Cerco do Refúgio",
+		"bg": "refugio_chamas", "chao_de": "vila", "musica": "fase_cerco", "amb": "amb_rain", "particulas": "brasas",
+		"chao": Color(0.13, 0.09, 0.08), "borda": Color(0.40, 0.24, 0.16),
+		"largura": 7600.0, "inicio": 220.0, "luke_inicio": true,
+		"ground": [[0, 2600], [2820, 7600]],
+		"plats": [[2620, 170, 220], [3400, 230, 280], [3800, 360, 240], [5200, 220, 300]],
+		"blocks": [[1500, 110, 150, 110, "caixas"], [4500, 120, 160, 120, "pedra"]],
+		"foes": [["guarda", 900], ["guarda", 1700, 0, "tocha"], ["guarda", 2300], ["guarda", 3100], ["guarda", 3500, 230], ["guarda", 4100, 0, "tocha"], ["guarda", 4800], ["guarda", 5500, 0, "tocha"], ["guarda", 5900]],
+		"prompts": [[150, "Fase 5 — O Cerco do Refúgio"]],
+		"events": [[40, "intro_cerco"], [3000, "cerco_meio"]],
+		"breakables": [[1250, 90, 120, "jaula", "jaula_1"], [3650, 90, 120, "jaula", "jaula_2"], [5700, 90, 120, "jaula", "jaula_3"], [2100, 110, 100, "caixa", "caixa_1"]],
+		"pickups": [[3850, 450, "cura"], [5250, 320, "ki"], [6000, 60, "cura"]],
+		"altares": [4300.0],
+		"emboscadas": [{"x": 5000.0, "x0": 4700.0, "x1": 5560.0, "ondas": [[["guarda", 5500], ["guarda", 4760, 0, "tocha"]], [["guarda", 5520], ["guarda", 4780]]]}],
+		"decor": [["barricada", 2500, 140], ["barris", 3300, 150], ["barricada", 6200, 140]],
+		"arranjos": [
+			[["guarda", 900], ["guarda", 1700, 0, "tocha"], ["guarda", 2300], ["guarda", 3100], ["guarda", 3500, 230], ["guarda", 4100, 0, "tocha"], ["guarda", 4800], ["guarda", 5500, 0, "tocha"], ["guarda", 5900]],
+		],
+		"chefe": "executor", "arena": [6500.0, 7550.0],
+	},
+	# ---- v0.18: Fase 6 — Cidade das Lâminas, Mei Shian (Inveja) ----
+	"laminas": {
+		"bg_chao": 0.862,
+		"nevoa_chao": Color(0.16, 0.06, 0.22),
+		"nome": "Fase 6 — Cidade das Lâminas",
+		"bg": "laminas", "chao_de": "laminas", "musica": "fase_laminas", "amb": "", "particulas": "petalas",
+		"chao": Color(0.09, 0.07, 0.12), "borda": Color(0.50, 0.38, 0.20),
+		"largura": 8200.0, "inicio": 200.0, "luke_inicio": true,
+		"ground": [[0, 2100], [2350, 4500], [4760, 8200]],
+		"plats": [[2140, 180, 200], [2900, 260, 260], [3300, 400, 220], [4520, 190, 220], [5600, 240, 300], [6000, 360, 260]],
+		"blocks": [[1300, 110, 160, 110, "pedra"], [3900, 120, 170, 120, "pedra"]],
+		# espelhos da inveja: ao passar, o reflexo de Ren sai do vidro e luta
+		"espelhos": [1000.0, 2700.0, 4300.0, 5400.0, 6500.0],
+		"foes": [["guarda", 1500], ["espirito", 2000, 320], ["guarda", 3100], ["guarda", 3600], ["espirito", 4200, 300], ["guarda", 5100], ["guarda", 6000], ["espirito", 6300, 320]],
+		"prompts": [[150, "Fase 6 — Cidade das Lâminas"], [900, "Um espelho... o teu reflexo te inveja. Ele sai do vidro e copia os teus golpes."]],
+		"events": [[40, "intro_laminas"], [3650, "aliado_laminas"]],
+		"breakables": [[2300, 110, 100, "caixa", "caixa_1"], [1750, 90, 120, "jaula", "jaula_1"], [3700, 90, 120, "jaula", "jaula_2"], [6820, 90, 120, "jaula", "jaula_3"]],
+		"pickups": [[3350, 490, "cura"], [4560, 290, "ki"], [6700, 60, "cura"], [6050, 460, "vida"]],
+		"altares": [4950.0],
+		"emboscadas": [{"x": 2900.0, "x0": 2400.0, "x1": 3300.0, "ondas": [[["reflexo", 3250], ["guarda", 2450]], [["reflexo", 2460], ["espirito", 3000, 300]]]}],
+		"decor": [["espelho", 1000, 230], ["espelho", 2700, 230], ["espelho", 4300, 230], ["espelho", 5400, 230], ["espelho", 6500, 230]],
+		"aliado": [3700.0, "erveira"],
+		"arranjos": [
+			[["guarda", 1500], ["espirito", 2000, 320], ["guarda", 3100], ["guarda", 3600], ["espirito", 4200, 300], ["guarda", 5100], ["guarda", 6000], ["espirito", 6300, 320]],
+		],
+		"chefe": "mei", "arena": [7050.0, 8150.0],
+	},
 	"masmorra": {
 		"bg_chao": 0.865,
 		"nevoa_chao": Color(0.12, 0.06, 0.05),
@@ -201,7 +252,7 @@ const L := {
 			[2080, "palacio", "Palácio de Xui", "Xui — Gula"],
 			[2560, "mosteiro", "Mosteiro de Wu", "Wu — Preguiça"],
 			[3040, "porto", "Porto de Qinglong", "Kairen — Avareza"],
-			[3520, "", "Cidade das Lâminas", "Mei Shian — Inveja"],
+			[3520, "laminas", "Cidade das Lâminas", "Mei Shian — Inveja"],
 			[4000, "", "Zafir, a cidade-miragem", "Shuyin — Luxúria"],
 			[4480, "", "Corte da Lua Roxa", "Seiran — Soberba"],
 		],
@@ -412,6 +463,88 @@ const D := {
 	"tetsu_r3": [
 		["tetsu", "O Mosteiro de Wu e o Porto de Qinglong esperam por ti. Escolhe o caminho; os dois sangram o povo à sua maneira."],
 	],
+	# ---- v0.18: Fase 5 — o Cerco do Refúgio ----
+	"intro_cerco": [
+		["ren", "Fumaça sobre o Refúgio... não. NÃO!"],
+		["luke", "Au! Au! Au!"],
+		["ren", "Os estandartes das Sete Casas. Vieram buscar o ferreiro que sabe o segredo dos selos."],
+		["ren", "Mestre Tetsu! Aguenta, eu estou chegando!"],
+	],
+	"cerco_meio": [
+		["tetsu", "(ao longe) Ren! Leva o povo pela ponte do rio! Eu seguro o portão!"],
+		["ren", "Não vou deixar o senhor sozinho, mestre!"],
+	],
+	"chefe_executor": [
+		["executor", "O ferreiro marcado. As Sete Casas mandam lembranças... e uma sentença."],
+		["executor", "Quatro selos voltaram a dormir sem a nossa bênção. Ninguém pode saber quem os forjou."],
+		["ren", "Queimaram um refúgio de gente que não tinha mais nada. Por um segredo?"],
+		["executor", "Por um trono. Ajoelha-te, e a morte será rápida."],
+	],
+	"dica_executor": [
+		["tetsu", "(A voz do mestre, na memória) A lança dele varre o chão: pula. A estocada atravessa: rola."],
+		["tetsu", "Depois de dois golpes ele planta a lança para respirar. Esse é o teu instante."],
+	],
+	"tetsu_morte": [
+		["executor", "Se não posso levar o ferreiro... levo o que ele ama."],
+		["ren", "LUKE!"],
+		["tetsu", "...Ugh. Velho demais para correr... mas não para isto."],
+		["ren", "Mestre! Não, não, não... aguenta, por favor!"],
+		["tetsu", "Escuta, filho. Não há tempo para a história inteira, então ouve só a verdade."],
+		["tetsu", "Os sete selos não foram feitos pelas Casas. Foram forjados por ferreiros, fundidores, cordoeiros, tecelões. Gente comum."],
+		["tetsu", "As Casas mataram os artesãos, apagaram os nomes e gravaram os delas no aço. Eu era aprendiz de um deles. Fugi. Calei-me por medo a vida inteira."],
+		["tetsu", "O teu sangue de ferreiro reconhece o selo porque foi o teu povo que o fez. Não és o culpado, Ren. És o herdeiro."],
+		["luke", "Ainn... ainn..."],
+		["tetsu", "Cuida do cão... ele te escolheu... como o teu avô... escolheu... o dele..."],
+		["ren", "Mestre? ...MESTRE!"],
+	],
+	"tumulo_tetsu": [
+		["ren", "(Diante do túmulo do mestre) O martelo do senhor fica aqui, mestre. O meu segue comigo."],
+		["ren", "Vou devolver os nomes que as Casas roubaram. Um selo de cada vez."],
+	],
+	"tetsu_memoria_1": [
+		["tetsu", "(Na memória de Ren) Aparar não é parar o golpe, filho. É ouvir o aço do outro e responder no tempo certo."],
+	],
+	"tetsu_memoria_2": [
+		["tetsu", "(Na memória de Ren) Quem forja não destrói. Mesmo quando corta, corta para dar forma."],
+	],
+	"tetsu_memoria_3": [
+		["tetsu", "(Na memória de Ren) O medo me calou a vida inteira. Não deixes que ele te cale também."],
+	],
+	# ---- v0.18: Fase 6 — Cidade das Lâminas (Inveja) ----
+	"intro_laminas": [
+		["ren", "A Cidade das Lâminas. Espelhos em cada esquina... cada um mostra alguém mais rico, mais bonito, mais forte."],
+		["ren", "Aqui ninguém olha para si. Só para o que o outro tem."],
+		["luke", "Grrr..."],
+	],
+	"aliado_laminas": [
+		["hana", "Não olhes muito tempo para os espelhos, ferreiro. Eles aprendem o teu rosto."],
+		["hana", "Sou erveira, filha de um polidor de espelhos. Meu pai poliu o grande espelho do selo da Inveja."],
+		["hana", "Ele dizia que o vidro foi fundido com areia do rio dos pobres e polido por cem mãos. As Casas só puseram a moldura dourada."],
+		["ren", "Como o sino, as correntes e o meu aço. Sempre o povo por baixo, e o nome deles por cima."],
+		["hana", "Mei Shian inveja até isso: o que foi feito com amor. Cuidado: ela vai te mostrar quem tu podias ser."],
+	],
+	"chefe_mei": [
+		["mei", "Que olhos tristes, ferreiro. Perdeste alguém? Eu posso ser ele. Posso ser qualquer um."],
+		["mei", "Mas tu... tu tens algo que eu nunca tive. Alguém que morreu por ti. Isso eu quero."],
+		["ren", "Não se rouba o amor de ninguém, demônio. Nem com mil espelhos."],
+		["mei", "Então vou quebrar-te até que sejas só reflexo."],
+	],
+	"fim_mei": [
+		["mei", "Por que... o teu reflexo... não me obedece..."],
+		["ren", "Porque ele não te inveja. Ele só me imita."],
+		["mei", "O vidro do meu selo... cem mãos... eu as invejava tanto..."],
+	],
+	"dica_mei": [
+		["tetsu", "(A voz do mestre, na memória) As cópias correm rentes ao chão: pula por cima delas."],
+		["tetsu", "A verdadeira avança por último com a lâmina, e então fica exposta. É a tua hora."],
+	],
+	"sussurro_mei": [
+		["shin", "Cinco pecados, ferreiro. E hoje sentiste o que é perder um pai. Eu também senti, há muito tempo."],
+		["shin", "A inveja vai sussurrar agora: por que ele e não eu? Ouve-a. Ela fala a verdade."],
+	],
+	"tetsu_ausente": [
+		["ren", "(O banco do mestre está vazio. Só o martelo e a fita vermelha sobre o túmulo.)"],
+	],
 	# ---- v0.13: o vilão observa (Shin-Oni ainda sem nome) ----
 	"sussurro_baku": [
 		["shin", "Ouvi a Ira cair, ferreiro. Ouvi também o teu coração... bateu mais forte quando ela entrou na tua marca."],
@@ -533,6 +666,22 @@ const RESGATE := {
 			"Devíamos uma moeda e pagamos com a rede, o barco e a casa. Agora tenho só as mãos... e tu as salvaste.",
 			"O senhor do porto contava as nossas mãos como contava moedas.",
 			"Vou pescar de novo, ferreiro. Desta vez, para os meus filhos.",
+		],
+	},
+	"cerco": {
+		"grito": "Os soldados nos amarraram para levar como exemplo!",
+		"falas": [
+			"Eu vi o mestre Tetsu enfrentar dez soldados no portão. Nunca vi um velho tão valente.",
+			"Queimaram a minha casa pela segunda vez. Mas ainda tenho as mãos, e ainda tenho o Refúgio.",
+			"Tu voltaste por nós, ferreiro. Ninguém nunca voltou por nós.",
+		],
+	},
+	"laminas": {
+		"grito": "Nos trancaram diante dos espelhos até esquecermos os nossos rostos!",
+		"falas": [
+			"Passei tanto tempo olhando o espelho que esqueci de olhar para os meus filhos.",
+			"Agora quero ver um rosto de verdade. O teu serve, ferreiro.",
+			"Obrigada. Vou contar a todos que o vidro do selo foi feito por nós.",
 		],
 	},
 }

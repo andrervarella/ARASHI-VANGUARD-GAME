@@ -1,0 +1,114 @@
+{
+ "idle": {
+  "frames": [
+   "idle_00.png",
+   "idle_01.png",
+   "idle_02.png",
+   "idle_03.png",
+   "idle_04.png",
+   "idle_05.png",
+   "idle_06.png",
+   "idle_07.png"
+  ],
+  "fps": 7,
+  "loop": true,
+  "anchor": [
+   122.1,
+   256
+  ],
+  "size": [
+   256,
+   256
+  ]
+ },
+ "walk": {
+  "frames": [
+   "walk_00.png",
+   "walk_01.png",
+   "walk_02.png",
+   "walk_03.png",
+   "walk_04.png",
+   "walk_05.png",
+   "walk_06.png",
+   "walk_07.png"
+  ],
+  "fps": 8,
+  "loop": true,
+  "anchor": [
+   122.1,
+   256
+  ],
+  "size": [
+   256,
+   256
+  ]
+ },
+ "varredura": {
+  "frames": [
+   "varredura_00.png",
+   "varredura_01.png",
+   "varredura_02.png",
+   "varredura_03.png",
+   "varredura_04.png",
+   "varredura_05.png",
+   "varredura_06.png",
+   "varredura_07.png",
+   "varredura_08.png",
+   "varredura_09.png"
+  ],
+  "fps": 10,
+  "loop": false,
+  "anchor": [
+   122.1,
+   256
+  ],
+  "size": [
+   256,
+   256
+  ]
+ },
+ "estocada": {
+  "frames": [
+   "estocada_00.png",
+   "estocada_01.png",
+   "estocada_02.png",
+   "estocada_03.png",
+   "estocada_04.png",
+   "estocada_05.png",
+   "estocada_06.png",
+   "estocada_07.png",
+   "estocada_08.png"
+  ],
+  "fps": 10,
+  "loop": false,
+  "anchor": [
+   122.1,
+   256
+  ],
+  "size": [
+   256,
+   256
+  ]
+ },
+ "recupera": {
+  "frames": [
+   "recupera_00.png",
+   "recupera_01.png",
+   "recupera_02.png",
+   "recupera_03.png",
+   "recupera_04.png",
+   "recupera_05.png",
+   "recupera_06.png"
+  ],
+  "fps": 7,
+  "loop": false,
+  "anchor": [
+   122.1,
+   256
+  ],
+  "size": [
+   256,
+   256
+  ]
+ }
+}

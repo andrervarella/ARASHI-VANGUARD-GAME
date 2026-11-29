@@ -1,7 +1,7 @@
 extends Node
 # Autoload "Game": progresso, troca de cenas, sprites, sons e música.
 
-const VERSION := "v0.17 · fases 1 a 4 · 28/11/2026"
+const VERSION := "v0.18 · fases 1 a 6 · 28/11/2026"
 const SAVE_PATH := "user://arashi_save.json"
 var FONT_SERIF: Font = load("res://assets/fonts/DejaVuSerif-Bold.ttf")
 var FONT_SANS: Font = load("res://assets/fonts/DejaVuSans-Bold.ttf")
@@ -21,6 +21,10 @@ const ITEMS := {
 	"luva": {"nome": "Luva de Alcance", "desc": "A katana alcança 25% mais longe.", "cor": Color(0.75, 0.55, 0.3)},
 	"talisma": {"nome": "Talismã de Apropriação", "desc": "Cada aparo perfeito devolve 1 de vida.", "cor": Color(0.85, 0.2, 0.2)},
 	"anel": {"nome": "Anel da Coleta Infinita", "desc": "Derrotar um inimigo enche 12 de Ruptura.", "cor": Color(0.2, 0.8, 0.55)},
+	# Mei Shian (Inveja)
+	"espelho_obsidiana": {"nome": "Espelho de Obsidiana", "desc": "Cada aparo perfeito solta um corte de luz que fere quem estiver à frente.", "cor": Color(0.6, 0.4, 0.9)},
+	"manto_reflexo": {"nome": "Manto do Reflexo", "desc": "Depois de levar dano, Ren fica intocável por mais tempo.", "cor": Color(0.45, 0.3, 0.7)},
+	"anel_imitacao": {"nome": "Anel da Imitação", "desc": "O Reflexo do Ferreiro dura o dobro.", "cor": Color(0.85, 0.65, 0.95)},
 }
 
 # Trio exclusivo de cada chefe: Força · Defesa · Técnica/Mobilidade (T-013, docs/10).
@@ -29,6 +33,7 @@ const TRIOS := {
 	"xui": ["sino", "omamori", "pena"],
 	"wu": ["contas", "incensario", "sandalia_nevoa"],
 	"kairen": ["luva", "talisma", "anel"],
+	"mei": ["espelho_obsidiana", "manto_reflexo", "anel_imitacao"],
 }
 const POWERS := {
 	"": {"nome": "Ren", "desc": "Forma base.", "cor": Color(0.70, 0.05, 0.12), "custo": 0},
@@ -36,6 +41,7 @@ const POWERS := {
 	"jade": {"nome": "Bocarra de Jade", "desc": "Escudo que engole projéteis e devolve vida. (poder de Xui)", "cor": Color(0.12, 0.78, 0.45), "custo": 30},
 	"vazio": {"nome": "Sino do Vazio", "desc": "Uma badalada deixa inimigos e projéteis em câmera lenta por 5 segundos. (poder de Wu)", "cor": Color(0.62, 0.45, 0.95), "custo": 35},
 	"coleta": {"nome": "Mão Coletora", "desc": "Mãos de jade puxam os inimigos próximos até Ren e os deixam tontos; também recolhem os itens soltos. (poder de Kairen)", "cor": Color(0.95, 0.74, 0.28), "custo": 30},
+	"reflexo": {"nome": "Reflexo do Ferreiro", "desc": "Um reflexo violeta de Ren luta ao seu lado por 8 segundos e repete cada golpe. (poder de Mei Shian)", "cor": Color(0.72, 0.45, 1.0), "custo": 40},
 	"carmesim": {"nome": "Forma Carmesim", "desc": "Desperta o sangue da Lua Carmesim: golpes mais fortes e mais velocidade por 12 segundos. Exige a Ruptura cheia e deixa Ren ofegante ao terminar.", "cor": Color(0.95, 0.08, 0.15), "custo": 100},
 }
 
@@ -173,11 +179,15 @@ func advance(from: String) -> void:
 		"ferreiros": data["etapa"] = "cicatriz"; save(); goto("story", "cicatriz")
 		"cicatriz": data["etapa"] = "vila_chegada"; save(); goto("story", "vila_chegada")
 		"torii": goto("reward", "baku")
-		"reward_baku", "reward_xui", "reward_wu", "reward_kairen":
+		"reward_baku", "reward_xui", "reward_wu", "reward_kairen", "reward_mei":
 			data["cp"] = {}
+			if data["vencidos"].has("mei") and not seen("cinco_chefes"):
+				mark("cinco_chefes"); data["etapa"] = "cinco_chefes"; save(); goto("story", "cinco_chefes"); return
 			# a ordem das terras é livre; marcos da história por número de demônios vencidos
 			if data["vencidos"].size() >= 4 and not seen("quatro_chefes"):
 				mark("quatro_chefes"); data["etapa"] = "quatro_chefes"; save(); goto("story", "quatro_chefes")
+			elif data["vencidos"].size() >= 4 and not seen("tetsu_morte"):
+				data["etapa"] = "cerco"; save(); goto("level", "cerco")
 			elif data["vencidos"].size() == 2 and not seen("dois_chefes"):
 				mark("dois_chefes"); data["etapa"] = "dois_chefes"; save(); goto("story", "dois_chefes")
 			elif not seen("memoria"):
@@ -189,13 +199,18 @@ func advance(from: String) -> void:
 		"palacio": goto("reward", "xui")
 		"mosteiro": goto("reward", "wu")
 		"porto": goto("reward", "kairen")
-		"dois_chefes", "quatro_chefes": data["etapa"] = "vila"; save(); goto("level", "vila")
+		"dois_chefes", "cinco_chefes": data["etapa"] = "vila"; save(); goto("level", "vila")
+		# v0.18: depois do 4º demônio, as Casas atacam o Refúgio (fase 5)
+		"quatro_chefes": data["etapa"] = "cerco"; data["cp"] = {}; save(); goto("level", "cerco")
+		"cerco": data["etapa"] = "luto"; data["cp"] = {}; save(); goto("story", "luto")
+		"luto": data["etapa"] = "vila"; save(); goto("level", "vila")
+		"laminas": goto("reward", "mei")
 		_: goto("level", "vila")
 
 func continue_game() -> void:
 	var e: String = data["etapa"]
 	match e:
-		"abertura", "cicatriz", "vila_chegada", "dois_chefes", "quatro_chefes": goto("story", e)
+		"abertura", "cicatriz", "vila_chegada", "dois_chefes", "quatro_chefes", "luto", "cinco_chefes": goto("story", e)
 		_: goto("level", e)
 
 func fade_out(t := 0.35) -> void:

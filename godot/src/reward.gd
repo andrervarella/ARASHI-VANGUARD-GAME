@@ -2,9 +2,9 @@ extends CanvasLayer
 # Tela de vitória: poder do chefe (aura + elemento, DEC-020) + escolha de 1 entre os 3 itens do chefe.
 
 var boss := "baku"
-const POWER_OF := {"baku": "furia", "xui": "jade", "wu": "vazio", "kairen": "coleta"}
-const ART := {"baku": "baku2", "xui": "xui", "wu": "wu", "kairen": "kairen"}
-const OUTFIT := {"furia": "Com este poder equipado, a mão de Ren arde em chamas e uma aura de brasas o envolve.", "jade": "Com este poder equipado, três contas de jade orbitam Ren e uma névoa verde o acompanha.", "vazio": "Com este poder equipado, um sininho de bronze balança no cinto de Ren e uma névoa violeta fria o acompanha.", "coleta": "Com este poder equipado, uma braçadeira com mãos de jade envolve o braço de Ren."}
+const POWER_OF := {"baku": "furia", "xui": "jade", "wu": "vazio", "kairen": "coleta", "mei": "reflexo"}
+const ART := {"baku": "baku2", "xui": "xui", "wu": "wu", "kairen": "kairen", "mei": "mei"}
+const OUTFIT := {"furia": "Com este poder equipado, a mão de Ren arde em chamas e uma aura de brasas o envolve.", "jade": "Com este poder equipado, três contas de jade orbitam Ren e uma névoa verde o acompanha.", "vazio": "Com este poder equipado, um sininho de bronze balança no cinto de Ren e uma névoa violeta fria o acompanha.", "coleta": "Com este poder equipado, uma braçadeira com mãos de jade envolve o braço de Ren.", "reflexo": "Com este poder equipado, um caco de espelho violeta brilha preso à faixa de Ren."}
 
 var _picked := false
 

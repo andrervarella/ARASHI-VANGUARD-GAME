@@ -31,8 +31,13 @@ func _ready() -> void:
 		"ladrao":
 			hp = 4; w = 52; h = 128
 			setup_sprite("ladrao", "walk")
+		"reflexo":
+			# o reflexo de Ren saído do espelho da Inveja (Cidade das Lâminas)
+			hp = 4; w = 44; h = 138
+			setup_sprite("ren", "walk")
+			spr.modulate = Color(0.72, 0.5, 1.0, 0.82)
 		"espirito":
-			hp = 2; w = 50; h = 110
+			hp = 2; w = 50; h = 130
 			uses_gravity = false
 			knock_mult = 0.6
 			setup_sprite("espirito", "float")
@@ -40,6 +45,10 @@ func _ready() -> void:
 			spr.modulate = Color(1, 1, 1, 0.85)
 	hp_max = hp
 	cd = randf_range(0.5, 1.5)
+	# (v0.18) inimigos redesenhados no estilo do Ren vêm em tela maior: escala para a altura real
+	var esc: float = {"monge": 0.66, "ladrao": 0.82, "servo": 0.56, "espirito": 0.6}.get(kind, 0.0)
+	if esc > 0.0:
+		spr.scale = Vector2(esc, esc)
 
 func _anim_attack() -> String:
 	return "attack" if spr.has_anim("attack") else "walk"
@@ -65,6 +74,9 @@ func ai(dt: float) -> void:
 	if variant == "arremesso":
 		_servo_arremesso(dt, dx, near)
 		return
+	if variant == "tocha":
+		_oni(dt, dx, near)
+		return
 	if variant == "sino":
 		_monge_sino(dt, dx, near)
 		return
@@ -77,6 +89,7 @@ func ai(dt: float) -> void:
 		"servo": _servo(dt, dx, near)
 		"monge": _monge(dt, dx, near)
 		"ladrao": _ladrao(dt, dx, near)
+		"reflexo": _reflexo(dt, dx, near)
 		"espirito": _espirito(dt, dx, dy)
 
 func _walk_to(target_vx: float, dt: float) -> void:
@@ -207,7 +220,8 @@ func _servo(dt: float, dx: float, near: bool) -> void:
 
 func _espirito(dt: float, dx: float, dy: float) -> void:
 	_bob += dt
-	spr.play_anim("float")
+	if state != "toque" or not spr.has_anim("attack"):
+		spr.play_anim("float")
 	if state == "patrol":
 		position.y = position.y + sin(_bob * 2.0) * 0.6
 		return
@@ -224,6 +238,8 @@ func _espirito(dt: float, dx: float, dy: float) -> void:
 				telegraph_t = 0.0
 				state = "toque"
 				_toque_hit = false
+				if spr.has_anim("attack"):
+					spr.play_anim("attack", true, 1.2)
 				t = 0.0
 				velocity = target.normalized() * 420.0
 				Game.sfx("slash2", -12.0)
@@ -517,3 +533,57 @@ func _ladrao_puxao(dt: float, dx: float, near: bool) -> void:
 				spr.position.y = 0.0
 				state = "chase"
 				cd = randf_range(2.0, 2.8)
+
+
+# ---- Cidade das Lâminas (v0.18) ----
+# Reflexo de Ren: copia o jeito dele de lutar — avança rápido, dois cortes seguidos, recua.
+var _cortes := 0
+func _reflexo(dt: float, dx: float, near: bool) -> void:
+	match state:
+		"patrol": _patrol(dt)
+		"chase":
+			if not near:
+				state = "patrol"
+				return
+			if absf(dx) > 140.0:
+				velocity.x = move_toward(velocity.x, signf(dx) * 260.0, 1400.0 * dt)
+				facing = 1 if dx > 0 else -1
+				spr.set_facing(facing)
+				spr.play_anim("run" if spr.has_anim("run") else "walk")
+			else:
+				face_player()
+				velocity.x = move_toward(velocity.x, 0.0, 2000.0 * dt)
+				spr.play_anim("idle" if spr.has_anim("idle") else "walk")
+				if cd <= 0.0:
+					state = "windup"
+					t = 0.0
+					_cortes = 2
+					telegraph_t = 0.35
+		"windup":
+			velocity.x = 0.0
+			telegraph_t -= dt
+			if t >= 0.35:
+				state = "strike"
+				t = 0.0
+				_hit_done = false
+				velocity.x = facing * 300.0
+				spr.play_anim("attack", true, 1.4)
+				Game.sfx("slash1", -8.0)
+				load("res://src/fx.gd").spawn(self, "slash", Vector2(facing * 40.0, -80.0), {"dir": facing, "col": Color(0.75, 0.5, 1.0), "r": 100.0, "life": 0.18})
+		"strike":
+			velocity.x = move_toward(velocity.x, 0.0, 1500.0 * dt)
+			if not _hit_done and t < 0.2:
+				var r := Rect2(global_position + Vector2(0 if facing > 0 else -150, -150), Vector2(150, 128))
+				var pl := player()
+				if pl and r.intersects(pl.hurt_rect()):
+					_hit_done = true
+					pl.take_damage(1, global_position.x, self)
+			if t > 0.32:
+				_cortes -= 1
+				if _cortes > 0:
+					state = "windup"
+					t = 0.25
+				else:
+					state = "chase"
+					cd = randf_range(1.2, 1.8)
+					velocity.x = -facing * 260.0

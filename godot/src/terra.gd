@@ -9,6 +9,7 @@ var GY := 900.0
 var fogs: Array = []      # {x0, x1, life (-1 = fixa), off (s sem névoa)}
 var bells: Array = []     # {x, t (balanço)}
 var chests: Array = []    # {x, open}
+var mirrors: Array = []   # {x, usado}: espelhos da Inveja que soltam o reflexo de Ren
 var _fog_layer: Node2D
 var _t := 0.0
 
@@ -26,6 +27,8 @@ func setup(lv: Node) -> void:
 		var c := {"x": float(x), "open": false}
 		chests.append(c)
 		lv._interactables.append({"rect": Rect2(x - 90, GY - 140, 180, 140), "prompt": "ATACAR: abrir o baú", "cb": func(): open_chest(c), "pos": Vector2(x, GY - 130)})
+	for x in D.get("espelhos", []):
+		mirrors.append({"x": float(x), "usado": false})
 	if D.has("aliado"):
 		var al: Array = D["aliado"]
 		var v = lv._villager(al[1], Vector2(al[0], GY + 2.0), -1, "idle")
@@ -99,6 +102,17 @@ func _process(dt: float) -> void:
 	for b in bells:
 		b["t"] = maxf(0.0, b["t"] - dt)
 	var p = level.player
+	if p and not level.frozen:
+		for m in mirrors:
+			if not m["usado"] and absf(p.global_position.x - m["x"]) < 260.0:
+				m["usado"] = true
+				Game.sfx("clash", -4.0)
+				Game.sfx("whisper", -4.0)
+				load("res://src/fx.gd").spawn(level, "ring", Vector2(m["x"], GY - 120), {"col": Color(0.75, 0.5, 1.0), "r": 160.0, "life": 0.5})
+				load("res://src/fx.gd").spawn(level, "spark", Vector2(m["x"], GY - 120), {"col": Color(0.85, 0.7, 1.0), "r": 120.0, "life": 0.35})
+				var e = level.spawn_enemy("reflexo", m["x"], GY - 4.0)
+				e.state = "chase"
+				e.cd = 0.6
 	if p and not level.frozen and p.global_position.y > GY - 160.0 and in_fog(p.global_position.x):
 		p.apply_slow(0.25)
 	queue_redraw()

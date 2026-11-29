@@ -156,3 +156,10 @@ Uma entrada por decisão relevante. Não apague: marque como substituída. Ideia
 - Arte dos chefes: pixel art limpa no estilo do Ren (create_image_pro com a ficha como referência e o sprite do Ren como estilo), não a conversão direta da ficha (granulada, recusada pelo dono).
 - O evento dos 4 chefes (ataque à vila, morte do Tetsu) fica para a próxima rodada; a demo termina com uma tela-ponte.
 - Regra do dono: antes de pedir imagem nova, conferir Drive e repositório; prompts para o ChatGPT devem dizer o caminho exato do arquivo no repositório.
+
+## DEC-030 — Fases 5 e 6, morte do Tetsu e padrão de arte (28/11/2026)
+- Dono aprovou as fases 3 e 4 e pediu o evento dos 4 chefes e mais uma ou duas fases. Feitos: Fase 5 (Cerco do Refúgio, chefe Executor das Sete Casas, morte do Tetsu) e Fase 6 (Cidade das Lâminas, Mei Shian).
+- O Executor é humano: não entra em `vencidos` (marca `executor_vencido`), não dá poder nem item; a recompensa é a verdade de Tetsu.
+- Padrão de arte de personagem: ficha do dono (ChatGPT/Drive) → `create_image_pro` com o sprite do Ren como estilo (frente e perfil) → personagem v3 → animações v3; o ZIP do PixelLab (`/mcp/characters/<id>/download`) agora baixa direto no sandbox (tools/montar_zip.py).
+- Efeitos de ataque: texturas lisas geradas por código com mistura aditiva, não traços.
+- Fichas de NPC do dono guardadas em `assets/referencias-aprovadas/npcs/` para as próximas fases.

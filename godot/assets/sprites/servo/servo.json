@@ -10,15 +10,15 @@
    "walk_06.png",
    "walk_07.png"
   ],
-  "fps": 9,
+  "fps": 8,
   "loop": true,
   "anchor": [
-   101.6,
-   177
+   126.8,
+   254
   ],
   "size": [
-   208,
-   208
+   256,
+   256
   ]
  },
  "attack": {
@@ -27,17 +27,19 @@
    "attack_01.png",
    "attack_02.png",
    "attack_03.png",
-   "attack_04.png"
+   "attack_04.png",
+   "attack_05.png",
+   "attack_06.png"
   ],
   "fps": 9,
   "loop": false,
   "anchor": [
-   101.6,
-   177
+   126.8,
+   254
   ],
   "size": [
-   208,
-   208
+   256,
+   256
   ]
  }
 }

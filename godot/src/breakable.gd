@@ -10,6 +10,7 @@ var hp := 2
 var level: Node
 var _shake := 0.0
 var _tex: Texture2D
+var _preso: Texture2D
 
 func _ready() -> void:
 	collision_layer = 1
@@ -87,7 +88,7 @@ func _process(dt: float) -> void:
 func _draw() -> void:
 	var o := Vector2(randf_range(-3, 3), 0) if _shake > 0.0 else Vector2.ZERO
 	var r := Rect2(Vector2(0, -size.y) + o, size)
-	var tp := "res://assets/props/%s.png" % {"caixa": "caixa", "nevoa": "nevoa", "selo": "selo_carmesim", "jaula": "jaula"}.get(kind, "parede_rachada")
+	var tp := "res://assets/props/%s.png" % {"caixa": "caixa", "nevoa": "nevoa", "selo": "selo_carmesim", "jaula": "jaula_vazia"}.get(kind, "parede_rachada")
 	if _tex == null and ResourceLoader.exists(tp):
 		_tex = load(tp)
 	if kind == "nevoa":
@@ -107,7 +108,18 @@ func _draw() -> void:
 			y -= th * 0.92
 		return
 	if _tex and kind == "jaula":
-		var jh := r.size.y + 30.0
+		# o prisioneiro (o mesmo aldeão que sai ao quebrar), atrás das grades
+		if level and level.has_method("prisoner_kind"):
+			if _preso == null:
+				var pk: String = level.prisoner_kind("%s:%s" % [level.level_id, id])
+				if pk != "":
+					_preso = level._ald_tex(pk)
+			if _preso:
+				var ph := 128.0
+				var pw := ph * float(_preso.get_width()) / float(_preso.get_height())
+				var bob := sin(Time.get_ticks_msec() * 0.003 + position.x) * 1.5
+				draw_texture_rect(_preso, Rect2(Vector2(r.get_center().x - pw / 2.0, r.end.y - ph + bob) + o, Vector2(pw, ph)), false, Color(0.62, 0.58, 0.62))
+		var jh := r.size.y + 50.0
 		var jw := jh * float(_tex.get_width()) / float(_tex.get_height())
 		draw_texture_rect(_tex, Rect2(Vector2(r.get_center().x - jw / 2.0, r.end.y - jh + 2.0) + o, Vector2(jw, jh)), false)
 		return

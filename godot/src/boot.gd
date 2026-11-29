@@ -36,18 +36,30 @@ func _atalho_web() -> bool:
 	if not OS.has_feature("web"):
 		return false
 	var q = JavaScriptBridge.eval("window.location.search", true)
-	if typeof(q) != TYPE_STRING or not String(q).contains("teste=fase3"):
+	if typeof(q) != TYPE_STRING or not String(q).contains("teste=fase"):
 		return false
+	var f5 := String(q).contains("teste=fase5")
+	var f6 := String(q).contains("teste=fase6")
 	Game.new_game()
 	Game.data["vencidos"] = ["baku", "xui"]
 	Game.data["poderes"] = ["furia", "jade", "carmesim"]
+	if f5 or f6:
+		# Wu e Kairen também vencidos: começa no Cerco do Refúgio (fase 5) ou depois dele (fase 6)
+		Game.data["vencidos"] = ["baku", "xui", "wu", "kairen"]
+		Game.data["poderes"] = ["furia", "jade", "carmesim", "vazio", "coleta"]
+		Game.data["itens"] = ["coracao", "pena", "contas", "luva"]
+		for v in ["quatro_chefes", "chefe_wu", "chefe_kairen", "sussurro_wu", "sussurro_kairen", "tetsu_wu", "tetsu_kairen", "aliado_mosteiro", "aliado_porto"]:
+			Game.data["vistos"].append(v)
+	if f6:
+		for v in ["executor_vencido", "tetsu_morte", "chefe_executor", "intro_cerco", "cerco_meio"]:
+			Game.data["vistos"].append(v)
 	Game.data["equipado"] = "furia"
 	Game.data["itens"] = ["coracao", "pena"]
-	Game.data["vistos"] = ["masmorra_fuga", "luke_salvo", "intro_vila", "tetsu_1", "tetsu_2", "tetsu_3", "tetsu_carmesim", "memoria", "dois_chefes", "chefe_baku", "chefe_xui", "sussurro_baku", "sussurro_xui", "dica_faro"]
-	Game.data["etapa"] = "vila"
+	Game.data["vistos"].append_array(["masmorra_fuga", "luke_salvo", "intro_vila", "tetsu_1", "tetsu_2", "tetsu_3", "tetsu_carmesim", "memoria", "dois_chefes", "chefe_baku", "chefe_xui", "sussurro_baku", "sussurro_xui", "dica_faro"])
+	Game.data["etapa"] = "cerco" if f5 else "vila"
 	Game.data["cp"] = {}
 	Game.save()
-	Game.goto.call_deferred("level", "vila")
+	Game.goto.call_deferred("level", "cerco" if f5 else "vila")
 	return true
 
 # teste: derruba o chefe alguns segundos depois de a arena começar

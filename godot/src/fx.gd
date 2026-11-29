@@ -22,6 +22,25 @@ static func spawn(parent: Node, k: String, pos: Vector2, opts := {}) -> Node2D:
 	parent.add_child(f)
 	return f
 
+# (v0.18) cortes, anéis, faíscas e estocadas com textura lisa e brilho aditivo (acabamento da ficha do Ren)
+const TEX_KINDS := ["slash", "rise", "thrust", "ring", "spark", "aura"]
+static var _tx := {}
+static func tex(n: String) -> Texture2D:
+	if not _tx.has(n):
+		_tx[n] = load("res://assets/fx/%s.png" % n)
+	return _tx[n]
+
+func _ready() -> void:
+	if kind in TEX_KINDS:
+		var m := CanvasItemMaterial.new()
+		m.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+		material = m
+
+func _tex_at(n: String, rot: float, sc: Vector2, rad: float, c: Color) -> void:
+	draw_set_transform(Vector2.ZERO, rot, sc)
+	draw_texture_rect(tex(n), Rect2(-rad, -rad, rad * 2.0, rad * 2.0), false, c)
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
 func _process(dt: float) -> void:
 	t += dt
 	if t >= life:
@@ -36,36 +55,22 @@ func _draw() -> void:
 	var a := 1.0 - k
 	match kind:
 		"slash":
-			# meia-lua do corte da katana
-			var a0 := deg_to_rad(-75.0 if not low else -25.0)
-			var a1 := deg_to_rad(70.0 if not low else 40.0)
-			var pts := PackedVector2Array()
-			var n := 18
-			var grow := 0.75 + 0.25 * minf(1.0, k * 3.0)
-			for i in range(n + 1):
-				var ang := lerpf(a0, a1, float(i) / n)
-				pts.append(Vector2(cos(ang) * dir, sin(ang)) * r * grow)
-			for i in range(n, -1, -1):
-				var ang := lerpf(a0, a1, float(i) / n)
-				var th := sin(PI * float(i) / n) * 0.32 + 0.04
-				pts.append(Vector2(cos(ang) * dir, sin(ang)) * r * grow * (1.0 - th))
-			draw_colored_polygon(pts, Color(col.r, col.g, col.b, 0.85 * a))
-			var inner := PackedVector2Array()
-			for i in range(n + 1):
-				var ang := lerpf(a0, a1, float(i) / n)
-				inner.append(Vector2(cos(ang) * dir, sin(ang)) * r * grow * 0.97)
-			draw_polyline(inner, Color(1, 1, 1, 0.9 * a), 3.0)
+			# meia-lua do corte: varre um pouco, cresce e some; núcleo branco por cima da cor
+			var sw := lerpf(-0.35, 0.12, minf(1.0, k * 2.5))
+			var grow := 0.82 + 0.23 * minf(1.0, k * 3.0)
+			var sy := 0.45 if low else 1.0
+			var rot := (sw + (0.35 if low else 0.0)) * dir
+			_tex_at("arco", rot, Vector2(dir * grow, grow * sy), r * 1.05, Color(col.r, col.g, col.b, a))
+			_tex_at("arco", rot, Vector2(dir * grow * 0.97, grow * sy * 0.97), r * 1.05, Color(1, 1, 1, 0.55 * a * a))
 		"spark":
 			var rng := RandomNumberGenerator.new()
 			rng.seed = _seed
-			for i in range(9):
-				var ang := rng.randf() * TAU
-				var l := rng.randf_range(0.5, 1.0) * r * (0.4 + k)
-				var d := Vector2(cos(ang), sin(ang))
-				draw_line(d * l * 0.3, d * l, Color(col.r, col.g, col.b, a), 3.0)
-			draw_circle(Vector2.ZERO, r * 0.25 * a, Color(1, 1, 1, a))
+			var g := 0.5 + 0.7 * minf(1.0, k * 4.0)
+			_tex_at("brilho", 0.0, Vector2.ONE, r * 0.7 * g, Color(col.r, col.g, col.b, 0.7 * a))
+			_tex_at("faisca", rng.randf() * 0.8, Vector2.ONE, r * g, Color(1, 1, 1, a))
+			_tex_at("faisca", 0.785 + rng.randf() * 0.5, Vector2.ONE, r * 0.6 * g, Color(col.r, col.g, col.b, a))
 		"ring":
-			draw_arc(Vector2.ZERO, r * (0.2 + k), 0, TAU, 48, Color(col.r, col.g, col.b, a), 6.0 * a + 1.0)
+			_tex_at("anel", 0.0, Vector2.ONE, r * (0.25 + k), Color(col.r, col.g, col.b, a))
 		"wave":
 			# onda de choque no chão (meia-elipse)
 			var w := r * (0.3 + k * 1.2)
@@ -81,22 +86,18 @@ func _draw() -> void:
 			draw_string_outline(font, Vector2(-80, 0), txt, HORIZONTAL_ALIGNMENT_CENTER, 160, 30, 8, Color(0, 0, 0, a))
 			draw_string(font, Vector2(-80, 0), txt, HORIZONTAL_ALIGNMENT_CENTER, 160, 30, Color(col.r, col.g, col.b, a))
 		"rise":
-			# corte ascendente: arco de baixo para cima
-			var pts2 := PackedVector2Array()
-			var n2 := 16
-			for i in range(n2 + 1):
-				var ang := lerpf(deg_to_rad(80.0), deg_to_rad(-80.0), float(i) / n2)
-				pts2.append(Vector2(cos(ang) * dir, sin(ang)) * r * (0.8 + 0.2 * k))
-			draw_polyline(pts2, Color(col.r, col.g, col.b, 0.8 * a), 16.0 * a + 2.0)
-			draw_polyline(pts2, Color(1, 1, 1, 0.9 * a), 3.0)
+			# corte ascendente: a meia-lua abre para cima e para a frente
+			var g2 := 0.85 + 0.2 * minf(1.0, k * 3.0)
+			var rot2 := (-1.0 + 0.4 * minf(1.0, k * 2.5)) * dir
+			_tex_at("arco", rot2, Vector2(dir * g2, g2), r * 1.05, Color(col.r, col.g, col.b, a))
+			_tex_at("arco", rot2, Vector2(dir * g2 * 0.97, g2 * 0.97), r * 1.05, Color(1, 1, 1, 0.5 * a * a))
 		"thrust":
-			# estocada: lança de luz para a frente
-			var ln := r * (0.5 + 0.5 * minf(1.0, k * 3.0))
-			draw_line(Vector2.ZERO, Vector2(dir * ln, 0), Color(col.r, col.g, col.b, 0.5 * a), 18.0)
-			draw_line(Vector2.ZERO, Vector2(dir * ln, 0), Color(1, 1, 1, 0.95 * a), 4.0)
-			for j in range(3):
-				var yy := (j - 1) * 14.0
-				draw_line(Vector2(-dir * 20.0, yy), Vector2(dir * ln * 0.6, yy), Color(1, 1, 1, 0.35 * a), 2.0)
+			# estocada: feixe de luz que dispara para a frente
+			var ln := r * (0.5 + 0.6 * minf(1.0, k * 3.0))
+			draw_set_transform(Vector2.ZERO, 0.0, Vector2(dir, 1))
+			draw_texture_rect(tex("estocada"), Rect2(0, -26, ln, 52), false, Color(col.r, col.g, col.b, a))
+			draw_texture_rect(tex("estocada"), Rect2(0, -12, ln * 0.95, 24), false, Color(1, 1, 1, 0.8 * a))
+			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 		"streak":
 			# rastro de luz subindo ao céu (selos se rompendo)
 			var d := Vector2(cos(r), sin(r))
@@ -106,4 +107,4 @@ func _draw() -> void:
 			draw_line(tail, head, Color(col.r, col.g, col.b, 0.9 * a), 9.0)
 			draw_circle(head, 14.0, Color(1, 1, 1, a))
 		"aura":
-			draw_circle(Vector2.ZERO, r * (0.6 + 0.4 * k), Color(col.r, col.g, col.b, 0.25 * a))
+			_tex_at("brilho", 0.0, Vector2.ONE, r * (0.6 + 0.4 * k), Color(col.r, col.g, col.b, 0.5 * a))

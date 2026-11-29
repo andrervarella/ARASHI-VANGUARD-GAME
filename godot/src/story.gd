@@ -111,6 +111,9 @@ func _next() -> void:
 	var ip := "res://assets/story/%s.png" % s["img"]
 	if not ResourceLoader.exists(ip):
 		ip = "res://assets/story/%s.jpg" % s["img"]
+	if not ResourceLoader.exists(ip):
+		# imagem de cena ainda não entregue: usa a alternativa do quadro
+		ip = "res://assets/story/%s.jpg" % s.get("alt", "lua")
 	_img.texture = load(ip)
 	_img.modulate.a = 0.0
 	var dim: bool = s.get("texto_tela", false) or s.get("titulo", false)

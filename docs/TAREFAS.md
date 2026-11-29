@@ -31,7 +31,9 @@ Etapas: **FAZER → REVISAR → TESTAR → FECHADA** · ou **BLOQUEADA** (com mo
 | T-023 | **v0.14 (DEC-027):** som corrigido, chute + combos, 10 aldeões animados, barreiras naturais, vulto do vilão, transformação com crise e explicação, fogo da Fúria | EXECUÇÃO | Claude (Opus) | outro agente | TESTAR (dono joga) | Dono aprova no celular | EXECUTADO (EMULADO + áudio medido no Chrome) | ver git log |
 | T-024 | **Cutscenes curtas em vídeo (Higgsfield):** fuga da masmorra (cão traz as chaves); transformação Carmesim; entrada e derrota de Baku e Xui | PENDENTE | dono + Claude | — | dono gera vídeos | Vídeos aprovados e no jogo | — | — |
 | T-025 | **v0.17 (DEC-029):** Fase 3 Mosteiro de Wu e Fase 4 Porto de Qinglong: fundos, inimigos (monge, ladrão + variantes), chefes Wu e Kairen, poderes Sino do Vazio e Mão Coletora, 6 itens, aliados artesãos, músicas | EXECUÇÃO | Claude (Opus) | outro agente | TESTAR (dono joga) | Dono aprova no celular | EXECUTADO (EMULADO) | ver git log |
-| T-026 | **Gatilho de 4 chefes:** famílias atacam o Refúgio; Tetsu morre protegendo Luke e revela que os selos foram forjados por artesãos (docs/13) | PENDENTE | Claude | outro agente | depois do aval da v0.17 | Cena jogável + falas aprovadas | — | — |
+| T-026 | **v0.18 (DEC-030):** Fase 5 Cerco do Refúgio (Executor, morte do Tetsu, túmulo) | EXECUÇÃO | Claude (Opus) | outro agente | TESTAR (dono joga) | Dono aprova no celular | EXECUTADO (EMULADO) | ver git log |
+| T-027 | **v0.18:** Fase 6 Cidade das Lâminas (Mei Shian, reflexos, poder Reflexo), inimigos refeitos, jaulas coerentes, efeitos lisos | EXECUÇÃO | Claude (Opus) | outro agente | TESTAR (dono joga) | Dono aprova no celular | EXECUTADO (EMULADO) | ver git log |
+| T-028 | Imagens de cena do ChatGPT (Refúgio em chamas, morte do Tetsu, túmulo) nas telas de história | PENDENTE | dono | — | dono gera | Imagens no jogo | — | — |
 | T-012 | Fichas individuais de Mei Shian, Shuyin e Seiran; novos recortes do Ren oficial | CRIATIVO | Codex/Fable | — | FAZER | Fichas aprovadas | — | — |
 
 \* Fechadas sem revisão independente e com a regra 3 do método quebrada (DEC-010); a revisão cruzada entra junto com T-005.

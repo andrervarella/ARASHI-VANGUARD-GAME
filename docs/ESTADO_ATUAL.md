@@ -5,10 +5,22 @@
 - Atualizado em: 2026-11-28 (America/Sao_Paulo)
 - Fonte de verdade: https://github.com/andrervarella/ARASHI-VANGUARD-GAME
 - Branch canônica: `main` (só docs antigos até o dono aprovar o PR) · **Branch de trabalho: `dev`** (tem tudo)
-- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.17 · fases 1 a 4**, versão visível na tela-título e na pausa)
+- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.18 · fases 1 a 6**, versão visível na tela-título e na pausa)
 - Método: Prompt Mestre Universal **V4.4** (`andrervarella/PROMPT-MESTRE-CRIACAO-DE-GAMES-GAMES`)
-- Estágio: **demo jogável das fases 1 a 4 (T-025)**, aguardando o dono jogar no celular
+- Estágio: **demo jogável das fases 1 a 6 (T-026/T-027)**, aguardando o dono jogar no celular
 - Quem está com a vez: dono (jogar e dar retorno)
+
+## v0.18 (28/11) — Fase 5 O Cerco do Refúgio, Fase 6 Cidade das Lâminas, arte e efeitos refeitos (DEC-030)
+- **Fase 5 — O Cerco do Refúgio:** depois do 4º demônio, as Sete Casas queimam o Refúgio (fundo novo). Soldados e soldados da tocha (fogo em arco), jaulas com refugiados, emboscada. Chefe **o Executor das Sete Casas** (ficha do dono): varredura rente ao chão (pule), estocada que atravessa (role/apare), planta a naginata e respira (dano dobrado); fase 2 com flechas de fogo e reforços. Não é demônio, não conta como selo.
+- **Morte do Tetsu:** derrotado, o Executor atira a naginata no Luke; Tetsu entra na frente e morre revelando que os selos foram forjados por artesãos e roubados pelas Casas, e que Ren é herdeiro, não culpado. Tela "luto"; no Refúgio o mestre vira um túmulo com o martelo (ATACAR: lembrar).
+- **Fase 6 — Cidade das Lâminas (Inveja):** fundo novo; espelhos soltam o **reflexo de Ren** (copia o jeito dele: avanço e dois cortes); aliada Hana. Chefe **Mei Shian** (ficha AV-FIC-008): feixe do espelho (agache/defenda) → reflexos correndo rente ao chão (pule) → Lâmina da Inveja e fica exposta (dano dobrado). Poder **Reflexo do Ferreiro** (cópia violeta que repete os golpes por 8 s); itens Espelho de Obsidiana, Manto do Reflexo, Anel da Imitação. A demo termina depois dela.
+- **Arte refeita no estilo do Ren** (fichas do dono via ChatGPT): servo do palácio, espírito do incenso, monge e ladrão — adultos e realistas, sem cara de minijogo.
+- **Jaulas:** o mesmo aldeão está preso, sai e depois espera no Refúgio.
+- **Efeitos de ataque lisos:** cortes, estocadas, anéis, faíscas, mãos de jade, sino e feixe agora são texturas suaves com brilho (tools/gerar_fx.py), no acabamento do "Ataque 1/2" da ficha do Ren.
+- **Telas do Wu e do Kairen** mostram o pôster inteiro (corpo todo).
+- **Links de teste:** `?teste=fase3`, `?teste=fase5`, `?teste=fase6`.
+- **Músicas:** cerco, Executor, lâminas, Mei (PixelLab; MUSIC_URLS_5).
+- **Pendente:** imagens de cena do ChatGPT (Refúgio em chamas, morte do Tetsu, túmulo) — o jogo usa imagens provisórias até chegarem.
 
 ## v0.17 (28/11) — Fase 3 Mosteiro de Wu e Fase 4 Porto de Qinglong (DEC-029)
 - **Escopo pedido pelo dono:** só as duas próximas fases e os dois chefes, para revisar com calma. Abrem no Refúgio depois de Baku e Xui; a ordem entre elas é livre.

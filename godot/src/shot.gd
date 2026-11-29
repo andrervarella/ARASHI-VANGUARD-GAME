@@ -18,6 +18,10 @@ var on_ground := ""      # "nevoa": ao tocar o chão, abre um campo de névoa le
 
 func _ready() -> void:
 	add_to_group("enemy_shot")
+	if kind in ["mao", "sino", "feixe"]:
+		var m := CanvasItemMaterial.new()
+		m.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+		material = m
 	z_index = 15
 
 func _physics_process(dt: float) -> void:
@@ -75,31 +79,52 @@ func _draw() -> void:
 		"wave":
 			FS.draw_sheet(self, "onda_brasa", _frame("onda_brasa"), Vector2.ZERO, 2.4, vel.x < 0.0, col)
 		"mao":
-			# mão espectral de jade, os dedos à frente
+			# mão espectral de jade: rastro de luz + palma brilhando + a mão (v0.18, textura lisa)
+			var FX = load("res://src/fx.gd")
 			var d := vel.normalized()
-			var nrm := Vector2(-d.y, d.x)
-			draw_line(-d * 60.0, Vector2.ZERO, Color(col.r, col.g, col.b, 0.35), 12.0)
-			draw_line(-d * 60.0, Vector2.ZERO, Color(col.r, col.g, col.b, 0.85), 4.0)
-			draw_circle(Vector2.ZERO, radius * 0.7, Color(col.r, col.g, col.b, 0.35))
-			draw_circle(Vector2.ZERO, radius * 0.45, col.lightened(0.35))
-			for f in range(4):
-				var a := d.angle() + (f - 1.5) * 0.4 + sin(_t * 18.0) * 0.08
-				draw_line(Vector2.ZERO, Vector2(cos(a), sin(a)) * radius * 1.3, col, 3.0)
-			draw_line(Vector2.ZERO, nrm * radius, col, 3.0)
+			draw_set_transform(Vector2.ZERO, d.angle() + PI, Vector2.ONE)
+			draw_texture_rect(FX.tex("estocada"), Rect2(0, -18, 140, 36), false, Color(col.r, col.g, col.b, 0.85))
+			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+			draw_texture_rect(FX.tex("brilho"), Rect2(-radius * 2.2, -radius * 2.2, radius * 4.4, radius * 4.4), false, Color(col.r, col.g, col.b, 0.8))
+			var ht: Texture2D = load("res://assets/fx/mao.png") if ResourceLoader.exists("res://assets/fx/mao.png") else null
+			if ht:
+				draw_set_transform(Vector2.ZERO, d.angle(), Vector2(1, 1))
+				draw_texture_rect(ht, Rect2(-radius * 1.6, -radius * 1.6, radius * 3.2, radius * 3.2), false, Color(0.75, 1, 0.85, 1))
+				draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 		"reliquia":
-			# relíquia roubada girando: moeda de ouro com furo quadrado, ou jade
+			# relíquia roubada girando, com brilho dourado
+			var FX2 = load("res://src/fx.gd")
+			draw_texture_rect(FX2.tex("brilho"), Rect2(-radius * 2.4, -radius * 2.4, radius * 4.8, radius * 4.8), false, Color(col.r, col.g, col.b, 0.45))
 			var sx := absf(cos(_t * 9.0))
 			draw_set_transform(Vector2.ZERO, 0.0, Vector2(maxf(0.25, sx), 1.0))
 			draw_circle(Vector2.ZERO, radius + 2.0, Color(0.15, 0.08, 0.02))
 			draw_circle(Vector2.ZERO, radius, col)
+			draw_circle(Vector2(-radius * 0.3, -radius * 0.3), radius * 0.45, col.lightened(0.4))
 			draw_rect(Rect2(-4, -4, 8, 8), Color(0.15, 0.08, 0.02))
-			draw_arc(Vector2.ZERO, radius - 3.0, 0, TAU, 18, col.lightened(0.4), 2.0)
 		"sino":
-			# onda sonora violeta do sino de Wu
-			var k := fmod(_t * 3.0, 1.0)
-			draw_arc(Vector2.ZERO, radius * (0.5 + k * 0.6), -0.9 + (PI if vel.x < 0 else 0.0), 0.9 + (PI if vel.x < 0 else 0.0), 16, Color(col.r, col.g, col.b, 0.9 - k * 0.6), 5.0)
-			draw_arc(Vector2.ZERO, radius * 0.6, 0, TAU, 20, Color(col.r, col.g, col.b, 0.5), 3.0)
-			draw_circle(Vector2.ZERO, radius * 0.35, Color(col.r, col.g, col.b, 0.3))
+			# onda sonora do sino de Wu: anel liso que pulsa
+			var FX3 = load("res://src/fx.gd")
+			var k := fmod(_t * 2.5, 1.0)
+			draw_texture_rect(FX3.tex("anel"), Rect2(-radius * (0.8 + k), -radius * (0.8 + k), radius * (1.6 + 2.0 * k), radius * (1.6 + 2.0 * k)), false, Color(col.r, col.g, col.b, 0.9 - 0.6 * k))
+			draw_texture_rect(FX3.tex("brilho"), Rect2(-radius, -radius, radius * 2.0, radius * 2.0), false, Color(col.r, col.g, col.b, 0.6))
+		"feixe":
+			# feixe do espelho de Mei Shian
+			var FX4 = load("res://src/fx.gd")
+			draw_set_transform(Vector2.ZERO, 0.0 if vel.x > 0 else PI, Vector2.ONE)
+			draw_texture_rect(FX4.tex("estocada"), Rect2(-160, -22, 200, 44), false, Color(col.r, col.g, col.b, 0.9))
+			draw_texture_rect(FX4.tex("estocada"), Rect2(-120, -8, 160, 16), false, Color(1, 1, 1, 0.9))
+			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		"clone":
+			# reflexo de Mei correndo, translúcido, com rastro
+			var ct: Texture2D = load("res://assets/sprites/mei/idle_00.png") if ResourceLoader.exists("res://assets/sprites/mei/idle_00.png") else null
+			if ct:
+				var hh := 210.0
+				var ww := hh * ct.get_width() / float(ct.get_height())
+				for k in range(3):
+					var off := -signf(vel.x) * k * 40.0
+					draw_set_transform(Vector2(off, 0), 0.0, Vector2(signf(vel.x), 1))
+					draw_texture_rect(ct, Rect2(-ww * 0.5, -hh, ww, hh), false, Color(0.75, 0.5, 1.0, 0.6 - k * 0.18))
+				draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 		"food":
 			draw_circle(Vector2.ZERO, radius, col)
 			draw_circle(Vector2(-radius * 0.3, -radius * 0.3), radius * 0.35, Color(1, 1, 1, 0.5))

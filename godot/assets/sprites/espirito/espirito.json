@@ -10,15 +10,36 @@
    "float_06.png",
    "float_07.png"
   ],
-  "fps": 9,
+  "fps": 7,
   "loop": true,
   "anchor": [
-   76.6,
-   142
+   127.0,
+   256
   ],
   "size": [
-   168,
-   168
+   256,
+   256
+  ]
+ },
+ "attack": {
+  "frames": [
+   "attack_00.png",
+   "attack_01.png",
+   "attack_02.png",
+   "attack_03.png",
+   "attack_04.png",
+   "attack_05.png",
+   "attack_06.png"
+  ],
+  "fps": 9,
+  "loop": false,
+  "anchor": [
+   127.0,
+   256
+  ],
+  "size": [
+   256,
+   256
   ]
  }
 }

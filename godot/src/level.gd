@@ -281,13 +281,16 @@ func _build_world() -> void:
 	for a in D.get("altares", []):
 		_add_altar(a)
 	# terras 3 e 4: névoa e sinos (Wu), baús da cobiça (Kairen), aliado artesão
-	if D.has("nevoas") or D.has("baus") or D.has("aliado"):
+	if D.has("nevoas") or D.has("baus") or D.has("aliado") or D.has("espelhos"):
 		terra = load("res://src/terra.gd").new()
 		add_child(terra)
 		terra.setup(self)
 	# hub
 	for n in D.get("npcs", []):
-		_add_npc(n[0], n[1])
+		if n[0] == "tetsu" and Game.seen("tetsu_morte"):
+			_add_tumulo(n[1])
+		else:
+			_add_npc(n[0], n[1])
 	if D.get("hub", false):
 		_spawn_refugees()
 	for d in D.get("portas", []):
@@ -338,7 +341,7 @@ func _spawn_luke(pos: Vector2) -> void:
 func _spawn_boss() -> void:
 	arena_x0 = D["arena"][0]
 	arena_x1 = D["arena"][1]
-	if Game.data["vencidos"].has(D["chefe"]):
+	if Game.data["vencidos"].has(D["chefe"]) or Game.seen(String(D["chefe"]) + "_vencido"):
 		return
 	var scr := "res://src/boss_%s.gd" % D["chefe"]
 	boss = load(scr).new()
@@ -384,9 +387,9 @@ func _spawn_refugees() -> void:
 		var fala: String = falas[idx] if idx >= 0 and idx < falas.size() else "Obrigado, ferreiro."
 		var x: float = xs[i]
 		# no refúgio eles estão em paz: poses paradas (não correndo)
-		var kinds := _ald_list()
-		if not kinds.is_empty():
-			var v := _villager(kinds[i % kinds.size()], Vector2(x, GY + 2.0), -1 if i % 3 == 0 else 1, "idle")
+		var pk := prisoner_kind(String(key))
+		if pk != "":
+			var v := _villager(pk, Vector2(x, GY + 2.0), -1 if i % 3 == 0 else 1, "idle")
 			if i % 3 == 1:
 				# alguns andam devagar pelo acampamento
 				var tw := create_tween().set_loops()
@@ -443,7 +446,7 @@ func _door_state(d: Array) -> String:
 	var target: String = d[1]
 	if target == "":
 		return "breve"
-	var boss_of := {"torii": "baku", "palacio": "xui", "mosteiro": "wu", "porto": "kairen"}
+	var boss_of := {"torii": "baku", "palacio": "xui", "mosteiro": "wu", "porto": "kairen", "laminas": "mei"}
 	if Game.data["vencidos"].has(boss_of.get(target, "")):
 		return "vencido"
 	if target == "torii" and not Game.seen("tetsu_1"):
@@ -451,6 +454,8 @@ func _door_state(d: Array) -> String:
 	if target == "palacio" and not Game.data["vencidos"].has("baku"):
 		return "selado"
 	# terras 3 e 4 (ordem livre entre elas): abrem depois de Baku e Xui
+	if target == "laminas" and not Game.seen("tetsu_morte"):
+		return "selado"
 	if target in ["mosteiro", "porto"] and not (Game.data["vencidos"].has("baku") and Game.data["vencidos"].has("xui")):
 		return "selado"
 	return "aberto"
@@ -461,6 +466,8 @@ func _enter_door(d: Array) -> void:
 		"selado":
 			if d[1] == "torii":
 				toast("Fala primeiro com o mestre Tetsu.")
+			elif d[1] == "laminas":
+				toast("Este caminho ainda está selado. Liberta primeiro as terras de Wu e Kairen.")
 			elif d[1] in ["mosteiro", "porto"]:
 				toast("Este caminho ainda está selado. Liberta primeiro as terras de Baku e Xui.")
 			else:
@@ -930,7 +937,7 @@ func _event(id: String) -> void:
 			_whisper(id)
 		"memoria_porta":
 			_memory_gate()
-		"aliado_mosteiro", "aliado_porto":
+		"aliado_mosteiro", "aliado_porto", "aliado_laminas":
 			# o aliado só fala sozinho na primeira passagem; depois, ATACAR perto dele
 			if Game.seen(id):
 				return
@@ -940,7 +947,11 @@ func _event(id: String) -> void:
 			if not Game.seen("intro_vila"):
 				Game.mark("intro_vila")
 				say(id)
-			elif Game.data["poderes"].has("carmesim") and not Game.seen("tetsu_carmesim"):
+			elif Game.seen("tetsu_morte") and not Game.seen("tetsu_ausente"):
+				Game.mark("tetsu_ausente")
+				Game.save()
+				say("tetsu_ausente")
+			elif Game.data["poderes"].has("carmesim") and not Game.seen("tetsu_carmesim") and not Game.seen("tetsu_morte"):
 				# a origem da Forma Carmesim, contada pelo mestre na volta ao Refúgio
 				Game.mark("tetsu_carmesim")
 				Game.save()
@@ -972,6 +983,102 @@ func _on_broken(id: String) -> void:
 						spawn_pickup(["cura", "ki", "cura"][randi() % 3], Vector2(float(b[0]) + float(b[1]) / 2.0, GY - 60.0))
 
 # ---------------- prisioneiros: a história contada jogando ----------------
+# ---- v0.18: o último ato do Executor e a morte do mestre Tetsu ----
+func _tetsu_morte_cena() -> void:
+	frozen = true
+	player.locked = true
+	player.velocity = Vector2.ZERO
+	hud.release_all()
+	var ex = boss
+	var ex_x: float = ex.global_position.x if ex and is_instance_valid(ex) else arena_x1 - 300.0
+	# Luke fica entre os dois; Tetsu entra correndo pela esquerda
+	var lx := clampf(player.global_position.x + 220.0, arena_x0 + 200.0, ex_x - 260.0)
+	if luke and is_instance_valid(luke):
+		luke.target = null
+		var tw0 := create_tween()
+		tw0.tween_property(luke, "global_position:x", lx, 0.5)
+		luke.spr.set_facing(1)
+	await get_tree().create_timer(0.8).timeout
+	var t = load("res://src/actor_sprite.gd").new()
+	t.setup("tetsu")
+	t.position = Vector2(arena_x0 - 80.0, GY)
+	t.set_facing(1)
+	t.play_anim("idle")
+	add_child(t)
+	Game.sfx("boss_effort", -6.0)
+	shake(4.0)
+	# a lança voa na direção do cão
+	var lanca := Node2D.new()
+	lanca.z_index = 30
+	add_child(lanca)
+	lanca.position = Vector2(ex_x - 60.0, GY - 120.0)
+	lanca.draw.connect(func():
+		lanca.draw_line(Vector2(-120, 0), Vector2(60, 0), Color(0.25, 0.15, 0.1), 7.0)
+		lanca.draw_colored_polygon(PackedVector2Array([Vector2(-120, -10), Vector2(-170, 0), Vector2(-120, 10)]), Color(0.85, 0.85, 0.9))
+		lanca.draw_line(Vector2(40, -6), Vector2(70, -26), Color(0.8, 0.1, 0.1), 4.0))
+	var tw := create_tween().set_parallel(true)
+	tw.tween_property(lanca, "position:x", lx + 70.0, 0.55).set_delay(0.25)
+	tw.tween_property(t, "position:x", lx + 40.0, 0.7)
+	await get_tree().create_timer(0.8).timeout
+	Game.sfx("hit_big", 0.0)
+	Game.sfx("hit2", -2.0)
+	Game.flash(Color(1, 0.2, 0.15, 0.8), 0.5)
+	shake(14.0)
+	hitstop(0.25)
+	lanca.queue_free()
+	# Tetsu cai de joelhos protegendo Luke
+	t.modulate = Color(0.9, 0.75, 0.75)
+	create_tween().tween_property(t, "rotation", -0.35, 0.6)
+	create_tween().tween_property(t, "position:y", GY + 18.0, 0.6)
+	if ex and is_instance_valid(ex):
+		create_tween().tween_property(ex, "modulate:a", 0.0, 1.4)
+	Game.stop_music()
+	await get_tree().create_timer(1.0).timeout
+	Game.music("memoria", -12.0)
+	frozen = false
+	await say("tetsu_morte")
+	frozen = true
+	player.locked = true
+	var tw2 := create_tween()
+	tw2.tween_property(t, "rotation", -1.45, 1.2)
+	tw2.parallel().tween_property(t, "modulate", Color(0.5, 0.45, 0.5, 1), 1.2)
+	Game.sfx("bark", -14.0)
+	await get_tree().create_timer(2.4).timeout
+
+# túmulo do mestre no Refúgio (depois da fase 5)
+func _add_tumulo(x: float) -> void:
+	var n := Node2D.new()
+	n.position = Vector2(x, GY)
+	n.z_index = 1
+	add_child(n)
+	n.draw.connect(func():
+		var tt := prop("tumulo")
+		if tt:
+			var h := 120.0
+			var w := h * tt.get_width() / float(tt.get_height())
+			n.draw_texture_rect(tt, Rect2(-w / 2.0, -h + 4.0, w, h), false)
+		else:
+			n.draw_rect(Rect2(-50, -60, 100, 60), Color(0.3, 0.28, 0.27))
+		n.draw_line(Vector2(0, -150), Vector2(0, -40), Color(0.3, 0.2, 0.12), 6.0)
+		n.draw_rect(Rect2(-22, -168, 44, 24), Color(0.35, 0.35, 0.38))
+		n.draw_line(Vector2(0, -150), Vector2(14, -118), Color(0.8, 0.1, 0.12), 4.0))
+	n.queue_redraw()
+	var k := {"n": 0}
+	_interactables.append({"rect": Rect2(x - 110, GY - 200, 220, 200), "prompt": "ATACAR: lembrar o mestre", "cb": func():
+		var ids := ["tumulo_tetsu", "tetsu_memoria_1", "tetsu_memoria_2", "tetsu_memoria_3"]
+		say(ids[k["n"] % ids.size()])
+		k["n"] += 1, "pos": Vector2(x, GY - 200)})
+
+# o mesmo aldeão está na jaula, sai dela e depois espera no Refúgio (v0.18)
+func prisoner_kind(key: String) -> String:
+	var kinds := _ald_list()
+	if kinds.is_empty():
+		return ""
+	var h := 0
+	for c in key.to_utf8_buffer():
+		h = (h * 31 + c) % 100003
+	return kinds[h % kinds.size()]
+
 func _free_prisoner(id: String) -> void:
 	var R: Dictionary = load("res://src/levels.gd").RESGATE.get(level_id, {})
 	var key := "%s:%s" % [level_id, id]
@@ -987,9 +1094,9 @@ func _free_prisoner(id: String) -> void:
 	Game.sfx("sino", -10.0, 0.05)
 	load("res://src/fx.gd").spawn(self, "ring", Vector2(br_x, GY - 70), {"col": Color(1, 0.85, 0.5), "r": 90.0, "life": 0.5})
 	# o liberto agradece e corre de volta pelo caminho seguro
-	var kinds := _ald_list()
-	if not kinds.is_empty():
-		var v := _villager(kinds[randi() % kinds.size()], Vector2(br_x, GY + 2.0), -1, "idle")
+	var pk := prisoner_kind(key)
+	if pk != "":
+		var v := _villager(pk, Vector2(br_x, GY + 2.0), -1, "idle")
 		var tw := create_tween()
 		tw.tween_interval(1.0)
 		tw.tween_callback(func(): v.play_anim("walk", true, 1.9))
@@ -1571,6 +1678,15 @@ func _on_boss_defeated() -> void:
 	await get_tree().create_timer(1.0).timeout
 	if player.carmesim:
 		await _carmesim_calm()
+	if D["chefe"] == "executor":
+		# não é demônio: não conta como selo; o último ato dele custa a vida de Tetsu
+		await _tetsu_morte_cena()
+		Game.mark("executor_vencido")
+		Game.mark("tetsu_morte")
+		Game.data["cp"] = {}
+		Game.save()
+		Game.advance(level_id)
+		return
 	await say("fim_" + D["chefe"])
 	await _sussurro(D["chefe"])
 	Game.data["vencidos"].append(D["chefe"])
@@ -1678,7 +1794,7 @@ func _build_foreground() -> void:
 	fg.level = self
 	fg.GY = GY
 	fg.largura = float(D["largura"])
-	fg.theme = level_id if level_id in ["torii", "palacio", "vila", "mosteiro", "porto"] else "ferreiros"
+	fg.theme = level_id if level_id in ["torii", "palacio", "vila", "mosteiro", "porto", "laminas"] else ("vila" if level_id == "cerco" else "ferreiros")
 	add_child(fg)
 
 func _exit_tree() -> void:

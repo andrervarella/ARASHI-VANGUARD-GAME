@@ -59,8 +59,24 @@ const S := {
 			{"img": "wu", "txt": "A Preguiça adormeceu de novo no seu sino. A Avareza largou, enfim, as mãos que roubou."},
 			{"img": "kairen", "txt": "E nos dois selos, a mesma verdade: aço de ferreiro, sino de fundidor, corda de cordoeiro. Os selos nunca foram das Casas."},
 			{"img": "familias", "txt": "As Sete Casas também sabem contar. Quatro fragmentos voltaram a dormir... e o ferreiro que os devolve conhece o segredo delas."},
-			{"img": "ren_luke", "txt": "Ao longe, sobre o Refúgio, sobe uma fumaça que não é de forja."},
-			{"img": "mapa", "txt": "FIM DA DEMONSTRAÇÃO\nFases 1 a 4 concluídas. Obrigado por jogar!", "titulo": true},
+			{"img": "cerco", "alt": "pobres", "txt": "Na volta, sobre o Refúgio, sobe uma fumaça que não é de forja."},
+		],
+	},
+	"luto": {
+		"musica": "memoria",
+		"quadros": [
+			{"img": "tetsu_morte", "alt": "ren_luke", "txt": "O mestre Tetsu caiu na frente do cão, como um escudo velho que ainda sabia o seu ofício."},
+			{"img": "tumulo", "alt": "ren_luke_estrada", "txt": "Ao amanhecer, Ren cravou o martelo do mestre sobre as pedras e amarrou nele um pedaço da faixa vermelha."},
+			{"img": "humildes", "txt": "Os sobreviventes reconstruíram o Refúgio com o que sobrou. E repetiam o que Tetsu revelou: os selos foram feitos pelo povo."},
+			{"img": "mapa", "txt": "Ren já não carrega a culpa. Carrega uma herança. A Cidade das Lâminas, terra da Inveja, o espera."},
+		],
+	},
+	"cinco_chefes": {
+		"musica": "vila",
+		"quadros": [
+			{"img": "mei", "txt": "Os espelhos da Cidade das Lâminas se partiram. A Inveja voltou a dormir no vidro que cem mãos poliram."},
+			{"img": "shin_sombra", "txt": "E o vulto da lua vermelha sorriu: cinco pecados já ardem no peito do ferreiro."},
+			{"img": "mapa", "txt": "FIM DA DEMONSTRAÇÃO\nFases 1 a 6 concluídas. Obrigado por jogar!", "titulo": true},
 		],
 	},
 }

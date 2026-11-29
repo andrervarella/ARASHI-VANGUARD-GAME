@@ -161,7 +161,7 @@ func _process(dt: float) -> void:
 			set_carmesim(false, 0.0, true)
 	if _hand_fire and _hand_fire.emitting:
 		_hand_fire.position = Vector2(0, -6)
-	if Game.data["equipado"] in ["jade", "vazio", "coleta"]:
+	if Game.data["equipado"] in ["jade", "vazio", "coleta", "reflexo"]:
 		_orb_t += dt
 		queue_redraw()
 	if spr:
@@ -799,7 +799,7 @@ func _use_power() -> void:
 		return
 	ki -= cost
 	Game.sfx("power", -2.0)
-	_cutin({"furia": "GOLPE DA FÚRIA", "jade": "BOCARRA DE JADE", "carmesim": "FORMA CARMESIM", "vazio": "SINO DO VAZIO", "coleta": "MÃO COLETORA"}.get(p, ""))
+	_cutin({"furia": "GOLPE DA FÚRIA", "jade": "BOCARRA DE JADE", "carmesim": "FORMA CARMESIM", "vazio": "SINO DO VAZIO", "coleta": "MÃO COLETORA", "reflexo": "REFLEXO DO FERREIRO"}.get(p, ""))
 	match p:
 		"furia":
 			state = "dash"
@@ -836,6 +836,17 @@ func _use_power() -> void:
 					f.slow_t = 2.5 if f.get("is_boss") else 5.0
 			for s in get_tree().get_nodes_in_group("enemy_shot"):
 				s.slow_t = 5.0
+		"reflexo":
+			# um reflexo violeta sai do caco de espelho e luta ao lado de Ren
+			Game.sfx("clash", -4.0)
+			Game.sfx("whisper", -6.0)
+			var rf = load("res://src/reflexo_ren.gd").new()
+			rf.ren = self
+			rf.level = level
+			rf.life = 16.0 if Game.has_item("anel_imitacao") else 8.0
+			rf.global_position = global_position + Vector2(-facing * 95.0, 0)
+			level.add_child(rf)
+			load("res://src/fx.gd").spawn(level, "spark", global_position + Vector2(-facing * 95.0, -80), {"col": Color(0.8, 0.55, 1.0), "r": 140.0, "life": 0.35})
 		"coleta":
 			# mãos de jade puxam os inimigos próximos e recolhem itens e projéteis
 			Game.sfx("absorb", -2.0)
@@ -893,6 +904,12 @@ func _draw() -> void:
 		draw_colored_polygon(PackedVector2Array([b + Vector2(-6, 0), b + Vector2(6, 0), b + Vector2(8, 11), b + Vector2(-8, 11)]), Color(0.72, 0.52, 0.22))
 		draw_circle(b + Vector2(0, 12), 2.0, Color(0.95, 0.85, 0.5))
 		draw_circle(b + Vector2(0, 5), 14.0, Color(0.6, 0.45, 1.0, 0.08))
+	elif Game.data["equipado"] == "reflexo" and state != "dead":
+		# caco de espelho violeta preso à faixa
+		var cc := Vector2(-facing * 8.0, -96.0)
+		var pul := 0.5 + 0.5 * sin(_orb_t * 4.0)
+		draw_colored_polygon(PackedVector2Array([cc + Vector2(0, -9), cc + Vector2(6, 0), cc + Vector2(0, 10), cc + Vector2(-5, 1)]), Color(0.7, 0.5, 1.0, 0.85))
+		draw_circle(cc, 14.0, Color(0.75, 0.5, 1.0, 0.06 + 0.08 * pul))
 	elif Game.data["equipado"] == "coleta" and state != "dead":
 		# braçadeira com mãos de jade no antebraço (elemento do poder de Kairen)
 		var c := Vector2(facing * 14.0, -84.0)
@@ -941,6 +958,12 @@ func take_damage(n: int, src_x: float, src: Node = null, heavy := false) -> void
 				src.parried()
 			if src and src.has_method("add_posture"):
 				src.add_posture(34.0)
+			if Game.has_item("espelho_obsidiana"):
+				# corte de luz refletido pelo espelho
+				load("res://src/fx.gd").spawn(level, "slash", front + Vector2(facing * 60.0, 0), {"dir": facing, "col": Color(0.7, 0.45, 1.0), "r": 160.0, "life": 0.25})
+				for f in get_tree().get_nodes_in_group("foes"):
+					if is_instance_valid(f) and not f.get("dead") and Rect2(front + Vector2(0 if facing > 0 else -240, -100), Vector2(240, 170)).intersects(f.hurt_rect()):
+						f.take_hit(2, facing, "katana")
 			if Game.has_item("talisma") and hp < Game.hp_max():
 				heal(1)
 				load("res://src/fx.gd").spawn(level, "text", global_position + Vector2(0, -175), {"txt": "+1", "col": Color(1, 0.4, 0.4), "life": 0.6})
@@ -990,7 +1013,7 @@ func take_damage(n: int, src_x: float, src: Node = null, heavy := false) -> void
 		return
 	state = "hurt"
 	hurt_t = 0.35
-	invuln = 1.1
+	invuln = 1.1 + (0.7 if Game.has_item("manto_reflexo") else 0.0)
 	var away := -1.0 if src_x > global_position.x else 1.0
 	velocity = Vector2(away * 420.0, -380.0)
 	_set_crouch(false)
