@@ -19,5 +19,6 @@ baixar "$MUSIC_URLS_3" music mp3
 baixar "$MUSIC_URLS_4" music mp3
 baixar "$MUSIC_URLS_5" music mp3
 baixar "$MUSIC_URLS_6" music mp3
+baixar "$MUSIC_URLS_7" music mp3
 baixar "$SFX_URLS" sfx wav
 ls -la dist dist/music dist/sfx
