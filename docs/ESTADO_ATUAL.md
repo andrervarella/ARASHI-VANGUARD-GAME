@@ -5,10 +5,15 @@
 - Atualizado em: 2026-11-28 (America/Sao_Paulo)
 - Fonte de verdade: https://github.com/andrervarella/ARASHI-VANGUARD-GAME
 - Branch canônica: `main` (só docs antigos até o dono aprovar o PR) · **Branch de trabalho: `dev`** (tem tudo)
-- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.18 · fases 1 a 6**, versão visível na tela-título e na pausa)
+- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.18.3 · fases 1 a 6**, versão visível na tela-título e na pausa)
 - Método: Prompt Mestre Universal **V4.4** (`andrervarella/PROMPT-MESTRE-CRIACAO-DE-GAMES-GAMES`)
 - Estágio: **demo jogável das fases 1 a 6 (T-026/T-027)**, aguardando o dono jogar no celular
 - Quem está com a vez: dono (jogar e dar retorno)
+
+## v0.18.1–v0.18.3 (28/11) — acabamentos pedidos pelo dono
+- v0.18.1: morte do Tetsu em tempo real (Executor ameaça o Luke, Tetsu entra na frente, sprites de golpe e queda); imagens da história inteiras.
+- v0.18.2: martelo do túmulo em proporção.
+- v0.18.3: túmulo refeito em vista lateral (monte de terra, pedras, martelo, fita vermelha, incenso; PixelLab, 10 gerações) — a arte antiga tinha base em perspectiva e parecia flutuar. Movido para a ponta esquerda do Refúgio, ao lado da forja (`tumulo_x` em levels.gd), fora do caminho das portas.
 
 ## v0.18 (28/11) — Fase 5 O Cerco do Refúgio, Fase 6 Cidade das Lâminas, arte e efeitos refeitos (DEC-030)
 - **Fase 5 — O Cerco do Refúgio:** depois do 4º demônio, as Sete Casas queimam o Refúgio (fundo novo). Soldados e soldados da tocha (fogo em arco), jaulas com refugiados, emboscada. Chefe **o Executor das Sete Casas** (ficha do dono): varredura rente ao chão (pule), estocada que atravessa (role/apare), planta a naginata e respira (dano dobrado); fase 2 com flechas de fogo e reforços. Não é demônio, não conta como selo.

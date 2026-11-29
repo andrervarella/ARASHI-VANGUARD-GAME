@@ -288,7 +288,8 @@ func _build_world() -> void:
 	# hub
 	for n in D.get("npcs", []):
 		if n[0] == "tetsu" and Game.seen("tetsu_morte"):
-			_add_tumulo(n[1])
+			# v0.18.3: o túmulo fica ao lado da forja, na ponta do acampamento, fora do caminho das portas
+			_add_tumulo(float(D.get("tumulo_x", n[1])))
 		else:
 			_add_npc(n[0], n[1])
 	if D.get("hub", false):
@@ -1090,15 +1091,19 @@ func _add_tumulo(x: float) -> void:
 	add_child(n)
 	n.draw.connect(func():
 		var tt := prop("tumulo")
-		# escala real: Ren 150 px = 1,75 m → túmulo de pedras na altura do joelho e martelo de ~50 cm
-		var h := 80.0
-		var w := h * tt.get_width() / float(tt.get_height())
+		# v0.18.3: arte em vista lateral (monte de terra). Escala 1,3 — o martelo fica com ~60 cm
+		# perto de Ren (150 px = 1,75 m); a base afunda 4 px no chão para não flutuar.
+		var h := float(tt.get_height()) * 1.3
+		var w := float(tt.get_width()) * 1.3
+		# brilho fraco do incenso para o túmulo não sumir contra a forja
+		for r in [70.0, 46.0, 26.0]:
+			n.draw_circle(Vector2(0, -h * 0.35), r, Color(1.0, 0.62, 0.3, 0.05))
 		var pts := PackedVector2Array()
 		for i in range(18):
 			var ang := TAU * i / 18.0
-			pts.append(Vector2(cos(ang) * w * 0.45, sin(ang) * 7.0))
-		n.draw_colored_polygon(pts, Color(0, 0, 0, 0.4))
-		n.draw_texture_rect(tt, Rect2(-w / 2.0, -h + 6.0, w, h), false))
+			pts.append(Vector2(cos(ang) * w * 0.52, sin(ang) * 5.0 + 2.0))
+		n.draw_colored_polygon(pts, Color(0, 0, 0, 0.35))
+		n.draw_texture_rect(tt, Rect2(-w / 2.0, -h + 4.0, w, h), false))
 	n.queue_redraw()
 	var k := {"n": 0}
 	_interactables.append({"rect": Rect2(x - 110, GY - 200, 220, 200), "prompt": "ATACAR: lembrar o mestre", "cb": func():

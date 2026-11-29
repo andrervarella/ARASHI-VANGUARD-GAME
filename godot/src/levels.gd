@@ -247,6 +247,7 @@ const L := {
 		"breakables": [],
 		"pickups": [],
 		"npcs": [["tetsu", 900]],
+		"tumulo_x": 140.0,
 		"portas": [
 			[1600, "torii", "Vale das Torii", "Baku — Ira"],
 			[2080, "palacio", "Palácio de Xui", "Xui — Gula"],
