@@ -34,6 +34,8 @@ Etapas: **FAZER → REVISAR → TESTAR → FECHADA** · ou **BLOQUEADA** (com mo
 | T-026 | **v0.18 (DEC-030):** Fase 5 Cerco do Refúgio (Executor, morte do Tetsu, túmulo) | EXECUÇÃO | Claude (Opus) | outro agente | TESTAR (dono joga) | Dono aprova no celular | EXECUTADO (EMULADO) | ver git log |
 | T-027 | **v0.18:** Fase 6 Cidade das Lâminas (Mei Shian, reflexos, poder Reflexo), inimigos refeitos, jaulas coerentes, efeitos lisos | EXECUÇÃO | Claude (Opus) | outro agente | TESTAR (dono joga) | Dono aprova no celular | EXECUTADO (EMULADO) | ver git log |
 | T-028 | Imagens de cena do ChatGPT (Refúgio em chamas, morte do Tetsu, túmulo) nas telas de história | PENDENTE | dono | — | dono gera | Imagens no jogo | — | — |
+| T-029 | **v0.19 (DEC-031):** Fase 7 Zafir (Shuyin, lanternas do desejo, Véu da Ilusão) e Fase 8 Corte da Lua Roxa (Seiran, estandartes, Queda do Monarca), 6 itens, histórias de 6 e 7 demônios, 4 músicas | EXECUÇÃO | Claude (Opus) | outro agente | TESTAR (dono joga) | Dono aprova no celular | EXECUTADO (EMULADO) | ver git log |
+| T-030 | Inimigos próprios de Zafir (Véu Carmesim, Guarda da Miragem) e da Lua Roxa (Guarda Real, Arqueiro da Corte) a partir das fichas do dono; pôster do Seiran; cenas "esperança" e "fortaleza" | PENDENTE | dono + Claude | — | dono gera imagens | Inimigos e cenas no jogo | — | — |
 | T-012 | Fichas individuais de Mei Shian, Shuyin e Seiran; novos recortes do Ren oficial | CRIATIVO | Codex/Fable | — | FAZER | Fichas aprovadas | — | — |
 
 \* Fechadas sem revisão independente e com a regra 3 do método quebrada (DEC-010); a revisão cruzada entra junto com T-005.

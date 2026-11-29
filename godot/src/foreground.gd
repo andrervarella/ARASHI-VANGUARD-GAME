@@ -35,7 +35,7 @@ func _draw() -> void:
 	_grass()
 
 func _sil(a := 0.9) -> Color:
-	var c: Color = {"torii": Color(0.10, 0.03, 0.05), "palacio": Color(0.07, 0.03, 0.06), "vila": Color(0.03, 0.05, 0.06), "mosteiro": Color(0.05, 0.04, 0.08), "porto": Color(0.03, 0.04, 0.05)}.get(theme, Color(0.07, 0.04, 0.03))
+	var c: Color = {"torii": Color(0.10, 0.03, 0.05), "palacio": Color(0.07, 0.03, 0.06), "vila": Color(0.03, 0.05, 0.06), "mosteiro": Color(0.05, 0.04, 0.08), "porto": Color(0.03, 0.04, 0.05), "zafir": Color(0.10, 0.03, 0.05), "luaroxa": Color(0.05, 0.03, 0.08)}.get(theme, Color(0.07, 0.04, 0.03))
 	return Color(c.r, c.g, c.b, a)
 
 func _top(x: float, i: int) -> void:
@@ -69,6 +69,21 @@ func _top(x: float, i: int) -> void:
 				draw_line(Vector2(x - 150 + k * 30, y0 - 24), Vector2(x - 140 + k * 26, y0 + 110 - absf(k - 3) * 14), _sil(0.75), 2.0)
 			for r in range(4):
 				draw_line(Vector2(x - 150, y0 + 6 + r * 26), Vector2(x + 30, y0 + 10 + r * 24), _sil(0.7), 2.0)
+		"zafir":
+			# véu de seda rosa pendendo de uma varanda (a miragem do desejo)
+			draw_line(Vector2(x - 210, y0 - 20), Vector2(x + 210, y0 - 20), _sil(), 10.0)
+			for k in range(3):
+				var sx := x - 150.0 + k * 110.0
+				var sw := 18.0 * sin(Time.get_ticks_msec() * 0.0012 + k + i)
+				draw_colored_polygon(PackedVector2Array([Vector2(sx, y0 - 16), Vector2(sx + 70, y0 - 16), Vector2(sx + 60 + sw, y0 + 150), Vector2(sx + 10 + sw, y0 + 120)]), Color(0.85, 0.25, 0.45, 0.28))
+			draw_circle(Vector2(x + 150, y0 + 40), 40.0, Color(1, 0.4, 0.6, 0.06))
+			draw_rect(Rect2(x + 137, y0 + 10, 26, 46), Color(0.6, 0.1, 0.2, 0.95))
+		"luaroxa":
+			# estandarte roxo da corte com o dragão dourado
+			draw_line(Vector2(x - 40, y0 - 40), Vector2(x + 40, y0 - 40), _sil(), 8.0)
+			draw_colored_polygon(PackedVector2Array([Vector2(x - 34, y0 - 36), Vector2(x + 34, y0 - 36), Vector2(x + 34, y0 + 150), Vector2(x, y0 + 126), Vector2(x - 34, y0 + 150)]), Color(0.28, 0.1, 0.42, 0.92))
+			draw_rect(Rect2(x - 24, y0 - 26, 48, 4), Color(0.8, 0.62, 0.25, 0.9))
+			draw_circle(Vector2(x, y0 + 40), 14.0, Color(0.85, 0.66, 0.28, 0.85))
 		"vila":
 			draw_line(Vector2(x - 180, y0 + 10), Vector2(x + 60, y0 + 50), _sil(), 9.0)
 			for k in range(6):

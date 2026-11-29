@@ -15,10 +15,12 @@ var absorbable := true
 var slow_t := 0.0
 var puxa := 0.0          # mão de Kairen: ao tocar, puxa Ren em vez de empurrar
 var on_ground := ""      # "nevoa": ao tocar o chão, abre um campo de névoa lenta
+var encanta := 0.0       # Shuyin: ao tocar, troca esquerda e direita de Ren por N segundos
+var spin := 0.0
 
 func _ready() -> void:
 	add_to_group("enemy_shot")
-	if kind in ["mao", "sino", "feixe"]:
+	if kind in ["mao", "sino", "feixe", "petala", "lamina_lua"]:
 		var m := CanvasItemMaterial.new()
 		m.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 		material = m
@@ -62,7 +64,10 @@ func _physics_process(dt: float) -> void:
 					Game.sfx("chains", -6.0)
 				queue_free()
 				return
+			var hp1: int = p.hp
 			p.take_damage(dmg, position.x - signf(vel.x) * 10.0, null, ground_wave)
+			if encanta > 0.0 and p.hp < hp1 and p.has_method("apply_charm"):
+				p.apply_charm(encanta)
 			queue_free()
 			return
 	queue_redraw()
@@ -125,6 +130,25 @@ func _draw() -> void:
 					draw_set_transform(Vector2(off, 0), 0.0, Vector2(signf(vel.x), 1))
 					draw_texture_rect(ct, Rect2(-ww * 0.5, -hh, ww, hh), false, Color(0.75, 0.5, 1.0, 0.6 - k * 0.18))
 				draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		"petala":
+			# onda de pétalas do leque de Shuyin: meia-lua rosada com pétalas soltas
+			var FX5 = load("res://src/fx.gd")
+			draw_set_transform(Vector2.ZERO, 0.0 if vel.x > 0 else PI, Vector2.ONE)
+			draw_texture_rect(FX5.tex("arco"), Rect2(-radius * 1.6, -radius * 2.0, radius * 2.6, radius * 4.0), false, Color(col.r, col.g, col.b, 0.85))
+			draw_texture_rect(FX5.tex("brilho"), Rect2(-radius * 1.2, -radius * 1.2, radius * 2.4, radius * 2.4), false, Color(col.r, col.g, col.b, 0.5))
+			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+			for k in range(5):
+				var a := _t * 6.0 + k * 1.3
+				var c := Vector2(-signf(vel.x) * (k * 14.0 + 10.0), sin(a) * radius * 1.2)
+				draw_colored_polygon(PackedVector2Array([c + Vector2(0, -5), c + Vector2(5, 0), c + Vector2(0, 5), c + Vector2(-5, 0)]), Color(1, 0.7, 0.8, 0.85))
+		"lamina_lua":
+			# lâmina da lua roxa: meia-lua violeta girando
+			var FX6 = load("res://src/fx.gd")
+			draw_texture_rect(FX6.tex("brilho"), Rect2(-radius * 2.0, -radius * 2.0, radius * 4.0, radius * 4.0), false, Color(col.r, col.g, col.b, 0.55))
+			draw_set_transform(Vector2.ZERO, _t * 14.0 if spin == 0.0 else vel.angle(), Vector2.ONE)
+			draw_texture_rect(FX6.tex("arco"), Rect2(-radius * 1.5, -radius * 1.5, radius * 3.0, radius * 3.0), false, Color(col.r, col.g, col.b, 0.95))
+			draw_texture_rect(FX6.tex("arco"), Rect2(-radius, -radius, radius * 2.0, radius * 2.0), false, Color(1, 1, 1, 0.7))
+			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 		"food":
 			draw_circle(Vector2.ZERO, radius, col)
 			draw_circle(Vector2(-radius * 0.3, -radius * 0.3), radius * 0.35, Color(1, 1, 1, 0.5))

@@ -5,10 +5,18 @@
 - Atualizado em: 2026-11-28 (America/Sao_Paulo)
 - Fonte de verdade: https://github.com/andrervarella/ARASHI-VANGUARD-GAME
 - Branch canônica: `main` (só docs antigos até o dono aprovar o PR) · **Branch de trabalho: `dev`** (tem tudo)
-- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.18.3 · fases 1 a 6**, versão visível na tela-título e na pausa)
+- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.19 · fases 1 a 8**, versão visível na tela-título e na pausa)
 - Método: Prompt Mestre Universal **V4.4** (`andrervarella/PROMPT-MESTRE-CRIACAO-DE-GAMES-GAMES`)
 - Estágio: **demo jogável das fases 1 a 6 (T-026/T-027)**, aguardando o dono jogar no celular
 - Quem está com a vez: dono (jogar e dar retorno)
+
+## v0.19 (29/11) — Fase 7 Zafir (Shuyin) e Fase 8 Corte da Lua Roxa (Seiran) (DEC-031)
+- Duas fases novas, abertas depois da morte do Tetsu (ordem livre com a Cidade das Lâminas). Cenários, chão, lanterna e estandarte, chefes e 8 ícones feitos no PixelLab no estilo do Ren; 4 músicas novas (variável secreta MUSIC_URLS_6).
+- Mecânicas: lanternas do desejo (esquerda/direita trocadas) e estandartes da Soberba (lâminas da lua). Poderes Véu da Ilusão e Queda do Monarca; 6 itens.
+- Histórias: 6 demônios = esperança; 7 = a fortaleza de Shin-Oni aguarda (fim da demo).
+- Link de teste `?teste=fase7` (Mei também vencida; portas de Zafir e da Lua Roxa abertas). `?teste=fase6` também abre as três.
+- Testado por render (EMULADO): fase, chefes em ciclo, poderes, recompensas, histórias e fluxo chefe → recompensa. Não jogado no celular ainda.
+- Falta (dono): pôster do Seiran, fichas dos inimigos novos, cenas "esperança" e "fortaleza".
 
 ## v0.18.1–v0.18.3 (28/11) — acabamentos pedidos pelo dono
 - v0.18.1: morte do Tetsu em tempo real (Executor ameaça o Luke, Tetsu entra na frente, sprites de golpe e queda); imagens da história inteiras.

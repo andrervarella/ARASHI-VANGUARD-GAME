@@ -6,7 +6,7 @@ func _ready() -> void:
 	var i := a.find("--go")
 	if i != -1 and a.size() > i + 2:
 		if a.has("--power"):
-			Game.data["poderes"] = ["furia", "jade", "carmesim", "vazio", "coleta"]
+			Game.data["poderes"] = ["furia", "jade", "carmesim", "vazio", "coleta", "reflexo", "ilusao", "aereo"]
 			Game.data["equipado"] = a[a.find("--power") + 1]
 		if a.has("--vencidos"):
 			Game.data["vencidos"] = Array(a[a.find("--vencidos") + 1].split(","))
@@ -19,6 +19,8 @@ func _ready() -> void:
 		if a.has("--x"):
 			Game.data["cp"] = {"fase": a[i + 2], "x": float(a[a.find("--x") + 1])}
 		Game.goto.call_deferred(a[i + 1], a[i + 2])
+		if a.has("--testpoder"):
+			_test_poder()
 		if a.has("--testcarmesim"):
 			_test_carmesim()
 		if a.has("--testcurativo"):
@@ -41,10 +43,12 @@ func _atalho_web() -> bool:
 	if typeof(q) != TYPE_STRING or not String(q).contains("teste=fase"):
 		return false
 	var f5 := String(q).contains("teste=fase5")
-	var f6 := String(q).contains("teste=fase6")
+	var f7 := String(q).contains("teste=fase7")
+	var f6 := String(q).contains("teste=fase6") or f7
 	Game.new_game()
 	Game.data["vencidos"] = ["baku", "xui"]
 	Game.data["poderes"] = ["furia", "jade", "carmesim"]
+	Game.data["itens"] = ["coracao", "pena"]
 	if f5 or f6:
 		# Wu e Kairen também vencidos: começa no Cerco do Refúgio (fase 5) ou depois dele (fase 6)
 		Game.data["vencidos"] = ["baku", "xui", "wu", "kairen"]
@@ -55,8 +59,14 @@ func _atalho_web() -> bool:
 	if f6:
 		for v in ["executor_vencido", "tetsu_morte", "chefe_executor", "intro_cerco", "cerco_meio"]:
 			Game.data["vistos"].append(v)
+	if f7:
+		# v0.19: Mei também vencida — portas de Zafir (Shuyin) e da Lua Roxa (Seiran) abertas
+		Game.data["vencidos"].append("mei")
+		Game.data["poderes"].append("reflexo")
+		Game.data["itens"].append("manto_reflexo")
+		for v in ["cinco_chefes", "chefe_mei", "sussurro_mei", "aliado_laminas", "intro_laminas", "tetsu_ausente"]:
+			Game.data["vistos"].append(v)
 	Game.data["equipado"] = "furia"
-	Game.data["itens"] = ["coracao", "pena"]
 	Game.data["vistos"].append_array(["masmorra_fuga", "luke_salvo", "intro_vila", "tetsu_1", "tetsu_2", "tetsu_3", "tetsu_carmesim", "memoria", "dois_chefes", "chefe_baku", "chefe_xui", "sussurro_baku", "sussurro_xui", "dica_faro"])
 	Game.data["etapa"] = "cerco" if f5 else "vila"
 	Game.data["cp"] = {}
@@ -100,3 +110,12 @@ func _test_curativo() -> void:
 		await get_tree().create_timer(0.5).timeout
 		for f in get_tree().get_nodes_in_group("foes"):
 			f.take_hit(999, 1, "teste")
+
+# teste: usa o poder equipado duas vezes (aos 2,5 s e aos 6 s) com a Ruptura cheia
+func _test_poder() -> void:
+	for t in [2.5, 6.0]:
+		await get_tree().create_timer(t if t == 2.5 else 3.5).timeout
+		var lv = Game.current
+		if lv and lv.get("player"):
+			lv.player.ki = 100.0
+			lv.player._use_power()

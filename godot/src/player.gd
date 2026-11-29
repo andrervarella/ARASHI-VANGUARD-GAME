@@ -19,6 +19,10 @@ var spr: AnimatedSprite2D
 var mat: ShaderMaterial
 var hp := 10
 var ki := 40.0
+var charm_t := 0.0            # encanto de Shuyin: esquerda e direita trocadas (nunca o pulo)
+var colar_usado := false
+var _plunge := false          # Queda do Monarca (poder de Seiran)
+var _plunge_t := 0.0
 var facing := 1
 var state := "normal"        # normal | attack | hurt | dash | dead
 var locked := false          # diálogo / cena
@@ -161,7 +165,7 @@ func _process(dt: float) -> void:
 			set_carmesim(false, 0.0, true)
 	if _hand_fire and _hand_fire.emitting:
 		_hand_fire.position = Vector2(0, -6)
-	if Game.data["equipado"] in ["jade", "vazio", "coleta", "reflexo"]:
+	if Game.data["equipado"] in ["jade", "vazio", "coleta", "reflexo", "ilusao", "aereo"]:
 		_orb_t += dt
 		queue_redraw()
 	if spr:
@@ -236,11 +240,37 @@ func attack_rect() -> Rect2:
 func _inp(k: String):
 	if locked or ctl == null or state == "dead":
 		return 0.0 if k == "move" else false
-	return ctl.get(k)
+	var v = ctl.get(k)
+	if k == "move" and charm_t > 0.0:
+		return -v
+	return v
+
+# encanto (lanternas do desejo e Shuyin): troca esquerda e direita por alguns segundos
+func apply_charm(t: float) -> void:
+	if state == "dead":
+		return
+	if Game.has_item("manto_ocultador"):
+		load("res://src/fx.gd").spawn(level, "text", global_position + Vector2(0, -170), {"txt": "IMUNE", "col": Color(1, 0.75, 0.85), "life": 0.6})
+		return
+	if charm_t <= 0.0:
+		Game.sfx("whisper", -4.0)
+		load("res://src/fx.gd").spawn(level, "text", global_position + Vector2(0, -175), {"txt": "ENCANTO!", "col": Color(1, 0.5, 0.7), "life": 1.0})
+		if not Game.seen("dica_encanto"):
+			Game.mark("dica_encanto")
+			level.toast("Encantado: esquerda e direita trocadas por alguns segundos!")
+	charm_t = maxf(charm_t, t)
+	queue_redraw()
 
 func _physics_process(dt: float) -> void:
 	invuln = maxf(0.0, invuln - dt)
 	slow_t = maxf(0.0, slow_t - dt)
+	if charm_t > 0.0:
+		charm_t = maxf(0.0, charm_t - dt)
+		queue_redraw()
+	if _plunge:
+		_plunge_t += dt
+		if _plunge_t > 2.5:
+			_plunge = false
 	if hit_count > 0:
 		hit_count_t -= dt
 		if hit_count_t <= 0.0:
@@ -258,7 +288,9 @@ func _physics_process(dt: float) -> void:
 	var on_floor := is_on_floor()
 	if on_floor:
 		coyote = 0.1
-		air_jumps = 1 if Game.has_item("pena") else 0
+		air_jumps = (1 if Game.has_item("pena") else 0) + (1 if Game.has_item("manto_alado") else 0)
+		if _plunge and _plunge_t > 0.2:
+			_plunge_land()
 	else:
 		coyote -= dt
 	if _inp("jump_pressed"):
@@ -426,7 +458,7 @@ func _physics_process(dt: float) -> void:
 		drop_t = 0.25
 		jump_buf = 0.0
 		position.y += 4
-	if not _inp("jump_down") and velocity.y < -300.0:
+	if not _inp("jump_down") and velocity.y < -300.0 and not _plunge:
 		velocity.y = -300.0
 	velocity.y = minf(velocity.y + GRAVITY * dt, FALL_MAX)
 	move_and_slide()
@@ -652,9 +684,16 @@ func _hit_check(dmg: int, rect: Rect2, kind: String) -> void:
 		if rect.intersects(f.hurt_rect()):
 			hit_done[f] = true
 			var k2 := kind
+			var dd := dmg
+			# Leque do Encanto Rubro: dobro em quem está tonto ou encantado
+			if Game.has_item("leque_rubro") and (f.get("stun_t") > 0.0 or f.get("encanto_t") > 0.0):
+				dd *= 2
+			# Espada Superior: golpes de katana no ar
+			if Game.has_item("espada_superior") and kind == "katana" and not is_on_floor():
+				dd += 2
 			if atk_kind in ["low", "anti", "carga", "ascendente", "investida"]:
 				k2 = {"low": "rasteira", "investida": "rasteira", "ascendente": "anti"}.get(atk_kind, atk_kind)
-			f.take_hit(dmg, facing, k2)
+			f.take_hit(dd, facing, k2)
 			hit_count += 1
 			hit_count_t = 1.2
 			gain_ki(3.0)
@@ -799,7 +838,7 @@ func _use_power() -> void:
 		return
 	ki -= cost
 	Game.sfx("power", -2.0)
-	_cutin({"furia": "GOLPE DA FÚRIA", "jade": "BOCARRA DE JADE", "carmesim": "FORMA CARMESIM", "vazio": "SINO DO VAZIO", "coleta": "MÃO COLETORA", "reflexo": "REFLEXO DO FERREIRO"}.get(p, ""))
+	_cutin({"furia": "GOLPE DA FÚRIA", "jade": "BOCARRA DE JADE", "carmesim": "FORMA CARMESIM", "vazio": "SINO DO VAZIO", "coleta": "MÃO COLETORA", "reflexo": "REFLEXO DO FERREIRO", "ilusao": "VÉU DA ILUSÃO", "aereo": "QUEDA DO MONARCA"}.get(p, ""))
 	match p:
 		"furia":
 			state = "dash"
@@ -847,6 +886,37 @@ func _use_power() -> void:
 			rf.global_position = global_position + Vector2(-facing * 95.0, 0)
 			level.add_child(rf)
 			load("res://src/fx.gd").spawn(level, "spark", global_position + Vector2(-facing * 95.0, -80), {"col": Color(0.8, 0.55, 1.0), "r": 140.0, "life": 0.35})
+		"ilusao":
+			# uma miragem rosa de Ren fica no lugar e atrai os inimigos
+			Game.sfx("whisper", -2.0)
+			Game.sfx("absorb", -8.0)
+			var mg = load("res://src/miragem_ren.gd").new()
+			mg.ren = self
+			mg.level = level
+			mg.life = 12.0 if Game.has_item("manto_ocultador") else 6.0
+			var mx: float = global_position.x + facing * 130.0
+			if test_move(global_transform, Vector2(facing * 130.0, -4.0)):
+				mx = global_position.x - facing * 130.0
+			mg.global_position = Vector2(mx, global_position.y)
+			mg.facing = facing
+			level.add_child(mg)
+			invuln = maxf(invuln, 0.5)
+			load("res://src/fx.gd").spawn(level, "ring", global_position + Vector2(0, -80), {"col": Color(1, 0.5, 0.7), "r": 180.0, "life": 0.45})
+		"aereo":
+			# Queda do Monarca: salta alto (ou já no ar) e despenca com a katana
+			Game.sfx("slash3", -4.0)
+			_plunge = true
+			_plunge_t = 0.0
+			invuln = maxf(invuln, 1.2)
+			if is_on_floor():
+				velocity.y = -1150.0
+				get_tree().create_timer(0.32).timeout.connect(func():
+					if _plunge:
+						velocity = Vector2(0, 1900.0))
+			else:
+				velocity = Vector2(0, 1900.0)
+			spr.play_anim("attack", true, 1.4)
+			load("res://src/fx.gd").spawn(level, "rise", global_position + Vector2(0, -60), {"col": Color(0.72, 0.5, 1.0), "r": 120.0, "life": 0.35})
 		"coleta":
 			# mãos de jade puxam os inimigos próximos e recolhem itens e projéteis
 			Game.sfx("absorb", -2.0)
@@ -877,6 +947,31 @@ func _use_power() -> void:
 					MF.spawn(level, hand, pk.global_position, Color(1.0, 0.85, 0.4), 0.4)
 					pk.magnet = true
 
+# Queda do Monarca: onda de choque ao tocar o chão
+func _plunge_land() -> void:
+	_plunge = false
+	Game.sfx("impact", 0.0)
+	Game.sfx("hit_big", -4.0)
+	level.shake(16.0)
+	level.hitstop(0.1)
+	var FX = load("res://src/fx.gd")
+	FX.spawn(level, "ring", global_position + Vector2(0, -20), {"col": Color(0.72, 0.5, 1.0), "r": 300.0, "life": 0.5})
+	FX.spawn(level, "spark", global_position + Vector2(0, -30), {"col": Color(0.85, 0.7, 1.0), "r": 160.0, "life": 0.35})
+	load("res://src/fxsprite.gd").play(level, "choque", global_position, {"scale_px": 2.6, "tint": Color(0.8, 0.6, 1.0)})
+	for f in get_tree().get_nodes_in_group("foes"):
+		if not is_instance_valid(f) or f.get("dead"):
+			continue
+		if absf(f.global_position.x - global_position.x) < 270.0 and absf(f.global_position.y - global_position.y) < 320.0:
+			var d := 5 + dmg_bonus() + (2 if Game.has_item("espada_superior") else 0)
+			f.take_hit(d, 1 if f.global_position.x > global_position.x else -1, "anti")
+			if not f.get("is_boss"):
+				f.stun_t = maxf(f.stun_t, 1.0)
+			else:
+				f.add_posture(30.0)
+	for b in get_tree().get_nodes_in_group("breakable"):
+		if b.get_rect().intersects(Rect2(global_position + Vector2(-270, -200), Vector2(540, 220))):
+			b.hit_by("furia")
+
 # chamado pelos projéteis inimigos
 func absorbs(p: Vector2) -> bool:
 	if jade_t <= 0.0:
@@ -895,6 +990,31 @@ func absorbs(p: Vector2) -> bool:
 	return true
 
 func _draw() -> void:
+	if charm_t > 0.0 and state != "dead":
+		# encanto: pétalas rosadas girando sobre a cabeça e uma seta dupla
+		for i in range(5):
+			var ang := _orb_t * 3.0 + i * TAU / 5.0
+			var c := Vector2(cos(ang) * 26.0, -168.0 + sin(ang) * 7.0)
+			draw_colored_polygon(PackedVector2Array([c + Vector2(0, -6), c + Vector2(5, 0), c + Vector2(0, 6), c + Vector2(-5, 0)]), Color(1, 0.45, 0.65, 0.9))
+		draw_circle(Vector2(0, -90), 70.0, Color(1, 0.4, 0.65, 0.05 + 0.04 * sin(_orb_t * 6.0)))
+	if Game.data["equipado"] == "ilusao" and state != "dead":
+		# leque rubro pendendo da faixa (elemento do poder de Shuyin)
+		var lc := Vector2(-facing * 12.0, -88.0)
+		var pts := PackedVector2Array([lc])
+		for k in range(7):
+			var a := -0.4 - k * 0.22
+			pts.append(lc + Vector2(cos(a) * 16.0 * -facing, -sin(a) * 16.0))
+		draw_colored_polygon(pts, Color(0.85, 0.15, 0.3, 0.9))
+		draw_circle(lc, 2.0, Color(0.95, 0.8, 0.4))
+		draw_circle(lc, 18.0, Color(1, 0.45, 0.65, 0.05 + 0.04 * sin(_orb_t * 3.0)))
+	elif Game.data["equipado"] == "aereo" and state != "dead":
+		# pequena coroa de pontas dourada às costas (elemento do poder de Seiran)
+		var cc2 := Vector2(-facing * 16.0, -128.0)
+		for k in range(5):
+			var a2 := PI + 0.35 + k * 0.6
+			draw_line(cc2, cc2 + Vector2(cos(a2), sin(a2)) * 15.0, Color(0.9, 0.72, 0.3, 0.9), 2.0)
+		draw_arc(cc2, 9.0, 0, TAU, 16, Color(0.9, 0.72, 0.3, 0.9), 2.0)
+		draw_circle(cc2, 20.0, Color(0.7, 0.5, 1.0, 0.05 + 0.04 * sin(_orb_t * 3.0)))
 	if Game.data["equipado"] == "vazio" and state != "dead":
 		# sininho de bronze balançando no cinto (elemento do poder de Wu)
 		var sw := sin(_orb_t * 5.0) * 0.35
@@ -964,6 +1084,8 @@ func take_damage(n: int, src_x: float, src: Node = null, heavy := false) -> void
 				for f in get_tree().get_nodes_in_group("foes"):
 					if is_instance_valid(f) and not f.get("dead") and Rect2(front + Vector2(0 if facing > 0 else -240, -100), Vector2(240, 170)).intersects(f.hurt_rect()):
 						f.take_hit(2, facing, "katana")
+			if Game.has_item("coroa_pontas"):
+				gain_ki(10.0)
 			if Game.has_item("talisma") and hp < Game.hp_max():
 				heal(1)
 				load("res://src/fx.gd").spawn(level, "text", global_position + Vector2(0, -175), {"txt": "+1", "col": Color(1, 0.4, 0.4), "life": 0.6})
@@ -1000,6 +1122,13 @@ func take_damage(n: int, src_x: float, src: Node = null, heavy := false) -> void
 		state = "hurt"
 		hurt_t = 0.5
 		return
+	if hp <= 0 and Game.has_item("colar_protetor") and not colar_usado:
+		colar_usado = true
+		hp = 1
+		hp_changed.emit()
+		invuln = 1.6
+		Game.flash(Color(1, 0.6, 0.7, 0.6), 0.5)
+		level.toast("O Colar Protetor segurou o golpe!")
 	if hp <= 0:
 		if Game.has_item("omamori") and not revived:
 			revived = true

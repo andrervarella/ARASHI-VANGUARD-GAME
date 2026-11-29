@@ -75,8 +75,42 @@ const S := {
 		"musica": "vila",
 		"quadros": [
 			{"img": "mei", "txt": "Os espelhos da Cidade das Lâminas se partiram. A Inveja voltou a dormir no vidro que cem mãos poliram."},
-			{"img": "shin_sombra", "txt": "E o vulto da lua vermelha sorriu: cinco pecados já ardem no peito do ferreiro."},
-			{"img": "mapa", "txt": "FIM DA DEMONSTRAÇÃO\nFases 1 a 6 concluídas. Obrigado por jogar!", "titulo": true},
+			{"img": "shin_sombra", "txt": "E o vulto da lua vermelha sorriu: mais um pecado arde no peito do ferreiro."},
+		],
+	},
+	# v0.19: depois de Shuyin e de Seiran (quando não caem no marco de 6 ou 7 demônios)
+	"pos_shuyin": {
+		"musica": "vila",
+		"quadros": [
+			{"img": "shuyin", "txt": "As lanternas de Zafir se apagaram. Pela primeira vez em anos, o povo da cidade-miragem lembrou o caminho de casa."},
+			{"img": "shin_sombra", "txt": "E o vulto da lua vermelha sorriu: mais um pecado arde no peito do ferreiro."},
+		],
+	},
+	"pos_seiran": {
+		"musica": "vila",
+		"quadros": [
+			{"img": "seiran", "txt": "A lua roxa desceu do céu e virou só uma lua. Debaixo do trono caído, cem nomes voltaram à luz."},
+			{"img": "shin_sombra", "txt": "E o vulto da lua vermelha sorriu: mais um pecado arde no peito do ferreiro."},
+		],
+	},
+	# docs/13: 6 chefes = esperança. Aliados se reúnem, a vila revive, Ren decide reforjar o selo.
+	"seis_chefes": {
+		"musica": "vila",
+		"quadros": [
+			{"img": "esperanca", "alt": "refugio", "txt": "Seis selos voltaram a dormir. E, um a um, chegaram ao Refúgio os que Ren libertou: tecelãs, canteiros, pescadores, erveiras, fundidores."},
+			{"img": "esperanca", "alt": "humildes", "txt": "Cada um trazia um pedaço da mesma história: o sino, a corrente, o espelho, a seda, a pedra. Os selos foram feitos por eles."},
+			{"img": "tumulo", "alt": "ren_luke_estrada", "txt": "Diante do túmulo do mestre, Ren tomou o martelo de Tetsu nas mãos. Não para destruir: para dar forma."},
+			{"img": "forja", "alt": "refugio", "txt": "Se o povo forjou os selos, o povo pode reforjá-los. A forja do Refúgio voltou a acender."},
+		],
+	},
+	# 7 demônios: a fortaleza de Shin-Oni aguarda (fim da demonstração por enquanto)
+	"sete_chefes": {
+		"musica": "memoria",
+		"quadros": [
+			{"img": "demonios", "txt": "Ira, Gula, Preguiça, Avareza, Inveja, Luxúria e Soberba. Os sete voltaram a dormir... dentro do peito de um único homem."},
+			{"img": "fortaleza", "alt": "shin_sombra", "txt": "No horizonte, sob a lua vermelha, a fortaleza de Shin-Oni acendeu as sete torres. Ele sabe. E espera."},
+			{"img": "ren_vs_shin", "txt": "\"Eu também abri um portão um dia\", sussurrou a voz. \"Vem, ferreiro. Vem ver o que te tornas.\""},
+			{"img": "mapa", "txt": "FIM DA DEMONSTRAÇÃO\nFases 1 a 8 concluídas. A fortaleza de Shin-Oni vem a seguir. Obrigado por jogar!", "titulo": true},
 		],
 	},
 }

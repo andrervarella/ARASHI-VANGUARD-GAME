@@ -163,3 +163,12 @@ Uma entrada por decisão relevante. Não apague: marque como substituída. Ideia
 - Padrão de arte de personagem: ficha do dono (ChatGPT/Drive) → `create_image_pro` com o sprite do Ren como estilo (frente e perfil) → personagem v3 → animações v3; o ZIP do PixelLab (`/mcp/characters/<id>/download`) agora baixa direto no sandbox (tools/montar_zip.py).
 - Efeitos de ataque: texturas lisas geradas por código com mistura aditiva, não traços.
 - Fichas de NPC do dono guardadas em `assets/referencias-aprovadas/npcs/` para as próximas fases.
+
+## DEC-031 — Fases 7 e 8, marcos de 6 e 7 demônios (29/11/2026)
+- Dono pediu as duas fases que faltavam. Feitos: Fase 7 (Zafir, a cidade-miragem, chefe Shuyin — Luxúria) e Fase 8 (Corte da Lua Roxa, chefe Seiran — Soberba). As portas abrem depois da morte do Tetsu, junto com a Cidade das Lâminas (ordem livre entre as três).
+- Mecânicas: lanternas do desejo (a fumaça rosa troca esquerda e direita; golpear apaga) e estandartes da Soberba (lâminas da lua caem sobre Ren com a marca no chão; cortar o estandarte para). Docs/10: o encanto nunca troca o PULO.
+- Shuyin: leque (onda de pétalas) → dança → encanto sinalizado (lótus + latido do Luke) → avanço com leque → exposta. Seiran: paira, lâminas da lua → marca no chão → estocada → exposto → sobe; fase 2 estocada dupla e onda no pouso.
+- Poderes: Véu da Ilusão (miragem rosa que atrai os inimigos comuns e estoura em pétalas) e Queda do Monarca (salto alto + despencada com onda de choque). Itens: Leque do Encanto Rubro, Colar Protetor, Manto Ocultador; Espada Superior, Coroa de Pontas, Manto Alado.
+- História por número de demônios (docs/13): 5º = história curta do chefe vencido; 6 = esperança (aliados no Refúgio, Ren decide reforjar o selo); 7 = a fortaleza de Shin-Oni aguarda (fim da demonstração). A antiga tela de fim depois da Mei virou história curta.
+- Fichas da Shuyin (AV-FIC-010, 011) e do Seiran (AV-FIC-012) trazidas do Drive para `assets/referencias-aprovadas/chefes/`.
+- Pendente do dono: pôster do Seiran, fichas dos inimigos de Zafir e da Lua Roxa, cenas "esperança" e "fortaleza" (prompts enviados). Até chegarem, as fases usam inimigos existentes e as histórias usam imagens alternativas.

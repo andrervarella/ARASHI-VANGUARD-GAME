@@ -3,8 +3,8 @@ extends CanvasLayer
 
 signal finished
 
-const NAMES := {"ren": "Ren Arashi", "baku": "Baku", "xui": "Xui", "wu": "Wu", "kairen": "Kairen", "yuna": "Yuna, neta do fundidor de sinos", "jun": "Velho Jun, cordoeiro", "executor": "O Executor das Sete Casas", "mei": "Mei Shian", "hana": "Hana, filha do polidor", "luke": "Cão", "tetsu": "Mestre Tetsu", "guarda": "Soldado das Sete Casas", "shin": "???"}
-const COLORS := {"ren": Color(0.95, 0.3, 0.3), "baku": Color(1, 0.45, 0.2), "xui": Color(0.7, 0.85, 0.35), "wu": Color(0.72, 0.6, 0.95), "kairen": Color(0.35, 0.9, 0.65), "yuna": Color(0.85, 0.75, 0.95), "jun": Color(0.6, 0.85, 0.9), "executor": Color(0.9, 0.25, 0.2), "mei": Color(0.8, 0.55, 1.0), "hana": Color(0.85, 0.8, 0.6), "luke": Color(0.95, 0.85, 0.6), "tetsu": Color(0.6, 0.75, 1.0), "guarda": Color(0.75, 0.75, 0.8), "shin": Color(1, 0.2, 0.15)}
+const NAMES := {"ren": "Ren Arashi", "baku": "Baku", "xui": "Xui", "wu": "Wu", "kairen": "Kairen", "yuna": "Yuna, neta do fundidor de sinos", "jun": "Velho Jun, cordoeiro", "executor": "O Executor das Sete Casas", "mei": "Mei Shian", "hana": "Hana, filha do polidor", "luke": "Cão", "tetsu": "Mestre Tetsu", "guarda": "Soldado das Sete Casas", "shin": "???", "shuyin": "Shuyin", "seiran": "Seiran", "leila": "Leila, tecelã de véus", "goro": "Goro, canteiro"}
+const COLORS := {"ren": Color(0.95, 0.3, 0.3), "baku": Color(1, 0.45, 0.2), "xui": Color(0.7, 0.85, 0.35), "wu": Color(0.72, 0.6, 0.95), "kairen": Color(0.35, 0.9, 0.65), "yuna": Color(0.85, 0.75, 0.95), "jun": Color(0.6, 0.85, 0.9), "executor": Color(0.9, 0.25, 0.2), "mei": Color(0.8, 0.55, 1.0), "hana": Color(0.85, 0.8, 0.6), "luke": Color(0.95, 0.85, 0.6), "tetsu": Color(0.6, 0.75, 1.0), "guarda": Color(0.75, 0.75, 0.8), "shin": Color(1, 0.2, 0.15), "shuyin": Color(1.0, 0.4, 0.6), "seiran": Color(0.75, 0.55, 1.0), "leila": Color(0.95, 0.7, 0.75), "goro": Color(0.75, 0.72, 0.65)}
 
 var _lines: Array = []
 var _i := 0

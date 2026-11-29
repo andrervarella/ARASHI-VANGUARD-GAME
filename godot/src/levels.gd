@@ -200,6 +200,58 @@ const L := {
 		],
 		"chefe": "mei", "arena": [7050.0, 8150.0],
 	},
+	# ---- v0.19: Fase 7 — Zafir, a cidade-miragem, Shuyin (Luxúria) ----
+	"zafir": {
+		"bg_chao": 0.86,
+		"nevoa_chao": Color(0.24, 0.05, 0.11),
+		"nome": "Fase 7 — Zafir, a cidade-miragem",
+		"bg": "zafir", "chao_de": "zafir", "musica": "fase_zafir", "amb": "", "particulas": "petalas",
+		"chao": Color(0.14, 0.08, 0.08), "borda": Color(0.55, 0.36, 0.22),
+		"largura": 8200.0, "inicio": 200.0, "luke_inicio": true,
+		"ground": [[0, 2300], [2560, 5000], [5260, 8200]],
+		"plats": [[2320, 180, 220], [3100, 250, 260], [3500, 390, 220], [5020, 190, 220], [5900, 260, 280], [6300, 380, 240]],
+		"blocks": [[1400, 110, 160, 110, "pedra"], [4300, 120, 170, 120, "pedra"]],
+		# lanternas do desejo: a fumaça rosa troca esquerda e direita (apagar com a katana)
+		"lanternas": [1100.0, 2000.0, 2900.0, 3900.0, 4700.0, 5600.0, 6500.0],
+		"foes": [["servo", 1600], ["espirito", 2200, 320], ["guarda", 3000], ["servo", 3700], ["espirito", 4400, 300], ["guarda", 4850], ["servo", 5700], ["guarda", 6200], ["espirito", 6600, 320]],
+		"prompts": [[150, "Fase 7 — Zafir, a cidade-miragem"], [850, "Lanterna do desejo: a fumaça rosa troca esquerda e direita. Golpeie a lanterna para apagá-la."]],
+		"events": [[40, "intro_zafir"], [3800, "aliado_zafir"]],
+		"breakables": [[2700, 110, 100, "caixa", "caixa_1"], [1800, 90, 120, "jaula", "jaula_1"], [4000, 90, 120, "jaula", "jaula_2"], [6850, 90, 120, "jaula", "jaula_3"]],
+		"pickups": [[3550, 480, "cura"], [5060, 290, "ki"], [6800, 60, "cura"], [6350, 480, "vida"]],
+		"altares": [5400.0],
+		"emboscadas": [{"x": 3250.0, "x0": 2700.0, "x1": 3650.0, "ondas": [[["servo", 3600], ["guarda", 2750]], [["espirito", 3000, 300], ["servo", 2760]]]}],
+		"aliado": [3850.0, "idosa"],
+		"arranjos": [
+			[["servo", 1600], ["espirito", 2200, 320], ["guarda", 3000], ["servo", 3700], ["espirito", 4400, 300], ["guarda", 4850], ["servo", 5700], ["guarda", 6200], ["espirito", 6600, 320]],
+		],
+		"chefe": "shuyin", "arena": [7050.0, 8150.0],
+	},
+	# ---- v0.19: Fase 8 — Corte da Lua Roxa, Seiran (Soberba) ----
+	"luaroxa": {
+		"bg_chao": 0.86,
+		"nevoa_chao": Color(0.13, 0.05, 0.22),
+		"nome": "Fase 8 — Corte da Lua Roxa",
+		"bg": "luaroxa", "chao_de": "luaroxa", "musica": "fase_luaroxa", "amb": "", "particulas": "petalas",
+		"chao": Color(0.07, 0.05, 0.10), "borda": Color(0.45, 0.35, 0.55),
+		"largura": 8600.0, "inicio": 200.0, "luke_inicio": true,
+		"ground": [[0, 2000], [2300, 3900], [4200, 6000], [6300, 8600]],
+		"plats": [[2050, 200, 220], [2650, 330, 240], [3050, 470, 220], [3950, 220, 220], [4650, 300, 260], [5050, 450, 240], [5450, 600, 220], [6050, 210, 220], [7700, 130, 200], [8250, 130, 200]],
+		"blocks": [[1350, 110, 160, 110, "pedra"], [4800, 120, 170, 120, "pedra"]],
+		# estandartes da soberba: enquanto de pé, lâminas da lua caem sobre Ren (cortar o estandarte)
+		"estandartes": [[1100.0, 500.0, 1900.0], [3300.0, 2400.0, 3850.0], [5300.0, 4300.0, 5950.0], [6900.0, 6400.0, 7250.0]],
+		"foes": [["guarda", 1300], ["guarda", 1800], ["espirito", 2700, 360], ["guarda", 3450], ["guarda", 4500], ["espirito", 5100, 420], ["guarda", 5650], ["guarda", 6650], ["guarda", 7050]],
+		"prompts": [[150, "Fase 8 — Corte da Lua Roxa"], [700, "Estandarte da Soberba: enquanto estiver de pé, lâminas da lua caem sobre você. Corte o estandarte."]],
+		"events": [[40, "intro_luaroxa"], [4450, "aliado_luaroxa"]],
+		"breakables": [[4900, 110, 100, "caixa", "caixa_1"], [1600, 90, 120, "jaula", "jaula_1"], [3550, 90, 120, "jaula", "jaula_2"], [7150, 90, 120, "jaula", "jaula_3"]],
+		"pickups": [[3080, 560, "cura"], [5470, 690, "ki"], [7200, 60, "cura"], [5070, 540, "vida"]],
+		"altares": [6500.0],
+		"emboscadas": [{"x": 4950.0, "x0": 4300.0, "x1": 5900.0, "ondas": [[["guarda", 5800], ["guarda", 4350]], [["espirito", 5000, 320], ["guarda", 5850]]]}],
+		"aliado": [4400.0, "carregador"],
+		"arranjos": [
+			[["guarda", 1300], ["guarda", 1800], ["espirito", 2700, 360], ["guarda", 3450], ["guarda", 4500], ["espirito", 5100, 420], ["guarda", 5650], ["guarda", 6650], ["guarda", 7050]],
+		],
+		"chefe": "seiran", "arena": [7450.0, 8500.0],
+	},
 	"masmorra": {
 		"bg_chao": 0.865,
 		"nevoa_chao": Color(0.12, 0.06, 0.05),
@@ -254,8 +306,8 @@ const L := {
 			[2560, "mosteiro", "Mosteiro de Wu", "Wu — Preguiça"],
 			[3040, "porto", "Porto de Qinglong", "Kairen — Avareza"],
 			[3520, "laminas", "Cidade das Lâminas", "Mei Shian — Inveja"],
-			[4000, "", "Zafir, a cidade-miragem", "Shuyin — Luxúria"],
-			[4480, "", "Corte da Lua Roxa", "Seiran — Soberba"],
+			[4000, "zafir", "Zafir, a miragem", "Shuyin — Luxúria"],
+			[4480, "luaroxa", "Corte da Lua Roxa", "Seiran — Soberba"],
 		],
 	},
 }
@@ -514,6 +566,70 @@ const D := {
 	"tetsu_memoria_3": [
 		["tetsu", "(Na memória de Ren) O medo me calou a vida inteira. Não deixes que ele te cale também."],
 	],
+	# ---- v0.19: Fase 7 — Zafir (Luxúria) ----
+	"intro_zafir": [
+		["ren", "Zafir... uma cidade inteira a brilhar no meio do deserto. E ninguém nas ruas trabalha. Só dançam, bebem e sorriem."],
+		["ren", "Um sorriso que não pisca. Como se tivessem esquecido que um dia tiveram casa."],
+		["luke", "Atchim! (o cão espirra a fumaça rosa e se encolhe atrás de Ren)"],
+	],
+	"aliado_zafir": [
+		["leila", "Não respires a fumaça das lanternas, ferreiro. Ela faz os pés esquecerem o caminho."],
+		["leila", "Sou Leila, tecelã. A minha avó teceu o véu do selo da Luxúria, fio por fio, com os dedos a sangrar."],
+		["leila", "As Casas penduraram o véu num palácio e disseram que o desejo era delas. A seda era nossa."],
+		["ren", "O sino, as correntes, o espelho... e agora a seda. Sempre o povo por baixo."],
+		["leila", "Shuyin vai te oferecer o que perdeste. Recusa. Quem aceita nunca mais sai de Zafir."],
+	],
+	"chefe_shuyin": [
+		["shuyin", "Chegaste tão cansado, ferreiro... Fica. Aqui ninguém morre, ninguém trabalha, ninguém chora."],
+		["shuyin", "Queres o teu mestre de volta? Olha: ele está ali, a sorrir diante da forja. Basta largares a espada."],
+		["ren", "O meu mestre dorme debaixo das pedras que eu mesmo empilhei. Não me vendas fumaça."],
+		["shuyin", "Então dança comigo até esqueceres o caminho de casa."],
+	],
+	"fim_shuyin": [
+		["shuyin", "Ninguém... nunca recusou o meu paraíso..."],
+		["ren", "Um paraíso de onde ninguém volta para casa é só uma jaula mais bonita."],
+		["shuyin", "A seda do meu selo... tecida por mãos calejadas... eu queria tanto que fossem macias..."],
+	],
+	"dica_shuyin": [
+		["tetsu", "(A voz do mestre, na memória) Quando a fumaça rosa te tocar, os teus pés mentem: esquerda vira direita. Pensa ao contrário, ou rola antes que ela chegue."],
+		["tetsu", "Depois do encanto, ela avança com o leque e fica aberta. É a tua hora."],
+	],
+	"sussurro_shuyin": [
+		["shin", "Ela ofereceu-te o teu mestre vivo, e tu recusaste. Eu não recusei, ferreiro. Há muito tempo."],
+		["shin", "O desejo agora mora em ti. Vais sonhar com tudo o que perdeste... e acordar com as mãos vazias."],
+	],
+	# ---- v0.19: Fase 8 — Corte da Lua Roxa (Soberba) ----
+	"intro_luaroxa": [
+		["ren", "A Corte da Lua Roxa. Escadarias que sobem até o céu, e a lua tão perto que parece um trono."],
+		["ren", "Lá em cima vive alguém que nunca olhou para baixo."],
+		["luke", "Grrr..."],
+	],
+	"aliado_luaroxa": [
+		["goro", "Ninguém sobe estas escadas sem curvar a cabeça, ferreiro. Os estandartes vigiam."],
+		["goro", "Sou Goro, canteiro. O meu bisavô talhou as pedras do trono da Soberba. Cada pedra levava gravado, por baixo, o nome de quem a carregou."],
+		["goro", "As Casas viraram as pedras ao contrário, para ninguém ler os nomes."],
+		["ren", "Então vou virar o trono inteiro."],
+		["goro", "Seiran luta do alto e só desce para matar. Quando ele descer, não fujas: é aí que ele fica ao teu alcance."],
+	],
+	"chefe_seiran": [
+		["seiran", "Então és tu, o ferreiro que as Casas temem. Ajoelha-te. Ninguém fala comigo de pé."],
+		["seiran", "Nunca toquei o chão desta corte. O chão é para os que carregam pedras."],
+		["ren", "Foram os que carregam pedras que ergueram o teu trono. Desce, e eu mostro-te o peso de uma."],
+		["seiran", "Só desço para esmagar. Olha para cima, ferreiro, enquanto ainda tens pescoço."],
+	],
+	"fim_seiran": [
+		["seiran", "Impossível... um homem do chão... alcançou a lua..."],
+		["ren", "Eu não subi até ti. Tu é que caíste."],
+		["seiran", "As pedras do meu trono... cada uma tinha um nome... eu nunca olhei por baixo..."],
+	],
+	"dica_seiran": [
+		["tetsu", "(A voz do mestre, na memória) Ele nunca luta de igual. Quando a sombra dele marcar o chão, sai de baixo."],
+		["tetsu", "Depois da estocada, a lâmina fica presa na pedra. Corre e golpeia antes que ele volte ao alto."],
+	],
+	"sussurro_seiran": [
+		["shin", "A soberba também é tua agora. Sentes, não sentes? Que ninguém mais tem o direito de te julgar."],
+		["shin", "Vem à minha fortaleza, ferreiro. Espero-te desde antes de nasceres."],
+	],
 	# ---- v0.18: Fase 6 — Cidade das Lâminas (Inveja) ----
 	"intro_laminas": [
 		["ren", "A Cidade das Lâminas. Espelhos em cada esquina... cada um mostra alguém mais rico, mais bonito, mais forte."],
@@ -678,6 +794,22 @@ const RESGATE := {
 			"Eu vi o mestre Tetsu enfrentar dez soldados no portão. Nunca vi um velho tão valente.",
 			"Queimaram a minha casa pela segunda vez. Mas ainda tenho as mãos, e ainda tenho o Refúgio.",
 			"Tu voltaste por nós, ferreiro. Ninguém nunca voltou por nós.",
+		],
+	},
+	"zafir": {
+		"grito": "Nos trancaram aqui até esquecermos as nossas casas!",
+		"falas": [
+			"Eu dançava noite e dia e nem lembrava o nome dos meus filhos. A fumaça tirou-me tudo, menos as pernas.",
+			"Lembrei agora: tenho uma casa nas montanhas. Vou voltar a pé, se for preciso.",
+			"A minha mãe tecia seda para o palácio. Nunca vestiu uma peça do que fez.",
+		],
+	},
+	"luaroxa": {
+		"grito": "Carregamos as pedras da corte e depois nos trancaram aqui!",
+		"falas": [
+			"Subi esta escadaria mil vezes com uma pedra nas costas. Hoje desço sem nada, e sou livre.",
+			"O meu nome está gravado debaixo de uma pedra do trono. Agora alguém vai ler.",
+			"Nunca olhei a lua de frente. Os guardas não deixavam. É bonita, sabias?",
 		],
 	},
 	"laminas": {

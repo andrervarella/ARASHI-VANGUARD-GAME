@@ -10,6 +10,8 @@ var fogs: Array = []      # {x0, x1, life (-1 = fixa), off (s sem névoa)}
 var bells: Array = []     # {x, t (balanço)}
 var chests: Array = []    # {x, open}
 var mirrors: Array = []   # {x, usado}: espelhos da Inveja que soltam o reflexo de Ren
+var lanterns: Array = []  # {x, on, cd, warn}: lanternas do desejo de Zafir (v0.19)
+var banners: Array = []   # {x, x0, x1, on, cd, alvo, aviso}: estandartes da Soberba (v0.19)
 var _fog_layer: Node2D
 var _t := 0.0
 
@@ -29,6 +31,14 @@ func setup(lv: Node) -> void:
 		lv._interactables.append({"rect": Rect2(x - 90, GY - 140, 180, 140), "prompt": "ATACAR: abrir o baú", "cb": func(): open_chest(c), "pos": Vector2(x, GY - 130)})
 	for x in D.get("espelhos", []):
 		mirrors.append({"x": float(x), "usado": false})
+	for x in D.get("lanternas", []):
+		var ln := {"x": float(x), "on": true, "cd": 0.0, "warn": 0.0}
+		lanterns.append(ln)
+		lv._interactables.append({"rect": Rect2(x - 100, GY - 300, 200, 300), "prompt": "ATACAR: apagar a lanterna", "cb": func(): apaga_lanterna(ln), "pos": Vector2(x, GY - 290)})
+	for e in D.get("estandartes", []):
+		var bn := {"x": float(e[0]), "x0": float(e[1]), "x1": float(e[2]), "on": true, "cd": 1.6, "alvo": 0.0, "aviso": 0.0}
+		banners.append(bn)
+		lv._interactables.append({"rect": Rect2(float(e[0]) - 90, GY - 330, 180, 330), "prompt": "ATACAR: cortar o estandarte", "cb": func(): corta_estandarte(bn), "pos": Vector2(e[0], GY - 320)})
 	if D.has("aliado"):
 		var al: Array = D["aliado"]
 		var v = lv._villager(al[1], Vector2(al[0], GY + 2.0), -1, "idle")
@@ -86,8 +96,72 @@ func open_chest(c: Dictionary) -> void:
 			var e = level.spawn_enemy("ladrao", x, GY - 4.0, "puxao" if d < 0 else "")
 			e.state = "chase"
 
+func apaga_lanterna(ln: Dictionary) -> void:
+	if not ln["on"]:
+		return
+	ln["on"] = false
+	Game.sfx("clash", -6.0)
+	Game.sfx("whisper", -10.0)
+	load("res://src/fx.gd").spawn(level, "spark", Vector2(ln["x"], GY - 190), {"col": Color(1, 0.6, 0.75), "r": 110.0, "life": 0.35})
+	level.toast("A lanterna se apaga. A fumaça rosa some.")
+
+func corta_estandarte(bn: Dictionary) -> void:
+	if not bn["on"]:
+		return
+	bn["on"] = false
+	bn["aviso"] = 0.0
+	Game.sfx("slash3", -4.0)
+	Game.sfx("land", -6.0)
+	level.shake(5.0)
+	load("res://src/fx.gd").spawn(level, "slash", Vector2(bn["x"], GY - 200), {"dir": 1, "col": Color(0.8, 0.6, 1.0), "r": 170.0, "life": 0.3})
+	level.toast("O estandarte cai. A lua para de cortar aqui.")
+
+func _lamina_cai(x: float) -> void:
+	var sh = load("res://src/shot.gd").new()
+	sh.position = Vector2(x, GY - 760.0)
+	sh.vel = Vector2(0, 1350.0)
+	sh.kind = "lamina_lua"
+	sh.radius = 22.0
+	sh.dmg = 1
+	sh.life = 1.4
+	sh.col = Color(0.72, 0.45, 1.0)
+	sh.absorbable = true
+	sh.level = level
+	level.add_child(sh)
+	Game.sfx("slash2", -10.0)
+
 func _process(dt: float) -> void:
 	_t += dt
+	var pz = level.player
+	if pz and not level.frozen:
+		for ln in lanterns:
+			ln["cd"] = maxf(0.0, ln["cd"] - dt)
+			if not ln["on"]:
+				continue
+			var dxl: float = absf(pz.global_position.x - ln["x"])
+			ln["warn"] = clampf(1.0 - (dxl - 160.0) / 300.0, 0.0, 1.0)
+			if dxl < 150.0 and pz.global_position.y > GY - 280.0 and ln["cd"] <= 0.0:
+				ln["cd"] = 4.0
+				load("res://src/fx.gd").spawn(level, "ring", Vector2(ln["x"], GY - 110), {"col": Color(1, 0.45, 0.7), "r": 200.0, "life": 0.5})
+				if pz.invuln <= 0.0 and pz.state != "roll":
+					pz.apply_charm(2.5)
+		for bn in banners:
+			if not bn["on"]:
+				continue
+			var px: float = pz.global_position.x
+			if px < bn["x0"] or px > bn["x1"]:
+				bn["aviso"] = 0.0
+				continue
+			if bn["aviso"] > 0.0:
+				bn["aviso"] -= dt
+				if bn["aviso"] <= 0.0:
+					_lamina_cai(bn["alvo"])
+				continue
+			bn["cd"] -= dt
+			if bn["cd"] <= 0.0:
+				bn["cd"] = 2.4
+				bn["alvo"] = clampf(px + pz.velocity.x * 0.35, bn["x0"], bn["x1"])
+				bn["aviso"] = 0.8
 	var i := fogs.size() - 1
 	while i >= 0:
 		var f: Dictionary = fogs[i]
@@ -120,6 +194,19 @@ func _process(dt: float) -> void:
 		_fog_layer.queue_redraw()
 
 func _draw() -> void:
+	for ln in lanterns:
+		_draw_lanterna(ln)
+	for bn in banners:
+		_draw_estandarte(bn)
+		if bn["aviso"] > 0.0:
+			# sombra da lâmina marcando o chão
+			var k: float = 1.0 - bn["aviso"] / 0.8
+			var pts := PackedVector2Array()
+			for i in range(20):
+				var a := TAU * i / 20.0
+				pts.append(Vector2(bn["alvo"] + cos(a) * (26.0 + 24.0 * k), GY - 4.0 + sin(a) * 7.0))
+			draw_colored_polygon(pts, Color(0.75, 0.4, 1.0, 0.25 + 0.4 * k))
+			draw_line(Vector2(bn["alvo"], GY - 4.0), Vector2(bn["alvo"], GY - 700.0), Color(0.75, 0.45, 1.0, 0.12 * k), 6.0)
 	var bt: Texture2D = level.prop("sino_grande")
 	for b in bells:
 		var sw: float = sin(_t * 9.0) * 0.06 * b["t"]
@@ -188,3 +275,64 @@ func _shadow(c: Vector2, w: float) -> void:
 		var a := TAU * i / 18.0
 		pts.append(c + Vector2(cos(a) * w * 0.5, sin(a) * 7.0))
 	draw_colored_polygon(pts, Color(0, 0, 0, 0.38))
+
+func _draw_lanterna(ln: Dictionary) -> void:
+	var x: float = ln["x"]
+	var t: Texture2D = level.prop("lanterna_desejo")
+	var h := 230.0
+	_shadow(Vector2(x, GY), 70.0)
+	if t:
+		var w := h * t.get_width() / float(t.get_height())
+		draw_texture_rect(t, Rect2(x - w / 2.0, GY - h + 4.0, w, h), false, Color.WHITE if ln["on"] else Color(0.45, 0.4, 0.45))
+	else:
+		draw_rect(Rect2(x - 5, GY - h, 10, h), Color(0.25, 0.12, 0.08))
+		draw_rect(Rect2(x - 26, GY - h + 10, 52, 70), Color(0.75, 0.12, 0.25) if ln["on"] else Color(0.3, 0.2, 0.22))
+	if not ln["on"]:
+		return
+	# brilho e fumaça rosa (mais forte quando Ren se aproxima)
+	var w0: float = ln["warn"]
+	var pul := 0.5 + 0.5 * sin(_t * (3.0 + 6.0 * w0))
+	draw_circle(Vector2(x, GY - h + 50.0), 70.0 + 30.0 * w0, Color(1, 0.4, 0.65, 0.06 + 0.06 * pul + 0.08 * w0))
+	if _puff == null:
+		_make_puff()
+	for k in range(4):
+		var fy := fmod(_t * 26.0 + k * 40.0, 160.0)
+		var r := 28.0 + fy * 0.25 + 30.0 * w0
+		draw_texture_rect(_puff, Rect2(x - r + sin(_t + k) * 14.0, GY - h + 40.0 - fy - r * 0.5, r * 2.0, r), false, Color(1, 0.5, 0.72, (0.22 + 0.2 * w0) * (1.0 - fy / 160.0)))
+
+func _draw_estandarte(bn: Dictionary) -> void:
+	var x: float = bn["x"]
+	var t: Texture2D = level.prop("estandarte")
+	var h := 300.0
+	_shadow(Vector2(x, GY), 60.0)
+	if not bn["on"]:
+		# caído no chão
+		draw_set_transform(Vector2(x, GY - 6.0), -PI / 2.0 + 0.08, Vector2.ONE)
+		if t:
+			var w2 := h * t.get_width() / float(t.get_height())
+			draw_texture_rect(t, Rect2(-w2 / 2.0, -h * 0.15, w2, h), false, Color(0.5, 0.45, 0.55))
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		return
+	var sw := sin(_t * 1.8 + x) * 0.02
+	draw_set_transform(Vector2(x, GY + 4.0), sw, Vector2.ONE)
+	if t:
+		var w := h * t.get_width() / float(t.get_height())
+		draw_texture_rect(t, Rect2(-w / 2.0, -h, w, h), false)
+	else:
+		draw_rect(Rect2(-4, -h, 8, h), Color(0.25, 0.2, 0.15))
+		draw_rect(Rect2(-40, -h + 20, 80, 200), Color(0.35, 0.12, 0.5))
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	draw_circle(Vector2(x, GY - h * 0.6), 60.0, Color(0.7, 0.45, 1.0, 0.05 + 0.03 * sin(_t * 2.0)))
+
+func _make_puff() -> void:
+	var g := Gradient.new()
+	g.set_color(0, Color(1, 1, 1, 1))
+	g.set_color(1, Color(1, 1, 1, 0))
+	var gt := GradientTexture2D.new()
+	gt.gradient = g
+	gt.fill = GradientTexture2D.FILL_RADIAL
+	gt.fill_from = Vector2(0.5, 0.5)
+	gt.fill_to = Vector2(1.0, 0.5)
+	gt.width = 64
+	gt.height = 64
+	_puff = gt

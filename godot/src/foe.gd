@@ -26,6 +26,8 @@ var _posture_idle := 0.0
 var broken_t := 0.0
 var slow_t := 0.0            # Sino do Vazio (poder de Wu): câmera lenta
 var no_push := false         # flutuando por cima de Ren (Kairen): sem empurrão
+var encanto_t := 0.0         # Véu da Ilusão (poder de Shuyin): segue a miragem e esquece Ren
+var isca: Node = null
 var _jit_until := 0
 const GRAVITY := 2700.0
 
@@ -201,7 +203,23 @@ func _physics_process(dt: float) -> void:
 		if slow_t <= 0.0:
 			spr.time_mult = 1.0
 			spr.self_modulate = Color.WHITE
-	ai(dt * f)
+	if encanto_t > 0.0 and not is_boss:
+		encanto_t -= dt
+		telegraph_t = 0.0
+		if isca and is_instance_valid(isca):
+			var dx: float = isca.global_position.x - global_position.x
+			velocity.x = move_toward(velocity.x, (signf(dx) * 90.0 if absf(dx) > 50.0 else 0.0), 900.0 * dt)
+			facing = 1 if dx > 0.0 else -1
+			spr.set_facing(facing)
+			spr.self_modulate = Color(1.0, 0.7, 0.85)
+			if spr.has_anim("walk"):
+				spr.play_anim("walk")
+		else:
+			encanto_t = 0.0
+		if encanto_t <= 0.0:
+			spr.self_modulate = Color.WHITE
+	else:
+		ai(dt * f)
 	if uses_gravity:
 		velocity.y = minf(velocity.y + GRAVITY * dt * f, 1500.0)
 	if f < 1.0:

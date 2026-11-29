@@ -281,7 +281,7 @@ func _build_world() -> void:
 	for a in D.get("altares", []):
 		_add_altar(a)
 	# terras 3 e 4: névoa e sinos (Wu), baús da cobiça (Kairen), aliado artesão
-	if D.has("nevoas") or D.has("baus") or D.has("aliado") or D.has("espelhos"):
+	if D.has("nevoas") or D.has("baus") or D.has("aliado") or D.has("espelhos") or D.has("lanternas") or D.has("estandartes"):
 		terra = load("res://src/terra.gd").new()
 		add_child(terra)
 		terra.setup(self)
@@ -447,7 +447,7 @@ func _door_state(d: Array) -> String:
 	var target: String = d[1]
 	if target == "":
 		return "breve"
-	var boss_of := {"torii": "baku", "palacio": "xui", "mosteiro": "wu", "porto": "kairen", "laminas": "mei"}
+	var boss_of := {"torii": "baku", "palacio": "xui", "mosteiro": "wu", "porto": "kairen", "laminas": "mei", "zafir": "shuyin", "luaroxa": "seiran"}
 	if Game.data["vencidos"].has(boss_of.get(target, "")):
 		return "vencido"
 	if target == "torii" and not Game.seen("tetsu_1"):
@@ -455,7 +455,7 @@ func _door_state(d: Array) -> String:
 	if target == "palacio" and not Game.data["vencidos"].has("baku"):
 		return "selado"
 	# terras 3 e 4 (ordem livre entre elas): abrem depois de Baku e Xui
-	if target == "laminas" and not Game.seen("tetsu_morte"):
+	if target in ["laminas", "zafir", "luaroxa"] and not Game.seen("tetsu_morte"):
 		return "selado"
 	if target in ["mosteiro", "porto"] and not (Game.data["vencidos"].has("baku") and Game.data["vencidos"].has("xui")):
 		return "selado"
@@ -467,7 +467,7 @@ func _enter_door(d: Array) -> void:
 		"selado":
 			if d[1] == "torii":
 				toast("Fala primeiro com o mestre Tetsu.")
-			elif d[1] == "laminas":
+			elif d[1] in ["laminas", "zafir", "luaroxa"]:
 				toast("Este caminho ainda está selado. Liberta primeiro as terras de Wu e Kairen.")
 			elif d[1] in ["mosteiro", "porto"]:
 				toast("Este caminho ainda está selado. Liberta primeiro as terras de Baku e Xui.")
@@ -938,7 +938,7 @@ func _event(id: String) -> void:
 			_whisper(id)
 		"memoria_porta":
 			_memory_gate()
-		"aliado_mosteiro", "aliado_porto", "aliado_laminas":
+		"aliado_mosteiro", "aliado_porto", "aliado_laminas", "aliado_zafir", "aliado_luaroxa":
 			# o aliado só fala sozinho na primeira passagem; depois, ATACAR perto dele
 			if Game.seen(id):
 				return
@@ -1836,7 +1836,7 @@ func _build_foreground() -> void:
 	fg.level = self
 	fg.GY = GY
 	fg.largura = float(D["largura"])
-	fg.theme = level_id if level_id in ["torii", "palacio", "vila", "mosteiro", "porto", "laminas"] else ("vila" if level_id == "cerco" else "ferreiros")
+	fg.theme = level_id if level_id in ["torii", "palacio", "vila", "mosteiro", "porto", "laminas", "zafir", "luaroxa"] else ("vila" if level_id == "cerco" else "ferreiros")
 	add_child(fg)
 
 func _exit_tree() -> void:

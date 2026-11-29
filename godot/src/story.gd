@@ -16,7 +16,7 @@ var _video: VideoStreamPlayer
 var _bars: Array = []
 var _fill: TextureRect
 # (v0.18) cenas do dono que devem aparecer inteiras, sem corte nem zoom
-const INTEIRAS := ["cerco", "tetsu_morte", "tumulo", "wu", "kairen", "mei"]
+const INTEIRAS := ["cerco", "tetsu_morte", "tumulo", "wu", "kairen", "mei", "shuyin", "seiran", "esperanca", "fortaleza"]
 var _subbg: TextureRect
 
 func _ready() -> void:
@@ -128,6 +128,8 @@ func _next() -> void:
 	if not ResourceLoader.exists(ip):
 		# imagem de cena ainda não entregue: usa a alternativa do quadro
 		ip = "res://assets/story/%s.jpg" % s.get("alt", "lua")
+		if not ResourceLoader.exists(ip):
+			ip = "res://assets/story/%s.png" % s.get("alt", "lua")
 	_img.texture = load(ip)
 	_img.modulate.a = 0.0
 	var dim: bool = s.get("texto_tela", false) or s.get("titulo", false)
