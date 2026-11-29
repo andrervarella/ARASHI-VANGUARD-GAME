@@ -52,14 +52,14 @@ Crie uma ilustração cinematográfica 16:9 (1672x941) do jogo ARASHI VANGUARD, 
 
 ### A10 · `ruim_ciclo`
 ```
-Crie uma ilustração cinematográfica 16:9 (1672x941) do jogo ARASHI VANGUARD, no estilo de godot/assets/story/portao_trancado.jpg do repositório andrervarella/ARASHI-VANGUARD-GAME (branch dev). Cena: muitos anos depois, em outra cidade, soldados das Sete Casas fecham um grande portão sob a lua vermelha e marcam a testa do povo; no meio da multidão, um jovem ferreiro desconhecido olha para cima com raiva, e aos pés dele late um cãozinho branco e caramelo com um pingente de jade brilhando. O ciclo recomeça. Corpo inteiro. Sem texto.
+Crie uma ilustração cinematográfica 16:9 (1672x941) do jogo ARASHI VANGUARD, no estilo de godot/assets/story/portao_trancado.png do repositório andrervarella/ARASHI-VANGUARD-GAME (branch dev). Cena: muitos anos depois, em outra cidade, soldados das Sete Casas fecham um grande portão sob a lua vermelha e marcam a testa do povo; no meio da multidão, um jovem ferreiro desconhecido olha para cima com raiva, e aos pés dele late um cãozinho branco e caramelo com um pingente de jade brilhando. O ciclo recomeça. Corpo inteiro. Sem texto.
 ```
 
 ## B — História: imagens para acabar com as repetições
 
 ### B1 · `selos_forjados`
 ```
-Crie uma ilustração cinematográfica 16:9 (1672x941) do jogo ARASHI VANGUARD, no estilo de godot/assets/story/ritual.jpg e godot/assets/story/forja.jpg do repositório andrervarella/ARASHI-VANGUARD-GAME (branch dev). Cena lendária, há muito tempo: gente simples do povo forja os sete selos — ferreiros batendo correntes de aço consagrado, fundidores derramando um sino de bronze, tecelãs tecendo um véu, canteiros talhando pedras, um polidor de espelho; sacerdotes erguem um torii ao fundo. Sete brilhos de cores diferentes. Sem texto.
+Crie uma ilustração cinematográfica 16:9 (1672x941) do jogo ARASHI VANGUARD, no estilo de godot/assets/story/ritual.png e godot/assets/story/forja.jpg do repositório andrervarella/ARASHI-VANGUARD-GAME (branch dev). Cena lendária, há muito tempo: gente simples do povo forja os sete selos — ferreiros batendo correntes de aço consagrado, fundidores derramando um sino de bronze, tecelãs tecendo um véu, canteiros talhando pedras, um polidor de espelho; sacerdotes erguem um torii ao fundo. Sete brilhos de cores diferentes. Sem texto.
 ```
 
 ### B2 · `seita`
@@ -69,7 +69,7 @@ Crie uma ilustração cinematográfica 16:9 (1672x941) do jogo ARASHI VANGUARD, 
 
 ### B3 · `luke_grades`
 ```
-Crie uma ilustração cinematográfica 16:9 (1672x941) do jogo ARASHI VANGUARD, no estilo de godot/assets/story/portao_trancado.jpg do repositório andrervarella/ARASHI-VANGUARD-GAME (branch dev). Cena noturna: Ren Arashi (referência fiel: assets/referencias-aprovadas/protagonistas/Ren_Guerreiro_Errante_prancha_OFICIAL.png) preso atrás das grades de uma cela de madeira e ferro, com a marca do sacrifício na testa; do lado de fora, um cãozinho branco e caramelo, Luke (assets/referencias-aprovadas/luke/Luke_ficha_conceitual_original.png), late para ele, o pingente de jade começando a brilhar. Lua vermelha. Corpo inteiro. Sem texto.
+Crie uma ilustração cinematográfica 16:9 (1672x941) do jogo ARASHI VANGUARD, no estilo de godot/assets/story/portao_trancado.png do repositório andrervarella/ARASHI-VANGUARD-GAME (branch dev). Cena noturna: Ren Arashi (referência fiel: assets/referencias-aprovadas/protagonistas/Ren_Guerreiro_Errante_prancha_OFICIAL.png) preso atrás das grades de uma cela de madeira e ferro, com a marca do sacrifício na testa; do lado de fora, um cãozinho branco e caramelo, Luke (assets/referencias-aprovadas/luke/Luke_ficha_conceitual_original.png), late para ele, o pingente de jade começando a brilhar. Lua vermelha. Corpo inteiro. Sem texto.
 ```
 
 ### B4 · `selos_rompidos`
@@ -89,7 +89,7 @@ Crie uma ilustração cinematográfica 16:9 (1672x941) do jogo ARASHI VANGUARD, 
 
 ### B7 · `reconstrucao`
 ```
-Crie uma ilustração cinematográfica 16:9 (1672x941) do jogo ARASHI VANGUARD, no estilo de godot/assets/story/refugio.jpg do repositório andrervarella/ARASHI-VANGUARD-GAME (branch dev). Cena: manhã cinzenta depois do incêndio; os sobreviventes do Refúgio reerguem barracas queimadas, carregam madeira e água, uma criança segura a faixa vermelha do mestre Tetsu. Luto e força. Sem texto.
+Crie uma ilustração cinematográfica 16:9 (1672x941) do jogo ARASHI VANGUARD, no estilo de godot/assets/story/refugio.png do repositório andrervarella/ARASHI-VANGUARD-GAME (branch dev). Cena: manhã cinzenta depois do incêndio; os sobreviventes do Refúgio reerguem barracas queimadas, carregam madeira e água, uma criança segura a faixa vermelha do mestre Tetsu. Luto e força. Sem texto.
 ```
 
 ### B8 · `marcas_ren`
