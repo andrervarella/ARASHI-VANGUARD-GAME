@@ -20,7 +20,7 @@ var spin := 0.0
 
 func _ready() -> void:
 	add_to_group("enemy_shot")
-	if kind in ["mao", "sino", "feixe", "petala", "lamina_lua"]:
+	if kind in ["mao", "sino", "feixe", "petala", "lamina_lua", "flecha"]:
 		var m := CanvasItemMaterial.new()
 		m.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 		material = m
@@ -141,6 +141,15 @@ func _draw() -> void:
 				var a := _t * 6.0 + k * 1.3
 				var c := Vector2(-signf(vel.x) * (k * 14.0 + 10.0), sin(a) * radius * 1.2)
 				draw_colored_polygon(PackedVector2Array([c + Vector2(0, -5), c + Vector2(5, 0), c + Vector2(0, 5), c + Vector2(-5, 0)]), Color(1, 0.7, 0.8, 0.85))
+		"flecha":
+			# flecha da corte: haste escura, ponta violeta brilhante e rastro
+			var FX7 = load("res://src/fx.gd")
+			var d := vel.normalized()
+			draw_texture_rect(FX7.tex("brilho"), Rect2(d * 22.0 - Vector2(16, 16), Vector2(32, 32)), false, Color(col.r, col.g, col.b, 0.7))
+			draw_line(-d * 46.0, d * 18.0, Color(0.85, 0.75, 1.0, 0.9), 3.0)
+			draw_line(-d * 90.0, -d * 30.0, Color(col.r, col.g, col.b, 0.35), 5.0)
+			var n2 := Vector2(-d.y, d.x)
+			draw_colored_polygon(PackedVector2Array([d * 30.0, d * 14.0 + n2 * 7.0, d * 14.0 - n2 * 7.0]), Color(1, 0.9, 1.0))
 		"lamina_lua":
 			# lâmina da lua roxa: meia-lua violeta girando
 			var FX6 = load("res://src/fx.gd")

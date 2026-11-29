@@ -5,10 +5,15 @@
 - Atualizado em: 2026-11-28 (America/Sao_Paulo)
 - Fonte de verdade: https://github.com/andrervarella/ARASHI-VANGUARD-GAME
 - Branch canônica: `main` (só docs antigos até o dono aprovar o PR) · **Branch de trabalho: `dev`** (tem tudo)
-- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.19 · fases 1 a 8**, versão visível na tela-título e na pausa)
+- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.19.1 · fases 1 a 8**, versão visível na tela-título e na pausa)
 - Método: Prompt Mestre Universal **V4.4** (`andrervarella/PROMPT-MESTRE-CRIACAO-DE-GAMES-GAMES`)
 - Estágio: **demo jogável das fases 1 a 6 (T-026/T-027)**, aguardando o dono jogar no celular
 - Quem está com a vez: dono (jogar e dar retorno)
+
+## v0.19.1 (29/11) — imagens do dono no jogo
+- Inimigos próprios a partir das fichas do dono: Véu Carmesim (pétalas que encantam + corte de leque) e Guarda da Miragem (glaive; some em fumaça e reaparece atrás de Ren) em Zafir; Guarda Real da Lua (estocada de yari) e Arqueiro da Corte (flechas violeta, salta para trás) na Lua Roxa.
+- Cenas "esperança" e "fortaleza" e pôster do Seiran nas histórias; retrato do Seiran novo.
+- PixelLab: o `create_image_pro` passou a recusar tudo ("against policy", até uma maçã) em 29/11; os inimigos foram feitos com `create_image_pro_flash` + estilo do Ren, que funcionou.
 
 ## v0.19 (29/11) — Fase 7 Zafir (Shuyin) e Fase 8 Corte da Lua Roxa (Seiran) (DEC-031)
 - Duas fases novas, abertas depois da morte do Tetsu (ordem livre com a Cidade das Lâminas). Cenários, chão, lanterna e estandarte, chefes e 8 ícones feitos no PixelLab no estilo do Ren; 4 músicas novas (variável secreta MUSIC_URLS_6).

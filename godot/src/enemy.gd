@@ -36,6 +36,19 @@ func _ready() -> void:
 			hp = 4; w = 44; h = 138
 			setup_sprite("ren", "walk")
 			spr.modulate = Color(0.72, 0.5, 1.0, 0.82)
+		# v0.19: inimigos de Zafir e da Corte da Lua Roxa (fichas do dono)
+		"veu":
+			hp = 4; w = 48; h = 138
+			setup_sprite("veu", "walk")
+		"miragem":
+			hp = 6; w = 58; h = 158
+			setup_sprite("miragem", "walk")
+		"guardalua":
+			hp = 6; w = 58; h = 152
+			setup_sprite("guardalua", "walk")
+		"arqueiro":
+			hp = 3; w = 50; h = 146
+			setup_sprite("arqueiro", "walk")
 		"espirito":
 			hp = 2; w = 50; h = 130
 			uses_gravity = false
@@ -46,7 +59,7 @@ func _ready() -> void:
 	hp_max = hp
 	cd = randf_range(0.5, 1.5)
 	# (v0.18) inimigos redesenhados no estilo do Ren vêm em tela maior: escala para a altura real
-	var esc: float = {"monge": 0.66, "ladrao": 0.82, "servo": 0.56, "espirito": 0.6}.get(kind, 0.0)
+	var esc: float = {"monge": 0.66, "ladrao": 0.82, "servo": 0.56, "espirito": 0.6, "guardalua": 0.72, "veu": 0.75, "miragem": 0.83, "arqueiro": 0.98}.get(kind, 0.0)
 	if esc > 0.0:
 		spr.scale = Vector2(esc, esc)
 
@@ -91,6 +104,10 @@ func ai(dt: float) -> void:
 		"ladrao": _ladrao(dt, dx, near)
 		"reflexo": _reflexo(dt, dx, near)
 		"espirito": _espirito(dt, dx, dy)
+		"veu": _veu(dt, dx, near)
+		"miragem": _miragem(dt, dx, near)
+		"guardalua": _guardalua(dt, dx, near)
+		"arqueiro": _arqueiro(dt, dx, near)
 
 func _walk_to(target_vx: float, dt: float) -> void:
 	velocity.x = move_toward(velocity.x, target_vx, 900.0 * dt)
@@ -587,3 +604,224 @@ func _reflexo(dt: float, dx: float, near: bool) -> void:
 					state = "chase"
 					cd = randf_range(1.2, 1.8)
 					velocity.x = -facing * 260.0
+
+# ---------------- v0.19: Zafir e Corte da Lua Roxa ----------------
+var _sumiu := false   # Guarda da Miragem: some em fumaça uma vez ao ser ferido
+
+# golpe corpo a corpo genérico: retângulo à frente, dano 1
+func _golpe(alcance: float, altura: float, y0: float) -> void:
+	if _hit_done:
+		return
+	var r := Rect2(global_position + Vector2(0.0 if facing > 0 else -alcance, y0), Vector2(alcance, altura))
+	var pl := player()
+	if pl and r.intersects(pl.hurt_rect()):
+		_hit_done = true
+		pl.take_damage(1, global_position.x, self)
+
+# Véu Carmesim: dança a meia distância e lança pétalas que encantam (esquerda/direita trocadas);
+# de perto, corta com os leques.
+func _veu(dt: float, dx: float, near: bool) -> void:
+	match state:
+		"patrol": _patrol(dt)
+		"chase":
+			if not near:
+				state = "patrol"
+				return
+			var want := 0.0
+			if absf(dx) > 460.0:
+				want = signf(dx) * 170.0
+			elif absf(dx) < 150.0 and cd > 0.3:
+				want = -signf(dx) * 150.0
+			_walk_to(want, dt)
+			face_player()
+			if cd <= 0.0:
+				t = 0.0
+				state = "corte_wind" if absf(dx) < 190.0 else "petala_wind"
+				telegraph_t = 0.42
+				spr.play_anim(_anim_attack(), true, 0.0)
+				spr.pause()
+		"petala_wind":
+			velocity.x = 0.0
+			if t >= 0.42:
+				telegraph_t = 0.0
+				spr.play_anim(_anim_attack(), false, 1.4)
+				shoot(global_position + Vector2(facing * 50.0, -100.0), Vector2(facing * 520.0, 0), {"kind": "petala", "radius": 16.0, "dmg": 1, "life": 1.6, "col": Color(1, 0.45, 0.7), "absorbable": true, "encanta": 1.6})
+				Game.sfx("slash1", -10.0)
+				state = "pos"
+				t = 0.0
+		"corte_wind":
+			velocity.x = 0.0
+			if t >= 0.36:
+				telegraph_t = 0.0
+				_hit_done = false
+				velocity.x = facing * 460.0
+				spr.play_anim(_anim_attack(), false, 1.6)
+				Game.sfx("slash2", -8.0)
+				state = "corte"
+				t = 0.0
+		"corte":
+			velocity.x = move_toward(velocity.x, 0.0, 1500.0 * dt)
+			if t < 0.26:
+				_golpe(150.0, 100.0, -125.0)
+			if t > 0.55:
+				state = "chase"
+				cd = randf_range(1.1, 1.7)
+		"pos":
+			velocity.x = 0.0
+			if t > 0.5:
+				state = "chase"
+				cd = randf_range(1.3, 2.0)
+
+# Guarda da Miragem: varredura longa com a glaive; ao ser ferido pela primeira vez,
+# desfaz-se em fumaça rosa e reaparece atrás de Ren.
+func _miragem(dt: float, dx: float, near: bool) -> void:
+	match state:
+		"patrol": _patrol(dt)
+		"chase":
+			if not near:
+				state = "patrol"
+				return
+			if absf(dx) > 200.0:
+				_walk_to(signf(dx) * 115.0, dt)
+			else:
+				face_player()
+				_walk_to(0.0, dt)
+				if cd <= 0.0:
+					state = "windup"
+					t = 0.0
+					telegraph_t = 0.55
+					spr.play_anim(_anim_attack(), true, 0.0)
+					spr.pause()
+		"windup":
+			velocity.x = 0.0
+			if t >= 0.55:
+				telegraph_t = 0.0
+				_hit_done = false
+				velocity.x = facing * 240.0
+				spr.play_anim(_anim_attack(), false, 1.3)
+				Game.sfx("slash3", -8.0)
+				load("res://src/fx.gd").spawn(self, "slash", Vector2(facing * 90.0, -90.0), {"dir": facing, "col": Color(1, 0.55, 0.75), "r": 150.0, "life": 0.25})
+				state = "strike"
+				t = 0.0
+		"strike":
+			velocity.x = move_toward(velocity.x, 0.0, 1200.0 * dt)
+			if t < 0.3:
+				_golpe(215.0, 120.0, -130.0)
+			if t > 0.7:
+				state = "chase"
+				cd = randf_range(1.2, 1.8)
+		"sumido":
+			velocity.x = 0.0
+			if t > 0.55:
+				var pl := player()
+				var nx: float = pl.global_position.x - pl.facing * 170.0 if pl else global_position.x
+				global_position.x = nx
+				face_player()
+				spr.visible = true
+				var tw := create_tween()
+				spr.modulate.a = 0.0
+				tw.tween_property(spr, "modulate:a", 1.0, 0.25)
+				load("res://src/fx.gd").spawn(level, "ring", global_position + Vector2(0, -90), {"col": Color(1, 0.5, 0.7), "r": 120.0, "life": 0.35})
+				state = "windup"
+				t = 0.1
+				telegraph_t = 0.45
+				spr.play_anim(_anim_attack(), true, 0.0)
+				spr.pause()
+
+func on_hurt() -> void:
+	if kind == "miragem" and not _sumiu and hp > 0:
+		_sumiu = true
+		state = "sumido"
+		t = 0.0
+		telegraph_t = 0.0
+		Game.sfx("whisper", -8.0)
+		load("res://src/fx.gd").spawn(level, "ring", global_position + Vector2(0, -90), {"col": Color(1, 0.5, 0.7), "r": 140.0, "life": 0.4})
+		var tw := create_tween()
+		tw.tween_property(spr, "modulate:a", 0.0, 0.2)
+
+# Guarda Real da Lua: estocada longa de yari (aviso claro); dá passo à frente no golpe.
+func _guardalua(dt: float, dx: float, near: bool) -> void:
+	match state:
+		"patrol": _patrol(dt)
+		"chase":
+			if not near:
+				state = "patrol"
+				return
+			if absf(dx) > 230.0:
+				_walk_to(signf(dx) * 120.0, dt)
+			else:
+				face_player()
+				_walk_to(0.0, dt)
+				if cd <= 0.0:
+					state = "windup"
+					t = 0.0
+					telegraph_t = 0.5
+					spr.play_anim(_anim_attack(), true, 0.0)
+					spr.pause()
+		"windup":
+			velocity.x = move_toward(velocity.x, -facing * 60.0, 900.0 * dt)
+			if t >= 0.5:
+				telegraph_t = 0.0
+				_hit_done = false
+				velocity.x = facing * 420.0
+				spr.play_anim(_anim_attack(), false, 1.5)
+				Game.sfx("slash2", -6.0)
+				load("res://src/fx.gd").spawn(self, "thrust", Vector2(facing * 120.0, -100.0), {"dir": facing, "col": Color(0.8, 0.6, 1.0), "r": 170.0, "life": 0.22})
+				state = "strike"
+				t = 0.0
+		"strike":
+			velocity.x = move_toward(velocity.x, 0.0, 1300.0 * dt)
+			if t < 0.25:
+				_golpe(240.0, 60.0, -120.0)
+			if t > 0.75:
+				state = "chase"
+				cd = randf_range(1.3, 2.0)
+
+# Arqueiro da Corte: mantém distância e atira flechas violeta retas (defenda, pule ou agache);
+# se Ren chega perto, salta para trás.
+func _arqueiro(dt: float, dx: float, near: bool) -> void:
+	var far := absf(dx) < 900.0
+	match state:
+		"patrol":
+			_patrol(dt)
+			if far and state == "patrol" and absf(dx) < 900.0:
+				state = "chase"
+		"chase":
+			if not far:
+				state = "patrol"
+				return
+			var want := 0.0
+			if absf(dx) < 260.0 and is_on_floor() and cd < 1.0:
+				# salto para trás
+				velocity = Vector2(-signf(dx) * 360.0, -520.0)
+				Game.sfx("land", -12.0)
+				cd = maxf(cd, 0.7)
+			elif absf(dx) > 700.0:
+				want = signf(dx) * 120.0
+			elif absf(dx) < 420.0:
+				want = -signf(dx) * 110.0
+			if is_on_floor():
+				_walk_to(want, dt)
+			face_player()
+			if cd <= 0.0 and is_on_floor():
+				state = "mira"
+				t = 0.0
+				telegraph_t = 0.6
+				velocity.x = 0.0
+				spr.play_anim(_anim_attack(), true, 0.0)
+				spr.pause()
+		"mira":
+			velocity.x = 0.0
+			face_player()
+			if t >= 0.6:
+				telegraph_t = 0.0
+				spr.play_anim(_anim_attack(), false, 1.6)
+				shoot(global_position + Vector2(facing * 60.0, -100.0), Vector2(facing * 880.0, 0), {"kind": "flecha", "radius": 10.0, "dmg": 1, "life": 1.4, "col": Color(0.75, 0.5, 1.0), "absorbable": true})
+				Game.sfx("slash1", -8.0)
+				state = "pos"
+				t = 0.0
+		"pos":
+			velocity.x = 0.0
+			if t > 0.45:
+				state = "chase"
+				cd = randf_range(1.6, 2.4)
