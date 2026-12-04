@@ -1,0 +1,478 @@
+extends Node
+# Autoload "Game": progresso, troca de cenas, sprites, sons e música.
+
+const VERSION := "v0.20 · jogo completo · 29/11/2026"
+const SAVE_PATH := "user://arashi_save.json"
+var FONT_SERIF: Font = load("res://assets/fonts/DejaVuSerif-Bold.ttf")
+var FONT_SANS: Font = load("res://assets/fonts/DejaVuSans-Bold.ttf")
+
+const ITEMS := {
+	"coracao": {"nome": "Coração de Brasa", "desc": "+3 de vida máxima.", "cor": Color(0.95, 0.35, 0.2)},
+	"pena": {"nome": "Pena de Corvo", "desc": "Pulo duplo no ar.", "cor": Color(0.45, 0.4, 0.6)},
+	"fio": {"nome": "Fio Temperado", "desc": "Golpes da katana causam +1 de dano.", "cor": Color(0.85, 0.85, 0.95)},
+	"omamori": {"nome": "Omamori Vermelho", "desc": "Uma vez por fase, volta com metade da vida.", "cor": Color(0.9, 0.15, 0.2)},
+	"sandalia": {"nome": "Sandálias do Vento", "desc": "Corre 15% mais rápido.", "cor": Color(0.5, 0.85, 0.75)},
+	"sino": {"nome": "Sino do Templo", "desc": "A Ruptura enche 50% mais rápido.", "cor": Color(0.95, 0.8, 0.35)},
+	# Wu (Preguiça)
+	"contas": {"nome": "Rosário de Sinos", "desc": "Chutes causam +1 de dano.", "cor": Color(0.85, 0.8, 0.7)},
+	"incensario": {"nome": "Incensário da Apatia", "desc": "Imune à névoa lenta. Levar dano não esvazia a Ruptura.", "cor": Color(0.62, 0.42, 0.85)},
+	"sandalia_nevoa": {"nome": "Sandálias da Névoa", "desc": "O rolamento vai mais longe e a esquiva perfeita fica mais fácil.", "cor": Color(0.7, 0.6, 0.9)},
+	# Kairen (Avareza)
+	"luva": {"nome": "Luva de Alcance", "desc": "A katana alcança 25% mais longe.", "cor": Color(0.75, 0.55, 0.3)},
+	"talisma": {"nome": "Talismã de Apropriação", "desc": "Cada aparo perfeito devolve 1 de vida.", "cor": Color(0.85, 0.2, 0.2)},
+	"anel": {"nome": "Anel da Coleta Infinita", "desc": "Derrotar um inimigo enche 12 de Ruptura.", "cor": Color(0.2, 0.8, 0.55)},
+	# Mei Shian (Inveja)
+	"espelho_obsidiana": {"nome": "Espelho de Obsidiana", "desc": "Cada aparo perfeito solta um corte de luz que fere quem estiver à frente.", "cor": Color(0.6, 0.4, 0.9)},
+	"manto_reflexo": {"nome": "Manto do Reflexo", "desc": "Depois de levar dano, Ren fica intocável por mais tempo.", "cor": Color(0.45, 0.3, 0.7)},
+	"anel_imitacao": {"nome": "Anel da Imitação", "desc": "O Reflexo do Ferreiro dura o dobro.", "cor": Color(0.85, 0.65, 0.95)},
+	# Shuyin (Luxúria)
+	"leque_rubro": {"nome": "Leque do Encanto Rubro", "desc": "Golpes em inimigos tontos ou encantados causam o dobro de dano.", "cor": Color(0.95, 0.25, 0.45)},
+	"colar_protetor": {"nome": "Colar Protetor", "desc": "Uma vez por fase, um golpe que derrubaria Ren o deixa com 1 de vida.", "cor": Color(0.95, 0.75, 0.4)},
+	"manto_ocultador": {"nome": "Manto Ocultador", "desc": "Imune ao encanto (esquerda e direita trocadas) e o Véu da Ilusão dura o dobro.", "cor": Color(0.85, 0.45, 0.7)},
+	# Seiran (Soberba)
+	"espada_superior": {"nome": "Espada Superior", "desc": "Golpes da katana dados no ar causam +2 de dano.", "cor": Color(0.8, 0.8, 1.0)},
+	"coroa_pontas": {"nome": "Coroa de Pontas", "desc": "+2 de vida máxima. Cada aparo perfeito enche +10 de Ruptura.", "cor": Color(0.95, 0.8, 0.35)},
+	"manto_alado": {"nome": "Manto Alado", "desc": "Um pulo extra no ar (soma com a Pena de Corvo).", "cor": Color(0.6, 0.45, 0.95)},
+}
+
+# Trio exclusivo de cada chefe: Força · Defesa · Técnica/Mobilidade (T-013, docs/10).
+const TRIOS := {
+	"baku": ["fio", "coracao", "sandalia"],
+	"xui": ["sino", "omamori", "pena"],
+	"wu": ["contas", "incensario", "sandalia_nevoa"],
+	"kairen": ["luva", "talisma", "anel"],
+	"mei": ["espelho_obsidiana", "manto_reflexo", "anel_imitacao"],
+	"shuyin": ["leque_rubro", "colar_protetor", "manto_ocultador"],
+	"seiran": ["espada_superior", "coroa_pontas", "manto_alado"],
+}
+const POWERS := {
+	"": {"nome": "Ren", "desc": "Forma base.", "cor": Color(0.70, 0.05, 0.12), "custo": 0},
+	"furia": {"nome": "Golpe da Fúria", "desc": "Investida em brasa que atravessa inimigos e quebra paredes rachadas. (poder de Baku)", "cor": Color(1.0, 0.42, 0.05), "custo": 40},
+	"jade": {"nome": "Bocarra de Jade", "desc": "Escudo que engole projéteis e devolve vida. (poder de Xui)", "cor": Color(0.12, 0.78, 0.45), "custo": 30},
+	"vazio": {"nome": "Sino do Vazio", "desc": "Uma badalada deixa inimigos e projéteis em câmera lenta por 5 segundos. (poder de Wu)", "cor": Color(0.62, 0.45, 0.95), "custo": 35},
+	"coleta": {"nome": "Mão Coletora", "desc": "Mãos de jade puxam os inimigos próximos até Ren e os deixam tontos; também recolhem os itens soltos. (poder de Kairen)", "cor": Color(0.95, 0.74, 0.28), "custo": 30},
+	"reflexo": {"nome": "Reflexo do Ferreiro", "desc": "Um reflexo violeta de Ren luta ao seu lado por 8 segundos e repete cada golpe. (poder de Mei Shian)", "cor": Color(0.72, 0.45, 1.0), "custo": 40},
+	"ilusao": {"nome": "Véu da Ilusão", "desc": "Deixa uma miragem rosa de Ren no lugar: os inimigos comuns perdem o alvo e vão atrás dela; depois ela estoura em pétalas. (poder de Shuyin)", "cor": Color(1.0, 0.42, 0.62), "custo": 35},
+	"aereo": {"nome": "Queda do Monarca", "desc": "Salta alto e despenca com a katana: a onda de choque fere tudo em volta. No ar, despenca na hora. (poder de Seiran)", "cor": Color(0.72, 0.5, 1.0), "custo": 35},
+	"carmesim": {"nome": "Forma Carmesim", "desc": "Desperta o sangue da Lua Carmesim: golpes mais fortes e mais velocidade por 12 segundos. Exige a Ruptura cheia e deixa Ren ofegante ao terminar.", "cor": Color(0.95, 0.08, 0.15), "custo": 100},
+}
+
+var data := {}
+var current: Node = null
+var _fade: ColorRect
+var _fade_layer: CanvasLayer
+var _sfx_players: Array = []
+var _music: AudioStreamPlayer
+var _music_name := ""
+var _amb: AudioStreamPlayer
+var _frames_cache := {}
+var _sfx_cache := {}
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	_fade_layer = CanvasLayer.new()
+	_fade_layer.layer = 100
+	add_child(_fade_layer)
+	_fade = ColorRect.new()
+	_fade.color = Color(0, 0, 0, 1)
+	_fade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_fade_layer.add_child(_fade)
+	for i in range(10):
+		var p := AudioStreamPlayer.new()
+		p.bus = "Master"
+		add_child(p)
+		_sfx_players.append(p)
+	_music = AudioStreamPlayer.new()
+	add_child(_music)
+	# (v0.13.1) sem barramento/filtro extra: o filtro passa-baixa silenciava TODO o áudio na web
+	_amb = AudioStreamPlayer.new()
+	add_child(_amb)
+	new_game()
+	var a := OS.get_cmdline_user_args()
+	var i := a.find("--shots")
+	if i != -1:
+		_shots(a[i + 1], a[i + 2].split(","))
+
+# Teste: salva capturas de tela em quadros definidos (--shots pasta 60,200,400)
+func _shots(dir: String, at: PackedStringArray) -> void:
+	var frames := []
+	for s in at:
+		frames.append(int(s))
+	var n := 0
+	while not frames.is_empty():
+		await get_tree().process_frame
+		n += 1
+		if n >= frames[0]:
+			frames.pop_front()
+			var img := get_viewport().get_texture().get_image()
+			img.save_png("%s/shot_%04d.png" % [dir, n])
+	get_tree().quit()
+
+# ---------------- progresso ----------------
+func new_game() -> void:
+	data = {"etapa": "abertura", "vencidos": [], "itens": [], "poderes": [], "equipado": "", "vistos": []}
+
+func has_save() -> bool:
+	return FileAccess.file_exists(SAVE_PATH)
+
+func save() -> void:
+	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	if f:
+		f.store_string(JSON.stringify(data))
+
+func load_save() -> bool:
+	if not has_save():
+		return false
+	var f := FileAccess.open(SAVE_PATH, FileAccess.READ)
+	var d = JSON.parse_string(f.get_as_text())
+	if typeof(d) != TYPE_DICTIONARY:
+		return false
+	new_game()
+	for k in d:
+		data[k] = d[k]
+	return true
+
+func has_item(k: String) -> bool:
+	return data["itens"].has(k)
+
+func hp_max() -> int:
+	return 10 + (3 if has_item("coracao") else 0) + (2 if has_item("coroa_pontas") else 0) + int(data.get("vida_extra", 0))
+
+func seen(flag: String) -> bool:
+	return data["vistos"].has(flag)
+
+func mark(flag: String) -> void:
+	if not seen(flag):
+		data["vistos"].append(flag)
+
+func cycle_power() -> String:
+	var list: Array = [""] + data["poderes"]
+	var i := list.find(data["equipado"])
+	data["equipado"] = list[(i + 1) % list.size()]
+	return data["equipado"]
+
+# ---------------- cenas ----------------
+var _going := false
+
+func goto(kind: String, arg = null) -> void:
+	# evita duas trocas de cena ao mesmo tempo (causava fase/chefe duplicados)
+	if _going:
+		return
+	_going = true
+	await fade_out()
+	get_tree().paused = false
+	Engine.time_scale = 1.0
+	if current:
+		current.queue_free()
+		current = null
+	for n in get_tree().get_nodes_in_group("cena"):
+		n.queue_free()
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var n: Node
+	match kind:
+		"title": n = load("res://src/title.gd").new()
+		"story": n = load("res://src/story.gd").new(); n.set("story_id", arg)
+		"level": n = load("res://src/level.gd").new(); n.set("level_id", arg)
+		"reward": n = load("res://src/reward.gd").new(); n.set("boss", arg)
+		_: n = load("res://src/title.gd").new()
+	current = n
+	n.add_to_group("cena")
+	get_tree().root.add_child(n)
+	_going = false
+	fade_in()
+
+# Para onde ir depois de cada etapa (roteiro das fases 1 e 2).
+func advance(from: String) -> void:
+	match from:
+		"abertura": data["etapa"] = "masmorra"; save(); goto("level", "masmorra")
+		"masmorra": mark("masmorra_fuga"); data["etapa"] = "ferreiros"; data["cp"] = {}; save(); goto("level", "ferreiros")
+		"ferreiros": data["etapa"] = "cicatriz"; save(); goto("story", "cicatriz")
+		"cicatriz": data["etapa"] = "vila_chegada"; save(); goto("story", "vila_chegada")
+		"torii": goto("reward", "baku")
+		"reward_baku", "reward_xui", "reward_wu", "reward_kairen", "reward_mei", "reward_shuyin", "reward_seiran":
+			data["cp"] = {}
+			var nv: int = data["vencidos"].size()
+			# v0.19: marcos por número de demônios (docs/13): 6 = esperança, 7 = a fortaleza aguarda
+			if nv >= 7 and not seen("sete_chefes"):
+				mark("sete_chefes"); data["etapa"] = "sete_chefes"; save(); goto("story", "sete_chefes"); return
+			if nv >= 6 and not seen("seis_chefes"):
+				mark("seis_chefes"); data["etapa"] = "seis_chefes"; save(); goto("story", "seis_chefes"); return
+			var pos := {"reward_mei": "cinco_chefes", "reward_shuyin": "pos_shuyin", "reward_seiran": "pos_seiran"}
+			if pos.has(from) and not seen(pos[from]):
+				mark(pos[from]); data["etapa"] = pos[from]; save(); goto("story", pos[from]); return
+			# a ordem das terras é livre; marcos da história por número de demônios vencidos
+			if nv >= 4 and not seen("quatro_chefes"):
+				mark("quatro_chefes"); data["etapa"] = "quatro_chefes"; save(); goto("story", "quatro_chefes")
+			elif nv >= 4 and not seen("tetsu_morte"):
+				data["etapa"] = "cerco"; save(); goto("level", "cerco")
+			elif nv == 2 and not seen("dois_chefes"):
+				mark("dois_chefes"); data["etapa"] = "dois_chefes"; save(); goto("story", "dois_chefes")
+			elif not seen("memoria"):
+				data["etapa"] = "memoria"; save(); goto("level", "memoria")
+			else:
+				data["etapa"] = "vila"; save(); goto("level", "vila")
+		"memoria": mark("memoria"); data["etapa"] = "vila"; data["cp"] = {}; save(); goto("level", "vila")
+		"vila_chegada": data["etapa"] = "vila"; save(); goto("level", "vila")
+		"palacio": goto("reward", "xui")
+		"mosteiro": goto("reward", "wu")
+		"porto": goto("reward", "kairen")
+		"sete_chefes": data["etapa"] = "fortaleza"; data["cp"] = {}; save(); goto("level", "fortaleza")
+		"dois_chefes", "cinco_chefes", "pos_shuyin", "pos_seiran", "seis_chefes": data["etapa"] = "vila"; save(); goto("level", "vila")
+		# v0.18: depois do 4º demônio, as Casas atacam o Refúgio (fase 5)
+		"quatro_chefes": data["etapa"] = "cerco"; data["cp"] = {}; save(); goto("level", "cerco")
+		"cerco": data["etapa"] = "luto"; data["cp"] = {}; save(); goto("story", "luto")
+		"luto": data["etapa"] = "vila"; save(); goto("level", "vila")
+		"laminas": goto("reward", "mei")
+		"zafir": goto("reward", "shuyin")
+		"luaroxa": goto("reward", "seiran")
+		# v0.20: o final
+		"fortaleza": data["etapa"] = "revelacao"; save(); goto("story", "revelacao")
+		"revelacao": data["etapa"] = "trono"; data["cp"] = {}; save(); goto("level", "trono")
+		"final_bom", "final_ruim": data["etapa"] = "vila"; data["cp"] = {}; save(); goto("title")
+		_: goto("level", "vila")
+
+func continue_game() -> void:
+	var e: String = data["etapa"]
+	match e:
+		"abertura", "cicatriz", "vila_chegada", "dois_chefes", "quatro_chefes", "luto", "cinco_chefes", "pos_shuyin", "pos_seiran", "seis_chefes", "sete_chefes", "revelacao", "final_bom", "final_ruim": goto("story", e)
+		_: goto("level", e)
+
+func fade_out(t := 0.35) -> void:
+	_fade.mouse_filter = Control.MOUSE_FILTER_STOP
+	var tw := create_tween()
+	tw.tween_property(_fade, "color:a", 1.0, t)
+	await tw.finished
+
+func fade_in(t := 0.45) -> void:
+	var tw := create_tween()
+	tw.tween_property(_fade, "color:a", 0.0, t)
+	await tw.finished
+	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+func flash(col := Color(1, 1, 1, 0.8), t := 0.25) -> void:
+	_fade.color = Color(col.r, col.g, col.b, col.a)
+	var tw := create_tween()
+	tw.tween_property(_fade, "color:a", 0.0, t)
+	await tw.finished
+	_fade.color = Color(0, 0, 0, 0)
+
+# ---------------- sprites ----------------
+# Devolve {"frames": SpriteFrames, "meta": {anim: {anchor, size}}}
+func sprite_set(name: String) -> Dictionary:
+	if _frames_cache.has(name):
+		return _frames_cache[name]
+	var base := "res://assets/sprites/%s/" % name
+	var meta: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(base + name + ".json"))
+	var sf := SpriteFrames.new()
+	sf.remove_animation("default")
+	for an in meta:
+		sf.add_animation(an)
+		sf.set_animation_speed(an, float(meta[an]["fps"]))
+		sf.set_animation_loop(an, bool(meta[an]["loop"]))
+		for fn in meta[an]["frames"]:
+			sf.add_frame(an, load(base + fn))
+	var r := {"frames": sf, "meta": meta}
+	_frames_cache[name] = r
+	return r
+
+# ---------------- áudio ----------------
+func sfx(name: String, vol_db := 0.0, pitch_var := 0.06) -> void:
+	var s: AudioStream = _sfx_cache.get(name)
+	if s == null:
+		var p := "res://assets/sfx/%s.ogg" % name
+		if not ResourceLoader.exists(p):
+			return
+		s = load(p)
+		_sfx_cache[name] = s
+	for p in _sfx_players:
+		if not p.playing:
+			p.stream = s
+			p.volume_db = vol_db
+			p.pitch_scale = 1.0 + randf_range(-pitch_var, pitch_var)
+			p.play()
+			return
+
+# Efeitos que vêm da biblioteca PixelLab pelo build (dist/sfx/*.wav), como as músicas (DEC-018)
+var _sfx_remote := {}
+var _sfx_loading := {}
+func sfx_remote(name: String, vol_db := 0.0, fallback := "") -> void:
+	var s: AudioStream = _sfx_remote.get(name)
+	if s == null:
+		_fetch_sfx(name)
+		if fallback != "":
+			sfx(fallback, vol_db, 0.0)
+		return
+	for p in _sfx_players:
+		if not p.playing:
+			p.stream = s
+			p.volume_db = vol_db
+			p.pitch_scale = 1.0
+			p.play()
+			return
+
+func _fetch_sfx(name: String) -> void:
+	if _sfx_loading.has(name) or not OS.has_feature("web"):
+		return
+	_sfx_loading[name] = true
+	var req := HTTPRequest.new()
+	add_child(req)
+	var base := ""
+	var loc = JavaScriptBridge.eval("window.location.href.replace(/[^/]*$/, '')", true)
+	if typeof(loc) == TYPE_STRING:
+		base = loc
+	req.request_completed.connect(func(result, code, _h, body: PackedByteArray):
+		req.queue_free()
+		if result != HTTPRequest.RESULT_SUCCESS or code != 200 or body.size() < 1000:
+			return
+		var w := AudioStreamWAV.load_from_buffer(body)
+		if w:
+			_sfx_remote[name] = w)
+	req.request(base + "sfx/%s.wav" % name)
+
+func preload_remote_sfx() -> void:
+	for n in ["ganido", "choro"]:
+		_fetch_sfx(n)
+
+var _music_cache := {}
+var _music_loading := {}
+
+func music(name: String, vol_db := -8.0) -> void:
+	if name == _music_name:
+		return
+	_music_name = name
+	var st: AudioStream = _music_cache.get(name)
+	if st == null:
+		for ext in ["ogg", "mp3"]:
+			var p := "res://assets/music/%s.%s" % [name, ext]
+			if ResourceLoader.exists(p):
+				st = load(p)
+				break
+	if st == null and OS.has_feature("web"):
+		# No link jogável, as músicas (biblioteca PixelLab do dono) são baixadas no deploy
+		# para /music/<nome>.mp3 e carregadas aqui sob demanda.
+		_fetch_music(name, vol_db)
+		return
+	if st == null:
+		_music.stop()
+		return
+	_play_music(st, vol_db)
+
+func _play_music(st: AudioStream, vol_db: float) -> void:
+	if st is AudioStreamMP3 or st is AudioStreamOggVorbis:
+		st.loop = true
+	_music.stream = st
+	_music.volume_db = -40.0
+	_music.play()
+	create_tween().tween_property(_music, "volume_db", vol_db + _tension_db, 1.2)
+
+func _fetch_music(name: String, vol_db: float) -> void:
+	if _music_loading.has(name):
+		return
+	_music_loading[name] = true
+	var req := HTTPRequest.new()
+	add_child(req)
+	var base := ""
+	var loc = JavaScriptBridge.eval("window.location.href.replace(/[^/]*$/, '')", true)
+	if typeof(loc) == TYPE_STRING:
+		base = loc
+	req.request_completed.connect(func(result, code, _h, body: PackedByteArray):
+		req.queue_free()
+		_music_loading.erase(name)
+		if result != HTTPRequest.RESULT_SUCCESS or code != 200 or body.size() < 1000:
+			# música nova ainda não publicada: usa a do título no lugar
+			if name != "titulo" and _music_name == name:
+				_music_name = ""
+				# música própria da fase ainda não publicada: cai na música geral de fase
+				music("fase" if name.begins_with("fase_") or name == "memoria" else ("chefe" if name.begins_with("chefe_") else "titulo"), vol_db)
+			return
+		var mp := AudioStreamMP3.new()
+		mp.data = body
+		_music_cache[name] = mp
+		if _music_name == name:
+			_play_music(mp, vol_db))
+	req.request(base + "music/%s.mp3" % name)
+
+# toca de novo do começo (usado depois do 1º toque, quando o navegador libera o áudio)
+func music_restart(name: String, vol_db := -8.0) -> void:
+	_music_name = ""
+	_music.stop()
+	music(name, vol_db)
+
+# 0 = calmo (música um pouco mais baixa), 1 = combate (volume cheio). Só volume: seguro na web.
+var _tension_db := 0.0
+func music_tension(t: float) -> void:
+	var nd := lerpf(-5.0, 0.0, clampf(t, 0.0, 1.0))
+	if absf(nd - _tension_db) < 0.05:
+		return
+	_music.volume_db += nd - _tension_db
+	_tension_db = nd
+
+func stop_music() -> void:
+	_music_name = ""
+	var tw := create_tween()
+	tw.tween_property(_music, "volume_db", -40.0, 0.8)
+	tw.tween_callback(_music.stop)
+
+func ambience(name: String, vol_db := -16.0) -> void:
+	if name == "":
+		_amb.stop()
+		return
+	var p := "res://assets/sfx/%s.ogg" % name
+	if not ResourceLoader.exists(p):
+		return
+	var st: AudioStreamOggVorbis = load(p)
+	st.loop = true
+	_amb.stream = st
+	_amb.volume_db = vol_db
+	_amb.play()
+
+# ---------------- utilidades de interface ----------------
+func panel_style(alpha := 0.82, border := Color(0.78, 0.6, 0.3)) -> StyleBoxFlat:
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.07, 0.03, 0.05, alpha)
+	sb.border_color = border
+	sb.set_border_width_all(2)
+	sb.set_corner_radius_all(6)
+	sb.shadow_color = Color(0, 0, 0, 0.5)
+	sb.shadow_size = 6
+	sb.content_margin_left = 18
+	sb.content_margin_right = 18
+	sb.content_margin_top = 10
+	sb.content_margin_bottom = 10
+	return sb
+
+func button(text: String, cb: Callable, size := 22) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.focus_mode = Control.FOCUS_NONE
+	b.add_theme_font_override("font", FONT_SERIF)
+	b.add_theme_font_size_override("font_size", size)
+	b.add_theme_color_override("font_color", Color(0.97, 0.9, 0.78))
+	b.add_theme_color_override("font_hover_color", Color(1, 1, 1))
+	b.add_theme_color_override("font_pressed_color", Color(1, 0.85, 0.6))
+	var n := panel_style(0.78, Color(0.75, 0.55, 0.25))
+	var h := panel_style(0.9, Color(1.0, 0.8, 0.4))
+	h.bg_color = Color(0.45, 0.04, 0.09, 0.92)
+	var p := h.duplicate()
+	p.bg_color = Color(0.62, 0.06, 0.12, 0.95)
+	b.add_theme_stylebox_override("normal", n)
+	b.add_theme_stylebox_override("hover", h)
+	b.add_theme_stylebox_override("pressed", p)
+	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	b.pressed.connect(func():
+		sfx("ui_ok", -4.0)
+		cb.call())
+	return b
+
+# ---------------- utilidades de texto ----------------
+func label(text: String, size: int, col := Color.WHITE, serif := true) -> Label:
+	var l := Label.new()
+	l.text = text
+	l.add_theme_font_override("font", FONT_SERIF if serif else FONT_SANS)
+	l.add_theme_font_size_override("font_size", size)
+	l.add_theme_color_override("font_color", col)
+	l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+	l.add_theme_constant_override("outline_size", max(4, size / 5))
+	return l

@@ -1,0 +1,107 @@
+{
+ "flutua": {
+  "frames": [
+   "flutua_00.png",
+   "flutua_01.png",
+   "flutua_02.png",
+   "flutua_03.png",
+   "flutua_04.png",
+   "flutua_05.png",
+   "flutua_06.png",
+   "flutua_07.png"
+  ],
+  "fps": 7,
+  "loop": true,
+  "anchor": [
+   114.5,
+   241
+  ],
+  "size": [
+   256,
+   256
+  ]
+ },
+ "tiro": {
+  "frames": [
+   "tiro_00.png",
+   "tiro_01.png",
+   "tiro_02.png",
+   "tiro_03.png",
+   "tiro_04.png",
+   "tiro_05.png",
+   "tiro_06.png",
+   "tiro_07.png",
+   "tiro_08.png"
+  ],
+  "fps": 12,
+  "loop": false,
+  "anchor": [
+   114.5,
+   241
+  ],
+  "size": [
+   256,
+   256
+  ]
+ },
+ "estocada": {
+  "frames": [
+   "estocada_00.png",
+   "estocada_01.png",
+   "estocada_02.png"
+  ],
+  "fps": 10,
+  "loop": true,
+  "anchor": [
+   114.5,
+   241
+  ],
+  "size": [
+   256,
+   256
+  ]
+ },
+ "exposto": {
+  "frames": [
+   "exposto_00.png",
+   "exposto_01.png",
+   "exposto_02.png",
+   "exposto_03.png",
+   "exposto_04.png",
+   "exposto_05.png",
+   "exposto_06.png"
+  ],
+  "fps": 8,
+  "loop": false,
+  "anchor": [
+   114.5,
+   241
+  ],
+  "size": [
+   256,
+   256
+  ]
+ },
+ "idle": {
+  "frames": [
+   "flutua_00.png",
+   "flutua_01.png",
+   "flutua_02.png",
+   "flutua_03.png",
+   "flutua_04.png",
+   "flutua_05.png",
+   "flutua_06.png",
+   "flutua_07.png"
+  ],
+  "fps": 7,
+  "loop": true,
+  "anchor": [
+   114.5,
+   241
+  ],
+  "size": [
+   256,
+   256
+  ]
+ }
+}
