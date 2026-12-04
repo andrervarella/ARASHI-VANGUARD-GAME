@@ -19,3 +19,7 @@ Um relatório de auditoria de arte (falta/presente/versão/status) e uma propost
 **Atenção aos conflitos de nomes:** Kairen substitui o conceito inicial de Zhen Guo (Avareza); Xui substitui o conceito inicial de Tao'en (Gula) nas artes individuais preferidas. Shuyin permanece conceito de Luxúria, com subtítulo a revisar.
 
 Não começar Protocolo Zero neste repositório. É outro game.
+
+## Sugestões opcionais de aprendizado
+
+Se a tarefa se beneficiar de uma ferramenta ou método adicional, consulte o [catálogo opcional do projeto](docs/FERRAMENTAS_OPCIONAIS.md).
