@@ -18,7 +18,7 @@ const S := {
 			{"img": "riqueza", "txt": "Quanto mais vidas ofereciam, mais ricos ficavam. E maior se tornava a sua fome."},
 			{"img": "dominio", "txt": "A energia roubada lhes deu domínio sobre as mentes. O povo obedecia de olhos baixos, sem saber por quê."},
 			{"img": "humildes", "txt": "Em noites sem lua, os humildes desapareciam. O povo chamava aquilo de lenda. Não era lenda."},
-			{"img": "shin_sombra", "txt": "E nas trevas, acima de todos, alguém observava. Alguém mais antigo que os selos, com as marcas deles gravadas no peito."},
+			{"img": "shin_sombra", "txt": "E nas trevas, acima de todos, alguém observava. Alguém que um dia foi homem, com as marcas dos sete gravadas no peito."},
 			{"img": "aldeia", "txt": "Na cidade de Arashi, ao pé das montanhas, vivia Ren, o ferreiro. Seu pai forjou as engrenagens dos portões."},
 			{"img": "lua_vermelha", "txt": "Até que, numa noite de Lua Vermelha, as Casas decidiram oferecer ao selo da Ira uma cidade inteira.", "video": "abertura"},
 			{"img": "portao_trancado", "txt": "Os portões foram fechados. O povo foi arrastado para a praça e marcado na testa para o sacrifício."},
@@ -57,7 +57,7 @@ const S := {
 		"musica": "vila",
 		"quadros": [
 			{"img": "wu", "txt": "A Preguiça adormeceu de novo no seu sino. A Avareza largou, enfim, as mãos que roubou."},
-			{"img": "kairen", "txt": "E nos dois selos, a mesma verdade: aço de ferreiro, sino de fundidor, corda de cordoeiro. Os selos nunca foram das Casas."},
+			{"img": "kairen", "txt": "E em cada selo, a mesma verdade: aço de ferreiro, sino de fundidor, corda de cordoeiro. Os selos nunca foram das Casas."},
 			{"img": "familias", "txt": "As Sete Casas também sabem contar. E o ferreiro que devolve os selos conhece o segredo delas."},
 			{"img": "cerco", "alt": "pobres", "txt": "Na volta, sobre o Refúgio, sobe uma fumaça que não é de forja."},
 		],
@@ -68,7 +68,7 @@ const S := {
 			{"img": "tetsu_morte", "alt": "ren_luke", "txt": "O mestre Tetsu caiu na frente do cão, como um escudo velho que ainda sabia o seu ofício."},
 			{"img": "tumulo", "alt": "ren_luke_estrada", "txt": "Ao amanhecer, Ren cravou o martelo do mestre sobre as pedras e amarrou nele a faixa vermelha."},
 			{"img": "reconstrucao", "alt": "refugio", "txt": "Os sobreviventes reconstruíram o Refúgio. E repetiam o que Tetsu revelou: os selos foram feitos pelo povo."},
-			{"img": "lua", "txt": "Ren já não carrega a culpa. Carrega uma herança. A Cidade das Lâminas, terra da Inveja, espera por ele."},
+			{"img": "lua", "txt": "Ren já não carrega a culpa. Carrega uma herança. E três terras ainda esperam por ele."},
 		],
 	},
 	"cinco_chefes": {
@@ -108,7 +108,7 @@ const S := {
 		"quadros": [
 			{"img": "sete_marcas", "alt": "demonios", "txt": "Ira, Gula, Preguiça, Avareza, Inveja, Luxúria e Soberba. Os sete voltaram a dormir, dentro do peito de um único homem."},
 			{"img": "fortaleza", "txt": "No horizonte, sob a lua vermelha, a fortaleza de Shin-Oni acendeu as sete torres. Ele sabe. E espera."},
-			{"img": "shin_sombra", "txt": "\"Eu também abri um portão um dia\", sussurrou a voz. \"Vem, ferreiro. Vem ver no que você vai se tornar.\""},
+			{"img": "shin_sombra", "txt": "\"Eu também abri um portão um dia\", sussurrou a voz. \"Vem, ferreiro. Vem ver no que você vai se transformar.\""},
 		],
 	},
 	# v0.20: a revelação (docs/13) — depois de vencer Shin-Oni
