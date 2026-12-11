@@ -48,7 +48,7 @@ func on_hurt() -> void:
 		level.shake(8.0)
 		load("res://src/fx.gd").spawn(level, "ring", global_position + Vector2(0, -120), {"col": Color(0.65, 0.5, 1.0), "r": 260.0, "life": 0.7})
 	elif randf() < 0.25:
-		Game.sfx("boss_hurt", -8.0)
+		Game.sfx_voz("wu", "hurt", "boss_hurt", -8.0)
 
 func _medita() -> void:
 	state = "medita"
@@ -104,7 +104,7 @@ func ai(dt: float) -> void:
 				spr.play()
 				load("res://src/fx.gd").spawn(level, "slash", global_position + Vector2(facing * 130.0, -120.0), {"dir": facing, "col": Color(0.75, 0.62, 1.0), "r": 180.0, "life": 0.22})
 				Game.sfx("slash3", -2.0)
-				Game.sfx("boss_effort", -6.0)
+				Game.sfx_voz("wu", "effort", "boss_effort", -6.0)
 		"golpe":
 			velocity.x = move_toward(velocity.x, 0.0, 1400.0 * dt)
 			if not _hit_done and t > 0.05 and t < 0.3:

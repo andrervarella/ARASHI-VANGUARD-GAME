@@ -83,8 +83,8 @@ func _draw() -> void:
 				draw_circle(off, r * 0.18 * (1.0 - k * 0.5), Color(0.7, 0.62, 0.55, 0.5 * a))
 		"text":
 			var font := Game.FONT_SERIF
-			draw_string_outline(font, Vector2(-80, 0), txt, HORIZONTAL_ALIGNMENT_CENTER, 160, 30, 8, Color(0, 0, 0, a))
-			draw_string(font, Vector2(-80, 0), txt, HORIZONTAL_ALIGNMENT_CENTER, 160, 30, Color(col.r, col.g, col.b, a))
+			draw_string_outline(font, Vector2(-80, 0), tr(txt), HORIZONTAL_ALIGNMENT_CENTER, 160, 30, 8, Color(0, 0, 0, a))
+			draw_string(font, Vector2(-80, 0), tr(txt), HORIZONTAL_ALIGNMENT_CENTER, 160, 30, Color(col.r, col.g, col.b, a))
 		"rise":
 			# corte ascendente: a meia-lua abre para cima e para a frente
 			var g2 := 0.85 + 0.2 * minf(1.0, k * 3.0)

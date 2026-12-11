@@ -39,7 +39,7 @@ func damage_mult() -> float:
 func on_hurt() -> void:
 	if phase == 1 and hp <= hp_max / 2:
 		phase = 2
-		Game.sfx("xui_laugh", 0.0)
+		Game.sfx_voz("xui", "laugh", "xui_laugh", 0.0)
 		level.toast("A fome de Xui desperta!")
 		level.shake(8.0)
 		if level.has_method("carmesim_awaken"):
@@ -67,7 +67,7 @@ func ai(dt: float) -> void:
 				if _cycle % 2 == 1:
 					state = "breath"
 					spr.play_anim("breath", true, 1.0)
-					Game.sfx("xui_laugh", -6.0)
+					Game.sfx_voz("xui", "laugh", "xui_laugh", -6.0)
 				else:
 					state = "slam_wind"
 					spr.play_anim("slam", true, 0.8)
@@ -104,7 +104,7 @@ func ai(dt: float) -> void:
 				var lx := clampf(p.global_position.x, level.arena_x0 + 150.0, level.arena_x1 - 150.0)
 				var air := 0.8
 				velocity = Vector2((lx - global_position.x) / air, -0.5 * GRAVITY * air)
-				Game.sfx("boss_effort", -2.0)
+				Game.sfx_voz("xui", "effort", "boss_effort", -2.0)
 		"slam_air":
 			spr.pause()
 			if is_on_floor() and t > 0.15:

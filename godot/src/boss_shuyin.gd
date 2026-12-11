@@ -45,12 +45,12 @@ func damage_mult() -> float:
 func on_hurt() -> void:
 	if phase == 1 and hp <= hp_max / 2:
 		phase = 2
-		Game.sfx("evil_laugh", -6.0)
+		Game.sfx_voz("shuyin", "laugh", "evil_laugh", -6.0)
 		level.toast("Paraíso Rubro! O encanto de Shuyin fica mais forte!")
 		level.shake(8.0)
 		load("res://src/fx.gd").spawn(level, "ring", global_position + Vector2(0, -120), {"col": Color(1, 0.45, 0.7), "r": 280.0, "life": 0.7})
 	elif randf() < 0.25:
-		Game.sfx("boss_hurt", -8.0)
+		Game.sfx_voz("shuyin", "hurt", "boss_hurt", -8.0)
 
 func _exposta(dur: float) -> void:
 	state = "exposta"

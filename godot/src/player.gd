@@ -637,7 +637,7 @@ func _start_mix(kind: String) -> void:
 				for f in get_tree().get_nodes_in_group("foes"):
 					if is_instance_valid(f) and not f.get("dead") and absf(f.global_position.x - global_position.x) < 230.0 and absf(f.global_position.y - global_position.y) < 80.0:
 						f.take_hit(1 + dmg_bonus(), facing, "rasteira"))
-	Game.sfx("ren_effort", -2.0)
+	Game.sfx_voz("ren", "effort_forte", "ren_effort", -2.0)
 	level.toast(MIX_NOME[kind])
 	level.hitstop(0.05)
 	_furia_trail(true)

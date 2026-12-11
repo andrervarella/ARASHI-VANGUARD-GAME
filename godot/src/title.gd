@@ -7,6 +7,7 @@ var _menu: HBoxContainer
 var _creditos: Control
 var _press: Label
 var _started := false
+var _langs: HBoxContainer
 
 func _ready() -> void:
 	Game.preload_remote_sfx()
@@ -59,6 +60,11 @@ func _ready() -> void:
 		_menu.add_child(Game.button("CONTINUAR", _on_continue, 18))
 	_menu.add_child(Game.button("NOVO JOGO", _on_new, 18))
 	_menu.add_child(Game.button("CRÉDITOS", _on_credits, 15))
+	# (v0.25) idioma: português / inglês / chinês (legendas e narração seguem a escolha)
+	_langs = HBoxContainer.new()
+	_langs.add_theme_constant_override("separation", 6)
+	add_child(_langs)
+	_monta_langs()
 	var ver := Game.label(Game.VERSION, 13, Color(1, 1, 1, 0.55), false)
 	ver.position = Vector2(12, 8)
 	add_child(ver)
@@ -69,6 +75,7 @@ func _ready() -> void:
 	# PRESS START: o navegador só libera o som depois do primeiro toque
 	_menu.modulate.a = 0.0
 	_menu.visible = false
+	_langs.visible = false
 	_press = Game.label("TOQUE PARA COMEÇAR", 22, Color(1, 0.9, 0.75), false)
 	_press.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(_press)
@@ -84,6 +91,7 @@ func _input(e: InputEvent) -> void:
 		Game.music_restart("titulo", -6.0)
 		_press.visible = false
 		_menu.visible = true
+		_langs.visible = true
 		create_tween().tween_property(_menu, "modulate:a", 1.0, 0.6)
 
 func _layout() -> void:
@@ -91,6 +99,9 @@ func _layout() -> void:
 	_bg.pivot_offset = vs / 2.0
 	_menu.reset_size()
 	_menu.position = Vector2((vs.x - _menu.size.x) / 2.0, vs.y - _menu.size.y - 18.0)
+	if _langs:
+		_langs.reset_size()
+		_langs.position = Vector2(vs.x - _langs.size.x - 12.0, 8.0)
 	if _press:
 		_press.size = Vector2(vs.x, 40)
 		_press.position = Vector2(0, vs.y - 58.0)
@@ -119,7 +130,7 @@ func _on_credits() -> void:
 		return
 	var p := PanelContainer.new()
 	p.add_theme_stylebox_override("panel", Game.panel_style(0.92))
-	var l := Game.label("ARASHI VANGUARD\nDireção criativa: André Varela\nCódigo e montagem: Claude (Anthropic)\nSprites e cenários: PixelLab (a partir das artes oficiais)\nEfeitos sonoros: Oculus Audio Pack 1 — Meta, CC BY 4.0\nFontes: DejaVu\n\nToque para fechar", 16, Color(0.97, 0.92, 0.85), false)
+	var l := Game.label("ARASHI VANGUARD\nDireção criativa: André Varela\nCódigo e montagem: Claude (Anthropic)\nSprites e cenários: PixelLab (a partir das artes oficiais)\nEfeitos sonoros: Oculus Audio Pack 1 — Meta, CC BY 4.0; vozes e efeitos: ElevenLabs\nFontes: DejaVu e Noto Serif CJK (OFL)\n\nToque para fechar", 16, Color(0.97, 0.92, 0.85), false)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	p.add_child(l)
 	add_child(p)
@@ -130,3 +141,19 @@ func _on_credits() -> void:
 		if e is InputEventMouseButton and e.pressed or e is InputEventScreenTouch and e.pressed:
 			_on_credits())
 	_creditos = p
+
+func _monta_langs() -> void:
+	for c in _langs.get_children():
+		c.queue_free()
+	for l in Game.LANGS:
+		var b := Game.button(Game.LANG_NOMES[l], func(): _escolhe_lang(l), 13)
+		b.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		if l != Game.lang:
+			b.modulate = Color(1, 1, 1, 0.5)
+		_langs.add_child(b)
+
+func _escolhe_lang(l: String) -> void:
+	Game.set_lang(l)
+	_monta_langs()
+	await get_tree().process_frame
+	_layout()

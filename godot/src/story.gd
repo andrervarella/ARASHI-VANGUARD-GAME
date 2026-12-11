@@ -189,7 +189,7 @@ func _narrar(s: Dictionary) -> void:
 		_manter_voz = false   # o vídeo acabou: o quadro volta como imagem e a voz continua
 		return
 	_voz.stop()
-	var p := "res://assets/voz/%s_%d.ogg" % [story_id, _i]
+	var p := Game.voz_path(story_id, _i)
 	if ResourceLoader.exists(p):
 		_voz.stream = load(p)
 		_voz.volume_db = 2.0
@@ -220,7 +220,7 @@ func _play_video(s: Dictionary) -> void:
 	Game.music_volume_fade(-40.0, 0.6)
 	if OS.has_feature("web"):
 		_web_video = true
-		var txt := String(s.get("txt", "")).replace("\\", "").replace("'", "\\'").replace("\n", " ")
+		var txt := tr(String(s.get("txt", ""))).replace("\\", "").replace("'", "\\'").replace("\n", " ")
 		JavaScriptBridge.eval("""
 			(function(){
 			  window._avDone = false;
@@ -230,7 +230,7 @@ func _play_video(s: Dictionary) -> void:
 			  v.setAttribute('playsinline',''); v.style.cssText = 'max-width:100%%;max-height:100%%;width:100%%;height:100%%;object-fit:contain';
 			  var t = document.createElement('div'); t.textContent = '%s';
 			  t.style.cssText = 'position:absolute;left:8%%;right:8%%;bottom:5%%;color:#fbf2e6;font:600 18px sans-serif;text-align:center;text-shadow:0 2px 6px #000';
-			  var k = document.createElement('div'); k.textContent = 'PULAR CENA ▶▶';
+			  var k = document.createElement('div'); k.textContent = '%s';
 			  k.style.cssText = 'position:absolute;right:14px;top:12px;color:#fff;font:700 14px sans-serif;padding:6px 10px;background:rgba(0,0,0,.5);border:1px solid #c9a15a;border-radius:4px';
 			  var fim = function(){ window._avDone = true; };
 			  v.volume = 0.45;
@@ -238,7 +238,7 @@ func _play_video(s: Dictionary) -> void:
 			  w.appendChild(v); w.appendChild(t); w.appendChild(k); document.body.appendChild(w);
 			  var p = v.play(); if (p && p.catch) p.catch(function(){ v.muted = true; v.play().catch(fim); });
 			})();
-		""" % [s["video"], txt])
+		""" % [s["video"], txt, tr("PULAR CENA ▶▶")])
 		return
 	_video = VideoStreamPlayer.new()
 	_video.stream = load("res://assets/video/%s.ogv" % s["video"])

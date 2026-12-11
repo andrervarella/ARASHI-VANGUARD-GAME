@@ -42,12 +42,12 @@ func damage_mult() -> float:
 func on_hurt() -> void:
 	if phase == 1 and hp <= hp_max / 2:
 		phase = 2
-		Game.sfx("evil_laugh", -6.0)
+		Game.sfx_voz("kairen", "laugh", "evil_laugh", -6.0)
 		level.toast("A cobiça de Kairen não tem fim!")
 		level.shake(8.0)
 		load("res://src/fx.gd").spawn(level, "ring", global_position + Vector2(0, -130), {"col": Color(0.4, 1.0, 0.65), "r": 260.0, "life": 0.7})
 	elif randf() < 0.25:
-		Game.sfx("boss_hurt", -8.0)
+		Game.sfx_voz("kairen", "hurt", "boss_hurt", -8.0)
 
 func _recolhe() -> void:
 	state = "recolhe"

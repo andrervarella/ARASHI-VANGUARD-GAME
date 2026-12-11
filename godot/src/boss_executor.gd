@@ -40,14 +40,14 @@ func damage_mult() -> float:
 func on_hurt() -> void:
 	if phase == 1 and hp <= hp_max / 2:
 		phase = 2
-		Game.sfx("boss_effort", 0.0)
+		Game.sfx_voz("executor", "effort", "boss_effort", 0.0)
 		level.toast("Arqueiros nas muralhas! Flechas de fogo!")
 		level.shake(8.0)
 		for d in [-1, 1]:
 			var sx: float = clampf(global_position.x + d * 420.0, level.arena_x0 + 100.0, level.arena_x1 - 100.0)
 			level.spawn_enemy("guarda", sx, level.GY - 4.0)
 	elif randf() < 0.25:
-		Game.sfx("boss_hurt", -8.0)
+		Game.sfx_voz("executor", "hurt", "boss_hurt", -8.0)
 
 func _respira(dur := 1.8) -> void:
 	state = "respira"
@@ -109,7 +109,7 @@ func ai(dt: float) -> void:
 				velocity.x = facing * 900.0
 				spr.play_anim(_anim("estocada"), true, 1.2)
 				Game.sfx("slash2", -2.0)
-				Game.sfx("boss_effort", -6.0)
+				Game.sfx_voz("executor", "effort", "boss_effort", -6.0)
 				load("res://src/fx.gd").spawn(self, "thrust", Vector2(facing * 60.0, -120.0), {"dir": facing, "col": Color(1.0, 0.3, 0.2), "r": 300.0, "life": 0.3})
 		"estocada":
 			velocity.x = move_toward(velocity.x, 0.0, 2200.0 * dt)
@@ -161,7 +161,7 @@ func die() -> void:
 	velocity = Vector2.ZERO
 	for s in get_tree().get_nodes_in_group("enemy_shot"):
 		s.queue_free()
-	Game.sfx("boss_death", -4.0)
+	Game.sfx_voz("executor", "death", "boss_death", -4.0)
 	level.shake(10.0)
 	spr.play_anim(_anim("recupera"), true, 0.6)
 	await get_tree().create_timer(1.2).timeout

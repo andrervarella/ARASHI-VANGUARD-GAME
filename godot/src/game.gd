@@ -1,10 +1,65 @@
 extends Node
 # Autoload "Game": progresso, troca de cenas, sprites, sons e música.
 
-const VERSION := "v0.24 · finais cinematográficos · 11/12/2026"
+const VERSION := "v0.25 · PT / EN / 中文 · 11/12/2026"
 const SAVE_PATH := "user://arashi_save.json"
 var FONT_SERIF: Font = load("res://assets/fonts/DejaVuSerif-Bold.ttf")
 var FONT_SANS: Font = load("res://assets/fonts/DejaVuSans-Bold.ttf")
+
+# ---------------- idiomas (v0.25) ----------------
+# O texto-fonte do jogo é o português. Inglês e chinês vêm de assets/i18n/<lang>.json
+# (chave = frase em português). Os Labels traduzem sozinhos (auto_translate);
+# o que é desenhado com draw_string passa por tr().
+const LANGS := ["pt", "en", "zh"]
+const LANG_NOMES := {"pt": "PORTUGUÊS", "en": "ENGLISH", "zh": "中文"}
+const CFG_PATH := "user://arashi_cfg.json"
+var lang := "pt"
+var _traducoes := {}
+
+func _init_lang() -> void:
+	var cjk := "res://assets/fonts/NotoSerifCJK_sub.otf"
+	if ResourceLoader.exists(cjk):
+		var fc: Font = load(cjk)
+		for f in [FONT_SERIF, FONT_SANS]:
+			if f is FontFile:
+				f.fallbacks = [fc]
+	ThemeDB.fallback_font = FONT_SANS
+	var l := ""
+	if FileAccess.file_exists(CFG_PATH):
+		var d = JSON.parse_string(FileAccess.get_file_as_string(CFG_PATH))
+		if typeof(d) == TYPE_DICTIONARY:
+			l = String(d.get("lang", ""))
+	if not l in LANGS:
+		var so := OS.get_locale_language()
+		l = so if so in ["en", "zh"] else "pt"
+	set_lang(l, false)
+
+func set_lang(l: String, gravar := true) -> void:
+	if not l in LANGS:
+		l = "pt"
+	lang = l
+	if l != "pt" and not _traducoes.has(l):
+		var p := "res://assets/i18n/%s.json" % l
+		if FileAccess.file_exists(p):
+			var d = JSON.parse_string(FileAccess.get_file_as_string(p))
+			if typeof(d) == TYPE_DICTIONARY:
+				var t := Translation.new()
+				t.locale = l
+				for k in d:
+					t.add_message(k, d[k])
+				TranslationServer.add_translation(t)
+				_traducoes[l] = t
+	TranslationServer.set_locale(l)
+	if gravar:
+		var f := FileAccess.open(CFG_PATH, FileAccess.WRITE)
+		if f:
+			f.store_string(JSON.stringify({"lang": l}))
+
+# Pasta da narração: o português fica em assets/voz/; os outros em assets/voz/<lang>/
+func voz_path(story_id: String, n: int) -> String:
+	if lang == "pt":
+		return "res://assets/voz/%s_%d.ogg" % [story_id, n]
+	return "res://assets/voz/%s/%s_%d.ogg" % [lang, story_id, n]
 
 const ITEMS := {
 	"coracao": {"nome": "Coração de Brasa", "desc": "+3 de vida máxima.", "cor": Color(0.95, 0.35, 0.2)},
@@ -88,7 +143,11 @@ func _ready() -> void:
 	# (v0.13.1) sem barramento/filtro extra: o filtro passa-baixa silenciava TODO o áudio na web
 	_amb = AudioStreamPlayer.new()
 	add_child(_amb)
+	_init_lang()
 	new_game()
+	var la := OS.get_cmdline_user_args().find("--lang")
+	if la != -1:
+		set_lang(OS.get_cmdline_user_args()[la + 1], false)
 	var a := OS.get_cmdline_user_args()
 	var i := a.find("--shots")
 	if i != -1:
@@ -293,6 +352,14 @@ func sfx(name: String, vol_db := 0.0, pitch_var := 0.06) -> void:
 			p.pitch_scale = 1.0 + randf_range(-pitch_var, pitch_var)
 			p.play()
 			return
+
+# (v0.25) voz própria de cada personagem (ElevenLabs): tenta "<quem>_<tipo>" e cai no genérico
+func sfx_voz(quem: String, tipo: String, generico: String, vol_db := 0.0) -> void:
+	var n := "%s_%s" % [quem, tipo]
+	if _sfx_cache.has(n) or ResourceLoader.exists("res://assets/sfx/%s.ogg" % n):
+		sfx(n, vol_db)
+	else:
+		sfx(generico, vol_db)
 
 # Efeitos que vêm da biblioteca PixelLab pelo build (dist/sfx/*.wav), como as músicas (DEC-018)
 var _sfx_remote := {}

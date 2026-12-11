@@ -292,7 +292,8 @@ func boss_death_sequence(col: Color) -> void:
 	for s in get_tree().get_nodes_in_group("enemy_shot"):
 		s.queue_free()
 	Game.stop_music()
-	Game.sfx("boss_death", 0.0)
+	var quem := String(get_script().resource_path).get_file().get_basename().trim_prefix("boss_")
+	Game.sfx_voz(quem, "death", "boss_death", 0.0)
 	Game.flash(Color(1, 1, 1, 0.9), 0.5)
 	Engine.time_scale = 0.35
 	level.shake(18.0)

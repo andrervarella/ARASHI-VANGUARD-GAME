@@ -43,12 +43,12 @@ func damage_mult() -> float:
 func on_hurt() -> void:
 	if phase == 1 and hp <= hp_max / 2:
 		phase = 2
-		Game.sfx("baku_laugh", -2.0)
+		Game.sfx_voz("baku", "laugh", "baku_laugh", -2.0)
 		level.toast("A ira de Baku transborda!")
 		level.shake(10.0)
 		load("res://src/fx.gd").spawn(level, "ring", global_position + Vector2(0, -120), {"col": Color(1, 0.2, 0.1), "r": 220.0, "life": 0.6})
 	elif randf() < 0.3:
-		Game.sfx("boss_hurt", -6.0)
+		Game.sfx_voz("baku", "hurt", "boss_hurt", -6.0)
 
 func ai(dt: float) -> void:
 	t += dt
@@ -98,7 +98,7 @@ func ai(dt: float) -> void:
 						_ember_wave()
 					state = "tired"
 					t = 0.0
-					Game.sfx("boss_effort", -6.0)
+					Game.sfx_voz("baku", "effort", "boss_effort", -6.0)
 		"tired":
 			spr.play_anim("tired")
 			velocity.x = 0.0
@@ -156,7 +156,7 @@ func _begin_slash() -> void:
 	var spd := 1.0 if phase == 1 else 1.25
 	spr.play_anim("slash", true, spd)
 	if slashes_left == (2 if phase == 1 else 3):
-		Game.sfx("boss_effort", -4.0)
+		Game.sfx_voz("baku", "effort", "boss_effort", -4.0)
 
 func _begin_leap() -> void:
 	state = "leap_wind"

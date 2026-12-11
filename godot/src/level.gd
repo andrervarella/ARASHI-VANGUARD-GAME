@@ -408,7 +408,7 @@ func _spawn_refugees() -> void:
 		i += 1
 	if lst.size() > 0 and int(Game.data.get("refugio_visto", 0)) < lst.size():
 		Game.data["refugio_visto"] = lst.size()
-		call_deferred("banner", "O refúgio cresce: %d almas libertas." % lst.size())
+		call_deferred("banner", tr("O refúgio cresce: %d almas libertas.") % lst.size())
 
 func _talk_tetsu() -> void:
 	var v: Array = Game.data["vencidos"]
@@ -467,7 +467,7 @@ func _door_state(d: Array) -> String:
 
 func _enter_door(d: Array) -> void:
 	match _door_state(d):
-		"breve": toast("%s — em breve." % d[2])
+		"breve": toast(tr("%s — em breve.") % tr(d[2]))
 		"selado":
 			if d[1] == "torii":
 				toast("Fale primeiro com o mestre Tetsu.")
@@ -484,7 +484,7 @@ func _enter_door(d: Array) -> void:
 			frozen = true
 			Game.data["cp"] = {}
 			Game.save()
-			toast("Revisitando %s..." % d[2])
+			toast(tr("Revisitando %s...") % tr(d[2]))
 			Game.goto("level", d[1])
 		"aberto":
 			Game.sfx("ui_ok")
@@ -792,9 +792,9 @@ func _draw_door(d: Array) -> void:
 func _door_label(d: Array, x: float, h: float, st: String) -> void:
 	var font := Game.FONT_SERIF
 	var col := Color(1, 0.9, 0.7) if st == "aberto" else Color(0.75, 0.72, 0.7)
-	draw_string_outline(font, Vector2(x - 160, GY - 196), d[2], HORIZONTAL_ALIGNMENT_CENTER, 320, 26, 8, Color(0, 0, 0, 0.9))
-	draw_string(font, Vector2(x - 160, GY - 196), d[2], HORIZONTAL_ALIGNMENT_CENTER, 320, 26, col)
-	var sub: String = d[3] + ("  ✓" if st == "vencido" else ("  (em breve)" if st == "breve" else ("  (selado)" if st == "selado" else "")))
+	draw_string_outline(font, Vector2(x - 160, GY - 196), tr(d[2]), HORIZONTAL_ALIGNMENT_CENTER, 320, 26, 8, Color(0, 0, 0, 0.9))
+	draw_string(font, Vector2(x - 160, GY - 196), tr(d[2]), HORIZONTAL_ALIGNMENT_CENTER, 320, 26, col)
+	var sub: String = tr(d[3]) + ("  ✓" if st == "vencido" else (tr("  (em breve)") if st == "breve" else (tr("  (selado)") if st == "selado" else "")))
 	draw_string_outline(font, Vector2(x - 160, GY - 166), sub, HORIZONTAL_ALIGNMENT_CENTER, 320, 20, 6, Color(0, 0, 0, 0.9))
 	draw_string(font, Vector2(x - 160, GY - 166), sub, HORIZONTAL_ALIGNMENT_CENTER, 320, 20, col.darkened(0.1))
 
@@ -1162,7 +1162,7 @@ func _free_prisoner(id: String) -> void:
 			n += 1
 	if R.has("grito"):
 		load("res://src/fx.gd").spawn(self, "text", Vector2(br_x, GY - 210), {"txt": "Obrigado, ferreiro!", "col": Color(1, 0.92, 0.75), "life": 1.4})
-	banner("Libertos nesta terra: %d/3 — eles esperarão no refúgio." % n)
+	banner(tr("Libertos nesta terra: %d/3 — eles esperarão no refúgio.") % n)
 
 # ---------------- prólogo: cerca, o cão sem dono e o soldado ----------------
 func _setup_prologue() -> void:
@@ -1682,7 +1682,7 @@ func LV_D() -> Dictionary:
 func _leave_free_land() -> void:
 	frozen = true
 	player.locked = true
-	banner("%s respira em paz... por ora." % D["nome"].split("— ")[-1])
+	banner(tr("%s respira em paz... por ora.") % tr(D["nome"]).replace("——", "—").split("—")[-1].strip_edges())
 	Game.sfx("victory", -10.0)
 	await get_tree().create_timer(2.2).timeout
 	Game.data["cp"] = {}
@@ -1808,19 +1808,19 @@ func _toggle_pause() -> void:
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 10)
 	c.add_child(vb)
-	vb.add_child(Game.label("PAUSA — " + D["nome"], 26, Color(1, 0.9, 0.7)))
+	vb.add_child(Game.label(tr("PAUSA — ") + tr(D["nome"]), 26, Color(1, 0.9, 0.7)))
 	vb.add_child(Game.label(Game.VERSION, 12, Color(1, 1, 1, 0.5), false))
-	var inv := "Itens: "
+	var inv := tr("Itens: ")
 	if Game.data["itens"].is_empty():
-		inv += "nenhum"
+		inv += tr("nenhum")
 	else:
 		var names := []
 		for k in Game.data["itens"]:
-			names.append(Game.ITEMS[k]["nome"])
+			names.append(tr(Game.ITEMS[k]["nome"]))
 		inv += ", ".join(names)
-	var pw := "Poderes: Ren"
+	var pw := tr("Poderes: Ren")
 	for k in Game.data["poderes"]:
-		pw += ", " + Game.POWERS[k]["nome"]
+		pw += ", " + tr(Game.POWERS[k]["nome"])
 	var info := Game.label(inv + "\n" + pw, 15, Color(0.9, 0.88, 0.85), false)
 	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	info.custom_minimum_size = Vector2(420, 0)
@@ -2437,9 +2437,8 @@ func _intro_masmorra() -> void:
 	await tr.finished
 	_ren_cela.play_anim("idle")
 	_chaves.queue_free()
-	Game.sfx("chains", 0.0)
+	Game.sfx("cela_porta", 0.0)   # (v0.25) chave na fechadura + porta de ferro rangendo (ElevenLabs)
 	await get_tree().create_timer(0.35).timeout
-	Game.sfx("break", -8.0)
 	# a porta da cela gira na dobradiça e abre
 	var t3 := create_tween()
 	t3.tween_property(_cela_door, "scale:x", 0.32, 0.55).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)

@@ -64,10 +64,10 @@ func on_hurt() -> void:
 		_anuncia("O PECADO TOTAL", Color(1, 0.1, 0.1))
 		level.toast("O Pecado Total: dois pecados de uma vez!")
 	elif randf() < 0.2:
-		Game.sfx("boss_hurt", -8.0)
+		Game.sfx_voz("shin", "hurt", "boss_hurt", -8.0)
 
 func _anuncia(txt: String, col: Color) -> void:
-	Game.sfx("evil_laugh", -4.0)
+	Game.sfx_voz("shin", "laugh", "evil_laugh", -4.0)
 	level.shake(10.0)
 	level.hitstop(0.12)
 	_aura = col
@@ -187,12 +187,12 @@ func _fisico() -> void:
 			telegraph_t = 0.7
 			spr.play_anim(_anim("rugido"), true, 0.0)
 			spr.pause()
-			Game.sfx("boss_effort", -2.0)
+			Game.sfx_voz("shin", "effort", "boss_effort", -2.0)
 		0:
 			_erupcao()
 
 func _rugido() -> void:
-	Game.sfx("baku_laugh", -2.0)
+	Game.sfx_voz("shin", "laugh", "baku_laugh", -2.0)
 	Game.sfx("slam", 0.0)
 	level.shake(12.0)
 	for d in [-1, 1]:
@@ -222,7 +222,7 @@ func _escolhe_pecados() -> void:
 		lista.append(_pecados.pop_front())
 	var nomes := []
 	for pk in lista:
-		nomes.append(PECADOS[pk]["nome"])
+		nomes.append(tr(PECADOS[pk]["nome"]))
 	_anuncia(" + ".join(nomes), PECADOS[lista[0]]["cor"])
 	telegraph_t = 0.6
 	state = "pecado"
@@ -320,7 +320,7 @@ func die() -> void:
 	_marcas.clear()
 	for s in get_tree().get_nodes_in_group("enemy_shot"):
 		s.queue_free()
-	Game.sfx("boss_death", -4.0)
+	Game.sfx_voz("shin", "death", "boss_death", -4.0)
 	level.shake(14.0)
 	level.hitstop(0.2)
 	spr.play_anim(_anim("ajoelha"), true, 0.6)

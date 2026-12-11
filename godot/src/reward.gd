@@ -33,18 +33,18 @@ func _ready() -> void:
 	var info: Dictionary = Game.POWERS[p]
 	var pc := PanelContainer.new()
 	pc.add_theme_stylebox_override("panel", Game.panel_style(0.88, info["cor"]))
-	var pl := Game.label("Novo poder: %s\n%s\n%s" % [info["nome"], info["desc"], OUTFIT[p]], 17, Color(0.98, 0.94, 0.88), false)
+	var pl := Game.label(tr("Novo poder: %s\n%s\n%s") % [tr(info["nome"]), tr(info["desc"]), tr(OUTFIT[p])], 17, Color(0.98, 0.94, 0.88), false)
 	pl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var hbp := HBoxContainer.new()
 	hbp.add_theme_constant_override("separation", 14)
 	var ipp := "res://assets/icons/%s.png" % p
 	if ResourceLoader.exists(ipp):
-		var tr := TextureRect.new()
-		tr.texture = load(ipp)
-		tr.custom_minimum_size = Vector2(80, 80)
-		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		hbp.add_child(tr)
+		var trx := TextureRect.new()
+		trx.texture = load(ipp)
+		trx.custom_minimum_size = Vector2(80, 80)
+		trx.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		trx.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		hbp.add_child(trx)
 	pl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hbp.add_child(pl)
 	pc.add_child(hbp)
@@ -65,7 +65,7 @@ func _ready() -> void:
 	for i in range(mini(3, pool.size())):
 		var k: String = pool[i]
 		var it: Dictionary = Game.ITEMS[k]
-		var b := Game.button("%s\n%s" % [it["nome"], it["desc"]], func(): _pick(k), 15)
+		var b := Game.button("%s\n%s" % [tr(it["nome"]), tr(it["desc"])], func(): _pick(k), 15)
 		b.custom_minimum_size = Vector2((vs.x * 0.84 - 30.0) / 3.0, 170)
 		var ip := "res://assets/icons/%s.png" % k
 		if ResourceLoader.exists(ip):

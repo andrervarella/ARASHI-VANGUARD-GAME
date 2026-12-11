@@ -323,10 +323,10 @@ func _draw() -> void:
 			draw_arc(r.position + Vector2(28, 25), 22, 0, TAU, 32, pcol, 2.0)
 			if _icons.has(pi):
 				draw_texture_rect(_icons[pi], Rect2(r.position + Vector2(8, 5), Vector2(40, 40)), false)
-			var pn: String = pname if Game.data["equipado"] != "" else "Katana de Ren"
+			var pn: String = tr(pname if Game.data["equipado"] != "" else "Katana de Ren")
 			draw_string_outline(font, r.position + Vector2(56, 24), pn, HORIZONTAL_ALIGNMENT_LEFT, 150, 14, 4, Color(0, 0, 0, 0.9))
 			draw_string(font, r.position + Vector2(56, 24), pn, HORIZONTAL_ALIGNMENT_LEFT, 150, 14, Color(1, 0.93, 0.78))
-			draw_string(font, r.position + Vector2(56, 40), "toque para trocar", HORIZONTAL_ALIGNMENT_LEFT, 150, 10, Color(1, 0.85, 0.6, 0.7))
+			draw_string(font, r.position + Vector2(56, 40), tr("toque para trocar"), HORIZONTAL_ALIGNMENT_LEFT, 150, 10, Color(1, 0.85, 0.6, 0.7))
 	# --- pausa ---
 	var pr := _pause_rect()
 	draw_rect(pr, Color(0.05, 0.02, 0.04, 0.45))
@@ -336,8 +336,8 @@ func _draw() -> void:
 	if boss and is_instance_valid(boss) and boss.get("hp") != null and boss.hp > 0:
 		var bw2 := clampf(vs.x - 640.0, 260.0, 460.0)
 		var bp := Vector2((vs.x - bw2) / 2.0, 22)
-		draw_string_outline(font, bp + Vector2(0, -2), boss_name, HORIZONTAL_ALIGNMENT_CENTER, bw2, 16, 5, Color(0, 0, 0, 0.95))
-		draw_string(font, bp + Vector2(0, -2), boss_name, HORIZONTAL_ALIGNMENT_CENTER, bw2, 16, Color(1, 0.88, 0.7))
+		draw_string_outline(font, bp + Vector2(0, -2), tr(boss_name), HORIZONTAL_ALIGNMENT_CENTER, bw2, 16, 5, Color(0, 0, 0, 0.95))
+		draw_string(font, bp + Vector2(0, -2), tr(boss_name), HORIZONTAL_ALIGNMENT_CENTER, bw2, 16, Color(1, 0.88, 0.7))
 		_bar(bp + Vector2(0, 6), Vector2(bw2, 12), float(boss.hp) / float(boss.hp_max), Color(0.7, 0.05, 0.1), Color(1, 0.5, 0.2))
 		# postura: enche com aparos e golpes seguidos; cheia = chefe atordoado
 		var pf: float = float(boss.get("posture")) / float(boss.get("posture_max"))
@@ -345,8 +345,8 @@ func _draw() -> void:
 		var pw2 := bw2 * 0.6
 		var pp := bp + Vector2((bw2 - pw2) / 2.0, 24)
 		_bar(pp, Vector2(pw2, 6), 1.0 if brk else pf, Color(1, 0.75, 0.2) if not brk else Color(1, 1, 0.8), Color(1, 0.95, 0.7))
-		draw_string_outline(font, pp + Vector2(0, 19), "POSTURA" if not brk else "QUEBRADA!", HORIZONTAL_ALIGNMENT_CENTER, pw2, 10, 4, Color(0, 0, 0, 0.9))
-		draw_string(font, pp + Vector2(0, 19), "POSTURA" if not brk else "QUEBRADA!", HORIZONTAL_ALIGNMENT_CENTER, pw2, 10, Color(1, 0.88, 0.55))
+		draw_string_outline(font, pp + Vector2(0, 19), tr("POSTURA") if not brk else tr("QUEBRADA!"), HORIZONTAL_ALIGNMENT_CENTER, pw2, 10, 4, Color(0, 0, 0, 0.9))
+		draw_string(font, pp + Vector2(0, 19), tr("POSTURA") if not brk else tr("QUEBRADA!"), HORIZONTAL_ALIGNMENT_CENTER, pw2, 10, Color(1, 0.88, 0.55))
 	# --- contador de golpes (KOF) ---
 	if player and int(player.get("hit_count")) >= 2:
 		var hc: int = player.hit_count
@@ -356,8 +356,8 @@ func _draw() -> void:
 		draw_string_outline(font, hp0, str(hc), HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 7, Color(0, 0, 0, 0.95))
 		draw_string(font, hp0, str(hc), HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(1, 0.85, 0.3) if hc < 5 else Color(1, 0.4, 0.2))
 		var tw := font.get_string_size(str(hc), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-		draw_string_outline(font, hp0 + Vector2(tw + 6, -4), "GOLPES", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, 5, Color(0, 0, 0, 0.95))
-		draw_string(font, hp0 + Vector2(tw + 6, -4), "GOLPES", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(1, 0.95, 0.85))
+		draw_string_outline(font, hp0 + Vector2(tw + 6, -4), tr("GOLPES"), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, 5, Color(0, 0, 0, 0.95))
+		draw_string(font, hp0 + Vector2(tw + 6, -4), tr("GOLPES"), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(1, 0.95, 0.85))
 	if not show_controls:
 		return
 	# --- direcional ---

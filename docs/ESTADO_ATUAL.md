@@ -10,6 +10,14 @@
 - Estágio: **demo jogável das fases 1 a 6 (T-026/T-027)**, aguardando o dono jogar no celular
 - Quem está com a vez: dono (jogar e dar retorno)
 
+## v0.25 — 11/12/2026 — três idiomas e vozes de personagem (ElevenLabs)
+- **Idioma no menu do título:** PORTUGUÊS / ENGLISH / 中文 (canto superior direito). A escolha fica salva; na 1ª vez segue o idioma do aparelho.
+- **Legendas e textos:** `godot/assets/i18n/en.json` e `zh.json` (657 frases; chave = frase em português). Labels traduzem sozinhos; o que é desenhado direto passa por `tr()`. Glossário chinês: `docs/GLOSSARIO_CHINES.md`.
+- **Narração:** português continua a do MiniMax (`assets/voz/`). Inglês e chinês: voz "Jeff Wells" do ElevenLabs (aprovada pelo dono, opção 6), 58 falas cada, em `assets/voz/en/` e `assets/voz/zh/`.
+- **Fonte chinesa:** Noto Serif CJK SC Bold só com os caracteres usados (`assets/fonts/NotoSerifCJK_sub.otf`, OFL), como reserva das fontes DejaVu. Se o texto chinês mudar, refazer o recorte com pyftsubset.
+- **Vozes de personagem (efeito, sem fala):** kiai/dor/queda do Ren, grito forte no golpe especial, latido e ganido do Luke, risada/dor/esforço/morte própria de cada chefe (`Game.sfx_voz`, cai no genérico se faltar). Porta da cela com chave e rangido (`cela_porta`).
+- Testado só por render (título, história, fase e recompensa em EN e ZH). Áudio não foi ouvido por Claude.
+
 ## v0.24 (11/12) — finais no estilo pintado (pedido do dono: cutscenes cinematográficas, não pixel art)
 - bom_reforja.jpg e ruim_trono.jpg agora são imagens pintadas geradas no Higgsfield (gpt_image_2_6, referências: tetsu_morte para o estilo, ficha do Ren, Luke, Shin-Oni, aldeões). Conferidas: Luke com medalhão dourado, Ren coerente, sem sangue.
 - O vídeo em pixel art do final bom saiu (VIDEO_URLS="nenhum|"); o cinematográfico está gerando no Higgsfield a partir da imagem nova. Até chegar, o quadro mostra a imagem.
