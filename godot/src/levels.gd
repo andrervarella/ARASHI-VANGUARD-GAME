@@ -183,7 +183,7 @@ const L := {
 		"largura": 8200.0, "inicio": 200.0, "luke_inicio": true,
 		"ground": [[0, 2100], [2350, 4500], [4760, 8200]],
 		"plats": [[2140, 180, 200], [2900, 260, 260], [3300, 400, 220], [4520, 190, 220], [5600, 240, 300], [6000, 360, 260]],
-		"blocks": [[1300, 110, 160, 110, "pedra"], [3900, 120, 170, 120, "pedra"]],
+		"blocks": [[1300, 110, 160, 110, "bloco_laminas"], [3900, 120, 170, 120, "bloco_laminas"]],
 		# espelhos da inveja: ao passar, o reflexo de Ren sai do vidro e luta
 		"espelhos": [1000.0, 2700.0, 4300.0, 5400.0, 6500.0],
 		"foes": [["guarda", 1500], ["espirito", 2000, 320], ["guarda", 3100], ["guarda", 3600], ["espirito", 4200, 300], ["guarda", 5100], ["guarda", 6000], ["espirito", 6300, 320]],
@@ -210,7 +210,7 @@ const L := {
 		"largura": 8200.0, "inicio": 200.0, "luke_inicio": true,
 		"ground": [[0, 2300], [2560, 5000], [5260, 8200]],
 		"plats": [[2320, 180, 220], [3100, 250, 260], [3500, 390, 220], [5020, 190, 220], [5900, 260, 280], [6300, 380, 240]],
-		"blocks": [[1400, 110, 160, 110, "pedra"], [4300, 120, 170, 120, "pedra"]],
+		"blocks": [[1400, 110, 140, 110, "bloco_zafir"], [4300, 120, 160, 120, "bloco_zafir"]],
 		# lanternas do desejo: a fumaça rosa troca esquerda e direita (apagar com a katana)
 		"lanternas": [1100.0, 2000.0, 2900.0, 3900.0, 4700.0, 5600.0, 6500.0],
 		"foes": [["veu", 1600], ["espirito", 2200, 320], ["miragem", 3000], ["veu", 3700], ["espirito", 4400, 300], ["miragem", 4850], ["veu", 5700], ["miragem", 6200], ["espirito", 6600, 320]],
@@ -236,7 +236,7 @@ const L := {
 		"largura": 8600.0, "inicio": 200.0, "luke_inicio": true,
 		"ground": [[0, 2000], [2300, 3900], [4200, 6000], [6300, 8600]],
 		"plats": [[2050, 200, 220], [2650, 330, 240], [3050, 470, 220], [3950, 220, 220], [4650, 300, 260], [5050, 450, 240], [5450, 600, 220], [6050, 210, 220], [7700, 130, 200], [8250, 130, 200]],
-		"blocks": [[1350, 110, 160, 110, "pedra"], [4800, 120, 170, 120, "pedra"]],
+		"blocks": [[1350, 110, 100, 110, "bloco_luaroxa"], [4800, 120, 100, 120, "bloco_luaroxa"]],
 		# estandartes da soberba: enquanto de pé, lâminas da lua caem sobre Ren (cortar o estandarte)
 		"estandartes": [[1100.0, 500.0, 1900.0], [3300.0, 2400.0, 3850.0], [5300.0, 4300.0, 5950.0], [6900.0, 6400.0, 7250.0]],
 		"foes": [["guardalua", 1300], ["guardalua", 1800], ["arqueiro", 3300], ["guardalua", 3450], ["guardalua", 4500], ["arqueiro", 5700], ["guardalua", 5650], ["guardalua", 6650], ["guardalua", 7050]],
@@ -262,7 +262,7 @@ const L := {
 		"largura": 10100.0, "inicio": 200.0, "luke_inicio": true,
 		"ground": [[0, 2100], [2350, 4700], [4950, 7200], [7450, 10100]],
 		"plats": [[2120, 190, 220], [4720, 190, 220], [7220, 190, 220], [3300, 300, 240], [5800, 300, 240], [8000, 280, 240]],
-		"blocks": [[900, 110, 160, 110, "pedra"], [6600, 120, 170, 120, "pedra"]],
+		"blocks": [[900, 110, 150, 110, "bloco_fortaleza"], [6600, 120, 170, 120, "bloco_fortaleza"]],
 		# um salão por pecado: as mecânicas de cada terra voltam, todas juntas
 		"nevoas": [[2700.0, 3250.0]],
 		"sinos": [2600.0],

@@ -5,10 +5,15 @@
 - Atualizado em: 2026-11-28 (America/Sao_Paulo)
 - Fonte de verdade: https://github.com/andrervarella/ARASHI-VANGUARD-GAME
 - Branch canônica: `main` (só docs antigos até o dono aprovar o PR) · **Branch de trabalho: `dev`** (tem tudo)
-- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.21 · cenas novas: 20 imagens de história, sem repetição**, versão visível na tela-título e na pausa)
+- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.21.1 · cela do prólogo refeita e cenários coerentes**, versão visível na tela-título e na pausa)
 - Método: Prompt Mestre Universal **V4.4** (`andrervarella/PROMPT-MESTRE-CRIACAO-DE-GAMES-GAMES`)
 - Estágio: **demo jogável das fases 1 a 6 (T-026/T-027)**, aguardando o dono jogar no celular
 - Quem está com a vez: dono (jogar e dar retorno)
+
+## v0.21.1 (11/12) — vistoria de coerência (pedido do dono)
+- Prólogo: o portão solto de lado saiu. Ren fica DENTRO da cela pintada no fundo (grades recortadas da arte e desenhadas na frente dele, Ren menor = lá no fundo); Luke traz as chaves, a porta da cela abre na dobradiça e Ren sai para a frente. Conferido quadro a quadro por render.
+- Vistoria das 13 fases por render: a pedra de musgo (de floresta) aparecia em cidade, palácios e fortaleza → obstáculos próprios no PixelLab: caixotes de armas (Lâminas), baú laqueado (Zafir), leão de pedra (Lua Roxa), armaduras caídas (Fortaleza). Parede secreta do palácio de Xui virou painel laqueado rachado (`parede_<fase>.png`).
+- Mantidos (coerentes): jaulas de bambu dos prisioneiros, espelhos, lanternas, estandartes, escala de Ren/Luke/inimigos.
 
 ## v0.21 (11/12) — 20 cenas novas de história (PixelLab) e base para vídeo/narração
 - As 20 cenas que faltavam (abertura, cicatriz, vila, luto, cinco/seis/sete chefes, revelação, escolha, finais bom e ruim) foram feitas no PixelLab (`create_image_pro` 688x384, estilo de `refugio.png`, referências do Ren/Luke/Shin-Oni). Nenhuma imagem repete mais. Três refeitas por incoerência (arquitetura gótica na seita e no trono do Shin; Luke de pelo curto).

@@ -692,7 +692,8 @@ func _draw_ground_fog(g: Array) -> void:
 	draw_polygon(pts, PackedColorArray([top, top, mid, mid]))
 
 func _draw_block(r: Rect2, style: String) -> void:
-	var tex_name: String = {"caixas": "caixa", "viga": "telhado", "pedra": "pedra", "mesa": "mesa"}.get(style, "")
+	# (v0.21) obstáculo próprio de cada lugar: bloco_<fase>.png (sem pedra de floresta dentro de palácio)
+	var tex_name: String = {"caixas": "caixa", "viga": "telhado", "pedra": "pedra", "mesa": "mesa"}.get(style, style)
 	var t := prop(tex_name) if tex_name != "" else null
 	if t:
 		# sombra de contato: tudo assenta no chão
@@ -802,6 +803,7 @@ func _process(dt: float) -> void:
 	if _escolha_t > 0.0:
 		_process_escolha(dt)
 	_update_bg()
+	_sync_cela()
 	queue_redraw()
 	if _shake > 0.0:
 		_shake = maxf(0.0, _shake - 40.0 * dt)
@@ -2321,25 +2323,51 @@ func luke_resgate(src: Node) -> bool:
 	return true
 
 
-# ================= v0.16: a masmorra (Ren na cela, o cão traz as chaves) =================
-var _cela_wall: StaticBody2D
-var _cela_porta: Sprite2D
+# ================= v0.16/v0.21: a masmorra (Ren preso na cela do fundo, o cão traz as chaves) =================
+# (v0.21) Ren fica DENTRO da cela pintada no fundo: as grades dela foram recortadas da arte do
+# cenário e desenhadas na frente dele; a porta da cela abre pela dobradiça e ele sai para a frente.
+var _cela_layer: CanvasLayer
+var _cela_mirror: Node2D
+var _cela_door: Sprite2D
+var _ren_cela: Node2D
 var _chaves: Node2D
-const CELA_X := 400.0
+const CELA_TX := Vector2(65, 193)     # canto da cela na textura do fundo (masmorra.png)
+const CELA_PISO := 91.0               # chão dentro da cela (px da textura, a partir do canto)
+const CELA_REN_TX := 44.0             # onde Ren espera, dentro da cela
+const CELA_PORTA_TX := 26.0           # dobradiça da porta da cela
+const CELA_ESCALA := 0.74             # Ren lá no fundo (mais longe = menor)
 const CHAVE_X := 980.0
 
 func _setup_masmorra() -> void:
-	_cela_wall = _static_rect(CELA_X + 30.0, GY - 600.0, 30.0, 600.0, 1)
-	_cela_porta = Sprite2D.new()
-	_cela_porta.texture = prop("cela_porta")
-	_cela_porta.centered = false
-	var sc := 340.0 / float(_cela_porta.texture.get_height())
-	_cela_porta.scale = Vector2(sc, sc)
-	_cela_porta.position = Vector2(CELA_X - _cela_porta.texture.get_width() * sc * 0.5 + 40.0, GY - 340.0 + 6.0)
-	_cela_porta.z_index = 6
-	add_child(_cela_porta)
-	# paredes de pedra da cela (atrás de Ren) e a mesa do carcereiro com as chaves
-	_spawn_luke(Vector2(CELA_X + 170.0, GY))
+	var inner := Sprite2D.new()
+	inner.texture = prop("cela_interior")
+	inner.centered = false
+	inner.position = CELA_TX
+	_bg.add_child(inner)
+	_cela_layer = CanvasLayer.new()
+	_cela_layer.layer = 1
+	add_child(_cela_layer)
+	_cela_mirror = Node2D.new()
+	_cela_mirror.modulate = _bg.modulate
+	_cela_layer.add_child(_cela_mirror)
+	var g := Sprite2D.new()
+	g.texture = prop("cela_grade")
+	g.centered = false
+	g.position = CELA_TX
+	_cela_mirror.add_child(g)
+	_cela_door = Sprite2D.new()
+	_cela_door.texture = prop("cela_porta_bg")
+	_cela_door.centered = false
+	_cela_door.position = CELA_TX + Vector2(CELA_PORTA_TX, 0)
+	_cela_mirror.add_child(_cela_door)
+	# o Ren de verdade fica escondido; quem aparece na cela é um sprite dele, menor (lá no fundo)
+	_ren_cela = load("res://src/actor_sprite.gd").new()
+	_ren_cela.setup("ren")
+	_ren_cela.play_anim("idle")
+	_ren_cela.set_facing(1)
+	_ren_cela.modulate = Color(0.9, 0.86, 0.86)
+	add_child(_ren_cela)
+	_spawn_luke(Vector2(330.0, GY))
 	luke.set_skin("luke_rua")
 	luke.target = null
 	luke.spr.set_facing(-1)
@@ -2349,16 +2377,34 @@ func _setup_masmorra() -> void:
 	_chaves.set_script(load("res://src/chaves.gd"))
 	add_child(_chaves)
 
+# ponto da textura do fundo -> posição no mundo
+func _bg_to_world(tx: Vector2) -> Vector2:
+	var scr: Vector2 = _bg.position + tx * _bg.scale
+	return get_viewport().get_canvas_transform().affine_inverse() * scr
+
+var _ren_na_cela := true
+func _sync_cela() -> void:
+	if _cela_mirror == null or _bg == null:
+		return
+	_cela_mirror.position = _bg.position
+	_cela_mirror.scale = _bg.scale
+	if _ren_cela and player and player.spr.visible:
+		player.spr.visible = false
+	if _ren_cela and _ren_na_cela:
+		_ren_cela.position = _bg_to_world(CELA_TX + Vector2(CELA_REN_TX, CELA_PISO))
+		_ren_cela.scale = Vector2.ONE * CELA_ESCALA
+
 func _intro_masmorra() -> void:
 	frozen = true
 	player.locked = true
 	hud.release_all()
-	player.spr.set_facing(1)
 	player.facing = 1
+	player.spr.set_facing(1)
 	Game.sfx("bark", -4.0)
 	await say("intro_masmorra")
 	frozen = true
 	player.locked = true
+	var porta_mundo := _bg_to_world(CELA_TX + Vector2(CELA_PORTA_TX + 25.0, CELA_PISO))
 	# o cão corre até a mesa do carcereiro, salta e pega o molho de chaves
 	luke.spr.set_facing(1)
 	luke.spr.play_anim("run", true, 1.2)
@@ -2374,37 +2420,54 @@ func _intro_masmorra() -> void:
 	_chaves.reparent(luke)
 	_chaves.position = Vector2(26, -40)
 	await hop.finished
-	# volta correndo com as chaves na boca
+	# volta correndo com as chaves na boca até a frente da cela
 	luke.spr.set_facing(-1)
 	luke.spr.play_anim("run", true, 1.2)
 	var tw2 := create_tween()
-	tw2.tween_property(luke, "position:x", CELA_X + 90.0, 1.0)
+	tw2.tween_property(luke, "position:x", porta_mundo.x + 40.0, 1.0)
 	await tw2.finished
 	luke.spr.play_anim("idle")
 	Game.sfx("bark", -6.0)
-	_chaves.reparent(self)
-	_chaves.position = Vector2(CELA_X + 60.0, GY - 18.0)
-	await get_tree().create_timer(0.3).timeout
-	# Ren estica o braço pelas grades e abre a cela
-	player.pose("thrust")
-	await get_tree().create_timer(0.3).timeout
+	# Ren vai até a porta, estica o braço pelas grades e pega as chaves
+	_ren_cela.play_anim("run", true, 0.8)
+	var tr := create_tween()
+	tr.tween_method(func(v: float): _ren_cela.position = _bg_to_world(CELA_TX + Vector2(v, CELA_PISO)), CELA_REN_TX, CELA_PORTA_TX + 26.0, 0.35)
+	_ren_na_cela = false
+	await tr.finished
+	_ren_cela.play_anim("idle")
 	_chaves.queue_free()
 	Game.sfx("chains", 0.0)
-	Game.sfx("break", -6.0)
-	player.pose("idle")
+	await get_tree().create_timer(0.35).timeout
+	Game.sfx("break", -8.0)
+	# a porta da cela gira na dobradiça e abre
 	var t3 := create_tween()
-	t3.tween_property(_cela_porta, "scale:x", _cela_porta.scale.x * 0.18, 0.5).set_trans(Tween.TRANS_BACK)
+	t3.tween_property(_cela_door, "scale:x", 0.32, 0.55).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	t3.parallel().tween_property(_cela_door, "modulate", Color(0.6, 0.55, 0.55), 0.55)
 	await t3.finished
-	if _cela_wall:
-		_cela_wall.queue_free()
-		_cela_wall = null
+	# Ren sai da cela: do fundo para a frente da cena (cresce até o tamanho normal)
+	var dest := Vector2(porta_mundo.x - 10.0, GY)
+	player.global_position = Vector2(dest.x, GY - 4.0)
+	_ren_cela.play_anim("run", true, 0.9)
+	var t4 := create_tween().set_parallel(true)
+	t4.tween_property(_ren_cela, "position", dest, 0.6).set_trans(Tween.TRANS_SINE)
+	t4.tween_property(_ren_cela, "scale", Vector2.ONE, 0.6).set_trans(Tween.TRANS_SINE)
+	t4.tween_property(_ren_cela, "modulate", Color.WHITE, 0.6)
+	await t4.finished
+	_ren_cela.queue_free()
+	_ren_cela = null
+	player.spr.visible = true
+	# as grades voltam para o fundo (agora Ren passa na frente delas)
+	for n in _cela_mirror.get_children():
+		n.reparent(_bg, false)
+	_cela_mirror.queue_free()
+	_cela_mirror = null
 	await say("masmorra_chave")
 	Game.sfx("bark", -6.0)
 	luke.spr.set_facing(1)
 	luke.spr.play_anim("run", true, 1.1)
-	var t4 := create_tween()
-	t4.tween_property(luke, "position:x", 2420.0, 3.0)
-	t4.tween_callback(func(): luke.spr.play_anim("idle"))
+	var t5 := create_tween()
+	t5.tween_property(luke, "position:x", 2420.0, 3.0)
+	t5.tween_callback(func(): luke.spr.play_anim("idle"))
 	frozen = false
 	player.locked = false
 	banner("Siga o cão para fora da masmorra.")

@@ -89,6 +89,9 @@ func _draw() -> void:
 	var o := Vector2(randf_range(-3, 3), 0) if _shake > 0.0 else Vector2.ZERO
 	var r := Rect2(Vector2(0, -size.y) + o, size)
 	var tp := "res://assets/props/%s.png" % {"caixa": "caixa", "nevoa": "nevoa", "selo": "selo_carmesim", "jaula": "jaula_vazia"}.get(kind, "parede_rachada")
+	# (v0.21) parede secreta com a cara do lugar (ex.: painel laqueado no palácio)
+	if kind == "rachada" and level and ResourceLoader.exists("res://assets/props/parede_%s.png" % level.level_id):
+		tp = "res://assets/props/parede_%s.png" % level.level_id
 	if _tex == null and ResourceLoader.exists(tp):
 		_tex = load(tp)
 	if kind == "nevoa":
