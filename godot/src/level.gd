@@ -415,12 +415,12 @@ func _talk_tetsu() -> void:
 	var id := "tetsu_1"
 	if not Game.seen("tetsu_1"):
 		id = "tetsu_1"
+	elif v.has("xui") and not Game.seen("tetsu_3"):
+		id = "tetsu_3"
 	elif v.has("wu") and not Game.seen("tetsu_wu"):
 		id = "tetsu_wu"
 	elif v.has("kairen") and not Game.seen("tetsu_kairen"):
 		id = "tetsu_kairen"
-	elif v.has("xui") and not Game.seen("tetsu_3"):
-		id = "tetsu_3"
 	elif v.has("xui") and v.size() < 4:
 		id = "tetsu_r3"
 	elif v.has("xui"):
@@ -470,15 +470,15 @@ func _enter_door(d: Array) -> void:
 		"breve": toast("%s — em breve." % d[2])
 		"selado":
 			if d[1] == "torii":
-				toast("Fala primeiro com o mestre Tetsu.")
+				toast("Fale primeiro com o mestre Tetsu.")
 			elif d[1] in ["laminas", "zafir", "luaroxa"]:
-				toast("Este caminho ainda está selado. Liberta primeiro as terras de Wu e Kairen.")
+				toast("Este caminho ainda está selado. Liberte primeiro as terras de Wu e Kairen.")
 			elif d[1] == "fortaleza":
 				toast("A fortaleza só se abre para quem carrega os sete selos.")
 			elif d[1] in ["mosteiro", "porto"]:
-				toast("Este caminho ainda está selado. Liberta primeiro as terras de Baku e Xui.")
+				toast("Este caminho ainda está selado. Liberte primeiro as terras de Baku e Xui.")
 			else:
-				toast("Este caminho ainda está selado. Derrota Baku primeiro.")
+				toast("Este caminho ainda está selado. Derrote Baku primeiro.")
 		"vencido":
 			Game.sfx("ui_ok")
 			frozen = true
@@ -1100,7 +1100,8 @@ func _add_tumulo(x: float) -> void:
 	n.z_index = 1
 	add_child(n)
 	n.draw.connect(func():
-		var tt := prop("tumulo")
+		# (v0.21.2) depois de "seis_chefes" Ren levou o martelo do mestre para a forja
+		var tt := prop("tumulo_sem_martelo" if Game.seen("seis_chefes") else "tumulo")
 		# v0.18.3: arte em vista lateral (monte de terra). Escala 1,3 — o martelo fica com ~60 cm
 		# perto de Ren (150 px = 1,75 m); a base afunda 4 px no chão para não flutuar.
 		var h := float(tt.get_height()) * 1.3
@@ -1117,7 +1118,7 @@ func _add_tumulo(x: float) -> void:
 	n.queue_redraw()
 	var k := {"n": 0}
 	_interactables.append({"rect": Rect2(x - 110, GY - 200, 220, 200), "prompt": "ATACAR: lembrar o mestre", "cb": func():
-		var ids := ["tumulo_tetsu", "tetsu_memoria_1", "tetsu_memoria_2", "tetsu_memoria_3"]
+		var ids := ["tumulo_tetsu_2" if Game.seen("seis_chefes") else "tumulo_tetsu", "tetsu_memoria_1", "tetsu_memoria_2", "tetsu_memoria_3"]
 		say(ids[k["n"] % ids.size()])
 		k["n"] += 1, "pos": Vector2(x, GY - 200)})
 
@@ -1522,7 +1523,7 @@ func _carmesim_calm() -> void:
 	await get_tree().create_timer(0.4).timeout
 	Game.sfx("absorb", 0.0)
 	for k in range(3):
-		load("res://src/fx.gd").spawn(self, "ring", luke.position + Vector2(0, -40), {"col": Color(0.6, 1, 0.8), "r": 160.0 + k * 90.0, "life": 0.8})
+		load("res://src/fx.gd").spawn(self, "ring", luke.position + Vector2(0, -40), {"col": Color(1, 0.85, 0.4), "r": 160.0 + k * 90.0, "life": 0.8})
 		await get_tree().create_timer(0.15).timeout
 	player.set_carmesim(false)
 	player.pose("crouch")
@@ -1533,7 +1534,7 @@ func _carmesim_calm() -> void:
 	if not Game.data["poderes"].has("carmesim"):
 		Game.data["poderes"].append("carmesim")
 		Game.save()
-	banner("Nova habilidade: Forma Carmesim (ki cheio)")
+	banner("Nova habilidade: Forma Carmesim (Ruptura cheia)")
 	await get_tree().create_timer(1.4).timeout
 
 # ---------------- Baku reivindica as oferendas ----------------
@@ -1614,9 +1615,9 @@ func _baku_prologue() -> void:
 	Game.sfx("power", 0.0)
 	Game.sfx("absorb", 0.0)
 	for k in range(3):
-		load("res://src/fx.gd").spawn(self, "ring", luke.position + Vector2(0, -40), {"col": Color(0.6, 1, 0.8), "r": 300.0 + k * 140.0, "life": 0.9})
+		load("res://src/fx.gd").spawn(self, "ring", luke.position + Vector2(0, -40), {"col": Color(1, 0.85, 0.4), "r": 300.0 + k * 140.0, "life": 0.9})
 		await get_tree().create_timer(0.15).timeout
-	Game.flash(Color(0.85, 1, 0.9, 0.95), 1.4)
+	Game.flash(Color(1, 0.92, 0.65, 0.95), 1.4)
 	shake(14.0)
 	b.spr.play_anim("tired")
 	var tw6 := create_tween()
@@ -1824,7 +1825,7 @@ func _toggle_pause() -> void:
 	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	info.custom_minimum_size = Vector2(420, 0)
 	vb.add_child(info)
-	var golpes := Game.label("GOLPES — espada ×5 combo · segurar ESPADA: golpe carregado · cima+ESPADA: anti-aéreo · baixo+ESPADA: rasteira\nCHUTE ×3: alto, giratório, voadora · E-C-E: Lâmina Giratória · E-E-C: Chute Ascendente · C-C-E: Investida do Ferreiro · C-E-C: Pisão do Trovão\nDEFESA no instante do golpe: aparo perfeito · rolar no golpe: esquiva perfeita · aparos quebram a postura do chefe", 13, Color(1, 0.85, 0.55), false)
+	var golpes := Game.label("GOLPES — espada ×5 combo · segurar ESPADA: golpe carregado · cima+ESPADA: anti-aéreo · baixo+ESPADA: rasteira\nCHUTE ×3: alto, giratório, voadora · sequências (E = espada, C = chute) — E-C-E: Lâmina Giratória · E-E-C: Chute Ascendente · C-C-E: Investida do Ferreiro · C-E-C: Pisão do Trovão\nDEFESA no instante do golpe: aparo perfeito · rolar no golpe: esquiva perfeita · aparos quebram a postura do chefe", 13, Color(1, 0.85, 0.55), false)
 	golpes.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	golpes.custom_minimum_size = Vector2(620, 0)
 	vb.add_child(golpes)
@@ -1833,8 +1834,8 @@ func _toggle_pause() -> void:
 		vb.add_child(Game.button("RECOMEÇAR FASE", func():
 			get_tree().paused = false
 			Game.goto("level", level_id)))
-		if Game.data["vencidos"].size() > 0:
-			vb.add_child(Game.button("VOLTAR À VILA", func():
+		if Game.data["vencidos"].size() > 0 and not level_id in ["cerco", "trono", "memoria"]:
+			vb.add_child(Game.button("VOLTAR AO REFÚGIO", func():
 				get_tree().paused = false
 				Game.data["cp"] = {}
 				Game.goto("level", "vila")))
@@ -2050,7 +2051,7 @@ func _draw_ghosts() -> void:
 const _VOZES := {
 	"memoria_1": ["Foi ele! O ferreiro!", "Ele abriu o portão...", "Minha filha estava lá fora..."],
 	"memoria_2": ["Os selos se romperam por causa dele.", "Herói? Ele soltou os demônios!", "Ren... por quê?"],
-	"memoria_3": ["Salvaste-nos... e condenaste o mundo.", "As Casas mentem. Mas não mentem em tudo.", "Ouves a corrente rangendo, ferreiro?"],
+	"memoria_3": ["Você nos salvou... e condenou o mundo.", "As Casas mentem. Mas não mentem em tudo.", "Ouve a corrente rangendo, ferreiro?"],
 }
 func _whisper(id: String) -> void:
 	var vs: Array = _VOZES.get(id, [])
@@ -2181,7 +2182,7 @@ func _duelo() -> void:
 	tw.tween_property(top, "size:y", vs.y * 0.13, 0.4)
 	tw.parallel().tween_property(bot, "position:y", vs.y * 0.87, 0.4)
 	tw.parallel().tween_property(bot, "size:y", vs.y * 0.13, 0.4)
-	var lbl := Game.label("DUELO — espere o sinal e ATAQUE", 22, Color(1, 0.9, 0.7))
+	var lbl := Game.label("DUELO — espere o sinal e toque ESPADA", 22, Color(1, 0.9, 0.7))
 	lbl.position = Vector2(vs.x * 0.5 - 220, vs.y * 0.03)
 	_ui.add_child(lbl)
 	Game.sfx("whisper", -6.0)

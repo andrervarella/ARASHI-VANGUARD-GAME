@@ -41,7 +41,7 @@ func hit_by(k: String) -> void:
 		Game.sfx("clash", -6.0)
 		_shake = 0.2
 		if level:
-			level.toast("Um selo tingido pela Lua Carmesim. Só um sangue igual o rompe.")
+			level.toast("Um selo tingido pela Lua Vermelha. Só um sangue igual o rompe.")
 		return
 	if kind == "rachada" and k != "furia":
 		Game.sfx("clash", -6.0)

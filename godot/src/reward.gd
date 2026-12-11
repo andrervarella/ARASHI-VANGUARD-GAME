@@ -4,7 +4,7 @@ extends CanvasLayer
 var boss := "baku"
 const POWER_OF := {"baku": "furia", "xui": "jade", "wu": "vazio", "kairen": "coleta", "mei": "reflexo", "shuyin": "ilusao", "seiran": "aereo"}
 const ART := {"baku": "baku2", "xui": "xui", "wu": "wu", "kairen": "kairen", "mei": "mei", "shuyin": "shuyin", "seiran": "seiran"}
-const OUTFIT := {"furia": "Com este poder equipado, a mão de Ren arde em chamas e uma aura de brasas o envolve.", "jade": "Com este poder equipado, três contas de jade orbitam Ren e uma névoa verde o acompanha.", "vazio": "Com este poder equipado, um sininho de bronze balança no cinto de Ren e uma névoa violeta fria o acompanha.", "coleta": "Com este poder equipado, uma braçadeira com mãos de jade envolve o braço de Ren.", "reflexo": "Com este poder equipado, um caco de espelho violeta brilha preso à faixa de Ren.", "ilusao": "Com este poder equipado, um leque rubro pende da faixa de Ren e pétalas rosadas o acompanham.", "aereo": "Com este poder equipado, uma coroa de pontas dourada brilha às costas de Ren."}
+const OUTFIT := {"furia": "Com este poder equipado, a mão de Ren arde em chamas e uma aura de brasas o envolve.", "jade": "Com este poder equipado, três contas de jade orbitam Ren e uma névoa verde o acompanha.", "vazio": "Com este poder equipado, um sininho de bronze balança no cinto de Ren e uma névoa violeta fria o acompanha.", "coleta": "Com este poder equipado, uma braçadeira com mãos de jade envolve o braço de Ren.", "reflexo": "Com este poder equipado, um caco de espelho verde brilha preso à faixa de Ren.", "ilusao": "Com este poder equipado, um leque rubro pende da faixa de Ren e pétalas rosadas o acompanham.", "aereo": "Com este poder equipado, uma coroa de pontas dourada brilha às costas de Ren."}
 
 var _picked := false
 

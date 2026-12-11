@@ -1,7 +1,7 @@
 extends Node
 # Autoload "Game": progresso, troca de cenas, sprites, sons e música.
 
-const VERSION := "v0.22.1 · narração completa · 11/12/2026"
+const VERSION := "v0.23 · auditoria · 11/12/2026"
 const SAVE_PATH := "user://arashi_save.json"
 var FONT_SERIF: Font = load("res://assets/fonts/DejaVuSerif-Bold.ttf")
 var FONT_SANS: Font = load("res://assets/fonts/DejaVuSans-Bold.ttf")
@@ -9,13 +9,13 @@ var FONT_SANS: Font = load("res://assets/fonts/DejaVuSans-Bold.ttf")
 const ITEMS := {
 	"coracao": {"nome": "Coração de Brasa", "desc": "+3 de vida máxima.", "cor": Color(0.95, 0.35, 0.2)},
 	"pena": {"nome": "Pena de Corvo", "desc": "Pulo duplo no ar.", "cor": Color(0.45, 0.4, 0.6)},
-	"fio": {"nome": "Fio Temperado", "desc": "Golpes da katana causam +1 de dano.", "cor": Color(0.85, 0.85, 0.95)},
-	"omamori": {"nome": "Omamori Vermelho", "desc": "Uma vez por fase, volta com metade da vida.", "cor": Color(0.9, 0.15, 0.2)},
+	"fio": {"nome": "Fio Temperado", "desc": "Todos os golpes causam +1 de dano.", "cor": Color(0.85, 0.85, 0.95)},
+	"omamori": {"nome": "Omamori Vermelho", "desc": "Uma vez por vida, volta com metade da vida.", "cor": Color(0.9, 0.15, 0.2)},
 	"sandalia": {"nome": "Sandálias do Vento", "desc": "Corre 15% mais rápido.", "cor": Color(0.5, 0.85, 0.75)},
 	"sino": {"nome": "Sino do Templo", "desc": "A Ruptura enche 50% mais rápido.", "cor": Color(0.95, 0.8, 0.35)},
 	# Wu (Preguiça)
 	"contas": {"nome": "Rosário de Sinos", "desc": "Chutes causam +1 de dano.", "cor": Color(0.85, 0.8, 0.7)},
-	"incensario": {"nome": "Incensário da Apatia", "desc": "Imune à névoa lenta. Levar dano não esvazia a Ruptura.", "cor": Color(0.62, 0.42, 0.85)},
+	"incensario": {"nome": "Incensário da Apatia", "desc": "Imune à névoa lenta. Levar dano não tira Ruptura.", "cor": Color(0.62, 0.42, 0.85)},
 	"sandalia_nevoa": {"nome": "Sandálias da Névoa", "desc": "O rolamento vai mais longe e a esquiva perfeita fica mais fácil.", "cor": Color(0.7, 0.6, 0.9)},
 	# Kairen (Avareza)
 	"luva": {"nome": "Luva de Alcance", "desc": "A katana alcança 25% mais longe.", "cor": Color(0.75, 0.55, 0.3)},
@@ -27,7 +27,7 @@ const ITEMS := {
 	"anel_imitacao": {"nome": "Anel da Imitação", "desc": "O Reflexo do Ferreiro dura o dobro.", "cor": Color(0.85, 0.65, 0.95)},
 	# Shuyin (Luxúria)
 	"leque_rubro": {"nome": "Leque do Encanto Rubro", "desc": "Golpes em inimigos tontos ou encantados causam o dobro de dano.", "cor": Color(0.95, 0.25, 0.45)},
-	"colar_protetor": {"nome": "Colar Protetor", "desc": "Uma vez por fase, um golpe que derrubaria Ren o deixa com 1 de vida.", "cor": Color(0.95, 0.75, 0.4)},
+	"colar_protetor": {"nome": "Colar Protetor", "desc": "Uma vez por vida, um golpe que derrubaria Ren o deixa com 1 de vida.", "cor": Color(0.95, 0.75, 0.4)},
 	"manto_ocultador": {"nome": "Manto Ocultador", "desc": "Imune ao encanto (esquerda e direita trocadas) e o Véu da Ilusão dura o dobro.", "cor": Color(0.85, 0.45, 0.7)},
 	# Seiran (Soberba)
 	"espada_superior": {"nome": "Espada Superior", "desc": "Golpes da katana dados no ar causam +2 de dano.", "cor": Color(0.8, 0.8, 1.0)},
@@ -49,12 +49,12 @@ const POWERS := {
 	"": {"nome": "Ren", "desc": "Forma base.", "cor": Color(0.70, 0.05, 0.12), "custo": 0},
 	"furia": {"nome": "Golpe da Fúria", "desc": "Investida em brasa que atravessa inimigos e quebra paredes rachadas. (poder de Baku)", "cor": Color(1.0, 0.42, 0.05), "custo": 40},
 	"jade": {"nome": "Bocarra de Jade", "desc": "Escudo que engole projéteis e devolve vida. (poder de Xui)", "cor": Color(0.12, 0.78, 0.45), "custo": 30},
-	"vazio": {"nome": "Sino do Vazio", "desc": "Uma badalada deixa inimigos e projéteis em câmera lenta por 5 segundos. (poder de Wu)", "cor": Color(0.62, 0.45, 0.95), "custo": 35},
-	"coleta": {"nome": "Mão Coletora", "desc": "Mãos de jade puxam os inimigos próximos até Ren e os deixam tontos; também recolhem os itens soltos. (poder de Kairen)", "cor": Color(0.95, 0.74, 0.28), "custo": 30},
-	"reflexo": {"nome": "Reflexo do Ferreiro", "desc": "Um reflexo violeta de Ren luta ao seu lado por 8 segundos e repete cada golpe. (poder de Mei Shian)", "cor": Color(0.72, 0.45, 1.0), "custo": 40},
+	"vazio": {"nome": "Sino do Vazio", "desc": "Uma badalada deixa inimigos e projéteis em câmera lenta por 5 segundos (metade do tempo nos chefes). (poder de Wu)", "cor": Color(0.62, 0.45, 0.95), "custo": 35},
+	"coleta": {"nome": "Mão Coletora", "desc": "Mãos de jade puxam os inimigos próximos até Ren e os deixam tontos; também recolhem os itens soltos e destroem projéteis próximos; chefes só perdem postura. (poder de Kairen)", "cor": Color(0.95, 0.74, 0.28), "custo": 30},
+	"reflexo": {"nome": "Reflexo do Ferreiro", "desc": "Um reflexo verde de Ren luta ao seu lado por 8 segundos e repete cada golpe. (poder de Mei Shian)", "cor": Color(0.3, 0.95, 0.6), "custo": 40},
 	"ilusao": {"nome": "Véu da Ilusão", "desc": "Deixa uma miragem rosa de Ren no lugar: os inimigos comuns perdem o alvo e vão atrás dela; depois ela estoura em pétalas. (poder de Shuyin)", "cor": Color(1.0, 0.42, 0.62), "custo": 35},
 	"aereo": {"nome": "Queda do Monarca", "desc": "Salta alto e despenca com a katana: a onda de choque fere tudo em volta. No ar, despenca na hora. (poder de Seiran)", "cor": Color(0.72, 0.5, 1.0), "custo": 35},
-	"carmesim": {"nome": "Forma Carmesim", "desc": "Desperta o sangue da Lua Carmesim: golpes mais fortes e mais velocidade por 12 segundos. Exige a Ruptura cheia e deixa Ren ofegante ao terminar.", "cor": Color(0.95, 0.08, 0.15), "custo": 100},
+	"carmesim": {"nome": "Forma Carmesim", "desc": "Desperta o sangue da Lua Vermelha: golpes mais fortes e mais velocidade por 12 segundos. Exige a Ruptura cheia e deixa Ren ofegante ao terminar.", "cor": Color(0.95, 0.08, 0.15), "custo": 100},
 }
 
 var data := {}

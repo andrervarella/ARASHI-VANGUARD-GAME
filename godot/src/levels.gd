@@ -28,7 +28,8 @@ const L := {
 			[140, "Deslize o direcional  ◀ ▶  para andar"],
 			[700, "PULAR salta. Segure para ir mais alto."],
 			[1300, "Um telhado em chamas!  ▼  Agache e passe por baixo."],
-			[1950, "ATACAR corta com a katana. Toque várias vezes: são 5 golpes em sequência."],
+			[1950, "ESPADA (botão da katana) corta. Toque várias vezes: são 5 golpes em sequência."],
+			[2400, "CHUTE (botão do pé): golpeia com os pés. Misture ESPADA e CHUTE para técnicas."],
 			[3050, "Pule nas plataformas. ▼ + PULAR desce delas. A katana também corta no ar e agachado."],
 			[4150, "Toque DEFESA duas vezes para rolar e escapar de um golpe."],
 			[5000, "Segure DEFESA para bloquear, e ande enquanto defende. No instante exato do golpe, o inimigo vacila."],
@@ -84,7 +85,7 @@ const L := {
 		"emboscadas": [{"x": 2900.0, "x0": 2600.0, "x1": 3480.0, "ondas": [[["servo", 3380], ["servo", 2680, 0, "arremesso"]], [["espirito", 3000, 300], ["servo", 3400]]]}],
 		# a Gula contada pelo cenário: servos famintos acorrentados ao lado do banquete
 		"decor": [["servo_acorrentado", 700, 110], ["servo_acorrentado", 1250, 110], ["servo_acorrentado", 4380, 110], ["servo_acorrentado", 6300, 110]],
-		# arranjos sorteados; "arremesso" = servo que ensina a Bocarra de Jade antes de Xui
+		# arranjos sorteados; "arremesso" = servo arremessador de restos do banquete (a Bocarra de Jade só é ganha depois de vencer Xui)
 		"arranjos": [
 			[["servo", 800], ["espirito", 1400, 360], ["servo", 1900, 0, "arremesso"], ["servo", 2900], ["espirito", 3500, 400], ["servo", 3900, 0, "arremesso"], ["espirito", 4500, 300], ["servo", 5300], ["servo", 5800, 0, "arremesso"], ["espirito", 6300, 320], ["servo", 6500]],
 			[["servo", 800, 0, "arremesso"], ["espirito", 1400, 360], ["servo", 1900], ["servo", 2900, 0, "arremesso"], ["servo", 3250], ["espirito", 4500, 300], ["servo", 3900], ["servo", 5300, 0, "arremesso"], ["espirito", 5800, 330], ["servo", 6300], ["servo", 6550, 0, "arremesso"]],
@@ -105,7 +106,7 @@ const L := {
 		"nevoas": [[1000.0, 1450.0], [2900.0, 3500.0], [5150.0, 5700.0], [6250.0, 6750.0]],
 		"sinos": [880.0, 2780.0, 5050.0, 6150.0],
 		"foes": [["monge", 1200], ["espirito", 1900, 320], ["guarda", 2600], ["monge", 3300], ["monge", 4100], ["espirito", 4400, 300], ["monge", 5400], ["guarda", 6000], ["monge", 6500]],
-		"prompts": [[150, "Fase 3 — Mosteiro de Wu"], [900, "A névoa violeta deixa Ren lento. Toque ATACAR perto do sino para dissipá-la."]],
+		"prompts": [[150, "Fase 3 — Mosteiro de Wu"], [900, "A névoa violeta deixa Ren lento. Toque ESPADA perto do sino para dissipá-la."]],
 		"events": [[40, "intro_mosteiro"], [3650, "aliado_mosteiro"]],
 		"breakables": [[2380, 110, 100, "caixa", "caixa_1"], [4700, 110, 100, "caixa", "caixa_2"], [1700, 90, 120, "jaula", "jaula_1"], [3600, 90, 120, "jaula", "jaula_2"], [6820, 90, 120, "jaula", "jaula_3"]],
 		"pickups": [[3150, 490, "cura"], [4650, 290, "ki"], [6600, 60, "cura"], [5950, 420, "vida"]],
@@ -134,7 +135,7 @@ const L := {
 		# baús da cobiça: abrir dá prêmio... e chama os ladrões
 		"baus": [1350.0, 4450.0, 6050.0],
 		"foes": [["ladrao", 900], ["guarda", 1400], ["ladrao", 2600], ["ladrao", 2900, 370], ["guarda", 3700], ["ladrao", 4200], ["guarda", 4700], ["ladrao", 5600], ["guarda", 6100], ["ladrao", 6500]],
-		"prompts": [[150, "Fase 4 — Porto de Qinglong"], [1250, "Um baú de tesouro... ATACAR perto dele para abrir. A cobiça cobra o seu preço."]],
+		"prompts": [[150, "Fase 4 — Porto de Qinglong"], [1250, "Um baú de tesouro... ESPADA perto dele para abrir. A cobiça cobra o seu preço."]],
 		"events": [[40, "intro_porto"], [3650, "aliado_porto"]],
 		"breakables": [[2300, 110, 100, "caixa", "caixa_1"], [5400, 110, 100, "caixa", "caixa_2"], [2050, 90, 120, "jaula", "jaula_1"], [4000, 90, 120, "jaula", "jaula_2"], [6780, 90, 120, "jaula", "jaula_3"]],
 		"pickups": [[2850, 460, "cura"], [4350, 320, "ki"], [6650, 60, "cura"], [5850, 340, "vida"]],
@@ -187,7 +188,7 @@ const L := {
 		# espelhos da inveja: ao passar, o reflexo de Ren sai do vidro e luta
 		"espelhos": [1000.0, 2700.0, 4300.0, 5400.0, 6500.0],
 		"foes": [["guarda", 1500], ["espirito", 2000, 320], ["guarda", 3100], ["guarda", 3600], ["espirito", 4200, 300], ["guarda", 5100], ["guarda", 6000], ["espirito", 6300, 320]],
-		"prompts": [[150, "Fase 6 — Cidade das Lâminas"], [900, "Um espelho... o teu reflexo te inveja. Ele sai do vidro e copia os teus golpes."]],
+		"prompts": [[150, "Fase 6 — Cidade das Lâminas"], [900, "Um espelho... o seu reflexo tem inveja de você. Ele sai do vidro e copia os seus golpes."]],
 		"events": [[40, "intro_laminas"], [3650, "aliado_laminas"]],
 		"breakables": [[2300, 110, 100, "caixa", "caixa_1"], [1750, 90, 120, "jaula", "jaula_1"], [3700, 90, 120, "jaula", "jaula_2"], [6820, 90, 120, "jaula", "jaula_3"]],
 		"pickups": [[3350, 490, "cura"], [4560, 290, "ki"], [6700, 60, "cura"], [6050, 460, "vida"]],
@@ -366,8 +367,8 @@ const D := {
 		["ren", "Esse cão de novo. Late para mim desde que me jogaram aqui... como se quisesse me mostrar alguma coisa."],
 	],
 	"masmorra_chave": [
-		["ren", "As chaves do carcereiro! Pequeno... tu és mais esperto que todos os guardas desta fortaleza."],
-		["ren", "Meu pai ergueu a muralha desta cidade. Se alguém sabe abrir aqueles portões por dentro, sou eu. Vamos!"],
+		["ren", "As chaves do carcereiro! Pequeno... você é mais esperto que todos os guardas desta masmorra."],
+		["ren", "Meu pai forjou as engrenagens destes portões. Se alguém sabe abri-los por dentro, sou eu. Vamos!"],
 	],
 	"intro_ferreiros_2": [
 		["ren", "Ar livre... e a cidade inteira em chamas. Pequeno, mostra o caminho!"],
@@ -377,8 +378,8 @@ const D := {
 		["ren", "A marca do sacrifício... na testa de cada um de nós. As Sete Casas venderam Arashi inteira ao selo da Ira."],
 		["luke", "Au! Au! Au!"],
 		["ren", "Esse cão... late para a cerca desde que nos trancaram aqui. Como se quisesse me mostrar alguma coisa."],
-		["ren", "A madeira está podre bem onde ele late. Pequeno, tu viste o que nenhum de nós viu."],
-		["ren", "Meu pai ergueu a muralha desta cidade. Se alguém sabe abrir aqueles portões por dentro, sou eu."],
+		["ren", "A madeira está podre bem onde ele late. Pequeno, você viu o que nenhum de nós viu."],
+		["ren", "Meu pai forjou as engrenagens destes portões. Se alguém sabe abri-los por dentro, sou eu."],
 	],
 	"cao": [
 		["guarda", "Gente ou cachorro, tanto faz! O selo não escolhe a carne. Esta noite até os vira-latas sangram por ele. Quieto, sarnento!"],
@@ -389,98 +390,98 @@ const D := {
 	"amizade_1": [
 		["ren", "Pronto, pequeno. Ninguém mais vai te ferir esta noite."],
 		["luke", "Cai... cai..."],
-		["ren", "Estás sangrando. A bota dele abriu um corte no teu pescoço... Fica quieto, deixa eu ver."],
-		["ren", "E que pingente é esse? Jade antigo... com um símbolo que nunca vi em forja alguma."],
+		["ren", "Você está sangrando. A bota dele abriu um corte no seu pescoço... Fica quieto, deixa eu ver."],
+		["ren", "E que medalhão é esse? Ouro antigo... com o símbolo de Arashi, gravado por uma mão que não conheço."],
 		["ren", "Não tenho atadura. Mas tenho isto."],
 	],
 	"amizade_2": [
 		["ren", "Pronto. Um pedaço da minha faixa: vai segurar o sangue até a ferida fechar. Aperta um pouco, eu sei."],
 		["luke", "Au..."],
-		["ren", "Foste tu quem latiu a noite inteira junto à cerca. Tu me acordaste... e me mostraste a saída."],
+		["ren", "Foi você que latiu a noite inteira junto às grades e me trouxe as chaves."],
 		["ren", "De hoje em diante, ninguém vai te chamar de vira-lata sem nome. Vou te chamar de Luke."],
 		["luke", "Au! Au!"],
 		["ren", "Então vem, Luke. Ainda há uma cidade inteira para tirar daqui."],
 	],
 	"portao": [
-		["ren", "Esta muralha foi a obra da vida de meu pai. Ele dizia que todo portão precisa guardar um segredo para se abrir por dentro."],
+		["ren", "Meu pai forjou as engrenagens destes portões. Ele dizia que todo portão precisa guardar um segredo para se abrir por dentro."],
 		["ren", "Ali, atrás da placa de bronze: o eixo-mestre. Se ele se partir, as engrenagens cedem."],
 		["luke", "Au!"],
 		["ren", "Quando a luz passar, que o povo corra para as montanhas e não olhe para trás."],
 	],
 	"baku_prologo": [
-		["baku", "Mil anos sob a pedra... e quando enfim me oferecem um banquete de almas, um ferreiro abre as portas da mesa."],
+		["baku", "Séculos sob a pedra... e quando enfim me oferecem um banquete de almas, um ferreiro abre as portas da mesa."],
 		["baku", "Estas almas trazem a minha marca. Foram prometidas à Ira, e a Ira veio buscá-las."],
 		["ren", "Ninguém aqui te pertence, demônio. Nem esta noite, nem nunca."],
-		["baku", "Então ergue o teu aço, ferreiro. Mostra-me o que vale a coragem de um homem marcado."],
+		["baku", "Então erga o seu aço, ferreiro. Mostre-me o que vale a coragem de um homem marcado."],
 	],
 	"baku_luz": [
 		["baku", "Essa luz... a luz do primeiro selo! Quem te deu isso, cão?!"],
-		["baku", "Não importa. A minha marca já está em ti, ferreiro. Onde quer que vás, a Ira te encontrará."],
-		["ren", "Luke... tu me salvaste... outra vez."],
+		["baku", "Não importa. A minha marca já está em você, ferreiro. Onde quer que você vá, a Ira vai te encontrar."],
+		["ren", "Luke... você me salvou... outra vez."],
 	],
 	"intro_torii": [
 		["ren", "Os soldados das Sete Casas caçam o demônio... ou caçam a mim."],
 		["ren", "Seja como for, ninguém mais pagará pelo portão que eu abri."],
 	],
 	"chefe_baku": [
-		["baku", "O ferreiro marcado... e o cão da luz maldita. Vieste morrer no meu vale?"],
-		["ren", "Vim buscar o fragmento do teu selo. O mestre Tetsu disse que ele dorme dentro de ti."],
-		["baku", "Então arranca-o da minha carne, se puderes! A Ira jamais se curva!"],
+		["baku", "O ferreiro marcado... e o cão da luz maldita. Veio morrer no meu vale?"],
+		["ren", "Vim buscar o fragmento do seu selo. O mestre Tetsu disse que ele dorme dentro de você."],
+		["baku", "Então arranque-o da minha carne, se puder! A Ira jamais se curva!"],
 	],
 	"fim_baku": [
 		["baku", "Impossível... a Ira... não se apaga..."],
-		["baku", "Essa marca nas engrenagens do selo... é marca de ferreiro. Igual à tua."],
+		["baku", "Essa marca nas engrenagens do selo... é marca de ferreiro. Igual à sua."],
 		["baku", "Pergunta ao velho... quem forjou a nossa prisão..."],
-		["ren", "Fala, demônio! O que sabes do meu sangue?"],
+		["ren", "Fala, demônio! O que você sabe do meu ofício?"],
 	],
 	"intro_vila": [
-		["tetsu", "Bem-vindo ao Refúgio de Arashi, filho. Aproxima-te quando puderes; há coisas que precisas ouvir."],
+		["tetsu", "Bem-vindo ao Refúgio de Arashi, filho. Venha quando puder; há coisas que você precisa ouvir."],
 	],
 	"tetsu_1": [
-		["tetsu", "Então és tu o ferreiro que abriu os portões de Arashi."],
+		["tetsu", "Então é você o ferreiro que abriu os portões de Arashi."],
 		["ren", "Abri. E por minha causa sete demônios andam livres pelo mundo."],
-		["tetsu", "Não, filho. Por causa das Sete Casas. Tu apenas devolveste ao povo o direito de fugir."],
-		["tetsu", "Escuta. Quando a maldição caiu sobre as Sete Terras, os povos selaram os demônios com aço, fé e sangue oferecido de livre vontade."],
+		["tetsu", "Não, filho. Por causa das Sete Casas. Você apenas devolveu ao povo o direito de fugir."],
+		["tetsu", "Escute. Quando a maldição caiu sobre as Sete Terras, os povos selaram os demônios com aço, fé e sangue oferecido de livre vontade."],
 		["tetsu", "Mas os senhores das Casas aprenderam a alimentar os selos com sangue que ninguém ofereceu. E quanto mais bebiam, mais famintos ficavam os demônios lá dentro."],
 		["tetsu", "Os sete selos estão ligados uns aos outros. Quando a oferenda de Arashi se rompeu pela metade, todos racharam na mesma noite."],
 		["ren", "Então ainda há um jeito de prendê-los outra vez?"],
-		["tetsu", "Há. Cada demônio carrega dentro de si o fragmento do próprio selo. Derrota-o, e o fragmento volta a dormir. Sete fragmentos, e o mundo terá uma chance."],
-		["tetsu", "Baku, a Ira, recuou para o Vale das Torii. A luz daquele pingente o feriu, mas não o venceu."],
-		["ren", "O pingente de Luke... o que é ele, mestre?"],
-		["tetsu", "...Uma pergunta para outro dia. Guarda bem esse cão. Ele te escolheu antes que tu o escolhesses."],
-		["tetsu", "Antes de partires, lembra: segura DEFESA diante do golpe; no instante exato, o inimigo vacila. Toca DEFESA duas vezes para rolar."],
-		["tetsu", "Cada aparo perfeito e cada esquiva no limite alimentam a tua Ruptura, a força do espírito. É ela que desperta os poderes."],
-		["tetsu", "Vai. A torii do Vale das Torii já está aberta. E volta com vida."],
+		["tetsu", "Há. Cada demônio carrega dentro de si o fragmento do próprio selo. Derrote-o, e o fragmento volta a dormir. Sete fragmentos, e o mundo terá uma chance."],
+		["tetsu", "Baku, a Ira, recuou para o Vale das Torii. A luz daquele medalhão o feriu, mas não o venceu."],
+		["ren", "O medalhão de Luke... o que é ele, mestre?"],
+		["tetsu", "...Uma pergunta para outro dia. Cuide bem desse cão. Ele escolheu você antes que você o escolhesse."],
+		["tetsu", "Antes de partir, lembre: segure DEFESA diante do golpe; no instante exato, o inimigo vacila. Toque DEFESA duas vezes para rolar."],
+		["tetsu", "Cada aparo perfeito e cada esquiva no limite alimentam a sua Ruptura, a força do espírito. É ela que desperta os poderes."],
+		["tetsu", "Vá. A torii do Vale das Torii já está aberta. E volte com vida."],
 	],
 	"tetsu_2": [
-		["tetsu", "Sentes isto? A ira de Baku agora corre em tua mão. Toca no nome do poder, no alto, para empunhá-la; o botão PODER a desperta quando a Ruptura bastar."],
-		["tetsu", "Cada poder que tomas deixa uma marca em ti. Cuida do que carregas, filho."],
+		["tetsu", "Sente isto? A ira de Baku agora corre na sua mão. Toque no nome do poder, no alto, para empunhá-la; o botão PODER a desperta quando a Ruptura bastar."],
+		["tetsu", "Cada poder que você toma deixa uma marca em você. Cuide do que carrega, filho."],
 		["ren", "Mestre... Baku disse que a marca nas engrenagens do selo é marca de ferreiro. Igual à minha."],
-		["tetsu", "...Os selos foram forjados, filho. E todo aço tem um ferreiro. Hoje não. Primeiro, sobrevive."],
+		["tetsu", "...Os selos foram forjados, filho. E todo aço tem um ferreiro. Hoje não. Primeiro, sobreviva."],
 		["tetsu", "O Palácio de Xui abriu as portas. Lá a Gula serve banquetes, enquanto o povo do lado de fora morre de fome."],
 	],
 	"tetsu_r1": [
-		["tetsu", "O Vale das Torii te espera, filho. Baku não perdoa hesitação."],
+		["tetsu", "O Vale das Torii espera você, filho. Baku não perdoa hesitação."],
 	],
 	"tetsu_r2": [
-		["tetsu", "O Palácio de Xui fica além da torii dourada. Não comas nada que te oferecerem lá dentro."],
+		["tetsu", "O Palácio de Xui fica além da torii dourada. Não coma nada que oferecerem a você lá dentro."],
 	],
 	"tetsu_3": [
-		["tetsu", "Dois demônios tombaram. As cicatrizes já sobem pelo teu braço."],
-		["tetsu", "Quando a dor arder demais, fica junto do cão. Ele conhece o caminho de volta."],
-		["tetsu", "Agora dois caminhos se abriram: o Mosteiro de Wu, na montanha, e o Porto de Qinglong, no mar. A ordem é tua."],
+		["tetsu", "Dois demônios tombaram. As cicatrizes já sobem pelo seu braço."],
+		["tetsu", "Quando a dor arder demais, fique junto do cão. Ele conhece o caminho de volta."],
+		["tetsu", "Agora dois caminhos se abriram: o Mosteiro de Wu, na montanha, e o Porto de Qinglong, no mar. A ordem é sua."],
 	],
 	"intro_palacio": [
 		["ren", "Cheiro de banquete... em terras onde o povo morre de fome."],
 	],
 	"chefe_xui": [
 		["xui", "Um convidado tão magro! Que desperdício para a minha mesa."],
-		["xui", "Senta-te e come. Aqui ninguém passa fome... desde que eu coma primeiro."],
-		["ren", "O teu banquete é feito da vida do meu povo."],
+		["xui", "Sente e coma. Aqui ninguém passa fome... desde que eu coma primeiro."],
+		["ren", "O seu banquete é feito da vida do meu povo."],
 	],
 	"fim_xui": [
 		["xui", "Ainda... tenho... fome..."],
-		["ren", "Agora sabes o que eles sentiram."],
+		["ren", "Agora você sabe o que eles sentiram."],
 	],
 	# ---- v0.17: Mosteiro de Wu (Preguiça) ----
 	"intro_mosteiro": [
@@ -489,32 +490,32 @@ const D := {
 		["ren", "Fica perto, pequeno. Esta névoa pesa nas pernas como chumbo."],
 	],
 	"aliado_mosteiro": [
-		["yuna", "Tu não dormes? Então és o primeiro em três luas a subir esta montanha acordado."],
+		["yuna", "Você não dorme? Então é o primeiro em três luas a subir esta montanha acordado."],
 		["yuna", "Meu avô fundia os sinos deste mosteiro. Os grandes, os que nunca se calavam."],
 		["yuna", "Dizia que o sino maior foi fundido junto com uma tranca de aço, por mãos de gente simples, e entregue aos monges para guardar."],
 		["ren", "Uma tranca de aço... fundida por artesãos?"],
 		["yuna", "Depois vieram os senhores das Casas e disseram que o sino era deles. Os monges deixaram. Era mais fácil do que lutar."],
-		["yuna", "Toca os sinos pelo caminho. O som ainda espanta a névoa... por um tempo."],
+		["yuna", "Toque os sinos pelo caminho. O som ainda espanta a névoa... por um tempo."],
 	],
 	"chefe_wu": [
-		["wu", "...Mais um. Sobes a montanha, sangras, lutas. Para quê?"],
+		["wu", "...Mais um. Você sobe a montanha, sangra, luta. Para quê?"],
 		["ren", "Para que o meu povo tenha um amanhã."],
-		["wu", "O amanhã é só o hoje que se repete. Eu rezei mil anos por ele. Senta-te. Descansa. Desiste comigo."],
-		["ren", "Descansa tu, monge. Eu ainda tenho trabalho na forja."],
+		["wu", "O amanhã é só o hoje que se repete. Eu rezei por séculos por ele. Sente-se. Descanse. Desista comigo."],
+		["ren", "Descanse você, monge. Eu ainda tenho trabalho na forja."],
 	],
 	"fim_wu": [
 		["wu", "Ah... então ainda há quem não desista..."],
-		["wu", "O sino da minha prisão... foi fundido por gente como tu. Eu ouvia os martelos... antes de dormir."],
+		["wu", "O sino da minha prisão... foi fundido por gente como você. Eu ouvia os martelos... antes de dormir."],
 		["ren", "Gente como eu? Fala, monge!"],
 		["wu", "...Que cansaço..."],
 	],
 	"dica_wu": [
-		["tetsu", "(A voz do mestre, na memória) A névoa de Wu te prende os pés. Rola para fora dela antes do golpe do cajado."],
+		["tetsu", "(A voz do mestre, ao longe) A névoa de Wu prende os seus pés. Role para fora dela antes do golpe do cajado."],
 		["tetsu", "Quando ele fecha os olhos e medita, está indefeso. Bate com tudo, filho."],
 	],
 	"sussurro_wu": [
-		["shin", "A preguiça também é tua agora. Sentiste? Aquela voz que diz: para, senta, deixa que o mundo queime."],
-		["shin", "Eu a ouvi por séculos. Um dia, ferreiro, vais preferir obedecer-lhe."],
+		["shin", "A preguiça também é sua agora. Sentiu? Aquela voz que diz: para, senta, deixa que o mundo queime."],
+		["shin", "Eu a ouvi por séculos. Um dia, ferreiro, você vai preferir obedecer a ela."],
 	],
 	# ---- v0.17: Porto de Qinglong (Avareza) ----
 	"intro_porto": [
@@ -522,44 +523,44 @@ const D := {
 		["ren", "Cada baú aqui foi tirado das mãos de alguém. Cuidado com o que abres, Ren."],
 	],
 	"aliado_porto": [
-		["jun", "Ei, ferreiro! Não toques nesse ouro. Tudo o que brilha neste cais tem dono... e o dono tem mil mãos."],
+		["jun", "Ei, ferreiro! Não toque nesse ouro. Tudo o que brilha neste cais tem dono... e o dono tem mil mãos."],
 		["jun", "Sou cordoeiro, como meu pai e o pai dele. Foram as nossas cordas que ergueram as correntes do selo de Qinglong."],
 		["jun", "Nenhum senhor das Casas puxou uma corda sequer. Mas foi o nome deles que ficou gravado no selo."],
-		["ren", "Primeiro o ferreiro, depois o fundidor de sinos, agora o cordoeiro. Os selos foram feitos pelo povo..."],
+		["ren", "Ferreiros, e agora cordoeiros. Os selos foram feitos pelo povo..."],
 		["jun", "E roubados pelo povo de cima. Vai. Kairen guarda as mãos dos que tentaram reclamar."],
 	],
 	"chefe_kairen": [
 		["kairen", "Que mãos fortes, ferreiro. Mãos que abrem portões... mãos que forjam."],
-		["kairen", "Dá-mas. Eu guardo-as com as outras. Nada se perde na minha coleção."],
-		["ren", "Estas mãos não são tuas. Nem as dos pescadores deste porto."],
+		["kairen", "Me dá. Eu guardo com as outras. Nada se perde na minha coleção."],
+		["ren", "Estas mãos não são suas. Nem as dos pescadores deste porto."],
 		["kairen", "Tudo é meu. Só ainda não o tomei."],
 	],
 	"fim_kairen": [
 		["kairen", "Não... a minha coleção... ainda falta tanto..."],
 		["kairen", "As correntes do meu selo... foram trançadas por mãos pobres. Eu as quis também. Quis todas..."],
-		["ren", "Que nunca mais tomes o que não é teu."],
+		["ren", "Que nunca mais tome o que não é seu."],
 	],
 	"dica_kairen": [
-		["tetsu", "(A voz do mestre, na memória) As mãos de Kairen te puxam. Segura DEFESA ou rola quando elas brilharem."],
-		["tetsu", "Depois de atirar as relíquias, ele se curva para recolhê-las. É aí que o golpeias."],
+		["tetsu", "(A voz do mestre, ao longe) As mãos de Kairen te puxam. Segure DEFESA ou role quando elas brilharem."],
+		["tetsu", "Depois de atirar as relíquias, ele se curva para recolhê-las. É aí que você o golpeia."],
 	],
 	"sussurro_kairen": [
-		["shin", "Quatro pecados no teu peito, ferreiro. A cobiça é a mais doce de todas: sentiste vontade de guardar este poder só para ti?"],
+		["shin", "Mais um pecado no seu peito, ferreiro. A cobiça é a mais doce de todas: sentiu vontade de guardar este poder só para você?"],
 		["luke", "Grrr..."],
-		["shin", "O cão sabe. Ele sempre sabe. Volta ao teu refúgio... enquanto ainda há um refúgio."],
+		["shin", "O cão sabe. Ele sempre sabe. Cuide bem dele, ferreiro. Nem tudo o que você ama dura."],
 	],
 	"tetsu_wu": [
-		["tetsu", "Voltaste da montanha de Wu. Tens os olhos pesados, filho; a apatia dele gruda na alma."],
+		["tetsu", "Voltou da montanha de Wu. Está com os olhos pesados, filho; a apatia dele gruda na alma."],
 		["ren", "Mestre, a neta do fundidor disse que o sino da prisão foi fundido por artesãos. E Wu ouvia martelos."],
-		["tetsu", "...O teu sangue de ferreiro já entende o que eu ainda não tive coragem de dizer. Quando os quatro tombarem, conto-te tudo."],
+		["tetsu", "...O seu sangue de ferreiro já entende o que eu ainda não tive coragem de dizer. Quando os quatro tombarem, eu te conto tudo."],
 	],
 	"tetsu_kairen": [
 		["tetsu", "O cordoeiro de Qinglong ainda vive? Então ainda há quem se lembre."],
 		["ren", "Ele disse que as correntes do selo foram trançadas pelo povo. E que as Casas puseram o nome delas no aço."],
-		["tetsu", "Paciência, filho. A verdade inteira pesa mais que a tua katana. Quando os quatro tombarem, conto-te tudo."],
+		["tetsu", "Paciência, filho. A verdade inteira pesa mais que a sua katana. Quando os quatro tombarem, eu te conto tudo."],
 	],
 	"tetsu_r3": [
-		["tetsu", "O Mosteiro de Wu e o Porto de Qinglong esperam por ti. Escolhe o caminho; os dois sangram o povo à sua maneira."],
+		["tetsu", "O Mosteiro de Wu e o Porto de Qinglong esperam por você. Escolha o caminho; os dois sangram o povo à sua maneira."],
 	],
 	# ---- v0.18: Fase 5 — o Cerco do Refúgio ----
 	"intro_cerco": [
@@ -569,18 +570,18 @@ const D := {
 		["ren", "Mestre Tetsu! Aguenta, eu estou chegando!"],
 	],
 	"cerco_meio": [
-		["tetsu", "(ao longe) Ren! Leva o povo pela ponte do rio! Eu seguro o portão!"],
+		["tetsu", "(ao longe) Ren! Leve o povo pela ponte do rio! Eu seguro o portão!"],
 		["ren", "Não vou deixar o senhor sozinho, mestre!"],
 	],
 	"chefe_executor": [
 		["executor", "O ferreiro marcado. As Sete Casas mandam lembranças... e uma sentença."],
-		["executor", "Quatro selos voltaram a dormir sem a nossa bênção. Ninguém pode saber quem os forjou."],
+		["executor", "Selos voltaram a dormir sem a nossa bênção. Ninguém pode saber quem os forjou."],
 		["ren", "Queimaram um refúgio de gente que não tinha mais nada. Por um segredo?"],
-		["executor", "Por um trono. Ajoelha-te, e a morte será rápida."],
+		["executor", "Por um trono. Ajoelhe-se, e a morte será rápida."],
 	],
 	"dica_executor": [
-		["tetsu", "(A voz do mestre, na memória) A lança dele varre o chão: pula. A estocada atravessa: rola."],
-		["tetsu", "Depois de dois golpes ele planta a lança para respirar. Esse é o teu instante."],
+		["tetsu", "(A voz do mestre, ao longe) A lança dele varre o chão: pule. A estocada atravessa: role."],
+		["tetsu", "Depois de dois golpes ele planta a lança para respirar. Esse é o seu instante."],
 	],
 	"tetsu_ameaca": [
 		["executor", "Vencido por um ferreiro... As Casas não perdoam derrota."],
@@ -590,16 +591,20 @@ const D := {
 		["ren", "MESTRE!"],
 		["tetsu", "...Ugh. Velho demais para correr... mas não para isto."],
 		["ren", "Mestre! Não, não, não... aguenta, por favor!"],
-		["tetsu", "Escuta, filho. Não há tempo para a história inteira, então ouve só a verdade."],
+		["tetsu", "Escute, filho. Não há tempo para a história inteira, então ouça só a verdade."],
 		["tetsu", "Os sete selos não foram feitos pelas Casas. Foram forjados por ferreiros, fundidores, cordoeiros, tecelões. Gente comum."],
-		["tetsu", "As Casas mataram os artesãos, apagaram os nomes e gravaram os delas no aço. Eu era aprendiz de um deles. Fugi. Calei-me por medo a vida inteira."],
-		["tetsu", "O teu sangue de ferreiro reconhece o selo porque foi o teu povo que o fez. Não és o culpado, Ren. És o herdeiro."],
+		["tetsu", "As Casas mataram os artesãos, apagaram os nomes e gravaram os delas no aço. Meu mestre foi o último dessa linhagem. Eu era aprendiz dele. Fugi. Me calei por medo a vida inteira."],
+		["tetsu", "O seu sangue de ferreiro reconhece o selo porque foi o seu povo que o fez. Você não é o culpado, Ren. É o herdeiro."],
 		["luke", "Ainn... ainn..."],
-		["tetsu", "Cuida do cão... ele te escolheu... como o teu avô... escolheu... o dele..."],
+		["tetsu", "Cuide do cão... ele escolheu você... como um dia escolheu outro ferreiro..."],
 		["ren", "Mestre? ...MESTRE!"],
 	],
 	"tumulo_tetsu": [
 		["ren", "(Diante do túmulo do mestre) O martelo do senhor fica aqui, mestre. O meu segue comigo."],
+		["ren", "Vou devolver os nomes que as Casas roubaram. Um selo de cada vez."],
+	],
+	"tumulo_tetsu_2": [
+		["ren", "(Diante do túmulo do mestre) O martelo do senhor agora forja comigo, mestre. As pedras guardam o seu lugar."],
 		["ren", "Vou devolver os nomes que as Casas roubaram. Um selo de cada vez."],
 	],
 	"tetsu_memoria_1": [
@@ -609,7 +614,7 @@ const D := {
 		["tetsu", "(Na memória de Ren) Quem forja não destrói. Mesmo quando corta, corta para dar forma."],
 	],
 	"tetsu_memoria_3": [
-		["tetsu", "(Na memória de Ren) O medo me calou a vida inteira. Não deixes que ele te cale também."],
+		["tetsu", "(Na memória de Ren) O medo me calou a vida inteira. Não deixe que ele te cale também."],
 	],
 	# ---- v0.20: Fase final — Fortaleza de Shin-Oni ----
 	"intro_fortaleza": [
@@ -618,22 +623,22 @@ const D := {
 		["ren", "Fica perto, Luke. Daqui não tem volta."],
 	],
 	"meio_fortaleza": [
-		["shinoni", "Já atravessaste metade do meu coração, ferreiro. Reconheces o que encontras? É o teu."],
+		["shinoni", "Você já atravessou metade do meu coração, ferreiro. Reconhece o que encontra? É o seu."],
 		["ren", "Não. É o que roubaram de nós."],
 	],
 	"chefe_shin": [
 		["shinoni", "Finalmente. O ferreiro que pôs os meus sete filhos para dormir... dentro do próprio peito."],
 		["ren", "Vim acabar com isso."],
-		["shinoni", "Acabar? Senta-te no meu lugar. As Sete Casas te obedecerão. Nenhuma cidade mais será sacrificada... se TU mandares."],
+		["shinoni", "Acabar? Sente-se no meu lugar. As Sete Casas vão te obedecer. Nenhuma cidade mais será sacrificada... se VOCÊ mandar."],
 		["ren", "Foi isso que te prometeram também?"],
-		["shinoni", "...Saca a espada."],
+		["shinoni", "...Saque a espada."],
 	],
 	"dica_shin": [
-		["tetsu", "(A voz do mestre, na memória) Ele usa os sete. Olha a cor da aura: ela diz qual pecado vem. Tudo o que aprendeste serve aqui."],
-		["tetsu", "Quando ele se curva, ofegante, é a tua hora."],
+		["tetsu", "(A voz do mestre, na memória) Ele usa os sete. Olhe a cor da aura: ela diz qual pecado vem. Tudo o que você aprendeu serve aqui."],
+		["tetsu", "Quando ele se curva, ofegante, é a sua hora."],
 	],
 	"fim_shin": [
-		["shinoni", "Ugh... esse cão... o pingente..."],
+		["shinoni", "Ugh... esse cão... o medalhão..."],
 		["shinoni", "Eu tive um igual. Ele latia junto às grades... na noite em que abri o meu portão."],
 		["ren", "Você... era um ferreiro."],
 		["shinoni", "Ainda sou. Debaixo disto tudo."],
@@ -641,7 +646,7 @@ const D := {
 	"intro_trono": [
 		["antigo", "Ali está a bigorna. Os sete fragmentos esperam por um martelo honesto."],
 		["antigo", "E ali, o trono. A máscara serve a quem se sentar. As Casas obedecem a quem a usa... como me obedeceram."],
-		["antigo", "Se reforjares o selo, os poderes dos demônios saem de ti para sempre. Voltas a ser só um homem."],
+		["antigo", "Se reforjar o selo, os poderes dos demônios saem de você para sempre. Você volta a ser só um homem."],
 		["luke", "(Luke olha para Ren e espera.)"],
 	],
 	"escolha_bom": [
@@ -654,22 +659,22 @@ const D := {
 	],
 	# ---- v0.19: Fase 7 — Zafir (Luxúria) ----
 	"intro_zafir": [
-		["ren", "Zafir... uma cidade inteira a brilhar no meio do deserto. E ninguém nas ruas trabalha. Só dançam, bebem e sorriem."],
+		["ren", "Zafir... uma cidade inteira brilhando no meio do deserto. E ninguém nas ruas trabalha. Só dançam, bebem e sorriem."],
 		["ren", "Um sorriso que não pisca. Como se tivessem esquecido que um dia tiveram casa."],
 		["luke", "Atchim! (o cão espirra a fumaça rosa e se encolhe atrás de Ren)"],
 	],
 	"aliado_zafir": [
-		["leila", "Não respires a fumaça das lanternas, ferreiro. Ela faz os pés esquecerem o caminho."],
-		["leila", "Sou Leila, tecelã. A minha avó teceu o véu do selo da Luxúria, fio por fio, com os dedos a sangrar."],
+		["leila", "Não respire a fumaça das lanternas, ferreiro. Ela faz os pés esquecerem o caminho."],
+		["leila", "Sou Leila, tecelã. A minha avó teceu o véu do selo da Luxúria, fio por fio, com os dedos sangrando."],
 		["leila", "As Casas penduraram o véu num palácio e disseram que o desejo era delas. A seda era nossa."],
-		["ren", "O sino, as correntes, o espelho... e agora a seda. Sempre o povo por baixo."],
-		["leila", "Shuyin vai te oferecer o que perdeste. Recusa. Quem aceita nunca mais sai de Zafir."],
+		["ren", "O aço, o sino, as correntes... e agora a seda. Sempre o povo por baixo."],
+		["leila", "Shuyin vai te oferecer o que você perdeu. Recuse. Quem aceita nunca mais sai de Zafir."],
 	],
 	"chefe_shuyin": [
-		["shuyin", "Chegaste tão cansado, ferreiro... Fica. Aqui ninguém morre, ninguém trabalha, ninguém chora."],
-		["shuyin", "Queres o teu mestre de volta? Olha: ele está ali, a sorrir diante da forja. Basta largares a espada."],
+		["shuyin", "Você chegou tão cansado, ferreiro... Fique. Aqui ninguém morre, ninguém trabalha, ninguém chora."],
+		["shuyin", "Quer o seu mestre de volta? Olhe: ele está ali, sorrindo diante da forja. Basta largar a espada."],
 		["ren", "O meu mestre dorme debaixo das pedras que eu mesmo empilhei. Não me vendas fumaça."],
-		["shuyin", "Então dança comigo até esqueceres o caminho de casa."],
+		["shuyin", "Então dance comigo até esquecer o caminho de casa."],
 	],
 	"fim_shuyin": [
 		["shuyin", "Ninguém... nunca recusou o meu paraíso..."],
@@ -677,12 +682,12 @@ const D := {
 		["shuyin", "A seda do meu selo... tecida por mãos calejadas... eu queria tanto que fossem macias..."],
 	],
 	"dica_shuyin": [
-		["tetsu", "(A voz do mestre, na memória) Quando a fumaça rosa te tocar, os teus pés mentem: esquerda vira direita. Pensa ao contrário, ou rola antes que ela chegue."],
-		["tetsu", "Depois do encanto, ela avança com o leque e fica aberta. É a tua hora."],
+		["tetsu", "(A voz do mestre, na memória) Quando a fumaça rosa te tocar, os seus pés mentem: esquerda vira direita. Pense ao contrário, ou role antes que ela chegue."],
+		["tetsu", "Depois do encanto, ela avança com o leque e fica aberta. É a sua hora."],
 	],
 	"sussurro_shuyin": [
-		["shin", "Ela ofereceu-te o teu mestre vivo, e tu recusaste. Eu não recusei, ferreiro. Há muito tempo."],
-		["shin", "O desejo agora mora em ti. Vais sonhar com tudo o que perdeste... e acordar com as mãos vazias."],
+		["shin", "Ela ofereceu o seu mestre vivo, e você recusou. Eu não recusei, ferreiro. Há muito tempo."],
+		["shin", "O desejo agora mora em você. Você vai sonhar com tudo o que perdeu... e acordar com as mãos vazias."],
 	],
 	# ---- v0.19: Fase 8 — Corte da Lua Roxa (Soberba) ----
 	"intro_luaroxa": [
@@ -695,26 +700,26 @@ const D := {
 		["goro", "Sou Goro, canteiro. O meu bisavô talhou as pedras do trono da Soberba. Cada pedra levava gravado, por baixo, o nome de quem a carregou."],
 		["goro", "As Casas viraram as pedras ao contrário, para ninguém ler os nomes."],
 		["ren", "Então vou virar o trono inteiro."],
-		["goro", "Seiran luta do alto e só desce para matar. Quando ele descer, não fujas: é aí que ele fica ao teu alcance."],
+		["goro", "Seiran luta do alto e só desce para matar. Quando ele descer, não fuja: é aí que ele fica ao seu alcance."],
 	],
 	"chefe_seiran": [
-		["seiran", "Então és tu, o ferreiro que as Casas temem. Ajoelha-te. Ninguém fala comigo de pé."],
+		["seiran", "Então é você, o ferreiro que as Casas temem. Ajoelhe-se. Ninguém fala comigo de pé."],
 		["seiran", "Nunca toquei o chão desta corte. O chão é para os que carregam pedras."],
-		["ren", "Foram os que carregam pedras que ergueram o teu trono. Desce, e eu mostro-te o peso de uma."],
-		["seiran", "Só desço para esmagar. Olha para cima, ferreiro, enquanto ainda tens pescoço."],
+		["ren", "Foram os que carregam pedras que ergueram o seu trono. Desça, e eu te mostro o peso de uma."],
+		["seiran", "Só desço para esmagar. Olhe para cima, ferreiro, enquanto ainda tem pescoço."],
 	],
 	"fim_seiran": [
 		["seiran", "Impossível... um homem do chão... alcançou a lua..."],
-		["ren", "Eu não subi até ti. Tu é que caíste."],
+		["ren", "Eu não subi até você. Foi você que caiu."],
 		["seiran", "As pedras do meu trono... cada uma tinha um nome... eu nunca olhei por baixo..."],
 	],
 	"dica_seiran": [
-		["tetsu", "(A voz do mestre, na memória) Ele nunca luta de igual. Quando a sombra dele marcar o chão, sai de baixo."],
-		["tetsu", "Depois da estocada, a lâmina fica presa na pedra. Corre e golpeia antes que ele volte ao alto."],
+		["tetsu", "(A voz do mestre, na memória) Ele nunca luta de igual. Quando a sombra dele marcar o chão, saia de baixo."],
+		["tetsu", "Depois da estocada, a lâmina fica presa na pedra. Corra e golpeie antes que ele volte ao alto."],
 	],
 	"sussurro_seiran": [
-		["shin", "A soberba também é tua agora. Sentes, não sentes? Que ninguém mais tem o direito de te julgar."],
-		["shin", "Vem à minha fortaleza, ferreiro. Espero-te desde antes de nasceres."],
+		["shin", "A soberba também é sua agora. Sente, não sente? Que ninguém mais tem o direito de te julgar."],
+		["shin", "Venha à minha fortaleza, ferreiro. Eu te espero desde antes de você nascer."],
 	],
 	# ---- v0.18: Fase 6 — Cidade das Lâminas (Inveja) ----
 	"intro_laminas": [
@@ -723,54 +728,54 @@ const D := {
 		["luke", "Grrr..."],
 	],
 	"aliado_laminas": [
-		["hana", "Não olhes muito tempo para os espelhos, ferreiro. Eles aprendem o teu rosto."],
+		["hana", "Não olhe muito tempo para os espelhos, ferreiro. Eles aprendem o seu rosto."],
 		["hana", "Sou erveira, filha de um polidor de espelhos. Meu pai poliu o grande espelho do selo da Inveja."],
 		["hana", "Ele dizia que o vidro foi fundido com areia do rio dos pobres e polido por cem mãos. As Casas só puseram a moldura dourada."],
 		["ren", "Como o sino, as correntes e o meu aço. Sempre o povo por baixo, e o nome deles por cima."],
-		["hana", "Mei Shian inveja até isso: o que foi feito com amor. Cuidado: ela vai te mostrar quem tu podias ser."],
+		["hana", "Mei Shian inveja até isso: o que foi feito com amor. Cuidado: ela vai te mostrar quem você podia ser."],
 	],
 	"chefe_mei": [
 		["mei", "Que olhos tristes, ferreiro. Perdeste alguém? Eu posso ser ele. Posso ser qualquer um."],
-		["mei", "Mas tu... tu tens algo que eu nunca tive. Alguém que morreu por ti. Isso eu quero."],
+		["mei", "Mas você... você tem algo que eu nunca tive. Alguém que morreu por você. Isso eu quero."],
 		["ren", "Não se rouba o amor de ninguém, demônio. Nem com mil espelhos."],
-		["mei", "Então vou quebrar-te até que sejas só reflexo."],
+		["mei", "Então vou te quebrar até você ser só reflexo."],
 	],
 	"fim_mei": [
-		["mei", "Por que... o teu reflexo... não me obedece..."],
+		["mei", "Por que... o seu reflexo... não me obedece..."],
 		["ren", "Porque ele não te inveja. Ele só me imita."],
 		["mei", "O vidro do meu selo... cem mãos... eu as invejava tanto..."],
 	],
 	"dica_mei": [
-		["tetsu", "(A voz do mestre, na memória) As cópias correm rentes ao chão: pula por cima delas."],
-		["tetsu", "A verdadeira avança por último com a lâmina, e então fica exposta. É a tua hora."],
+		["tetsu", "(A voz do mestre, na memória) As cópias correm rentes ao chão: pule por cima delas."],
+		["tetsu", "A verdadeira avança por último com a lâmina, e então fica exposta. É a sua hora."],
 	],
 	"sussurro_mei": [
-		["shin", "Cinco pecados, ferreiro. E hoje sentiste o que é perder um pai. Eu também senti, há muito tempo."],
-		["shin", "A inveja vai sussurrar agora: por que ele e não eu? Ouve-a. Ela fala a verdade."],
+		["shin", "Mais um pecado, ferreiro. Você já sabe o que é perder um pai. Eu também soube, há muito tempo."],
+		["shin", "A inveja vai sussurrar agora: por que ele e não eu? Ouça. Ela fala a verdade."],
 	],
 	"tetsu_ausente": [
-		["ren", "(O banco do mestre está vazio. Só o martelo e a fita vermelha sobre o túmulo.)"],
+		["ren", "(O banco do mestre está vazio. Só o martelo e a faixa vermelha sobre o túmulo.)"],
 	],
 	# ---- v0.13: o vilão observa (Shin-Oni ainda sem nome) ----
 	"sussurro_baku": [
-		["shin", "Ouvi a Ira cair, ferreiro. Ouvi também o teu coração... bateu mais forte quando ela entrou na tua marca."],
-		["ren", "Quem está aí?! Mostra-te!"],
-		["shin", "Continua. Traz-me os sete, um por um. Cada pecado que derrubas fica contigo... como ficou comigo."],
+		["shin", "Eu ouvi a Ira cair, ferreiro. Ouvi também o seu coração... bateu mais forte quando ela entrou na sua marca."],
+		["ren", "Quem está aí?! Apareça!"],
+		["shin", "Continue. Me traga os sete, um por um. Cada pecado que você derruba fica com você... como ficou comigo."],
 	],
 	"sussurro_xui": [
-		["shin", "A fome também é tua agora. Sentiste-a rasgar-te o peito, não sentiste?"],
-		["shin", "O vermelho dos teus olhos é o mesmo da minha lua. Já estás a ficar parecido comigo."],
+		["shin", "A fome também é sua agora. Você a sentiu rasgar o seu peito, não sentiu?"],
+		["shin", "O vermelho dos seus olhos é o mesmo da minha lua. Você já está ficando parecido comigo."],
 		["luke", "Grrr... Au! Au!"],
-		["shin", "...Esse cão. Esse pingente. Não pode ser."],
+		["shin", "...Esse cão. Esse medalhão. Não pode ser."],
 	],
 	# ---- v0.13: a origem da Forma Carmesim (Tetsu explica no Refúgio) ----
 	"tetsu_carmesim": [
-		["tetsu", "Vi o vermelho nos teus olhos quando voltaste, Ren. Senta-te. É hora de saberes o que te marcou."],
+		["tetsu", "Vi o vermelho nos seus olhos quando você voltou, Ren. Sente-se. É hora de saber o que marcou você."],
 		["tetsu", "Naquela noite, a lâmina de Baku não trazia só a Ira. Trazia o sacrifício inteiro de Arashi: a vida que as Casas iam oferecer ao selo."],
-		["tetsu", "Abriste o portão e o ritual parou no meio. Aquela vida roubada ficou sem dono... e entrou em ti pela ferida. Por isso a marca arde. Por isso é vermelha como aquela lua."],
-		["tetsu", "E cada demônio que derrubas deixa um resto de si nessa marca, como cinza no fundo da forja. A Ira que já carregavas encontrou a fome de Xui... e o fogo pegou."],
+		["tetsu", "Você abriu o portão e o ritual parou no meio. Aquela vida roubada ficou sem dono... e entrou em você pela ferida. Por isso a marca arde. Por isso é vermelha como aquela lua."],
+		["tetsu", "E cada demônio que você derruba deixa um resto de si nessa marca, como cinza no fundo da forja. A Ira que você já carregava encontrou a fome de Xui... e o fogo pegou."],
 		["ren", "Então a Forma Carmesim... é a força do meu povo? Dos que quase morreram naquela praça?"],
-		["tetsu", "É. Por isso te obedece quando lutas com cabeça fria: o aparo certo, a esquiva no último instante. E te devora quando lutas por ódio."],
+		["tetsu", "É. Por isso ela te obedece quando você luta com cabeça fria: o aparo certo, a esquiva no último instante. E te devora quando você luta por ódio."],
 		["tetsu", "Os antigos tinham um nome para quem guardava pecados no próprio corpo: recipiente. Nenhum terminou bem."],
 		["ren", "Então não serei recipiente. Serei ferreiro. Enquanto Luke estiver ao meu lado, eu volto."],
 	],
@@ -788,22 +793,22 @@ const D := {
 	"carmesim_desperta": [
 		["ren", "(O peito... a marca está queimando. Agora não... não agora!)"],
 		["xui", "Hmm? Esse cheiro... Eu conheço esse cheiro!"],
-		["xui", "É a vida de Arashi! A oferenda daquela noite, a que as Casas nos prometeram! Está DENTRO de ti, ferreiro!"],
-		["xui", "Era para ser NOSSA. Devolve-a, ou eu a arranco junto com o teu coração!"],
+		["xui", "É a vida de Arashi! A oferenda daquela noite, a que as Casas nos prometeram! Está DENTRO de você, ferreiro!"],
+		["xui", "Era para ser NOSSA. Devolva, ou eu arranco junto com o seu coração!"],
 		["ren", "(A Ira de Baku ficou na marca... e agora ela bebe a fome dele também. Está transbordando!)"],
 		["luke", "Auuu... Au!"],
 	],
 	"carmesim_desperta_2": [
-		["ren", "Essa vida não é tua, nem minha. É do meu povo. E ela está com raiva, Gula."],
-		["ren", "Vou devorar-te por inteiro."],
+		["ren", "Essa vida não é sua, nem minha. É do meu povo. E ela está com raiva, Gula."],
+		["ren", "Vou te devorar por inteiro."],
 	],
 	"dica_baku": [
-		["tetsu", "(A voz do mestre, na memória) A Ira salta e desce com golpes pesados... e então respira."],
-		["tetsu", "Rola quando ele cair do alto. Fere-o enquanto ofega, filho. Não antes."],
+		["tetsu", "(A voz do mestre, ao longe) A Ira salta e desce com golpes pesados... e então respira."],
+		["tetsu", "Role quando ele cair do alto. Só o golpeie enquanto ele ofega, filho. Não antes."],
 	],
 	"dica_xui": [
-		["tetsu", "(A voz do mestre, na memória) O vapor da Gula, a Bocarra de Jade o engole e te devolve o vigor."],
-		["tetsu", "Quando ela saltar com o ventre, pula a onda. Depois ela arqueja: é a tua hora."],
+		["tetsu", "(A voz do mestre, ao longe) O vapor da Gula é lento: role por dentro dele ou apare no tempo certo."],
+		["tetsu", "Quando ele saltar com a barriga, pule a onda. Depois ele arqueja: é a sua hora."],
 	],
 	"segredo_nevoa": [
 		["ren", "A Bocarra de Jade engoliu a névoa... e atrás dela dormia um fragmento de selo esquecido."],
@@ -812,18 +817,18 @@ const D := {
 		["ren", "O selo carmesim cedeu ao meu sangue. Que poder é este, que abre o que nem a fúria abria?"],
 	],
 	"tetsu_refugio": [
-		["tetsu", "Olha à tua volta, filho. Cada rosto aqui é uma noite que as Sete Casas não tiveram."],
+		["tetsu", "Olhe à sua volta, filho. Cada rosto aqui é uma noite que as Sete Casas não tiveram."],
 	],
 	"tetsu_lenda_1": [
-		["tetsu", "Dizem que a Lua Carmesim nasce quando o mundo derrama sangue demais numa só noite."],
-		["tetsu", "Naquela noite em Arashi, ela nasceu. E algo dela ficou em ti, filho."],
+		["tetsu", "Dizem que a Lua Vermelha nasce quando o mundo derrama sangue demais numa só noite."],
+		["tetsu", "Naquela noite em Arashi, ela nasceu. E algo dela ficou em você, filho."],
 	],
 	"tetsu_lenda_2": [
 		["tetsu", "Os velhos falam de um senhor num trono de chifres, que um dia reuniu os sete pecados num só corpo."],
 		["tetsu", "Chamam-no Senhor dos Sete Pecados. Rezo para que seja só uma lenda... como dizíamos dos selos."],
 	],
 	"tetsu_lenda_3": [
-		["tetsu", "Já reparaste como os demônios evitam o cão? Nem a Ira ousou tocá-lo."],
+		["tetsu", "Já reparou como os demônios evitam o cão? Nem a Ira ousou tocá-lo."],
 		["tetsu", "Há coisas que a lâmina não explica, filho. O afeto é uma delas."],
 	],
 	"carmesim_calma_1": [
@@ -831,9 +836,9 @@ const D := {
 		["luke", "Au! Au! Auuu!"],
 	],
 	"carmesim_calma_2": [
-		["ren", "Luke... a tua luz, outra vez. Eu quase me perdi naquela escuridão vermelha."],
-		["ren", "Esse poder nasceu na noite da Lua Carmesim. Se eu não o dominar, ele me dominará."],
-		["ren", "Fica ao meu lado, amigo. Enquanto ouvires meu nome, eu sempre voltarei."],
+		["ren", "Luke... a sua luz, outra vez. Eu quase me perdi naquela escuridão vermelha."],
+		["ren", "Esse poder nasceu na noite da Lua Vermelha. Se eu não o dominar, ele me dominará."],
+		["ren", "Fica ao meu lado, amigo. Enquanto eu ouvir você latir, sempre vou voltar."],
 	],
 	"segredo": [
 		["ren", "Uma câmara oculta... e um fragmento de selo, ainda morno."],
@@ -845,8 +850,8 @@ const RESGATE := {
 	"torii": {
 		"grito": "Os soldados das Sete Casas nos prenderam aqui para a Ira!",
 		"falas": [
-			"Íamos ser executados por gritar de fome diante dos soldados. Tu nos deste outra noite de vida.",
-			"Meu irmão ficou no Vale. Se o vires... diz-lhe que eu esperei.",
+			"Íamos ser executados por gritar de fome diante dos soldados. Você nos deu outra noite de vida.",
+			"Meu irmão ficou no Vale. Se você o vir... diga a ele que eu esperei.",
 			"A Ira deles era maior que a nossa culpa. Obrigado, ferreiro.",
 		],
 	},
@@ -854,8 +859,8 @@ const RESGATE := {
 		"grito": "Trancados na despensa... sentindo o cheiro do banquete!",
 		"falas": [
 			"Servíamos banquetes de olhos baixos. Nunca provamos uma migalha.",
-			"Ela comia enquanto nossos filhos choravam lá fora. Agora divido o pão com eles.",
-			"Guardei este bolinho de arroz do banquete... é para o teu cão.",
+			"Ele comia enquanto nossos filhos choravam lá fora. Agora divido o pão com eles.",
+			"Guardei este bolinho de arroz do banquete... é para o seu cão.",
 		],
 	},
 	"mosteiro": {
@@ -869,7 +874,7 @@ const RESGATE := {
 	"porto": {
 		"grito": "Nos acorrentaram como carga, para pagar dívidas que nunca fizemos!",
 		"falas": [
-			"Devíamos uma moeda e pagamos com a rede, o barco e a casa. Agora tenho só as mãos... e tu as salvaste.",
+			"Devíamos uma moeda e pagamos com a rede, o barco e a casa. Agora tenho só as mãos... e você as salvou.",
 			"O senhor do porto contava as nossas mãos como contava moedas.",
 			"Vou pescar de novo, ferreiro. Desta vez, para os meus filhos.",
 		],
@@ -885,7 +890,7 @@ const RESGATE := {
 	"zafir": {
 		"grito": "Nos trancaram aqui até esquecermos as nossas casas!",
 		"falas": [
-			"Eu dançava noite e dia e nem lembrava o nome dos meus filhos. A fumaça tirou-me tudo, menos as pernas.",
+			"Eu dançava noite e dia e nem lembrava o nome dos meus filhos. A fumaça tirou tudo de mim, menos as pernas.",
 			"Lembrei agora: tenho uma casa nas montanhas. Vou voltar a pé, se for preciso.",
 			"A minha mãe tecia seda para o palácio. Nunca vestiu uma peça do que fez.",
 		],
@@ -902,7 +907,7 @@ const RESGATE := {
 		"grito": "Nos trancaram diante dos espelhos até esquecermos os nossos rostos!",
 		"falas": [
 			"Passei tanto tempo olhando o espelho que esqueci de olhar para os meus filhos.",
-			"Agora quero ver um rosto de verdade. O teu serve, ferreiro.",
+			"Agora quero ver um rosto de verdade. O seu serve, ferreiro.",
 			"Obrigada. Vou contar a todos que o vidro do selo foi feito por nós.",
 		],
 	},

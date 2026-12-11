@@ -17,7 +17,7 @@ var _bars: Array = []
 var _fill: TextureRect
 var _voz: AudioStreamPlayer
 # (v0.18) cenas do dono que devem aparecer inteiras, sem corte nem zoom
-const INTEIRAS := ["cerco", "tetsu_morte", "tumulo", "wu", "kairen", "mei", "shuyin", "seiran", "esperanca", "fortaleza", "revelacao", "shin_memoria", "escolha", "bom_reforja", "bom_portao", "bom_epilogo", "ruim_trono", "ruim_luke", "ruim_ciclo", "selos_forjados", "seita", "luke_grades", "selos_rompidos", "tetsu_forja", "forma_carmesim", "reconstrucao", "marcas_ren", "shin_trono", "aliados_selos", "sete_marcas"]
+const INTEIRAS := ["sete_silhuetas", "pingente_luz", "cerco", "tetsu_morte", "tumulo", "wu", "kairen", "mei", "shuyin", "seiran", "esperanca", "fortaleza", "revelacao", "shin_memoria", "escolha", "bom_reforja", "bom_portao", "bom_epilogo", "ruim_trono", "ruim_luke", "ruim_ciclo", "selos_forjados", "seita", "luke_grades", "selos_rompidos", "tetsu_forja", "forma_carmesim", "reconstrucao", "marcas_ren", "shin_trono", "aliados_selos", "sete_marcas"]
 var _subbg: TextureRect
 
 func _ready() -> void:
@@ -63,7 +63,7 @@ func _ready() -> void:
 	_center.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_center.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(_center)
-	var skip := Game.button("PULAR ▶▶", _finish, 15)
+	var skip := Game.button("PULAR CENA ▶▶", _finish, 15)
 	skip.position = Vector2(12, 12)
 	add_child(skip)
 	var hint := Game.label("", 16, Color(1, 0.92, 0.75), false)
@@ -183,10 +183,12 @@ func _next() -> void:
 		_type(_sub, txt)
 
 # (v0.21) narração gravada no Higgsfield: assets/voz/<historia>_<n>.ogg (n = número do quadro)
+var _manter_voz := false
 func _narrar(s: Dictionary) -> void:
-	_voz.stop()
-	if s.has("video"):
+	if _manter_voz:
+		_manter_voz = false   # o vídeo acabou: o quadro volta como imagem e a voz continua
 		return
+	_voz.stop()
 	var p := "res://assets/voz/%s_%d.ogg" % [story_id, _i]
 	if ResourceLoader.exists(p):
 		_voz.stream = load(p)
@@ -202,8 +204,9 @@ func _type(l: Label, txt: String) -> void:
 
 # (v0.21) Cutscene curta em vídeo (só nos finais). Na web toca um <video> MP4 por cima do jogo,
 # baixado do servidor só quando a cena chega (não pesa no carregamento inicial).
+var _video_falhou := {}
 func _video_ok(s: Dictionary) -> bool:
-	if not s.has("video"):
+	if not s.has("video") or _video_falhou.has(_i):
 		return false
 	if OS.has_feature("web"):
 		return true
@@ -227,10 +230,11 @@ func _play_video(s: Dictionary) -> void:
 			  v.setAttribute('playsinline',''); v.style.cssText = 'max-width:100%%;max-height:100%%;width:100%%;height:100%%;object-fit:contain';
 			  var t = document.createElement('div'); t.textContent = '%s';
 			  t.style.cssText = 'position:absolute;left:8%%;right:8%%;bottom:5%%;color:#fbf2e6;font:600 18px sans-serif;text-align:center;text-shadow:0 2px 6px #000';
-			  var k = document.createElement('div'); k.textContent = 'PULAR ▶▶';
+			  var k = document.createElement('div'); k.textContent = 'PULAR CENA ▶▶';
 			  k.style.cssText = 'position:absolute;right:14px;top:12px;color:#fff;font:700 14px sans-serif;padding:6px 10px;background:rgba(0,0,0,.5);border:1px solid #c9a15a;border-radius:4px';
 			  var fim = function(){ window._avDone = true; };
-			  v.onended = fim; v.onerror = fim; k.onclick = fim; w.onclick = fim;
+			  v.volume = 0.45;
+			  v.onended = fim; v.onerror = function(){ window._avDone = 'erro'; }; k.onclick = fim; w.onclick = fim;
 			  w.appendChild(v); w.appendChild(t); w.appendChild(k); document.body.appendChild(w);
 			  var p = v.play(); if (p && p.catch) p.catch(function(){ v.muted = true; v.play().catch(fim); });
 			})();
@@ -251,6 +255,13 @@ func _end_video() -> void:
 	if _web_video:
 		_web_video = false
 		JavaScriptBridge.eval("var e=document.getElementById('avcut'); if(e){var v=e.querySelector('video'); if(v){v.pause(); v.src='';} e.remove();}")
+		# depois do vídeo, o mesmo quadro aparece como imagem, com o texto e a narração seguindo
+		Game.music_volume_fade(-18.0 if _voz.playing else -10.0, 0.6)
+		_video_falhou[_i] = true
+		_manter_voz = true
+		_i -= 1
+		_next()
+		return
 	if _video:
 		_video.stop()
 		_video.queue_free()
@@ -272,7 +283,15 @@ func _process(dt: float) -> void:
 				_next()
 	if _web_video and _timer > 0.3:
 		_timer = 0.0
-		if JavaScriptBridge.eval("window._avDone === true"):
+		if JavaScriptBridge.eval("window._avDone === 'erro'"):
+			# sem vídeo (falhou ao carregar): mostra a imagem do quadro no lugar
+			_video_falhou[_i] = true
+			_web_video = false
+			JavaScriptBridge.eval("var e=document.getElementById('avcut'); if(e) e.remove();")
+			Game.music_volume_fade(-10.0, 0.5)
+			_i -= 1
+			_next()
+		elif JavaScriptBridge.eval("window._avDone === true"):
 			_end_video()
 		return
 	# o texto só avança quando o jogador toca (quem quer ler tem tempo)

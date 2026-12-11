@@ -10,7 +10,7 @@ const S := {
 		"quadros": [
 			{"img": "mapa", "txt": "Houve um tempo em que as trevas cobriram as Sete Terras.", "texto_tela": true},
 			{"img": "ritual", "txt": "Do coração corrompido dos homens nasceu uma maldição. E da maldição nasceram demônios.", "texto_tela": true},
-			{"img": "demonios", "txt": "Eram sete. Cada um trazia na carne um pecado: Ira, Gula, Preguiça, Avareza, Inveja, Luxúria e Soberba.", "texto_tela": true},
+			{"img": "sete_silhuetas", "txt": "Eram sete. Cada um trazia na carne um pecado: Ira, Gula, Preguiça, Avareza, Inveja, Luxúria e Soberba.", "texto_tela": true},
 			{"img": "selos_forjados", "alt": "forja", "txt": "Então os povos se uniram. Sacerdotes ergueram torii e cordas sagradas. Ferreiros forjaram correntes de aço consagrado."},
 			{"img": "torii", "txt": "E sete selos aprisionaram os sete demônios, cada um numa região do mundo. Por gerações, houve paz."},
 			{"img": "seita", "alt": "familias", "txt": "Mas o poder dos selos despertou outra fome. Os senhores das Sete Casas formaram uma seita secreta."},
@@ -30,7 +30,7 @@ const S := {
 		"quadros": [
 			{"img": "fuga", "txt": "Enquanto Ren enfrentava a Ira, o povo de Arashi fugia rumo às montanhas."},
 			{"img": "baku2", "txt": "Ren caiu ferido. A lâmina de Baku deixou em seu rosto uma marca que arde como brasa."},
-			{"img": "lua", "txt": "Mas o pingente do pequeno cão brilhou com uma luz antiga. A Ira recuou para as trevas, e a cidade não foi tomada."},
+			{"img": "pingente_luz", "txt": "Mas o pingente do pequeno cão brilhou com uma luz antiga. A Ira recuou para as trevas, e a cidade não foi tomada."},
 			{"img": "selos_rompidos", "alt": "lua_vermelha", "txt": "O sacrifício interrompido rompeu o equilíbrio dos selos. Naquela noite, os sete demônios se libertaram."},
 			{"img": "ren_luke_estrada", "txt": "E as Sete Casas, para esconder o próprio crime, apontaram um único culpado: Ren Arashi."},
 			{"img": "ren_luke", "txt": "Para salvar o seu povo, ele libertou sete demônios. Agora, ao lado de Luke, vai caçar cada um deles."},
@@ -123,7 +123,7 @@ const S := {
 	"final_bom": {
 		"musica": "vila",
 		"quadros": [
-			{"img": "bom_reforja", "alt": "forja", "txt": "Na bigorna, com os aliados, Ren martelou os sete fragmentos até virarem um só selo. Cada pecado saiu do seu peito como brasa que se apaga."},
+			{"video": "final_bom", "img": "bom_reforja", "alt": "forja", "txt": "Na bigorna, com os aliados, Ren martelou os sete fragmentos até virarem um só selo. Cada pecado saiu do seu peito como brasa que se apaga."},
 			{"img": "bom_portao", "alt": "pobres", "txt": "Ao amanhecer, a cicatriz tinha sumido. E o portão de Arashi voltou a ser só um portão."},
 			{"img": "dominio", "txt": "Sem demônios para servir, as Sete Casas perderam o domínio sobre as mentes. O povo olhou para cima pela primeira vez."},
 			{"img": "bom_epilogo", "alt": "esperanca", "txt": "Ren voltou à forja. O túmulo do mestre Tetsu floresceu. E Luke dormia ao sol, como qualquer cão."},
@@ -133,7 +133,7 @@ const S := {
 	"final_ruim": {
 		"musica": "memoria",
 		"quadros": [
-			{"img": "ruim_trono", "alt": "shin_sombra", "txt": "Ren se sentou no trono. \"Com este poder, ninguém mais será sacrificado.\" A máscara se fechou sobre o seu rosto. As Sete Casas se ajoelharam, e sorriram."},
+			{"video": "final_ruim", "img": "ruim_trono", "alt": "shin_sombra", "txt": "Ren se sentou no trono. \"Com este poder, ninguém mais será sacrificado.\" A máscara se fechou sobre o seu rosto. As Sete Casas se ajoelharam, e sorriram."},
 			{"img": "ruim_luke", "alt": "lua_vermelha", "txt": "Luke latiu uma vez. Depois outra. Ninguém respondeu. O pingente se apagou."},
 			{"img": "ruim_ciclo", "alt": "portao_trancado", "txt": "Anos depois, sob outra lua vermelha, outra cidade foi oferecida a um selo. E um jovem ferreiro olhou para o portão."},
 			{"img": "mapa", "txt": "FIM — final sombrio\nO ciclo continua. Existe outro caminho...", "titulo": true},

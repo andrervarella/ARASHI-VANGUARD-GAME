@@ -10,7 +10,7 @@ var _hit_done := false
 var _bob := 0.0
 var _toque_hit := false
 var hold := false
-var variant := ""            # oni "salto": ensina a pergunta de Baku · servo "arremesso": ensina a Bocarra de Jade
+var variant := ""            # oni "salto": ensina a pergunta de Baku · servo "arremesso": atira restos do banquete (a Bocarra de Jade só é ganha depois de Xui)
                              # monge "sino": ensina a névoa de Wu · ladrao "puxao": ensina as mãos de Kairen
 
 func _ready() -> void:
@@ -339,7 +339,7 @@ func _oni_salto(dt: float, dx: float, near: bool) -> void:
 				cd = randf_range(1.6, 2.4)
 
 # Servo arremessador: mantém distância e atira restos do banquete em arco.
-# Ensina a Bocarra de Jade (engole projéteis) antes de Xui.
+# Atira restos do banquete; a Bocarra de Jade (engole projéteis) só é ganha depois de vencer Xui.
 func _servo_arremesso(dt: float, dx: float, near: bool) -> void:
 	match state:
 		"patrol": _patrol(dt)

@@ -827,7 +827,7 @@ func _use_power() -> void:
 	var p: String = Game.data["equipado"]
 	if p == "" or state in ["dash", "hurt", "dead", "tired"]:
 		if p == "":
-			level.toast("Ainda não tens uma técnica de demônio em mãos.")
+			level.toast("Nenhum poder de demônio equipado ainda.")
 		return
 	if p == "carmesim" and carmesim:
 		return
@@ -876,7 +876,7 @@ func _use_power() -> void:
 			for s in get_tree().get_nodes_in_group("enemy_shot"):
 				s.slow_t = 5.0
 		"reflexo":
-			# um reflexo violeta sai do caco de espelho e luta ao lado de Ren
+			# um reflexo verde sai do caco de espelho e luta ao lado de Ren
 			Game.sfx("clash", -4.0)
 			Game.sfx("whisper", -6.0)
 			var rf = load("res://src/reflexo_ren.gd").new()
@@ -1025,7 +1025,7 @@ func _draw() -> void:
 		draw_circle(b + Vector2(0, 12), 2.0, Color(0.95, 0.85, 0.5))
 		draw_circle(b + Vector2(0, 5), 14.0, Color(0.6, 0.45, 1.0, 0.08))
 	elif Game.data["equipado"] == "reflexo" and state != "dead":
-		# caco de espelho violeta preso à faixa
+		# caco de espelho verde preso à faixa
 		var cc := Vector2(-facing * 8.0, -96.0)
 		var pul := 0.5 + 0.5 * sin(_orb_t * 4.0)
 		draw_colored_polygon(PackedVector2Array([cc + Vector2(0, -9), cc + Vector2(6, 0), cc + Vector2(0, 10), cc + Vector2(-5, 1)]), Color(0.7, 0.5, 1.0, 0.85))

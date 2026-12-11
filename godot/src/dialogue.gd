@@ -43,7 +43,7 @@ func _ready() -> void:
 	more.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	vb.add_child(more)
 	# pular a conversa inteira (flow: quem já leu não precisa reler)
-	_skip = Game.label("PULAR  ▶▶", 16, Color(1, 0.9, 0.7, 0.9))
+	_skip = Game.label("AVANÇAR  ▶▶", 16, Color(1, 0.9, 0.7, 0.9))
 	add_child(_skip)
 	visible = false
 	get_viewport().size_changed.connect(_layout)

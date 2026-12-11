@@ -5,10 +5,18 @@
 - Atualizado em: 2026-11-28 (America/Sao_Paulo)
 - Fonte de verdade: https://github.com/andrervarella/ARASHI-VANGUARD-GAME
 - Branch canônica: `main` (só docs antigos até o dono aprovar o PR) · **Branch de trabalho: `dev`** (tem tudo)
-- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.22.1 · narração em português completa (58 quadros)**, versão visível na tela-título e na pausa)
+- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.23 · auditoria completa: textos em PT-BR, lógica e imagens corrigidas**, versão visível na tela-título e na pausa)
 - Método: Prompt Mestre Universal **V4.4** (`andrervarella/PROMPT-MESTRE-CRIACAO-DE-GAMES-GAMES`)
 - Estágio: **demo jogável das fases 1 a 6 (T-026/T-027)**, aguardando o dono jogar no celular
 - Quem está com a vez: dono (jogar e dar retorno)
+
+## v0.23 (11/12) — auditoria completa (revisor independente + render)
+- Lógica: "Voltar ao Refúgio" escondido no Cerco/Trono/Memória (deixava o jogo sem saída); Tetsu fala na ordem certa (conversa dos 2 chefes antes das de Wu/Kairen); túmulo do Tetsu sem o martelo depois de "seis_chefes" (fala nova).
+- Textos: ~140 falas convertidas para português do Brasil (você, pronome antes do verbo, gerúndio); dica do Xui não cita mais a Bocarra (que só vem depois dele); Xui sempre "ele"; linha do tempo ("séculos"), pai de Ren forjou as engrenagens, Luke trouxe as chaves, medalhão dourado (não jade), Mei verde, "Lua Vermelha"; falas que supunham a ordem dos chefes neutralizadas; botões ESPADA/CHUTE (tutorial do chute novo), "AVANÇAR" nos diálogos, "PULAR CENA" nas histórias; descrições de itens batem com o código.
+- Imagens: abertura "Eram sete" e "selos rompidos" refeitas com as silhuetas dos 7 chefes reais (sprites do jogo); quadro do pingente (cicatriz) com Luke + medalhão brilhando + Baku recuando (PixelLab); arte do título sem o retângulo borrado.
+- Vídeo: quadro 1 de cada final tem "video"; na web baixa video/<nome>.mp4 (VIDEO_URLS no build do Vercel). Sem o arquivo, mostra a imagem (plano B). Depois do vídeo o quadro volta como imagem e a narração continua.
+- Não mexido (narração gravada): frases de stories.gd que o revisor apontou (abertura "mais antigo que os selos", luto "Cidade das Lâminas espera", sete_chefes "no que você vai se tornar", quatro_chefes "nos dois selos").
+- PixelLab: 6 gerações até 16/12.
 
 ## v0.22 (11/12) — narração PT-BR (voz do dono no MiniMax)
 - Texto enxuto para o MiniMax em `docs/NARRACAO_MINIMAX_PT.md` (pausas `<#2#>` entre quadros e `<#3#>` entre cenas; legendas iguais à fala). O dono gerou com o narrador "Dublador épico".
