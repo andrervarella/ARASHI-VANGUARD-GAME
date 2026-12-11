@@ -353,7 +353,7 @@ const L := {
 			[3520, "laminas", "Cidade das Lâminas", "Mei Shian — Inveja"],
 			[4000, "zafir", "Zafir, a miragem", "Shuyin — Luxúria"],
 			[4480, "luaroxa", "Corte da Lua Roxa", "Seiran — Soberba"],
-			[4960, "fortaleza", "Fortaleza de Shin-Oni", "Shin-Oni — os Sete"],
+			[4960, "fortaleza", "Fortaleza das Torres", "O Senhor dos Sete Pecados"],
 		],
 	},
 }
@@ -645,7 +645,7 @@ const D := {
 	],
 	"intro_trono": [
 		["antigo", "Ali está a bigorna. Os sete fragmentos esperam por um martelo honesto."],
-		["antigo", "E ali, o trono. A máscara serve a quem se sentar. As Casas obedecem a quem a usa... como me obedeceram."],
+		["antigo", "E ali, o trono. A máscara serve a quem se sentar. As Casas se ajoelham diante de quem a usa... e o acorrentam a ela, como me acorrentaram."],
 		["antigo", "Se reforjar o selo, os poderes dos demônios saem de você para sempre. Você volta a ser só um homem."],
 		["luke", "(Luke olha para Ren e espera.)"],
 	],

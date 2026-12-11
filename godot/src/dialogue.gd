@@ -73,7 +73,13 @@ func _show() -> void:
 	var l: Array = _lines[_i]
 	var who: String = l[0]
 	_name.text = NAMES.get(who, who)
-	if who == "luke" and Game.seen("luke_salvo"):
+	# o nome "Luke" só aparece depois que Ren o batiza (dentro da própria fala da amizade)
+	var nomeia_adiante := false
+	for j in range(_i, _lines.size()):
+		if String(_lines[j][1]).contains("Vou te chamar de Luke"):
+			nomeia_adiante = true
+	var batizado := Game.seen("luke_salvo") and not nomeia_adiante
+	if who == "luke" and batizado:
 		_name.text = "Luke"
 	_name.add_theme_color_override("font_color", COLORS.get(who, Color.WHITE))
 	# Luke só aparece de lenço depois que Ren o dá a ele (cena da amizade)
