@@ -17,6 +17,8 @@
 - Vídeo: quadro 1 de cada final tem "video"; na web baixa video/<nome>.mp4 (VIDEO_URLS no build do Vercel). Sem o arquivo, mostra a imagem (plano B). Depois do vídeo o quadro volta como imagem e a narração continua.
 - Não mexido (narração gravada): frases de stories.gd que o revisor apontou (abertura "mais antigo que os selos", luto "Cidade das Lâminas espera", sete_chefes "no que você vai se tornar", quatro_chefes "nos dois selos").
 - PixelLab: 6 gerações até 16/12.
+- Peso: as 39 imagens .jpg (histórias, título) passaram a ser importadas com compressão com perda leve (lossy 0,85) em vez de sem perda: 30 MB → 5,7 MB dentro do jogo, qualidade conferida por render.
+- Pingente do Luke: cânone = medalhão dourado (assets/recortes-referencia/luke/Luke_pingente.png). A imagem tetsu_morte.jpg (do dono) mostra pingente verde — corrigir quando houver gerador de imagem.
 
 ## v0.22 (11/12) — narração PT-BR (voz do dono no MiniMax)
 - Texto enxuto para o MiniMax em `docs/NARRACAO_MINIMAX_PT.md` (pausas `<#2#>` entre quadros e `<#3#>` entre cenas; legendas iguais à fala). O dono gerou com o narrador "Dublador épico".
