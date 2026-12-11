@@ -2,6 +2,13 @@
 
 > Documento de orientação para Claude, Codex e qualquer agente de criação. Leia antes de alterar código ou artes.
 
+## Modelos de IA — regra do dono (10/12/2026, vale para todos os jogos da AV Games)
+Substitui a divisão anterior ("conceito no Fable, execução no Sonnet", item 9 abaixo).
+- **Sonnet:** todo trabalho simples e operacional em que haja certeza de bom resultado (testes, capturas, ajustes pequenos, telas simples, exportar, publicar o link de teste). Objetivo: economizar tokens.
+- **Opus:** programação complexa, problemas críticos ou que já se repetiram (ex.: escala de sprites, sensação de combate, sistemas novos), coordenação dos agentes e revisão final. Se o Sonnet errar ou a tarefa for crítica, ela passa para o Opus.
+- **Fable:** só quando a parte criativa realmente pedir (visual de personagem, chefe ou cenário novo, coreografia de golpes, falas e cenas importantes). Ajustes criativos pequenos ficam no Opus.
+- Tudo passa por revisão antes de entrar no jogo.
+
 ## Missão
 Construir um jogo **single-player de ação e exploração lateral 2D** em Godot, com combate expressivo, progressão ao estilo Metroidvania, narrativa humana, sete chefes temáticos e um chefe final. O título é **ARASHI VANGUARD** (não "Avantgarde" ou "Harashi"). **Nunca recriar do zero o design de um personagem aprovado se já existir referência canônica.**
 
@@ -50,7 +57,7 @@ Seguir o **Prompt Mestre Universal V4.3**: https://github.com/andrervarella/PROM
 6. **Portões:** V (visual e história), 1 (core loop), 2 (vertical slice), 3 (concluído). Produção completa só depois de V e 1.
 7. **Controles de toque e convenções de gênero:** `docs/CONTROLES_E_CONVENCOES.md` (aprovado). Siga o padrão dos jogos de plataforma/ação; fugir dele exige aviso prévio.
 8. **Link jogável de teste:** https://arashi-vanguard-prototipo.vercel.app; publicação e ferramentas em `tools/README.md`.
-9. **Divisão:** conceito/especificação no Fable, execução no Sonnet, sprites no Codex/PixelLab, cutscenes/música no Fenaky. Gastos sempre com estimativa e autorização do dono. Ao parar: commit, push e handoff.
+9. **Divisão:** modelos de IA conforme a regra de 10/12/2026 no topo deste arquivo (Sonnet operacional, Opus complexo e revisão, Fable só no criativo necessário); sprites no Codex/PixelLab, cutscenes/música no Fenaky. Gastos sempre com estimativa e autorização do dono. Ao parar: commit, push e handoff.
 10. **Chefes e balanceamento:** cada chefe tem ciclo de ataque fixo e legível (estilo Mega Man), dificuldade moderada; os itens escolhidos mudam a dificuldade de cada luta e **não existe combinação melhor** (a escolha expressa o estilo do jogador). Ver `docs/10_CHEFES_E_BALANCEAMENTO.md` e DEC-013.
 
 ## Acervo (DEC-014/DEC-015)
