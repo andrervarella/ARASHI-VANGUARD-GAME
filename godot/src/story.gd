@@ -71,6 +71,7 @@ func _ready() -> void:
 	add_child(hint)
 	_voz = AudioStreamPlayer.new()
 	_voz.bus = "Master"
+	_voz.finished.connect(func(): Game.music_volume_fade(-10.0, 0.8))
 	add_child(_voz)
 	get_viewport().size_changed.connect(_layout)
 	_layout()
@@ -191,6 +192,7 @@ func _narrar(s: Dictionary) -> void:
 		_voz.stream = load(p)
 		_voz.volume_db = 2.0
 		_voz.play()
+		Game.music_volume_fade(-18.0, 0.4)   # a música abaixa enquanto o narrador fala
 
 func _type(l: Label, txt: String) -> void:
 	if _typing:
@@ -305,6 +307,7 @@ func _finish() -> void:
 		return
 	_busy = true
 	_voz.stop()
+	Game.music_volume_fade(-10.0, 0.5)
 	if _web_video:
 		_web_video = false
 		JavaScriptBridge.eval("var e=document.getElementById('avcut'); if(e) e.remove();")
