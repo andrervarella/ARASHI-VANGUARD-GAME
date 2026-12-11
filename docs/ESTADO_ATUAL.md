@@ -5,10 +5,16 @@
 - Atualizado em: 2026-11-28 (America/Sao_Paulo)
 - Fonte de verdade: https://github.com/andrervarella/ARASHI-VANGUARD-GAME
 - Branch canônica: `main` (só docs antigos até o dono aprovar o PR) · **Branch de trabalho: `dev`** (tem tudo)
-- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.23 · auditoria completa: textos em PT-BR, lógica e imagens corrigidas**, versão visível na tela-título e na pausa)
+- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.24 · finais com imagens cinematográficas (estilo pintado)**, versão visível na tela-título e na pausa)
 - Método: Prompt Mestre Universal **V4.4** (`andrervarella/PROMPT-MESTRE-CRIACAO-DE-GAMES-GAMES`)
 - Estágio: **demo jogável das fases 1 a 6 (T-026/T-027)**, aguardando o dono jogar no celular
 - Quem está com a vez: dono (jogar e dar retorno)
+
+## v0.24 (11/12) — finais no estilo pintado (pedido do dono: cutscenes cinematográficas, não pixel art)
+- bom_reforja.jpg e ruim_trono.jpg agora são imagens pintadas geradas no Higgsfield (gpt_image_2_6, referências: tetsu_morte para o estilo, ficha do Ren, Luke, Shin-Oni, aldeões). Conferidas: Luke com medalhão dourado, Ren coerente, sem sangue.
+- O vídeo em pixel art do final bom saiu (VIDEO_URLS="nenhum|"); o cinematográfico está gerando no Higgsfield a partir da imagem nova. Até chegar, o quadro mostra a imagem.
+- Downloads do Higgsfield (cloudfront) já funcionam na sessão.
+- Pendentes no estilo pintado: revelação, escolha, Luke salvando Ren (pingente).
 
 ## v0.23 (11/12) — auditoria completa (revisor independente + render)
 - Lógica: "Voltar ao Refúgio" escondido no Cerco/Trono/Memória (deixava o jogo sem saída); Tetsu fala na ordem certa (conversa dos 2 chefes antes das de Wu/Kairen); túmulo do Tetsu sem o martelo depois de "seis_chefes" (fala nova).
