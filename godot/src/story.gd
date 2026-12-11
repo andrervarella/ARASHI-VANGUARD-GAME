@@ -15,6 +15,7 @@ var _busy := false
 var _video: VideoStreamPlayer
 var _bars: Array = []
 var _fill: TextureRect
+var _voz: AudioStreamPlayer
 # (v0.18) cenas do dono que devem aparecer inteiras, sem corte nem zoom
 const INTEIRAS := ["cerco", "tetsu_morte", "tumulo", "wu", "kairen", "mei", "shuyin", "seiran", "esperanca", "fortaleza", "revelacao", "shin_memoria", "escolha", "bom_reforja", "bom_portao", "bom_epilogo", "ruim_trono", "ruim_luke", "ruim_ciclo", "selos_forjados", "seita", "luke_grades", "selos_rompidos", "tetsu_forja", "forma_carmesim", "reconstrucao", "marcas_ren", "shin_trono", "aliados_selos", "sete_marcas"]
 var _subbg: TextureRect
@@ -68,6 +69,9 @@ func _ready() -> void:
 	var hint := Game.label("", 16, Color(1, 0.92, 0.75), false)
 	hint.name = "hint"
 	add_child(hint)
+	_voz = AudioStreamPlayer.new()
+	_voz.bus = "Master"
+	add_child(_voz)
 	get_viewport().size_changed.connect(_layout)
 	_layout()
 	_next()
@@ -112,7 +116,8 @@ func _next() -> void:
 		_finish()
 		return
 	var s: Dictionary = _slides[_i]
-	if s.has("video") and ResourceLoader.exists("res://assets/video/%s.ogv" % s["video"]):
+	_narrar(s)
+	if _video_ok(s):
 		_play_video(s)
 		return
 	_dur = float(s.get("dur", 4.0))
@@ -136,7 +141,7 @@ func _next() -> void:
 	var target_mod := Color(0.42, 0.38, 0.42, 1) if dim else Color(1, 1, 1, 1)
 	var tw := create_tween()
 	tw.tween_property(_img, "modulate", target_mod, 0.8)
-	var inteira: bool = s.get("inteira", false) or INTEIRAS.has(String(s["img"])) and ResourceLoader.exists("res://assets/story/%s.jpg" % s["img"])
+	var inteira: bool = s.get("inteira", false) or INTEIRAS.has(String(s["img"])) and (ResourceLoader.exists("res://assets/story/%s.jpg" % s["img"]) or ResourceLoader.exists("res://assets/story/%s.png" % s["img"]))
 	var vs := get_viewport().get_visible_rect().size
 	for bar in _bars:
 		bar.visible = not inteira
@@ -176,13 +181,59 @@ func _next() -> void:
 		_sub.visible_ratio = 0.0
 		_type(_sub, txt)
 
+# (v0.21) narração gravada no Higgsfield: assets/voz/<historia>_<n>.ogg (n = número do quadro)
+func _narrar(s: Dictionary) -> void:
+	_voz.stop()
+	if s.has("video"):
+		return
+	var p := "res://assets/voz/%s_%d.ogg" % [story_id, _i]
+	if ResourceLoader.exists(p):
+		_voz.stream = load(p)
+		_voz.volume_db = 2.0
+		_voz.play()
+
 func _type(l: Label, txt: String) -> void:
 	if _typing:
 		_typing.kill()
 	_typing = create_tween()
 	_typing.tween_property(l, "visible_ratio", 1.0, max(0.8, txt.length() / 30.0)).set_delay(0.4)
 
+# (v0.21) Cutscene curta em vídeo (só nos finais). Na web toca um <video> MP4 por cima do jogo,
+# baixado do servidor só quando a cena chega (não pesa no carregamento inicial).
+func _video_ok(s: Dictionary) -> bool:
+	if not s.has("video"):
+		return false
+	if OS.has_feature("web"):
+		return true
+	return ResourceLoader.exists("res://assets/video/%s.ogv" % s["video"])
+
+var _web_video := false
 func _play_video(s: Dictionary) -> void:
+	_dur = 999.0
+	_sub.text = ""
+	_center.text = ""
+	Game.music_volume_fade(-40.0, 0.6)
+	if OS.has_feature("web"):
+		_web_video = true
+		var txt := String(s.get("txt", "")).replace("\\", "").replace("'", "\\'").replace("\n", " ")
+		JavaScriptBridge.eval("""
+			(function(){
+			  window._avDone = false;
+			  var w = document.createElement('div'); w.id = 'avcut';
+			  w.style.cssText = 'position:fixed;inset:0;background:#000;z-index:9999;display:flex;align-items:center;justify-content:center';
+			  var v = document.createElement('video'); v.src = 'video/%s.mp4'; v.playsInline = true; v.autoplay = true;
+			  v.setAttribute('playsinline',''); v.style.cssText = 'max-width:100%%;max-height:100%%;width:100%%;height:100%%;object-fit:contain';
+			  var t = document.createElement('div'); t.textContent = '%s';
+			  t.style.cssText = 'position:absolute;left:8%%;right:8%%;bottom:5%%;color:#fbf2e6;font:600 18px sans-serif;text-align:center;text-shadow:0 2px 6px #000';
+			  var k = document.createElement('div'); k.textContent = 'PULAR ▶▶';
+			  k.style.cssText = 'position:absolute;right:14px;top:12px;color:#fff;font:700 14px sans-serif;padding:6px 10px;background:rgba(0,0,0,.5);border:1px solid #c9a15a;border-radius:4px';
+			  var fim = function(){ window._avDone = true; };
+			  v.onended = fim; v.onerror = fim; k.onclick = fim; w.onclick = fim;
+			  w.appendChild(v); w.appendChild(t); w.appendChild(k); document.body.appendChild(w);
+			  var p = v.play(); if (p && p.catch) p.catch(function(){ v.muted = true; v.play().catch(fim); });
+			})();
+		""" % [s["video"], txt])
+		return
 	_video = VideoStreamPlayer.new()
 	_video.stream = load("res://assets/video/%s.ogv" % s["video"])
 	_video.expand = true
@@ -191,19 +242,41 @@ func _play_video(s: Dictionary) -> void:
 	move_child(_video, 2)
 	_sub.text = s["txt"]
 	_sub.visible_ratio = 1.0
-	_video.finished.connect(func():
+	_video.finished.connect(_end_video)
+	_video.play()
+
+func _end_video() -> void:
+	if _web_video:
+		_web_video = false
+		JavaScriptBridge.eval("var e=document.getElementById('avcut'); if(e){var v=e.querySelector('video'); if(v){v.pause(); v.src='';} e.remove();}")
+	if _video:
+		_video.stop()
 		_video.queue_free()
 		_video = null
-		_next())
-	_video.play()
-	_dur = 999.0
+	Game.music_volume_fade(-10.0, 1.0)
+	_next()
 
+var _auto := OS.get_cmdline_user_args().has("--autostory")   # teste: avança sozinho
+var _auto_t := 0.0
 func _process(dt: float) -> void:
 	_timer += dt
+	if _auto and not _web_video:
+		_auto_t += dt
+		if _auto_t > 1.2:
+			_auto_t = 0.0
+			if _video:
+				_end_video()
+			else:
+				_next()
+	if _web_video and _timer > 0.3:
+		_timer = 0.0
+		if JavaScriptBridge.eval("window._avDone === true"):
+			_end_video()
+		return
 	# o texto só avança quando o jogador toca (quem quer ler tem tempo)
 	var h: Label = get_node("hint")
 	var l: Label = _center if _center.text != "" else _sub
-	var ready := l.visible_ratio >= 1.0 and _video == null
+	var ready := l.visible_ratio >= 1.0 and _video == null and not _web_video
 	h.text = "▶ toque para continuar" if ready else ""
 	h.modulate.a = 0.55 + 0.45 * sin(_timer * 4.0) if ready else 0.0
 
@@ -214,11 +287,10 @@ func _input(e: InputEvent) -> void:
 	if e is InputEventScreenTouch or e is InputEventMouseButton:
 		if e.position.y < 70 and e.position.x < 200:
 			return   # botão PULAR
+	if _web_video:
+		return   # o toque é tratado pelo próprio vídeo (pula)
 	if _video:
-		_video.stop()
-		_video.queue_free()
-		_video = null
-		_next()
+		_end_video()
 		return
 	var l: Label = _center if _center.text != "" else _sub
 	if l.visible_ratio < 1.0:
@@ -232,5 +304,9 @@ func _finish() -> void:
 	if _busy:
 		return
 	_busy = true
+	_voz.stop()
+	if _web_video:
+		_web_video = false
+		JavaScriptBridge.eval("var e=document.getElementById('avcut'); if(e) e.remove();")
 	set_process_input(false)
 	Game.advance(story_id)

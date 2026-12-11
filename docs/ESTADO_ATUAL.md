@@ -5,10 +5,16 @@
 - Atualizado em: 2026-11-28 (America/Sao_Paulo)
 - Fonte de verdade: https://github.com/andrervarella/ARASHI-VANGUARD-GAME
 - Branch canônica: `main` (só docs antigos até o dono aprovar o PR) · **Branch de trabalho: `dev`** (tem tudo)
-- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.20 · jogo completo: 8 fases + fase final**, versão visível na tela-título e na pausa)
+- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.21 · cenas novas: 20 imagens de história, sem repetição**, versão visível na tela-título e na pausa)
 - Método: Prompt Mestre Universal **V4.4** (`andrervarella/PROMPT-MESTRE-CRIACAO-DE-GAMES-GAMES`)
 - Estágio: **demo jogável das fases 1 a 6 (T-026/T-027)**, aguardando o dono jogar no celular
 - Quem está com a vez: dono (jogar e dar retorno)
+
+## v0.21 (11/12) — 20 cenas novas de história (PixelLab) e base para vídeo/narração
+- As 20 cenas que faltavam (abertura, cicatriz, vila, luto, cinco/seis/sete chefes, revelação, escolha, finais bom e ruim) foram feitas no PixelLab (`create_image_pro` 688x384, estilo de `refugio.png`, referências do Ren/Luke/Shin-Oni). Nenhuma imagem repete mais. Três refeitas por incoerência (arquitetura gótica na seita e no trono do Shin; Luke de pelo curto).
+- Imagens das cenas aparecem inteiras (sem corte), como as do dono.
+- Player de história: narração por quadro (`assets/voz/<historia>_<n>.ogg`, toca se existir) e cutscene em vídeo MP4 por cima do jogo na web (`video/<nome>.mp4`, baixado só na hora; toque pula). Ainda sem arquivos: o Higgsfield (teste grátis, 2 gerações por vez) deixou 2 imagens paradas na fila por mais de 40 min em 11/12.
+- Teste: `--go story <id> --autostory` avança sozinho. Testado por render (EMULADO); não jogado no celular.
 
 ## v0.20 (29/11) — Fase final, revelação e dois finais (DEC-032)
 - Fortaleza de Shin-Oni (sete salões dos pecados), chefe Shin-Oni em 3 fases, revelação do Ferreiro Antigo, sala da escolha jogável (bigorna x trono), finais bom e ruim. Cenário, chefe, trono, bigorna e ferreiro ajoelhado feitos no PixelLab; 2 músicas novas (MUSIC_URLS_7).

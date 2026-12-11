@@ -1,7 +1,7 @@
 extends Node
 # Autoload "Game": progresso, troca de cenas, sprites, sons e música.
 
-const VERSION := "v0.20 · jogo completo · 29/11/2026"
+const VERSION := "v0.21 · cenas novas · 11/12/2026"
 const SAVE_PATH := "user://arashi_save.json"
 var FONT_SERIF: Font = load("res://assets/fonts/DejaVuSerif-Bold.ttf")
 var FONT_SANS: Font = load("res://assets/fonts/DejaVuSans-Bold.ttf")
@@ -408,6 +408,10 @@ func music_tension(t: float) -> void:
 		return
 	_music.volume_db += nd - _tension_db
 	_tension_db = nd
+
+# (v0.21) abaixa/volta a música durante uma cutscene em vídeo
+func music_volume_fade(db: float, t: float) -> void:
+	create_tween().tween_property(_music, "volume_db", db, t)
 
 func stop_music() -> void:
 	_music_name = ""
