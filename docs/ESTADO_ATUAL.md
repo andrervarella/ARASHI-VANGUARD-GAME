@@ -5,7 +5,7 @@
 - Atualizado em: 2026-11-28 (America/Sao_Paulo)
 - Fonte de verdade: https://github.com/andrervarella/ARASHI-VANGUARD-GAME
 - Branch canônica: `main` (só docs antigos até o dono aprovar o PR) · **Branch de trabalho: `dev`** (tem tudo)
-- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.22 · narração em português (48 de 58 quadros)**, versão visível na tela-título e na pausa)
+- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.22.1 · narração em português completa (58 quadros)**, versão visível na tela-título e na pausa)
 - Método: Prompt Mestre Universal **V4.4** (`andrervarella/PROMPT-MESTRE-CRIACAO-DE-GAMES-GAMES`)
 - Estágio: **demo jogável das fases 1 a 6 (T-026/T-027)**, aguardando o dono jogar no celular
 - Quem está com a vez: dono (jogar e dar retorno)
@@ -13,7 +13,7 @@
 ## v0.22 (11/12) — narração PT-BR (voz do dono no MiniMax)
 - Texto enxuto para o MiniMax em `docs/NARRACAO_MINIMAX_PT.md` (pausas `<#2#>` entre quadros e `<#3#>` entre cenas; legendas iguais à fala). O dono gerou com o narrador "Dublador épico".
 - O áudio veio até "Vem ver no que você vai se tornar." (48 quadros: abertura → sete_chefes). Cortado pelas pausas (48 pausas, as de cena com ~3,4 s batem com as 11 trocas de cena) → `godot/assets/voz/<historia>_<n>.ogg` (Vorbis mono, 3,1 MB). Ritmo conferido: todos entre 9,8 e 13,6 caracteres/s.
-- Faltam 10 quadros (revelacao 3, final_bom 4, final_ruim 3): o trecho cortado ("...a mesma cicatriz de Ren") foi descartado.
+- v0.22.1: o dono gerou o resto (revelação + 2 finais, 9 pausas = 10 quadros). Narração completa: 58 quadros, 4 MB. Os 2 quadros de "FIM" ficam sem voz (de propósito).
 - Música abaixa para -18 dB enquanto o narrador fala. Som não testado (render sem áudio); conferir no celular.
 
 ## v0.21.1 (11/12) — vistoria de coerência (pedido do dono)
