@@ -17,6 +17,8 @@
 - **Fonte chinesa:** Noto Serif CJK SC Bold só com os caracteres usados (`assets/fonts/NotoSerifCJK_sub.otf`, OFL), como reserva das fontes DejaVu. Se o texto chinês mudar, refazer o recorte com pyftsubset.
 - **Vozes de personagem (efeito, sem fala):** kiai/dor/queda do Ren, grito forte no golpe especial, latido e ganido do Luke, risada/dor/esforço/morte própria de cada chefe (`Game.sfx_voz`, cai no genérico se faltar). Porta da cela com chave e rangido (`cela_porta`).
 - Testado só por render (título, história, fase e recompensa em EN e ZH). Áudio não foi ouvido por Claude.
+- **Correção (11/12, noite):** `internationalization/locale/fallback="pt"` no project.godot. Sem isso o Godot caía no inglês quando o idioma era português (bug do primeiro deploy da v0.25).
+- **Artes pintadas novas (ChatGPT do dono):** `revelacao.jpg`, `escolha.jpg` (lótus do lado do Refúgio trocado por martelo e bigorna, edição Seedream no ElevenLabs) e `pingente_luz.jpg` (sangue da lâmina do Baku e medalhão duplicado no peito do Ren removidos, mesma edição).
 
 ## v0.24 (11/12) — finais no estilo pintado (pedido do dono: cutscenes cinematográficas, não pixel art)
 - bom_reforja.jpg e ruim_trono.jpg agora são imagens pintadas geradas no Higgsfield (gpt_image_2_6, referências: tetsu_morte para o estilo, ficha do Ren, Luke, Shin-Oni, aldeões). Conferidas: Luke com medalhão dourado, Ren coerente, sem sangue.

@@ -32,3 +32,7 @@ renderer/rendering_method.mobile="gl_compatibility"
 [autoload]
 
 Game="*res://src/game.gd"
+
+[internationalization]
+
+locale/fallback="pt"
