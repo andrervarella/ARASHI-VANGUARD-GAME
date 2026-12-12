@@ -233,12 +233,12 @@ func _play_video(s: Dictionary) -> void:
 			  var k = document.createElement('div'); k.textContent = '%s';
 			  k.style.cssText = 'position:absolute;right:14px;top:12px;color:#fff;font:700 14px sans-serif;padding:6px 10px;background:rgba(0,0,0,.5);border:1px solid #c9a15a;border-radius:4px';
 			  var fim = function(){ window._avDone = true; };
-			  v.volume = 0.45;
+			  v.volume = %s;
 			  v.onended = fim; v.onerror = function(){ window._avDone = 'erro'; }; k.onclick = fim; w.onclick = fim;
 			  w.appendChild(v); w.appendChild(t); w.appendChild(k); document.body.appendChild(w);
 			  var p = v.play(); if (p && p.catch) p.catch(function(){ v.muted = true; v.play().catch(fim); });
 			})();
-		""" % [s["video"], txt, tr("PULAR CENA ▶▶")])
+		""" % [s["video"], txt, tr("PULAR CENA ▶▶"), "0.3" if _voz.playing else "0.9"])   # (v0.26) com narrador por cima, o som do vídeo fica baixo
 		return
 	_video = VideoStreamPlayer.new()
 	_video.stream = load("res://assets/video/%s.ogv" % s["video"])
