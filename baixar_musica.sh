@@ -23,4 +23,6 @@ baixar "$MUSIC_URLS_7" music mp3
 baixar "$SFX_URLS" sfx wav
 # (v0.23) cutscenes curtas dos finais (Higgsfield), em VIDEO_URLS ("nome|url;nome|url")
 baixar "$VIDEO_URLS" video mp4
+# (v0.26) vídeos que o dono gerou no Flow ficam no próprio branch web-build
+cp video/*.mp4 dist/video/ 2>/dev/null || true
 ls -la dist dist/music dist/sfx dist/video
