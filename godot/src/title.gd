@@ -116,7 +116,7 @@ func _on_new() -> void:
 	Game.new_game()
 	Game.ambience("")
 	Game.stop_music()
-	Game.goto("story", "abertura")
+	Game.goto("story", "intro")   # (v0.26) cutscene de entrada antes da abertura
 
 func _on_continue() -> void:
 	Game.load_save()

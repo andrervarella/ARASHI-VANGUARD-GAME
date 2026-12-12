@@ -1,7 +1,7 @@
 extends Node
 # Autoload "Game": progresso, troca de cenas, sprites, sons e música.
 
-const VERSION := "v0.25 · PT / EN / 中文 · 11/12/2026"
+const VERSION := "v0.26 · cutscene de entrada · 11/12/2026"
 const SAVE_PATH := "user://arashi_save.json"
 var FONT_SERIF: Font = load("res://assets/fonts/DejaVuSerif-Bold.ttf")
 var FONT_SANS: Font = load("res://assets/fonts/DejaVuSans-Bold.ttf")
@@ -245,6 +245,7 @@ func goto(kind: String, arg = null) -> void:
 # Para onde ir depois de cada etapa (roteiro das fases 1 e 2).
 func advance(from: String) -> void:
 	match from:
+		"intro": goto("story", "abertura")
 		"abertura": data["etapa"] = "masmorra"; save(); goto("level", "masmorra")
 		"masmorra": mark("masmorra_fuga"); data["etapa"] = "ferreiros"; data["cp"] = {}; save(); goto("level", "ferreiros")
 		"ferreiros": data["etapa"] = "cicatriz"; save(); goto("story", "cicatriz")

@@ -5,6 +5,13 @@ extends RefCounted
 # Linguagem épica (DEC-019, DEC-020): nada de gíria.
 
 const S := {
+	# (v0.26) cutscene de entrada (Flow/Veo, 10 s): só vídeo, sem narração; ao terminar segue para a abertura
+	"intro": {
+		"musica": "silencio",
+		"quadros": [
+			{"video": "intro", "img": "intro_heroi", "txt": "", "so_video": true, "dur": 3.0},
+		],
+	},
 	"abertura": {
 		"musica": "abertura",
 		"quadros": [

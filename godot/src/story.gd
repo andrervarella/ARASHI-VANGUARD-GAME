@@ -17,7 +17,7 @@ var _bars: Array = []
 var _fill: TextureRect
 var _voz: AudioStreamPlayer
 # (v0.18) cenas do dono que devem aparecer inteiras, sem corte nem zoom
-const INTEIRAS := ["sete_silhuetas", "pingente_luz", "cerco", "tetsu_morte", "tumulo", "wu", "kairen", "mei", "shuyin", "seiran", "esperanca", "fortaleza", "revelacao", "shin_memoria", "escolha", "bom_reforja", "bom_portao", "bom_epilogo", "ruim_trono", "ruim_luke", "ruim_ciclo", "selos_forjados", "seita", "luke_grades", "selos_rompidos", "tetsu_forja", "forma_carmesim", "reconstrucao", "marcas_ren", "shin_trono", "aliados_selos", "sete_marcas"]
+const INTEIRAS := ["intro_heroi", "sete_silhuetas", "pingente_luz", "cerco", "tetsu_morte", "tumulo", "wu", "kairen", "mei", "shuyin", "seiran", "esperanca", "fortaleza", "revelacao", "shin_memoria", "escolha", "bom_reforja", "bom_portao", "bom_epilogo", "ruim_trono", "ruim_luke", "ruim_ciclo", "selos_forjados", "seita", "luke_grades", "selos_rompidos", "tetsu_forja", "forma_carmesim", "reconstrucao", "marcas_ren", "shin_trono", "aliados_selos", "sete_marcas"]
 var _subbg: TextureRect
 
 func _ready() -> void:
@@ -170,7 +170,7 @@ func _next() -> void:
 	else:
 		_ken_burns(dir)
 	var txt: String = s["txt"]
-	_subbg.visible = not dim
+	_subbg.visible = not dim and txt != ""
 	if dim:
 		_sub.text = ""
 		_center.text = txt
@@ -258,6 +258,11 @@ func _end_video() -> void:
 		# depois do vídeo, o mesmo quadro aparece como imagem, com o texto e a narração seguindo
 		Game.music_volume_fade(-18.0 if _voz.playing else -10.0, 0.6)
 		_video_falhou[_i] = true
+		if _slides[_i].get("so_video", false):
+			# (v0.26) cena só de vídeo (a entrada): terminou, segue direto
+			Game.music_volume_fade(-10.0, 0.6)
+			_next()
+			return
 		_manter_voz = true
 		_i -= 1
 		_next()
