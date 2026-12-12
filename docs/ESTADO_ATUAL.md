@@ -1,0 +1,244 @@
+# ESTADO ATUAL DO JOGO — ARASHI VANGUARD
+
+> Leitura obrigatória de quem chega. Se divergir do Git, vale o Git.
+
+- Atualizado em: 2026-11-28 (America/Sao_Paulo)
+- Fonte de verdade: https://github.com/andrervarella/ARASHI-VANGUARD-GAME
+- Branch canônica: `main` (só docs antigos até o dono aprovar o PR) · **Branch de trabalho: `dev`** (tem tudo)
+- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.24 · finais com imagens cinematográficas (estilo pintado)**, versão visível na tela-título e na pausa)
+- Método: Prompt Mestre Universal **V4.4** (`andrervarella/PROMPT-MESTRE-CRIACAO-DE-GAMES-GAMES`)
+- Estágio: **demo jogável das fases 1 a 6 (T-026/T-027)**, aguardando o dono jogar no celular
+- Quem está com a vez: dono (jogar e dar retorno)
+
+## v0.25 — 11/12/2026 — três idiomas e vozes de personagem (ElevenLabs)
+- **Idioma no menu do título:** PORTUGUÊS / ENGLISH / 中文 (canto superior direito). A escolha fica salva; na 1ª vez segue o idioma do aparelho.
+- **Legendas e textos:** `godot/assets/i18n/en.json` e `zh.json` (657 frases; chave = frase em português). Labels traduzem sozinhos; o que é desenhado direto passa por `tr()`. Glossário chinês: `docs/GLOSSARIO_CHINES.md`.
+- **Narração:** português continua a do MiniMax (`assets/voz/`). Inglês e chinês: voz "Jeff Wells" do ElevenLabs (aprovada pelo dono, opção 6), 58 falas cada, em `assets/voz/en/` e `assets/voz/zh/`.
+- **Fonte chinesa:** Noto Serif CJK SC Bold só com os caracteres usados (`assets/fonts/NotoSerifCJK_sub.otf`, OFL), como reserva das fontes DejaVu. Se o texto chinês mudar, refazer o recorte com pyftsubset.
+- **Vozes de personagem (efeito, sem fala):** kiai/dor/queda do Ren, grito forte no golpe especial, latido e ganido do Luke, risada/dor/esforço/morte própria de cada chefe (`Game.sfx_voz`, cai no genérico se faltar). Porta da cela com chave e rangido (`cela_porta`).
+- Testado só por render (título, história, fase e recompensa em EN e ZH). Áudio não foi ouvido por Claude.
+- **Correção (11/12, noite):** `internationalization/locale/fallback="pt"` no project.godot. Sem isso o Godot caía no inglês quando o idioma era português (bug do primeiro deploy da v0.25).
+- **Artes pintadas novas (ChatGPT do dono):** `revelacao.jpg`, `escolha.jpg` (lótus do lado do Refúgio trocado por martelo e bigorna, edição Seedream no ElevenLabs) e `pingente_luz.jpg` (sangue da lâmina do Baku e medalhão duplicado no peito do Ren removidos, mesma edição).
+
+## v0.24 (11/12) — finais no estilo pintado (pedido do dono: cutscenes cinematográficas, não pixel art)
+- bom_reforja.jpg e ruim_trono.jpg agora são imagens pintadas geradas no Higgsfield (gpt_image_2_6, referências: tetsu_morte para o estilo, ficha do Ren, Luke, Shin-Oni, aldeões). Conferidas: Luke com medalhão dourado, Ren coerente, sem sangue.
+- O vídeo em pixel art do final bom saiu (VIDEO_URLS="nenhum|"); o cinematográfico está gerando no Higgsfield a partir da imagem nova. Até chegar, o quadro mostra a imagem.
+- Downloads do Higgsfield (cloudfront) já funcionam na sessão.
+- Pendentes no estilo pintado: revelação, escolha, Luke salvando Ren (pingente).
+
+## v0.23 (11/12) — auditoria completa (revisor independente + render)
+- Lógica: "Voltar ao Refúgio" escondido no Cerco/Trono/Memória (deixava o jogo sem saída); Tetsu fala na ordem certa (conversa dos 2 chefes antes das de Wu/Kairen); túmulo do Tetsu sem o martelo depois de "seis_chefes" (fala nova).
+- Textos: ~140 falas convertidas para português do Brasil (você, pronome antes do verbo, gerúndio); dica do Xui não cita mais a Bocarra (que só vem depois dele); Xui sempre "ele"; linha do tempo ("séculos"), pai de Ren forjou as engrenagens, Luke trouxe as chaves, medalhão dourado (não jade), Mei verde, "Lua Vermelha"; falas que supunham a ordem dos chefes neutralizadas; botões ESPADA/CHUTE (tutorial do chute novo), "AVANÇAR" nos diálogos, "PULAR CENA" nas histórias; descrições de itens batem com o código.
+- Imagens: abertura "Eram sete" e "selos rompidos" refeitas com as silhuetas dos 7 chefes reais (sprites do jogo); quadro do pingente (cicatriz) com Luke + medalhão brilhando + Baku recuando (PixelLab); arte do título sem o retângulo borrado.
+- Vídeo: quadro 1 de cada final tem "video"; na web baixa video/<nome>.mp4 (VIDEO_URLS no build do Vercel). Sem o arquivo, mostra a imagem (plano B). Depois do vídeo o quadro volta como imagem e a narração continua.
+- Não mexido (narração gravada): frases de stories.gd que o revisor apontou (abertura "mais antigo que os selos", luto "Cidade das Lâminas espera", sete_chefes "no que você vai se tornar", quatro_chefes "nos dois selos").
+- PixelLab: 6 gerações até 16/12.
+- Peso: as 39 imagens .jpg (histórias, título) passaram a ser importadas com compressão com perda leve (lossy 0,85) em vez de sem perda: 30 MB → 5,7 MB dentro do jogo, qualidade conferida por render.
+- Pingente do Luke: cânone = medalhão dourado (assets/recortes-referencia/luke/Luke_pingente.png). A imagem tetsu_morte.jpg (do dono) mostra pingente verde — corrigir quando houver gerador de imagem.
+
+## v0.22 (11/12) — narração PT-BR (voz do dono no MiniMax)
+- Texto enxuto para o MiniMax em `docs/NARRACAO_MINIMAX_PT.md` (pausas `<#2#>` entre quadros e `<#3#>` entre cenas; legendas iguais à fala). O dono gerou com o narrador "Dublador épico".
+- O áudio veio até "Vem ver no que você vai se tornar." (48 quadros: abertura → sete_chefes). Cortado pelas pausas (48 pausas, as de cena com ~3,4 s batem com as 11 trocas de cena) → `godot/assets/voz/<historia>_<n>.ogg` (Vorbis mono, 3,1 MB). Ritmo conferido: todos entre 9,8 e 13,6 caracteres/s.
+- v0.22.1: o dono gerou o resto (revelação + 2 finais, 9 pausas = 10 quadros). Narração completa: 58 quadros, 4 MB. Os 2 quadros de "FIM" ficam sem voz (de propósito).
+- Música abaixa para -18 dB enquanto o narrador fala. Som não testado (render sem áudio); conferir no celular.
+
+## v0.21.1 (11/12) — vistoria de coerência (pedido do dono)
+- Prólogo: o portão solto de lado saiu. Ren fica DENTRO da cela pintada no fundo (grades recortadas da arte e desenhadas na frente dele, Ren menor = lá no fundo); Luke traz as chaves, a porta da cela abre na dobradiça e Ren sai para a frente. Conferido quadro a quadro por render.
+- Vistoria das 13 fases por render: a pedra de musgo (de floresta) aparecia em cidade, palácios e fortaleza → obstáculos próprios no PixelLab: caixotes de armas (Lâminas), baú laqueado (Zafir), leão de pedra (Lua Roxa), armaduras caídas (Fortaleza). Parede secreta do palácio de Xui virou painel laqueado rachado (`parede_<fase>.png`).
+- Mantidos (coerentes): jaulas de bambu dos prisioneiros, espelhos, lanternas, estandartes, escala de Ren/Luke/inimigos.
+
+## v0.21 (11/12) — 20 cenas novas de história (PixelLab) e base para vídeo/narração
+- As 20 cenas que faltavam (abertura, cicatriz, vila, luto, cinco/seis/sete chefes, revelação, escolha, finais bom e ruim) foram feitas no PixelLab (`create_image_pro` 688x384, estilo de `refugio.png`, referências do Ren/Luke/Shin-Oni). Nenhuma imagem repete mais. Três refeitas por incoerência (arquitetura gótica na seita e no trono do Shin; Luke de pelo curto).
+- Imagens das cenas aparecem inteiras (sem corte), como as do dono.
+- Player de história: narração por quadro (`assets/voz/<historia>_<n>.ogg`, toca se existir) e cutscene em vídeo MP4 por cima do jogo na web (`video/<nome>.mp4`, baixado só na hora; toque pula). Ainda sem arquivos: o Higgsfield (teste grátis, 2 gerações por vez) deixou 2 imagens paradas na fila por mais de 40 min em 11/12.
+- Teste: `--go story <id> --autostory` avança sozinho. Testado por render (EMULADO); não jogado no celular.
+
+## v0.20 (29/11) — Fase final, revelação e dois finais (DEC-032)
+- Fortaleza de Shin-Oni (sete salões dos pecados), chefe Shin-Oni em 3 fases, revelação do Ferreiro Antigo, sala da escolha jogável (bigorna x trono), finais bom e ruim. Cenário, chefe, trono, bigorna e ferreiro ajoelhado feitos no PixelLab; 2 músicas novas (MUSIC_URLS_7).
+- Link de teste `?teste=fase9` (os sete vencidos, começa na fortaleza).
+- Histórias revistas para não repetir imagens; 21 prompts para o dono em docs/PROMPTS_IMAGENS_FINAL_E_HISTORIA.md.
+- Testado por render (EMULADO): fortaleza, luta, derrota → revelação → sala do trono → os dois finais. Não jogado no celular.
+
+## v0.19.1 (29/11) — imagens do dono no jogo
+- Inimigos próprios a partir das fichas do dono: Véu Carmesim (pétalas que encantam + corte de leque) e Guarda da Miragem (glaive; some em fumaça e reaparece atrás de Ren) em Zafir; Guarda Real da Lua (estocada de yari) e Arqueiro da Corte (flechas violeta, salta para trás) na Lua Roxa.
+- Cenas "esperança" e "fortaleza" e pôster do Seiran nas histórias; retrato do Seiran novo.
+- PixelLab: o `create_image_pro` passou a recusar tudo ("against policy", até uma maçã) em 29/11; os inimigos foram feitos com `create_image_pro_flash` + estilo do Ren, que funcionou.
+
+## v0.19 (29/11) — Fase 7 Zafir (Shuyin) e Fase 8 Corte da Lua Roxa (Seiran) (DEC-031)
+- Duas fases novas, abertas depois da morte do Tetsu (ordem livre com a Cidade das Lâminas). Cenários, chão, lanterna e estandarte, chefes e 8 ícones feitos no PixelLab no estilo do Ren; 4 músicas novas (variável secreta MUSIC_URLS_6).
+- Mecânicas: lanternas do desejo (esquerda/direita trocadas) e estandartes da Soberba (lâminas da lua). Poderes Véu da Ilusão e Queda do Monarca; 6 itens.
+- Histórias: 6 demônios = esperança; 7 = a fortaleza de Shin-Oni aguarda (fim da demo).
+- Link de teste `?teste=fase7` (Mei também vencida; portas de Zafir e da Lua Roxa abertas). `?teste=fase6` também abre as três.
+- Testado por render (EMULADO): fase, chefes em ciclo, poderes, recompensas, histórias e fluxo chefe → recompensa. Não jogado no celular ainda.
+- Falta (dono): pôster do Seiran, fichas dos inimigos novos, cenas "esperança" e "fortaleza".
+
+## v0.18.1–v0.18.3 (28/11) — acabamentos pedidos pelo dono
+- v0.18.1: morte do Tetsu em tempo real (Executor ameaça o Luke, Tetsu entra na frente, sprites de golpe e queda); imagens da história inteiras.
+- v0.18.2: martelo do túmulo em proporção.
+- v0.18.3: túmulo refeito em vista lateral (monte de terra, pedras, martelo, fita vermelha, incenso; PixelLab, 10 gerações) — a arte antiga tinha base em perspectiva e parecia flutuar. Movido para a ponta esquerda do Refúgio, ao lado da forja (`tumulo_x` em levels.gd), fora do caminho das portas.
+
+## v0.18 (28/11) — Fase 5 O Cerco do Refúgio, Fase 6 Cidade das Lâminas, arte e efeitos refeitos (DEC-030)
+- **Fase 5 — O Cerco do Refúgio:** depois do 4º demônio, as Sete Casas queimam o Refúgio (fundo novo). Soldados e soldados da tocha (fogo em arco), jaulas com refugiados, emboscada. Chefe **o Executor das Sete Casas** (ficha do dono): varredura rente ao chão (pule), estocada que atravessa (role/apare), planta a naginata e respira (dano dobrado); fase 2 com flechas de fogo e reforços. Não é demônio, não conta como selo.
+- **Morte do Tetsu:** derrotado, o Executor atira a naginata no Luke; Tetsu entra na frente e morre revelando que os selos foram forjados por artesãos e roubados pelas Casas, e que Ren é herdeiro, não culpado. Tela "luto"; no Refúgio o mestre vira um túmulo com o martelo (ATACAR: lembrar).
+- **Fase 6 — Cidade das Lâminas (Inveja):** fundo novo; espelhos soltam o **reflexo de Ren** (copia o jeito dele: avanço e dois cortes); aliada Hana. Chefe **Mei Shian** (ficha AV-FIC-008): feixe do espelho (agache/defenda) → reflexos correndo rente ao chão (pule) → Lâmina da Inveja e fica exposta (dano dobrado). Poder **Reflexo do Ferreiro** (cópia violeta que repete os golpes por 8 s); itens Espelho de Obsidiana, Manto do Reflexo, Anel da Imitação. A demo termina depois dela.
+- **Arte refeita no estilo do Ren** (fichas do dono via ChatGPT): servo do palácio, espírito do incenso, monge e ladrão — adultos e realistas, sem cara de minijogo.
+- **Jaulas:** o mesmo aldeão está preso, sai e depois espera no Refúgio.
+- **Efeitos de ataque lisos:** cortes, estocadas, anéis, faíscas, mãos de jade, sino e feixe agora são texturas suaves com brilho (tools/gerar_fx.py), no acabamento do "Ataque 1/2" da ficha do Ren.
+- **Telas do Wu e do Kairen** mostram o pôster inteiro (corpo todo).
+- **Links de teste:** `?teste=fase3`, `?teste=fase5`, `?teste=fase6`.
+- **Músicas:** cerco, Executor, lâminas, Mei (PixelLab; MUSIC_URLS_5).
+- **Pendente:** imagens de cena do ChatGPT (Refúgio em chamas, morte do Tetsu, túmulo) — o jogo usa imagens provisórias até chegarem.
+
+## v0.17 (28/11) — Fase 3 Mosteiro de Wu e Fase 4 Porto de Qinglong (DEC-029)
+- **Escopo pedido pelo dono:** só as duas próximas fases e os dois chefes, para revisar com calma. Abrem no Refúgio depois de Baku e Xui; a ordem entre elas é livre.
+- **Mosteiro de Wu (Preguiça):** fundo e chão PixelLab; névoa da apatia no chão (Ren anda a 50%); sinos grandes que espantam a névoa por 10 s e atordoam quem está perto; inimigo novo **monge sonâmbulo** (lento, cajado longo) e a variante **monge do sino** (faz brotar névoa sob Ren e medita, dano dobrado), que ensina o Wu.
+- **Porto de Qinglong (Avareza):** fundo e chão PixelLab; cais com vãos de água; **baús da cobiça** (dão cura e Ruptura, mas chamam dois ladrões); inimigo novo **ladrão de relíquias** (rápido, rouba Ruptura) e a variante **ladrão da mão de jade** (puxa Ren e fica curvado, dano dobrado), que ensina o Kairen.
+- **Chefe Wu:** Sino do Vazio (névoa sob Ren + onda sonora) → três golpes de cajado bem avisados → meditação longa (dano dobrado). Fase 2: dois campos de névoa e ritmo mais curto. A Marcha Imóvel: anda devagar sem parar.
+- **Chefe Kairen:** mãos espectrais que puxam (defesa ou rolamento escapam) → relíquias em arco (a Bocarra de Jade engole) → recua e se curva para recolher (dano dobrado); garra rápida se Ren encosta. Fase 2: três mãos, duas levas e um ladrão chamado de vez em quando.
+- **Poderes novos:** Sino do Vazio (Wu, 35 de Ruptura: inimigos e projéteis em câmera lenta 5 s; chefe 2,5 s; elemento: sininho no cinto) e Mão Coletora (Kairen, 30: puxa e atordoa inimigos, recolhe itens e projéteis; elemento: braçadeira de jade).
+- **Itens (1 de 3):** Wu — Rosário de Sinos (chute +1), Incensário da Apatia (imune à névoa e sem perda de Ruptura ao levar dano), Sandálias da Névoa (rolamento maior e esquiva mais fácil). Kairen — Luva de Alcance (katana +25%), Talismã de Apropriação (aparo perfeito cura 1), Anel da Coleta Infinita (+12 de Ruptura por inimigo).
+- **História:** um aliado descendente de artesão por fase (Yuna, neta do fundidor de sinos; Velho Jun, cordoeiro) dá a pista de que os selos foram feitos pelo povo; falas de Wu, Kairen, Tetsu e do vulto. A tela de "dois chefes" deixou de ser o fim e aponta para as duas terras; a nova tela de "quatro chefes" encerra a demo com a fumaça sobre o Refúgio.
+- **Fica para a próxima rodada (pedido do dono, uma etapa por vez):** o ataque das famílias à vila e a morte do Tetsu protegendo o Luke (gatilho de 4 chefes, docs/13).
+- **Arte dos chefes:** das fichas oficiais AV-FIC-004 (Kairen) e AV-FIC-007 (Wu) no Drive, redesenhadas em pixel art limpa no estilo do sprite do Ren (o dono recusou a primeira versão, granulada).
+- **Músicas:** fase e chefe de cada terra (PixelLab), na variável secreta MUSIC_URLS_4.
+
+## v0.16 (17/11) — masmorra, Duelo do Ferreiro, golpe com retrato, Luke ao resgate (DEC-028)
+- **Masmorra (novo começo):** depois da abertura, Ren está numa cela das Sete Casas (fundo novo PixelLab + porta de grades). O cão corre até a mesa do carcereiro, traz o molho de chaves na boca, Ren abre a cela e o segue escada acima até a cidade em chamas. O cercado de madeira saiu.
+- **Duelo do Ferreiro:** antes de cada chefe, faixas pretas de cinema, os dois parados; ao sinal "!", ATAQUE (ou CHUTE) em até 0,5 s: Ren atravessa o chefe com um corte (15% da vida + postura). Cedo ou tarde demais: Ren leva o primeiro golpe.
+- **Golpe com retrato (estilo KOF):** ao usar Fúria, Jade, Carmesim e no Corte da Tempestade, a tela congela meio segundo com o rosto do Ren e o nome do golpe.
+- **Luke ao resgate:** uma vez por fase, quando Ren cairia, o Luke morde o inimigo (atordoa) e Ren volta com 3 de vida.
+- **Lista de golpes** no menu de pausa.
+- **Música de cada chefe:** Baku (taiko furioso) e Xui (valsa grotesca), PixelLab; cai na música geral de chefe se faltar.
+
+## v0.15 (17/11) — música por fase, chutes legíveis, curativo do Luke, menino em tamanho real
+- **Música própria por fase** (PixelLab, 1ª tomada de cada): Ferreiros (cidade em chamas), Vale das Torii (Ira), Palácio (Gula) e a Memória do portão. Links na variável secreta MUSIC_URLS_3; se faltar, cai na música geral de fase.
+- **Chutes:** o quadro do impacto fica mais tempo na tela (0,6–0,7 s por chute em vez de ~0,3 s) e um arco branco marca o pé no acerto. A rasteira com a perna (PixelLab) saiu deformada e não entrou.
+- **Luke:** o último chute do soldado abre um corte no pescoço (gotas discretas). Ren rasga um pedaço da faixa vermelha, ajoelha ao lado e amarra como curativo; é isso que vira o lenço dele. Falas reescritas.
+- **Aldeões em altura real:** menino ~1,38 m (118 px), adultos 136–144 px, idosa 130, carregador 150.
+
+## v0.14 (17/11) — som de volta, chutes e combos, aldeões novos, transformação com explicação (DEC-027)
+- **Som:** a v0.13 ficou muda na web. Causa medida no Chrome (sinal zero na v0.13, sinal na v0.12): o filtro passa-baixa do barramento novo de música. Removido; a "música que reage" agora só muda o volume.
+- **Chute:** botão novo (pé), à esquerda da espada; teclado U/Z, controle B (defesa foi para RB/RT). Cadeia de 3 chutes (alto, giratório, voadora) animada no PixelLab com esqueleto, também na Forma Carmesim.
+- **Combos misturados:** espada-chute-espada = Lâmina Giratória; espada-espada-chute = Chute Ascendente; chute-chute-espada = Investida do Ferreiro; chute-espada-chute = Pisão do Trovão.
+- **Aldeões:** 10 personagens novos no estilo do Ren, das fichas do dono (erveira, duas moças do arroz, carregador, idosa, mãe com bebê, mendigo, menino, pescador, velho de verde), com andar animado. Usados na fuga do portão, nos libertos das jaulas (andam embora), no Refúgio (alguns passeiam) e nos fantasmas da memória.
+- **Barreiras naturais:** emboscada fechada por barricadas de toras com talismãs que caem do alto (e caem de novo no fim); névoa da Gula saindo de uma fenda, suave, com poste de aviso; selo de sangue com estacas, correntes e talismã. Dica aparece ao chegar perto (diz qual poder abre).
+- **Vilão em vulto:** retrato do "???" e a abertura usam as artes do dono (vulto e montanha); memória do portão mostra a pintura do eixo partido; fim da demo mostra Ren e Luke diante do demônio.
+- **Transformação:** Ren passa mal (coração acelerando, veias vermelhas saindo da marca, ajoelha), Xui reconhece "a vida de Arashi, a oferenda daquela noite" dentro dele, e o vermelho explode. Tetsu aprofunda no Refúgio (vale nas duas ordens de chefes).
+- **Fúria:** sem fogo preso na mão; brasas sobem do chão em volta do corpo e o corte deixa rastro de fogo.
+- **Primeiro plano:** sem colunas escuras de cima a baixo (pareciam defeito); agora galhos/cordões pendendo do alto e arbustos baixos.
+
+## v0.13 (17/11) — peso no golpe, leitura, golpes novos, postura, flow e história amarrada (DEC-026)
+- **Golpe:** pausa de impacto que cresce com a sequência, faíscas na direção do corte, corpo do inimigo tremendo, contador "N GOLPES" (estilo KOF).
+- **Golpes novos:** cima + ATAQUE = corte anti-aéreo (joga o inimigo para cima); agachado + ATAQUE = rasteira (derruba); **segurar ATAQUE** depois do corte = golpe carregado (nível 1 dourado; nível 2 vermelho = **Corte da Tempestade**, com onda que viaja).
+- **Postura do chefe:** barra dourada sob a vida; enche com golpes seguidos, aparos (muito) e esquivas perfeitas; cheia = chefe atordoado 2,4 s e dano +50%.
+- **Leitura:** contorno escuro e luz de recorte nos personagens; fundo 18% mais escuro; inimigos inclinam o corpo para trás no aviso do golpe.
+- **Profundidade:** primeiro plano em paralaxe por terra (postes com lanterna, bambus com corda sagrada, pilares com estandarte, pinheiros) e capim escuro na beira de baixo.
+- **Bocarra de Jade:** efeito novo (mandíbula de dragão de jade com presas douradas, escamas girando, vórtice sugando, 8 contas); morde quando absorve.
+- **Flow:** volta em ~1 s depois de cair; botão PULAR ▶▶ nos diálogos; música abafa quando está calmo e abre no combate; **emboscada** no meio do Vale e do Palácio (paredes de selo, 2 ondas, depois respiro com cura e Ruptura).
+- **História:** silhueta do Shin-Oni na abertura; sussurro dele depois de cada chefe (ainda "???"); **memória jogável** da noite do portão depois do primeiro chefe; Tetsu explica a origem da Forma Carmesim na volta ao Refúgio; Luke **fareja** paredes secretas; cenário conta o pecado (servos acorrentados no Palácio, santuário quebrado e armas partidas no Vale).
+- Correção: vencer o Xui primeiro não mostra mais o "fim da demo"; o fim só vem com os dois chefes.
+
+## v0.12 (17/11) — combate estilo KOF: encostar não fere (DEC-025)
+- Fim do dano por contato em todos os inimigos e chefes. Só golpes, projéteis, ondas e pisões ferem.
+- Caixas de empurrão: Ren e inimigos não se atravessam; andando contra o inimigo, os corpos se empurram (chefes são mais pesados). Rolamento passa por baixo; pulo passa por cima.
+- Baku e Xui: cair em cima de Ren virou um golpe ("pisão") com o mesmo aviso do salto.
+- Espírito (palácio) antes só feria por contato e quase nunca acordava; agora acorda, brilha em aviso e dá um "toque gelado" (1 de dano), depois recua.
+- "Esquiva perfeita" agora só vale contra golpes de verdade (antes atravessar o inimigo rolando contava).
+
+## v0.11 (17/11) — proporção real em todos os assets
+- Casas (~560 px), barracas e forja (~235–265), torii do Refúgio (~360, portas mais espaçadas), mesas do palácio na altura real; tabela na bíblia visual.
+- Imagem desproporcional e de baixa qualidade (Ren com Luke enorme) substituída: `humildes` (soldados levando o povo, na abertura) e `ren_luke_estrada` (Ren e Luke pequeno deixando a cidade, na história do meio).
+
+## v0.10 (17/11) — abertura explicada, música épica, Luke ganindo, caixas quebráveis, cidade mais viva
+- Abertura: a seita dos mais ricos, a energia vital roubada (juventude, sorte, sucesso, poder) e o domínio sobre as mentes; 2 imagens novas (`riqueza`, `dominio`).
+- Música épica nova na abertura (PixelLab), baixada no build como as outras (variável secreta `MUSIC_URLS_2`).
+- Cena do cão: o soldado diz que gente ou cachorro tanto faz para o selo; Luke só gane e chora (efeitos PixelLab via `SFX_URLS`).
+- Caixas quebráveis (podem soltar vigor ou Ruptura); cidade de Arashi com casas, barracas, forja, barris, carroça e cercas no plano do meio.
+
+## v0.9 (16/11, 23h) — bíblia visual, escopo enxuto e história jogável (DEC-023, T-021)
+- Chão de cada fase recortado do próprio fundo e alinhado com o piso pintado: personagens pisam no mesmo ambiente. Bíblia visual em `docs/BIBLIA_VISUAL.md`.
+- Prisioneiros do pecado de cada terra em jaulas (3 no Vale, 3 no Palácio); libertos fogem, agradecem e aparecem no Refúgio com fala própria.
+- 8 aldeões diferentes na fuga pelo portão; 4 refugiados em pose parada no Refúgio.
+- Andar ou correr pelo direcional (polegar perto do centro anda; na borda corre; Shift no teclado); suporte a controle físico.
+- Luke sem lenço no retrato até a cena do lenço (retrato da ficha oficial, olhos azuis); brilho azul no olho dos sprites do Luke.
+- Escopo: fases curtas por terra, sem mapa conectado. Teste com 3 pessoas retirado (decisão do dono).
+
+## v0.8 (16/11, noite) — coesão de cenário e música no título
+- Pedido do dono: props desproporcionais e "flutuando", piso desconectado do fundo.
+- Caixas e pedras refeitas de frente (sem perspectiva isométrica), arte sem sobras transparentes, sombras de contato sob blocos, props e personagens; piso tingido com a paleta de cada fase e névoa no pé do cenário ligando fundo e chão; altar trocado por lanterna de pedra na escala do Ren.
+- Tela-título com "TOQUE PARA COMEÇAR": o navegador só libera o som após o 1º toque; a música do título (biblioteca PixelLab) toca a partir daí.
+- Limite honesto: a solução definitiva é um tileset de chão feito para cada fundo (bíblia visual), ainda não feito.
+
+## v0.7 (16/11, noite) — plano de game design (DEC-022, T-020)
+- Ruptura (barra enche jogando bem), esquiva perfeita, aparo com sino, cansaço após a Forma Carmesim.
+- Oni saltador e servo arremessador ensinam os chefes; 2 arranjos de inimigos sorteados por fase.
+- Silêncio e impacto antes do chefe; recomeço rápido; conselho após 3 derrotas; Luke late antes do golpe perigoso.
+- Altares de descanso; revisitar terras libertadas; segredos da névoa (Jade) e do selo carmesim (Forma Carmesim).
+- Textos no tom do mundo; lendas do Tetsu; marcas de chefes vencidos no anel do retrato.
+- Trios fixos de itens por chefe. Pôster oficial com o chefe final salvo (AV-POSTER-002).
+
+## v0.6 (16/11, noite) — Forma Carmesim (T-018, aprovada pelo dono)
+- Sprites da Forma Carmesim (cabelo prateado longo, marcas e olhos vermelhos, colete aberto) gerados como estado do mesmo Ren no PixelLab (`36f2ce1b`), 13 animações.
+- Na luta contra Xui, ao chegar na metade da vida dele, a Forma Carmesim desperta sozinha (dano maior e mais velocidade até o fim da luta). Depois da vitória, Ren se perde nela; Luke late, o pingente brilha e o traz de volta. A partir daí a Forma Carmesim vira poder equipável (custa o ki cheio, dura 12 s).
+- Corrigido: a chuva de comida e os espíritos da fase 2 do Xui não funcionavam (referência quebrada).
+- Pôster com o novo chefe final: 2 versões geradas no Fenaky, aguardando escolha do dono (T-019).
+
+## v0.5 (16/11, noite) — T-019a, terceiro retorno do dono (DEC-020)
+- Abertura reescrita (maldição, sete pecados, selos em sete regiões, seita das Sete Casas, portões fechados para o sacrifício); legendas só avançam por toque.
+- Prólogo jogável novo: Ren foge da cerca dos marcados, Luke (cão de rua com pingente) late e guia, soldado agride o cão e Ren o salva; cena do lenço; Ren abre o portão (sprite do portão aberto) e o povo foge; luta impossível contra a Ira; a luz do pingente repele Baku.
+- Câmera mais próxima (zoom 1,2), tela-título inteira no celular, telhado flutuante virou toldo apoiado, esquiva com dois toques em DEFESA, queda do Ren deitada no chão, corrida com 10 quadros.
+- Poderes sem trocar a cor da roupa: aura discreta + mão em chamas (Fúria) / contas de jade (Jade).
+- Pendentes de aprovação do dono: Forma Carmesim (T-018) e pôster com o novo chefe final (T-019, DEC-021).
+
+## v0.4 (16/11, noite) — T-017, segundo retorno do dono
+- Chão das fases corrigido (metade das emendas não aparecia e ficava um vão escuro "pisável"); buracos agora têm borda de penhasco, escuridão e névoa; caixas assentadas no chão.
+- Troca de cena protegida contra duplicação (fase/chefe duplicados); arenas menores e enquadradas inteiras na tela; menos chuva de comida e espíritos na luta do Xui.
+- Morte de chefe com destruição: câmera lenta, explosões, corpo se desfazendo em brasas e a essência voltando ao selo (vaga para cutscene "fim_<chefe>").
+- Combo de 5 golpes (corte, ascendente, estocada, corte rápido, golpe final) com 3 animações novas do Ren; andar enquanto defende.
+- Botões ilustrados (PixelLab), direcional dourado, placa do poder com ícone, nome e "toque para trocar".
+- Falas do Baku reescritas (mais curtas e marciais). Fundo do refúgio refeito sem pessoas.
+- Pendente de decisão do dono: sprites da transformação (Forma Carmesim) — arte final de personagem, pede aprovação.
+
+## v0.3 (16/11, tarde) — T-016, retorno do dono sobre a v0.2
+- Câmera mais próxima (zoom 1,0). Botão **DEFESA** com aparo. Caixas, plataformas, blocos, chãos, portais e o Grande Portão com arte do PixelLab; coletáveis e itens com ícones; fogo/vapor/acertos com efeitos do PixelLab (VFX).
+- História em escala de mundo (Sete Terras, sete selos, aldeia de Arashi, Refúgio) e falas épicas (DEC-019). 7 quadros novos de história em pixel art; Ren abre o Grande Portão jogando, no fim do tutorial.
+
+## Novo nesta sessão (16/11) — T-015
+- Jogo refeito em `godot/src/` com **sprites PixelLab fiéis às fichas (proporção adulta, DEC-017)**; protótipo desenhado por código arquivado em `godot/legacy/` (ignorado pelo Godot) → resolve DEC-010/T-005.
+- Fluxo: tela-título (arte oficial) → 3 telas de texto + **storyboard** de imagens (vaga para a cutscene Higgsfield: `res://assets/video/abertura.ogv` toca no lugar se existir) → **Prólogo/tutorial no Distrito dos Ferreiros** (andar, pular, agachar sob a viga, combo, plataformas, salvar o Luke, Baku aparece e vence o Ren) → storyboard "cicatriz" → **Fase 1 Vale das Torii + chefe Baku** → vitória (poder + 1 de 3 itens) → **Vila de Arashi** (hub com Tetsu e 7 portais; só o Palácio de Xui abre) → **Fase 2 Palácio de Xui + chefe Xui** (parede rachada com segredo) → storyboard "dois chefes" + fim da demonstração.
+- Poderes estilo Mega Man: **Golpe da Fúria** (Baku; investida que quebra parede) e **Bocarra de Jade** (Xui; engole projéteis e cura). Equipar troca as cores da roupa do Ren (shader) e acende uma aura. Itens: 6 no total, escolhe 1 de 3 por chefe; salvam em `user://`.
+- HUD aprovado (v7) mantido + botão **PODER** em arco acima de ATACAR/PULAR (some sem poderes), retrato e barras estilo jogo de luta, barra do chefe, pausa.
+- Cenários: 4 fundos PixelLab (`assets/bg`). Inimigos novos: Guarda das Sete Famílias, Oni de Brasa, Servo do Banquete, Espírito do Incenso; NPC mestre Tetsu. Créditos: `godot/assets/CREDITOS.md`.
+- Som: SFX do Oculus Audio Pack 1 (CC BY 4.0, crédito na tela). Músicas (título, fase, chefe, vila) feitas no PixelLab; no link Web são baixadas no build do Vercel por variável secreta `MUSIC_URLS` (DEC-018).
+
+## Implementado e confirmado
+- Kit visual v1 (59 arquivos + prancha oficial do Ren) importado e verificado por script: `assets/`, `docs/09_AUDITORIA_KIT_v1.md` (EXECUTADO).
+- Ajustes narrativos aprovados: `docs/02` e DEC-005.
+- Protótipo Godot 4.4.1 Web (v7), `godot/`: andar, pular, agachar/andar agachado, atacar, Luke seguidor, 4 bonecos de treino, túnel baixo, controles de toque (direcional único deslizante + PULAR/ATACAR). Render conferido em Xvfb (EXECUTADO (EMULADO)); **dono jogou e aprovou a dinâmica** em 15/11.
+- Documentos de controle do método criados (este arquivo, DECISOES, TAREFAS, HANDOFF, TESTES, APRENDIZADOS, MANIFESTO_ASSETS) e `docs/CONTROLES_E_CONVENCOES.md`.
+
+## Em andamento
+- T-003 (Portão V): GDD v0 pronto; cenário do distrito dos ferreiros gerado no Fenaky e aprovado pelo dono ("gostei"). Tela de título com o Ren foi **recusada pelo Fenaky** (rosto realista); próximo passo: dono gera fichas e telas do Ren no ChatGPT e envia.
+- T-014 (acervo V4.4): 56 arquivos no Drive (7 como cópia sem perda); `kit.zip` redundante; cenário do Fenaky **pendente** (dono baixa e envia). Ver `docs/ACERVO_DRIVE.md`.
+
+## Pendente / bloqueado
+- Lote-piloto de animação do Ren (T-004): PixelLab conectado (avaliação de 40 gerações, nada gasto); aguarda ficha limpa do Ren (ChatGPT) e o "ok" do dono. Plano de ferramentas e custos: `docs/11_PLANO_DE_PRODUCAO_E_CUSTOS.md`.
+- Personagens desenhados por código violam o método (DEC-010): substituir antes do Portão 1 (T-005).
+- Sem menu, introdução, testes automáticos nem GitHub Actions (T-006, T-007).
+- Botão de magia/poder e combos: pedidos do dono, sem especificação (T-008).
+- Chefes com padrão fixo (estilo Mega Man) e itens que mudam a dificuldade sem combinação melhor: princípios aprovados (DEC-013), rascunho em `docs/10_CHEFES_E_BALANCEAMENTO.md`, especificação e planilha em T-013.
+- Regra do dono (DEC-012): consultar e seguir o método geral (`PROMPT-MESTRE-CRIACAO-DE-GAMES-GAMES`) antes de criar.
+- Sem revisão independente de T-001 e T-002.
+
+## Testes recentes
+- 2026-11-15, `88b1634`: headless sem erros; render Xvfb OK; dono aprovou no celular. FPS/carga/áudio NÃO TESTADOS. Detalhes em `docs/TESTES.md`.
+
+## Próxima ação objetiva (16/11)
+- Dono: jogar o link v0.2 no celular e dizer o que ajustar (dificuldade, tamanho dos personagens, controles, textos).
+- IA: corrigir pelo retorno; cutscenes Higgsfield quando o dono assinar; vozes depois (ElevenLabs).
+
+## Próxima ação objetiva (anterior, 15/11)
+- Dono: baixar o cenário do Fenaky e enviar ao Drive (`03_CENARIOS_UI`); gerar no ChatGPT a ficha (frente/lado/costas) do Ren e mandar. IA: conferir a ficha, registrar no Drive (`01`) e no manifesto, e então propor o Ren piloto no PixelLab (custo antes).
+
+## Atenção
+Este arquivo não comprova conclusão sozinho. Fotos do dono e de Luke não entram no repositório público.

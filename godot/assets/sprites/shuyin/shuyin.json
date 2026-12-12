@@ -1,0 +1,134 @@
+{
+ "idle": {
+  "frames": [
+   "idle_00.png",
+   "idle_01.png",
+   "idle_02.png",
+   "idle_03.png",
+   "idle_04.png",
+   "idle_05.png",
+   "idle_06.png",
+   "idle_07.png"
+  ],
+  "fps": 7,
+  "loop": true,
+  "anchor": [
+   122.5,
+   235
+  ],
+  "size": [
+   256,
+   256
+  ]
+ },
+ "leque": {
+  "frames": [
+   "leque_00.png",
+   "leque_01.png",
+   "leque_02.png",
+   "leque_03.png",
+   "leque_04.png",
+   "leque_05.png",
+   "leque_06.png",
+   "leque_07.png",
+   "leque_08.png"
+  ],
+  "fps": 12,
+  "loop": false,
+  "anchor": [
+   122.5,
+   235
+  ],
+  "size": [
+   256,
+   256
+  ]
+ },
+ "encanto": {
+  "frames": [
+   "encanto_00.png",
+   "encanto_01.png",
+   "encanto_02.png",
+   "encanto_03.png",
+   "encanto_04.png",
+   "encanto_05.png",
+   "encanto_06.png",
+   "encanto_07.png",
+   "encanto_08.png"
+  ],
+  "fps": 9,
+  "loop": false,
+  "anchor": [
+   122.5,
+   235
+  ],
+  "size": [
+   256,
+   256
+  ]
+ },
+ "avanco": {
+  "frames": [
+   "avanco_00.png",
+   "avanco_01.png",
+   "avanco_02.png",
+   "avanco_03.png",
+   "avanco_04.png",
+   "avanco_05.png",
+   "avanco_06.png"
+  ],
+  "fps": 12,
+  "loop": false,
+  "anchor": [
+   122.5,
+   235
+  ],
+  "size": [
+   256,
+   256
+  ]
+ },
+ "danca": {
+  "frames": [
+   "danca_00.png",
+   "danca_01.png",
+   "danca_02.png",
+   "danca_03.png",
+   "danca_04.png",
+   "danca_05.png",
+   "danca_06.png",
+   "danca_07.png"
+  ],
+  "fps": 10,
+  "loop": true,
+  "anchor": [
+   122.5,
+   235
+  ],
+  "size": [
+   256,
+   256
+  ]
+ },
+ "exposta": {
+  "frames": [
+   "exposta_00.png",
+   "exposta_01.png",
+   "exposta_02.png",
+   "exposta_03.png",
+   "exposta_04.png",
+   "exposta_05.png",
+   "exposta_06.png"
+  ],
+  "fps": 8,
+  "loop": false,
+  "anchor": [
+   122.5,
+   235
+  ],
+  "size": [
+   256,
+   256
+  ]
+ }
+}
