@@ -54,6 +54,8 @@ var _esc_prev := false
 var _auto := OS.get_cmdline_user_args().has("--auto")
 var _auto_t := 0.0
 var _golpes := OS.get_cmdline_user_args().has("--demo-golpes")
+# (v0.26) --gravar: grava cenas para o comercial sem os botões de toque na imagem
+var _gravar := OS.get_cmdline_user_args().has("--gravar")
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -358,7 +360,7 @@ func _draw() -> void:
 		var tw := font.get_string_size(str(hc), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 		draw_string_outline(font, hp0 + Vector2(tw + 6, -4), tr("GOLPES"), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, 5, Color(0, 0, 0, 0.95))
 		draw_string(font, hp0 + Vector2(tw + 6, -4), tr("GOLPES"), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(1, 0.95, 0.85))
-	if not show_controls:
+	if not show_controls or _gravar:
 		return
 	# --- direcional ---
 	var c := STICK_C

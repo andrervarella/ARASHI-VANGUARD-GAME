@@ -879,6 +879,8 @@ func hitstop(t: float) -> void:
 	Engine.time_scale = 1.0
 
 func toast(t: String) -> void:
+	if OS.get_cmdline_user_args().has("--gravar"):
+		return   # (v0.26) gravação do comercial: sem avisos na tela
 	_toast.text = t
 	_layout_ui()
 	var tw := create_tween()
