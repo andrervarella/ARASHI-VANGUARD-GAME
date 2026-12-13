@@ -1,0 +1,46 @@
+{
+ "walk": {
+  "frames": [
+   "walk_00.png",
+   "walk_01.png",
+   "walk_02.png",
+   "walk_03.png",
+   "walk_04.png",
+   "walk_05.png",
+   "walk_06.png"
+  ],
+  "fps": 8,
+  "loop": true,
+  "anchor": [
+   118.7,
+   239
+  ],
+  "size": [
+   256,
+   256
+  ]
+ },
+ "attack": {
+  "frames": [
+   "attack_00.png",
+   "attack_01.png",
+   "attack_02.png",
+   "attack_03.png",
+   "attack_04.png",
+   "attack_05.png",
+   "attack_06.png",
+   "attack_07.png",
+   "attack_08.png"
+  ],
+  "fps": 12,
+  "loop": false,
+  "anchor": [
+   118.7,
+   239
+  ],
+  "size": [
+   256,
+   256
+  ]
+ }
+}

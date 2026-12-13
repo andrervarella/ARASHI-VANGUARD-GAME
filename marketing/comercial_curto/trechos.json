@@ -1,0 +1,124 @@
+{
+ "baku": {
+  "src": "baku",
+  "a": 363,
+  "b": 399,
+  "cx": 332,
+  "score": 86
+ },
+ "xui": {
+  "src": "xui",
+  "a": 385,
+  "b": 421,
+  "cx": 291,
+  "score": 85
+ },
+ "wu": {
+  "src": "wu",
+  "a": 424,
+  "b": 460,
+  "cx": 514,
+  "score": 109.0
+ },
+ "kairen": {
+  "src": "kairen",
+  "a": 252,
+  "b": 288,
+  "cx": 1094,
+  "score": 61
+ },
+ "mei": {
+  "src": "mei",
+  "a": 490,
+  "b": 526,
+  "cx": 522,
+  "score": 80.5
+ },
+ "shuyin": {
+  "src": "shuyin",
+  "a": 281,
+  "b": 317,
+  "cx": 312,
+  "score": 84
+ },
+ "seiran": {
+  "src": "seiran",
+  "a": 125,
+  "b": 161,
+  "cx": 291,
+  "score": 79
+ },
+ "poder_seiran": {
+  "src": "seiran",
+  "a": 72,
+  "b": 112,
+  "cx": 1037,
+  "score": 241
+ },
+ "poder_mei": {
+  "src": "mei",
+  "a": 76,
+  "b": 116,
+  "cx": 1169,
+  "score": 241
+ },
+ "poder_wu": {
+  "src": "wu",
+  "a": 382,
+  "b": 422,
+  "cx": 560,
+  "score": 301.5
+ },
+ "poder_baku": {
+  "src": "baku",
+  "a": 78,
+  "b": 118,
+  "cx": 1076,
+  "score": 248
+ },
+ "poder_shuyin": {
+  "src": "shuyin",
+  "a": 426,
+  "b": 466,
+  "cx": 166,
+  "score": 263
+ },
+ "poder_kairen": {
+  "src": "kairen",
+  "a": 678,
+  "b": 718,
+  "cx": 677,
+  "score": 265
+ },
+ "poder_xui": {
+  "src": "xui",
+  "a": 653,
+  "b": 693,
+  "cx": 157,
+  "score": 289
+ },
+ "shin": {
+  "src": "shin",
+  "a": 82,
+  "b": 187,
+  "cx": 736
+ },
+ "pw1": {
+  "src": "baku",
+  "a": 298,
+  "b": 343,
+  "cx": 697
+ },
+ "pw2": {
+  "src": "wu",
+  "a": 300,
+  "b": 345,
+  "cx": 907
+ },
+ "pw3": {
+  "src": "seiran",
+  "a": 382,
+  "b": 427,
+  "cx": 577
+ }
+}

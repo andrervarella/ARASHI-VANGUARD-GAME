@@ -1,0 +1,32 @@
+{
+ "ajoelhado": {
+  "frames": [
+   "ajoelhado_00.png"
+  ],
+  "fps": 1,
+  "loop": true,
+  "anchor": [
+   111.0,
+   202
+  ],
+  "size": [
+   256,
+   256
+  ]
+ },
+ "idle": {
+  "frames": [
+   "ajoelhado_00.png"
+  ],
+  "fps": 1,
+  "loop": true,
+  "anchor": [
+   111.0,
+   202
+  ],
+  "size": [
+   256,
+   256
+  ]
+ }
+}
