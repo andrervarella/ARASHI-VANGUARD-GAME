@@ -52,6 +52,7 @@ var _placa: Texture2D
 var _q_prev := false
 var _esc_prev := false
 var _auto := OS.get_cmdline_user_args().has("--auto")
+var _comercial := OS.get_cmdline_user_args().has("--comercial")
 var _auto_t := 0.0
 var _golpes := OS.get_cmdline_user_args().has("--demo-golpes")
 # (v0.26) --gravar: grava cenas para o comercial sem os botões de toque na imagem
@@ -229,6 +230,16 @@ func _process(_dt: float) -> void:
 		j = fmod(_auto_t, 1.7) < 0.35
 		pw = fmod(_auto_t, 5.0) < 0.1
 		gd = fmod(_auto_t, 4.0) > 3.5
+	if _comercial:
+		# (comercial) ritmo de luta com respiros: avança e bate, usa o poder, recua e deixa o chefe atacar
+		_auto_t += _dt
+		var tc := fmod(_auto_t, 7.0)
+		r = tc < 1.0 or (tc > 6.0)
+		l = tc > 2.6 and tc < 3.4
+		a = (tc > 1.0 and tc < 2.2 and fmod(tc, 0.3) < 0.08) or (tc > 6.2 and fmod(tc, 0.3) < 0.08)
+		pw = (tc > 2.25 and tc < 2.35) or (tc > 5.2 and tc < 5.3)
+		j = tc > 2.6 and tc < 2.9
+		gd = tc > 4.2 and tc < 4.8
 	if _golpes:
 		# teste: combo de toques, golpe carregado (segurar e soltar), cima+ATAQUE, repete
 		_auto_t += _dt

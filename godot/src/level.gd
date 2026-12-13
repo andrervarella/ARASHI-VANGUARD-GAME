@@ -799,7 +799,29 @@ func _door_label(d: Array, x: float, h: float, st: String) -> void:
 	draw_string(font, Vector2(x - 160, GY - 166), sub, HORIZONTAL_ALIGNMENT_CENTER, 320, 20, col.darkened(0.1))
 
 # ---------------- ciclo ----------------
+var _rec_log: FileAccess = null
+func _gravar_log() -> void:
+	# (comercial) registra por quadro: estado do chefe, posições na tela, ki do Ren
+	if _rec_log == null:
+		var args := OS.get_cmdline_user_args()
+		_rec_log = FileAccess.open(args[args.find("--log") + 1], FileAccess.WRITE)
+	var ct := get_viewport().get_canvas_transform()
+	var vs := get_viewport().get_visible_rect().size
+	var bs := "-"
+	var bx := -1.0
+	if is_instance_valid(boss):
+		bs = str(boss.get("state"))
+		bx = (ct * boss.global_position).x / vs.x
+	var px := (ct * player.global_position).x / vs.x if is_instance_valid(player) else -1.0
+	_rec_log.store_line("%d %s %.3f %.3f %.1f %s" % [Engine.get_process_frames(), bs, bx, px, player.ki if is_instance_valid(player) else 0.0, player.state if is_instance_valid(player) else "-"])
+	if is_instance_valid(player):
+		if player.ki < 45.0:
+			player.ki = 100.0
+		player.hp = maxi(player.hp, 6)
+
 func _process(dt: float) -> void:
+	if OS.get_cmdline_user_args().has("--log"):
+		_gravar_log()
 	if _escolha_t > 0.0:
 		_process_escolha(dt)
 	_update_bg()
@@ -889,6 +911,8 @@ func toast(t: String) -> void:
 	tw.tween_property(_toast, "modulate:a", 0.0, 0.5)
 
 func banner(t: String) -> void:
+	if OS.get_cmdline_user_args().has("--gravar"):
+		return   # (comercial) sem faixas de aviso na gravação
 	_banner.text = t
 	_layout_ui()
 	var tw := create_tween()
@@ -2247,8 +2271,8 @@ func _duelo() -> void:
 
 # GOLPE ESPECIAL com retrato em tela cheia (estilo KOF): tudo congela meio segundo
 func super_cutin(nome: String, carm := false) -> void:
-	if nome == "":
-		return
+	if nome == "" or OS.get_cmdline_user_args().has("--gravar"):
+		return   # (comercial) sem o letreiro na gravação: o vídeo nomeia o poder
 	var vs := get_viewport().get_visible_rect().size
 	var c := Control.new()
 	c.process_mode = Node.PROCESS_MODE_ALWAYS
