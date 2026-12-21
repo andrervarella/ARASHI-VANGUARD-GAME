@@ -39,4 +39,4 @@ Para cada personagem manter \`character_id\`, referência canônica, altura em p
 Fornecer o que mudou, quais referências foram usadas, capturas de gameplay e testes realizados, arquivos criados/alterados, itens ainda provisórios e riscos de inconsistência. Preserve o trabalho aprovado, evite renomeações arbitrárias e não declare pronto aquilo que é apenas estudo.
 
 ## Aprendizados de game dev (ler antes de trabalhar)
-Antes de mexer neste jogo, ler `aprendizados/APRENDIZADOS-GAME-DEV.md` (recomendações de sensação de jogo, design, pixel art, chefes, recompensas, método com IA e venda, de 20/12/2026) e aplicar o que couber na etapa atual: um item por entrega, testado. Registrar no arquivo de decisões do jogo o que foi aplicado ou por que não.
+Antes de mexer neste jogo, ler `aprendizados/RECOMENDACOES-DESTE-JOGO.md` (o que aplicar aqui, em ordem de prioridade) e `aprendizados/APRENDIZADOS-GAME-DEV.md` (base completa de 20/12/2026: sensação de jogo, design, pixel art, chefes, recompensas, método com IA e venda). Aplicar uma recomendação por entrega, testada no Android, e registrar no arquivo de decisões do jogo o que foi aplicado ou por que não.
