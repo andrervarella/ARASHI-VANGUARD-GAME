@@ -17,3 +17,6 @@ Um relatório de auditoria de arte (falta/presente/versão/status) e uma propost
 **Atenção aos conflitos de nomes:** Kairen substitui o conceito inicial de Zhen Guo (Avareza); Xui substitui o conceito inicial de Tao'en (Gula) nas artes individuais preferidas. Shuyin permanece conceito de Luxúria, com subtítulo a revisar.
 
 Não começar Protocolo Zero neste repositório. É outro game.
+
+## Aprendizados de game dev (ler antes de trabalhar)
+Antes de mexer neste jogo, ler `aprendizados/APRENDIZADOS-GAME-DEV.md` (recomendações de sensação de jogo, design, pixel art, chefes, recompensas, método com IA e venda, de 20/12/2026) e aplicar o que couber na etapa atual: um item por entrega, testado. Registrar no arquivo de decisões do jogo o que foi aplicado ou por que não.
