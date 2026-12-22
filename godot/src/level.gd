@@ -103,6 +103,11 @@ func _ready() -> void:
 	_layout_ui()
 	_build_vignette()
 	_build_foreground()
+	if D.has("luz") and not ("--sem-luz" in OS.get_cmdline_user_args()):   # luz HD-2D leve, USO PONTUAL (docs/LUZ_HD2D_PONTUAL.md)
+		var lz: Node2D = load("res://src/luz_hd2d.gd").new()
+		lz.name = "LuzHd2d"
+		add_child(lz)
+		lz.setup(self, D["luz"])
 	if D.get("memoria", false):
 		_build_memory_filter()
 	Game.music(D["musica"], -9.0)

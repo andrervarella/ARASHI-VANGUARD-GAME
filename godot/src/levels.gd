@@ -156,6 +156,10 @@ const L := {
 		"nevoa_chao": Color(0.30, 0.06, 0.03),
 		"nome": "Fase 5 — O Cerco do Refúgio",
 		"bg": "refugio_chamas", "chao_de": "vila", "musica": "fase_cerco", "amb": "amb_rain", "particulas": "brasas",
+		# luz HD-2D PONTUAL (docs/LUZ_HD2D_PONTUAL.md): o Refúgio está em chamas, o fogo é a cena
+		"luz": {"ambiente": Color(0.56, 0.48, 0.5), "ambiente_fundo": Color(0.74, 0.66, 0.68),
+			"chamas_fundo": [Vector3(93, 159, 64), Vector3(668, 176, 57), Vector3(650, 160, 22), Vector3(455, 186, 36), Vector3(244, 194, 59), Vector3(150, 207, 38), Vector3(179, 276, 51), Vector3(509, 286, 70), Vector3(226, 275, 37), Vector3(204, 373, 40)],
+			"focos": [700, 1600, 2500, 3400, 4300, 5200, 6100, 7000]},
 		"chao": Color(0.13, 0.09, 0.08), "borda": Color(0.40, 0.24, 0.16),
 		"largura": 7600.0, "inicio": 220.0, "luke_inicio": true,
 		"ground": [[0, 2600], [2820, 7600]],
@@ -302,6 +306,10 @@ const L := {
 		"nevoa_chao": Color(0.12, 0.06, 0.05),
 		"nome": "Prólogo — Masmorra das Sete Casas",
 		"bg": "masmorra", "chao_de": "ferreiros", "musica": "memoria", "amb": "amb_rain", "particulas": "brasas",
+		# luz HD-2D PONTUAL (docs/LUZ_HD2D_PONTUAL.md): fuga da masmorra no escuro, só a luz das tochas
+		"luz": {"ambiente": Color(0.52, 0.5, 0.57), "ambiente_fundo": Color(0.74, 0.7, 0.75), "cor_fogo": Color(1.0, 0.62, 0.3), "brilho_fundo": 0.9,
+			"chamas_fundo": [Vector3(198, 194, 46), Vector3(476, 194, 46), Vector3(557, 116, 52), Vector3(641, 145, 40), Vector3(278, 284, 30), Vector3(445, 330, 34)],
+			"focos": [420, 1150, 1850, 2550], "raio_foco": 2.1},
 		"chao": Color(0.13, 0.1, 0.1), "borda": Color(0.32, 0.24, 0.2),
 		"largura": 2700.0, "inicio": 260.0, "luke_inicio": false,
 		"ground": [[0, 2700]],

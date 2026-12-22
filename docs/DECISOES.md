@@ -179,3 +179,7 @@ Uma entrada por decisão relevante. Não apague: marque como substituída. Ideia
 - Escolha JOGÁVEL (docs/02 item 6): na sala do trono, ir até a bigorna (reforjar o selo; Ren devolve TODOS os poderes, um a um) ou até o trono (a máscara). Atacar duas vezes confirma. Final bom = cicatriz some, portão volta a ser só portão; final ruim = Ren vira o novo Shin-Oni, o ciclo recomeça.
 - `sete_chefes` não é mais o fim da demo: leva à fortaleza. Porta "Fortaleza de Shin-Oni" no Refúgio (abre com 7 demônios). Link `?teste=fase9`.
 - Histórias: repetições trocadas por 6 imagens que existiam sem uso; 21 imagens novas pedidas ao dono (`docs/PROMPTS_IMAGENS_FINAL_E_HISTORIA.md`). Até chegarem, cada quadro usa uma imagem alternativa existente.
+
+## DEC-033 — Luz HD-2D leve só em uso pontual (dono, 22/12/2026) — APROVADO
+- Luz de verdade em cima da pixel art (estilo Octopath, sem 3D), aplicada pelo agente só onde for muito necessário. Regra e lista: `docs/LUZ_HD2D_PONTUAL.md`.
+- Aplicada em: Cerco do Refúgio (vila em chamas, guardas com tocha) e Prólogo da Masmorra (tochas). Desempenho no Android do dono ainda não medido.
