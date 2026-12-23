@@ -339,5 +339,26 @@
    241,
    241
   ]
+ },
+ "corrente": {
+  "frames": [
+   "corrente_00.png",
+   "corrente_01.png",
+   "corrente_02.png",
+   "corrente_02.png",
+   "corrente_02.png",
+   "corrente_03.png",
+   "corrente_03.png"
+  ],
+  "fps": 14,
+  "loop": false,
+  "anchor": [
+   110.8,
+   184
+  ],
+  "size": [
+   216,
+   216
+  ]
  }
 }

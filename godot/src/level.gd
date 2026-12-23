@@ -1579,13 +1579,36 @@ func _forja_corrente() -> void:
 	player.locked = true
 	hud.release_all()
 	player.pose("crouch")
+	# a forja inteira, em pintura (P02, ChatGPT do dono, 23/12): Ren na bigorna do mestre
+	var art: Control = null
+	if ResourceLoader.exists("res://assets/story/forja_corrente.jpg"):
+		var pin := TextureRect.new()
+		pin.texture = load("res://assets/story/forja_corrente.jpg")
+		pin.set_anchors_preset(Control.PRESET_FULL_RECT)
+		pin.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		pin.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		pin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var fundo := ColorRect.new()
+		fundo.color = Color(0, 0, 0, 1)
+		fundo.set_anchors_preset(Control.PRESET_FULL_RECT)
+		fundo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		fundo.add_child(pin)
+		art = fundo
+		art.modulate.a = 0.0
+		_ui.add_child(art)
+		create_tween().tween_property(art, "modulate:a", 1.0, 0.5)
 	var FX = load("res://src/fx.gd")
-	for k in range(3):
+	for k in range(4):
 		Game.sfx("anvil", -2.0)
 		Game.sfx("chains", -8.0)
 		shake(4.0)
 		FX.spawn(self, "spark", player.global_position + Vector2(player.facing * 60.0, -40), {"col": Color(1, 0.6, 0.2), "r": 110.0, "life": 0.35})
-		await get_tree().create_timer(0.45).timeout
+		await get_tree().create_timer(0.6).timeout
+	if art:
+		var tw := create_tween()
+		tw.tween_property(art, "modulate:a", 0.0, 0.5)
+		tw.tween_callback(art.queue_free)
+		await tw.finished
 	player.pose("idle")
 	Game.sfx("powerup", -2.0)
 	FX.spawn(self, "ring", player.global_position + Vector2(0, -80), {"col": Color(1.0, 0.4, 0.15), "r": 200.0, "life": 0.6})

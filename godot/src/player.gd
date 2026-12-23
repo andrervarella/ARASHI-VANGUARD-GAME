@@ -931,11 +931,11 @@ func _use_power() -> void:
 			# Corrente do Ferreiro (poder do próprio Ren, v0.28): lança a corrente dos selos
 			# e puxa o alvo; nos chefes só funciona na brecha de cada um (chain_pull)
 			state = "chain"
-			chain_t = 0.42
+			chain_t = 0.5
 			velocity.x = 0.0
 			Game.sfx("slash3", -6.0)
 			Game.sfx("chains", -2.0)
-			spr.play_anim("corrente" if spr.has_anim("corrente") else "attack", true, 1.3)
+			spr.play_anim("corrente" if spr.has_anim("corrente") else "attack", true, 1.0)
 			var ch = load("res://src/corrente.gd").new()
 			ch.ren = self
 			ch.level = level
@@ -1224,6 +1224,8 @@ func _animate(dt: float) -> void:
 	if state == "dead" or (posing and locked):
 		return
 	posing = false
+	if state == "chain":
+		return   # a folha "corrente" toca inteira (lançar e puxar)
 	if state == "attack":
 		if crouching:
 			spr.play_anim("crouch")

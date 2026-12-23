@@ -13,6 +13,7 @@ var tip := Vector2.ZERO
 var _t := 0.0
 var _puxado: Node = null
 var _acertou := false
+var _espera := 0.13      # o Ren gira a corrente (quadros 0 e 1 da folha) antes de soltar
 const ALCANCE := 620.0
 const VEL_IDA := 2600.0
 const VEL_VOLTA := 1900.0
@@ -21,10 +22,13 @@ func _ready() -> void:
 	z_index = 5
 	tip = _mao()
 
+# ponta da corrente na mão do Ren, medida na folha "corrente" (quadro 2: braço esticado; quadro 3: puxando)
 func _mao() -> Vector2:
 	if not is_instance_valid(ren):
 		return tip
-	return ren.global_position + Vector2(ren.facing * 30.0, -92.0)
+	if fase == "volta":
+		return ren.global_position + Vector2(ren.facing * 70.0, -104.0)
+	return ren.global_position + Vector2(ren.facing * 96.0, -119.0)
 
 func _centro(f: Node) -> Vector2:
 	return f.global_position + Vector2(0, -float(f.h) * 0.55)
@@ -33,6 +37,17 @@ func _process(dt: float) -> void:
 	_t += dt
 	if not is_instance_valid(ren) or not is_instance_valid(level):
 		queue_free()
+		return
+	if ren.state in ["hurt", "dead", "fall"]:
+		# Ren apanhou no meio do lançamento: a corrente escapa da mão (nada de corrente solta no ar)
+		if _puxado and is_instance_valid(_puxado):
+			_puxado = null
+		queue_free()
+		return
+	if _espera > 0.0:
+		_espera -= dt
+		tip = _mao()
+		visible = _espera <= 0.0
 		return
 	var mao := _mao()
 	if fase == "ida":
