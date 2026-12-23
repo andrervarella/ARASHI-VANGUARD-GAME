@@ -165,8 +165,21 @@ Não é para o ChatGPT. Quando as imagens chegarem, o Claude manda cada prompt d
 | C6 Final bom | `bom_reforja.jpg` (já existe) | P07 `bom_portao.jpg` | final bom |
 | C7 Final ruim | `ruim_trono.jpg` (já existe) | P09 `ruim_luke.jpg` | final ruim |
 
-## Situação (o Claude atualiza)
-| Pedido | Situação |
-|---|---|
-| P01–P22 | pedido em 22/12/2026, aguardando o ChatGPT |
-| Ícone do poder `godot/assets/icons/corrente.png` | feito no PixelLab (22/12), já no jogo |
+## Situação (o Claude atualiza) — conferido em 23/12/2026
+Entrega do ChatGPT: 22 de 22, pasta do Drive `pedidos_22-12/` (originais ficam lá). No jogo, as ilustrações vão como WebP com perdas (qualidade 0,85) para o pacote ficar leve; os originais em alta ficam no Drive.
+
+| Pedido | Arquivo | Conferência | No jogo |
+|---|---|---|---|
+| P01 | `ren_corrente_folha.png` | APROVADA: mesmo tamanho e pés na mesma linha dos sprites do Ren (216 px, pés em y=184). Fundo verde tirado, 4 quadros separados | `godot/assets/sprites/ren/corrente_00..03.png`, animação `corrente` (corrente do jogo sai da mão do quadro) |
+| P02 | `forja_corrente.jpg` | APROVADA | pintura mostrada na cena da forja (Refúgio) |
+| P03 | `tetsu_morte.jpg` | APROVADA: medalhão dourado | substituiu a antiga (história do luto) |
+| P04 | `c3_ren_derrotado_inicio.jpg` | APROVADA: Baku fiel à ficha, sem sangue | guardada em `assets/cutscenes/c3_ren_derrotado/quadro_inicial.jpg` (vídeo C3) |
+| P05 | `c4_tetsu_inicio.jpg` | APROVADA | `assets/cutscenes/c4_morte_tetsu/quadro_inicial.jpg` (vídeo C4) |
+| P06 | `c5_carmesim_inicio.jpg` | APROVADA: mesmo salão e Xui da P13 | `assets/cutscenes/c5_forma_carmesim/quadro_inicial.jpg` (vídeo C5) |
+| P07–P22 | `bom_portao`, `bom_epilogo`, `ruim_luke`, `ruim_ciclo`, `shin_memoria`, `tetsu_forja`, `forma_carmesim`, `selos_forjados`, `seita`, `luke_grades`, `selos_rompidos`, `reconstrucao`, `marcas_ren`, `shin_trono`, `aliados_selos`, `sete_marcas` (.jpg) | APROVADAS. Única incoerência: em `luke_grades` o Ren preso estava com a katana na cintura; o Claude tirou a katana (edição Seedream 5.5 no ElevenLabs, 23/12) | `godot/assets/story/*.jpg`; as 16 provisórias em pixel art (.png) foram removidas |
+| Ícone `corrente.png` | PixelLab (22/12) | — | no jogo |
+
+**Nenhum pedido de refação ao ChatGPT.**
+
+### Ainda em pixel art provisória (não estavam neste lote)
+`aldeia`, `dominio`, `fuga`, `humildes`, `lua_vermelha`, `mapa`, `portao_trancado`, `refugio`, `ren_luke_estrada`, `riqueza`, `ritual`, `sete_silhuetas` (`godot/assets/story/*.png`). Candidatas a um próximo lote, se o dono quiser tudo pintado.

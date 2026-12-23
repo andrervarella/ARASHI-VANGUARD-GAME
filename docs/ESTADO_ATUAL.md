@@ -2,13 +2,20 @@
 
 > Leitura obrigatória de quem chega. Se divergir do Git, vale o Git.
 
-- Atualizado em: 2026-12-22 (America/Sao_Paulo)
+- Atualizado em: 2026-12-23 (America/Sao_Paulo)
 - Fonte de verdade: https://github.com/andrervarella/ARASHI-VANGUARD-GAME
 - Branch canônica: `main` (só docs antigos até o dono aprovar o PR) · **Branch de trabalho: `dev`** (tem tudo)
-- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.28 · Corrente do Ferreiro** · antes: v0.24 · finais com imagens cinematográficas (estilo pintado)**, versão visível na tela-título e na pausa)
+- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.29 · 22 imagens pintadas e corrente animada** · antes: v0.24 · finais com imagens cinematográficas (estilo pintado)**, versão visível na tela-título e na pausa)
 - Método: Prompt Mestre Universal **V4.4** (`andrervarella/PROMPT-MESTRE-CRIACAO-DE-GAMES-GAMES`)
 - Estágio: **demo jogável das fases 1 a 6 (T-026/T-027)**, aguardando o dono jogar no celular
 - Quem está com a vez: dono (jogar e dar retorno)
+
+## v0.29 — 23/12/2026 — 22 imagens do ChatGPT no jogo
+- **Corrente do Ferreiro animada:** folha P01 (4 quadros) — Ren gira, lança, estica e puxa; a corrente do jogo sai da mão. Se o Ren apanha no meio, a corrente escapa da mão.
+- **Cenas pintadas:** 16 ilustrações no lugar das provisórias em pixel art + morte do Tetsu com medalhão dourado + pintura da forja na cena em que o Ren ganha a corrente. Só 1 correção feita pelo Claude (katana tirada do Ren preso em `luke_grades`).
+- **Pacote mais leve:** todas as 47 ilustrações de história passaram de imagem sem perdas para WebP com perdas (de ~95 MB para ~17 MB dentro do jogo).
+- **Cutscenes:** quadros iniciais das C3, C4 e C5 guardados em `assets/cutscenes/` para o Google Flow.
+- Testado por gravação (EMULADO). Não jogado no celular.
 
 ## v0.28 — 22/12/2026 — Corrente do Ferreiro (DEC-034) e pedidos de imagem
 - **Poder novo do Ren:** Corrente do Ferreiro. Ganha depois do Cerco, ao voltar ao Refúgio (Ren forja na bigorna do mestre). Puxa e deixa tonto o inimigo mais perto à frente; quebra projéteis; nos chefes só pega na brecha de cada um. Custo 25. Ícone do PixelLab; corrente desenhada por código; textos em EN/ZH (fonte chinesa recortada de novo).
