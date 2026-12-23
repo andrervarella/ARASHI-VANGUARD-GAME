@@ -1460,9 +1460,11 @@ func carmesim_awaken() -> void:
 	player.pose("crouch")
 	Game.sfx("ren_effort", -4.0)
 	await say("carmesim_desperta")
+	# (23/12) cutscene C5 em vídeo (web: video/carmesim.mp4). Sem o arquivo, segue a cena do próprio jogo.
+	var viu: bool = await _cut_video("carmesim")
 	# 3) a explosão: grito, coluna vermelha, onda
 	veias.power = 1.0
-	for k in range(3):
+	for k in range(0 if viu else 3):
 		Game.sfx("coracao", 6.0)
 		shake(6.0 + k * 3.0)
 		load("res://src/fx.gd").spawn(self, "ring", player.position + Vector2(0, -90), {"col": Color(1, 0.1, 0.15), "r": 70.0 + k * 50.0, "life": 0.4})
@@ -1486,6 +1488,37 @@ func carmesim_awaken() -> void:
 	player.pose("idle")
 	frozen = false
 	player.locked = false
+
+# Vídeo curto no meio da fase, por cima do jogo (toque pula). Devolve true se tocou de verdade.
+func _cut_video(nome: String) -> bool:
+	if not OS.has_feature("web"):
+		return false
+	Game.music_volume_fade(-40.0, 0.4)
+	JavaScriptBridge.eval("""
+		(function(){
+		  window._avCut = '';
+		  var w = document.createElement('div'); w.id = 'avcut';
+		  w.style.cssText = 'position:fixed;inset:0;background:#000;z-index:9999';
+		  var v = document.createElement('video'); v.src = 'video/%s.mp4'; v.autoplay = true; v.playsInline = true;
+		  v.setAttribute('playsinline',''); v.volume = 0.9; v.style.cssText = 'width:100%%;height:100%%;object-fit:contain';
+		  var k = document.createElement('div'); k.textContent = '%s';
+		  k.style.cssText = 'position:absolute;right:14px;top:12px;color:#fff;font:700 14px sans-serif;padding:6px 10px;background:rgba(0,0,0,.5);border:1px solid #c9a15a;border-radius:4px';
+		  v.onended = function(){ window._avCut = 'fim'; }; v.onerror = function(){ window._avCut = 'erro'; };
+		  k.onclick = function(){ window._avCut = 'fim'; };
+		  w.appendChild(v); w.appendChild(k); document.body.appendChild(w);
+		  var p = v.play(); if (p && p.catch) p.catch(function(){ v.muted = true; v.play().catch(function(){ window._avCut = 'erro'; }); });
+		})();
+	""" % [nome, tr("PULAR CENA ▶▶")])
+	var r := ""
+	var t := 0.0
+	while r == "" and t < 14.0:
+		await get_tree().create_timer(0.15).timeout
+		t += 0.15
+		# internet lenta: 5 s sem começar, segue sem o vídeo
+		r = str(JavaScriptBridge.eval("(function(){var e=document.querySelector('#avcut video'); if(window._avCut) return window._avCut; return (e && e.currentTime < 0.05 && %f > 5.0) ? 'erro' : '';})()" % t))
+	JavaScriptBridge.eval("var e=document.getElementById('avcut'); if(e){var v=e.querySelector('video'); if(v){v.pause(); v.src='';} e.remove();}")
+	Game.music_volume_fade(-10.0, 0.6)
+	return r != "erro"
 
 # coluna de energia vermelha subindo do Ren + brasas
 func _carm_pillar() -> void:

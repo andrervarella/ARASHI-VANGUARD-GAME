@@ -255,3 +255,8 @@
 
 ## Atenção
 Este arquivo não comprova conclusão sozinho. Fotos do dono e de Luke não entram no repositório público.
+
+## Cutscene C5 "Forma Carmesim" em vídeo (23/12, branch cutscene/c5-carmesim)
+- O dono aprovou a versão feita no vidIQ (8 s, do quadro inicial C5 até `forma_carmesim.jpg`).
+- Código pronto: `level.gd`, `carmesim_awaken()` chama `_cut_video("carmesim")` depois da fala do Xui; na web toca `video/carmesim.mp4`, toque em PULAR CENA pula. Sem o arquivo ou com internet lenta (5 s), segue a cena antiga do jogo.
+- **Falta:** o arquivo do vídeo em `assets/cutscenes/c5_forma_carmesim/video.mp4` e a cópia para `video/carmesim.mp4` no build. Ainda não testado no celular.
