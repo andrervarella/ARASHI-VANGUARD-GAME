@@ -2,13 +2,19 @@
 
 > Leitura obrigatória de quem chega. Se divergir do Git, vale o Git.
 
-- Atualizado em: 2026-11-28 (America/Sao_Paulo)
+- Atualizado em: 2026-12-22 (America/Sao_Paulo)
 - Fonte de verdade: https://github.com/andrervarella/ARASHI-VANGUARD-GAME
 - Branch canônica: `main` (só docs antigos até o dono aprovar o PR) · **Branch de trabalho: `dev`** (tem tudo)
-- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.24 · finais com imagens cinematográficas (estilo pintado)**, versão visível na tela-título e na pausa)
+- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.28 · Corrente do Ferreiro** · antes: v0.24 · finais com imagens cinematográficas (estilo pintado)**, versão visível na tela-título e na pausa)
 - Método: Prompt Mestre Universal **V4.4** (`andrervarella/PROMPT-MESTRE-CRIACAO-DE-GAMES-GAMES`)
 - Estágio: **demo jogável das fases 1 a 6 (T-026/T-027)**, aguardando o dono jogar no celular
 - Quem está com a vez: dono (jogar e dar retorno)
+
+## v0.28 — 22/12/2026 — Corrente do Ferreiro (DEC-034) e pedidos de imagem
+- **Poder novo do Ren:** Corrente do Ferreiro. Ganha depois do Cerco, ao voltar ao Refúgio (Ren forja na bigorna do mestre). Puxa e deixa tonto o inimigo mais perto à frente; quebra projéteis; nos chefes só pega na brecha de cada um. Custo 25. Ícone do PixelLab; corrente desenhada por código; textos em EN/ZH (fonte chinesa recortada de novo).
+- **Pedidos de imagem:** `docs/PEDIDOS_DE_IMAGEM.md` (P01–P22) para o ChatGPT do dono gerar e salvar no Drive. Quando chegarem, cada `.jpg` entra em `godot/assets/story/` no lugar da provisória (o jogo prefere `.jpg`).
+- **Recomendações deste jogo:** `aprendizados/RECOMENDACOES-DESTE-JOGO.md` (ordem de prioridade e situação).
+- Testado por gravação (EMULADO). Não jogado no celular; som não ouvido pelo Claude.
 
 ## v0.25 — 11/12/2026 — três idiomas e vozes de personagem (ElevenLabs)
 - **Idioma no menu do título:** PORTUGUÊS / ENGLISH / 中文 (canto superior direito). A escolha fica salva; na 1ª vez segue o idioma do aparelho.

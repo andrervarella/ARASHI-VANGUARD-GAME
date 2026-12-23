@@ -1,5 +1,7 @@
 # Prompts de imagem — final e história (29/11/2026)
 
+> **Substituído em 22/12/2026 por `docs/PEDIDOS_DE_IMAGEM.md`** para o que ainda falta (pingente do Luke agora é dourado).
+
 Para o dono gerar no ChatGPT. Todos usam o repositório `andrervarella/ARASHI-VANGUARD-GAME` (branch `dev`). Nenhum precisa de foto anexada.
 Ao receber, o Claude salva em `godot/assets/story/<nome>.jpg` (o nome está no título de cada prompt).
 

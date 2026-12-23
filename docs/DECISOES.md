@@ -183,3 +183,12 @@ Uma entrada por decisão relevante. Não apague: marque como substituída. Ideia
 ## DEC-033 — Luz HD-2D leve só em uso pontual (dono, 22/12/2026) — APROVADO
 - Luz de verdade em cima da pixel art (estilo Octopath, sem 3D), aplicada pelo agente só onde for muito necessário. Regra e lista: `docs/LUZ_HD2D_PONTUAL.md`.
 - Aplicada em: Cerco do Refúgio (vila em chamas, guardas com tocha) e Prólogo da Masmorra (tochas). Desempenho no Android do dono ainda não medido.
+
+## DEC-034 — Corrente do Ferreiro, poder do próprio Ren (dono, 13/12 e 22/12/2026) — APROVADO
+- Dono pediu um poder de corrente "estilo Scorpion" e escolheu que seja **poder novo**, não troca da Mão Coletora.
+- Sem copiar o Scorpion: nada de kunai na corda, roupa de ninja amarela ou a frase dele. A corrente é a dos selos (as Casas cercaram o Refúgio com estacas de selo e correntes; o cordoeiro de Qinglong contou que o povo trançou essas correntes).
+- Como se ganha: depois do Cerco (Tetsu já morto), na volta ao Refúgio, Ren forja a corrente na bigorna do mestre (`forja_corrente`). Fica para as fases 6 a 9.
+- Como funciona: custo 25 de Ruptura; mira automática no inimigo vivo mais perto à frente (até ~600 px); inimigo comum é puxado até Ren e fica tonto 1,4 s; quebra projéteis no caminho; errar deixa Ren parado um instante. Chefe: fora da brecha só tira postura ("SEM BRECHA"); na brecha fica exposto ("PUXADO!"): Seiran no alto (é arrancado do céu), Mei preparando espelho/lâmina/clones, Shuyin dançando ou preparando encanto/leque, Shin-Oni carregando qualquer golpe.
+- Arte: ícone feito no PixelLab (1 geração); a corrente é desenhada por código (objeto, não personagem); o Ren usa o golpe de espada até chegar a folha "Ren lançando a corrente" (P01 de `docs/PEDIDOS_DE_IMAGEM.md`). O jogo já usa a animação `corrente` sozinho quando ela existir.
+- Aprendizado aplicado (`aprendizados/RECOMENDACOES-DESTE-JOGO.md` item 1): o enganche tem os 5 do acerto (clarão/anel, faíscas, som no quadro, tremida e congelamento curto), maior quando acerta a brecha.
+- Testado por gravação (EMULADO): Seiran arrancado do céu e exposto, Shuyin fora da brecha, inimigos comuns puxados. Não jogado no celular.
