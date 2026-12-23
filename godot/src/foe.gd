@@ -95,7 +95,7 @@ func take_hit(dmg: int, dir: int, _kind: String) -> void:
 					stun_t = maxf(stun_t, 0.5)
 	Game.sfx("hit1" if randf() < 0.5 else "hit2", -3.0)
 	load("res://src/fx.gd").spawn(level, "text", global_position + Vector2(randf_range(-20, 20), -h - 10), {"txt": str(d), "col": Color(1, 0.85, 0.5) if d < 3 else Color(1, 0.4, 0.2), "life": 0.6})
-	if knock_mult > 0.0 and _kind != "anti":
+	if knock_mult > 0.0 and _kind != "anti" and _kind != "corrente":
 		velocity.x = dir * 320.0 * knock_mult
 		if uses_gravity and is_on_floor():
 			velocity.y = -200.0 * knock_mult
@@ -106,6 +106,25 @@ func take_hit(dmg: int, dir: int, _kind: String) -> void:
 		on_hurt()
 
 var stun_t := 0.0
+
+# Corrente do Ferreiro (v0.28): inimigo comum é puxado e fica tonto; chefe só perde postura,
+# a não ser na brecha dele (cada chefe sobrescreve _brecha_corrente). Devolve true se "abriu".
+func chain_pull(_ren: Node, dir: int) -> bool:
+	if dead:
+		return false
+	if not is_boss:
+		stun_t = maxf(stun_t, 1.4)
+		take_hit(1, dir, "corrente")
+		return true
+	if _brecha_corrente():
+		return true
+	add_posture(30.0)
+	flash_t = 0.1
+	load("res://src/fx.gd").spawn(level, "text", global_position + Vector2(0, -h - 20), {"txt": tr("SEM BRECHA"), "col": Color(0.8, 0.8, 0.85), "life": 0.6})
+	return false
+
+func _brecha_corrente() -> bool:
+	return false
 
 # chamado quando o Ren apara o golpe no instante exato
 func parried() -> void:

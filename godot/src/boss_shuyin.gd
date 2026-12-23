@@ -211,3 +211,11 @@ func die() -> void:
 	if dead:
 		return
 	boss_death_sequence(Color(1, 0.45, 0.7))
+
+# Corrente do Ferreiro: presa no meio da dança ou do encanto, a dança se quebra
+func _brecha_corrente() -> bool:
+	if state in ["danca", "encanto_wind", "leque_wind"]:
+		_exposta(1.5)
+		Game.sfx_voz("shuyin", "hurt", "boss_hurt", -4.0)
+		return true
+	return false

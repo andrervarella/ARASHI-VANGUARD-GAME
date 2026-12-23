@@ -992,7 +992,11 @@ func _event(id: String) -> void:
 			elif Game.seen("tetsu_morte") and not Game.seen("tetsu_ausente"):
 				Game.mark("tetsu_ausente")
 				Game.save()
-				say("tetsu_ausente")
+				await say("tetsu_ausente")
+				if not Game.data["poderes"].has("corrente"):
+					_forja_corrente()
+			elif Game.seen("tetsu_morte") and not Game.data["poderes"].has("corrente"):
+				_forja_corrente()
 			elif Game.data["poderes"].has("carmesim") and not Game.seen("tetsu_carmesim") and not Game.seen("tetsu_morte"):
 				# a origem da Forma Carmesim, contada pelo mestre na volta ao Refúgio
 				Game.mark("tetsu_carmesim")
@@ -1567,6 +1571,33 @@ func _carmesim_calm() -> void:
 		Game.save()
 	banner("Nova habilidade: Forma Carmesim (Ruptura cheia)")
 	await get_tree().create_timer(1.4).timeout
+
+# ---------------- v0.28: Ren forja a Corrente do Ferreiro na bigorna do mestre ----------------
+func _forja_corrente() -> void:
+	await say("forja_corrente")
+	frozen = true
+	player.locked = true
+	hud.release_all()
+	player.pose("crouch")
+	var FX = load("res://src/fx.gd")
+	for k in range(3):
+		Game.sfx("anvil", -2.0)
+		Game.sfx("chains", -8.0)
+		shake(4.0)
+		FX.spawn(self, "spark", player.global_position + Vector2(player.facing * 60.0, -40), {"col": Color(1, 0.6, 0.2), "r": 110.0, "life": 0.35})
+		await get_tree().create_timer(0.45).timeout
+	player.pose("idle")
+	Game.sfx("powerup", -2.0)
+	FX.spawn(self, "ring", player.global_position + Vector2(0, -80), {"col": Color(1.0, 0.4, 0.15), "r": 200.0, "life": 0.6})
+	if not Game.data["poderes"].has("corrente"):
+		Game.data["poderes"].append("corrente")
+	Game.mark("forja_corrente")
+	Game.save()
+	frozen = false
+	player.locked = false
+	banner("Novo poder: Corrente do Ferreiro")
+	await get_tree().create_timer(1.6).timeout
+	toast("Equipe no ícone de PODER. Nos chefes, a corrente só pega na brecha.")
 
 # ---------------- Baku reivindica as oferendas ----------------
 func _baku_prologue() -> void:

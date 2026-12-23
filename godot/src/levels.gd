@@ -764,6 +764,13 @@ const D := {
 	"tetsu_ausente": [
 		["ren", "(O banco do mestre está vazio. Só o martelo e a faixa vermelha sobre o túmulo.)"],
 	],
+	# ---- v0.28: Corrente do Ferreiro (DEC-034), poder do próprio Ren ----
+	"forja_corrente": [
+		["ren", "As Casas cravaram estacas de selo em volta do Refúgio, presas por correntes. As mesmas correntes que o povo trançou para elas."],
+		["ren", "Mestre, a sua bigorna ainda está quente. O senhor me ensinou: o ferro não escolhe dono, quem escolhe é a mão que bate."],
+		["luke", "Au!"],
+		["ren", "Então eu vou bater. Uma corrente feita por mão livre, para puxar cada demônio até o meu aço."],
+	],
 	# ---- v0.13: o vilão observa (Shin-Oni ainda sem nome) ----
 	"sussurro_baku": [
 		["shin", "Eu ouvi a Ira cair, ferreiro. Ouvi também o seu coração... bateu mais forte quando ela entrou na sua marca."],

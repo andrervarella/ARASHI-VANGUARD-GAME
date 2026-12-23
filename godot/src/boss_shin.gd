@@ -326,3 +326,11 @@ func die() -> void:
 	spr.play_anim(_anim("ajoelha"), true, 0.6)
 	await get_tree().create_timer(1.4).timeout
 	defeated.emit()
+
+# Corrente do Ferreiro: só no instante em que ele carrega um golpe (a brecha é curta)
+func _brecha_corrente() -> bool:
+	if state.ends_with("_wind"):
+		_exposto(1.1)
+		Game.sfx_voz("shin", "hurt", "boss_hurt", -4.0)
+		return true
+	return false

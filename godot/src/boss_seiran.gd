@@ -233,3 +233,12 @@ func _break_posture() -> void:
 	state = "exposto"
 	t = 0.0
 	spr.play_anim(_anim("exposto"), true, 0.8)
+
+# Corrente do Ferreiro: no alto, o monarca é arrancado do céu e cai exposto
+func _brecha_corrente() -> bool:
+	if state in ["alto", "mira", "tiro_wind", "pos_tiro", "sobe", "entre"] and global_position.y < _gy() - 40.0:
+		create_tween().tween_property(self, "global_position:y", _gy(), 0.22)
+		_exposto(1.8)
+		Game.sfx_voz("seiran", "hurt", "boss_hurt", -4.0)
+		return true
+	return false

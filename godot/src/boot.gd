@@ -6,7 +6,7 @@ func _ready() -> void:
 	var i := a.find("--go")
 	if i != -1 and a.size() > i + 2:
 		if a.has("--power"):
-			Game.data["poderes"] = ["furia", "jade", "carmesim", "vazio", "coleta", "reflexo", "ilusao", "aereo"]
+			Game.data["poderes"] = ["furia", "jade", "carmesim", "vazio", "coleta", "reflexo", "ilusao", "aereo", "corrente"]
 			Game.data["equipado"] = a[a.find("--power") + 1]
 		if a.has("--vencidos"):
 			Game.data["vencidos"] = Array(a[a.find("--vencidos") + 1].split(","))
@@ -66,6 +66,8 @@ func _atalho_web() -> bool:
 		# v0.19: Mei também vencida — portas de Zafir (Shuyin) e da Lua Roxa (Seiran) abertas
 		Game.data["vencidos"].append("mei")
 		Game.data["poderes"].append("reflexo")
+		Game.data["poderes"].append("corrente")
+		Game.data["vistos"].append("forja_corrente")
 		Game.data["itens"].append("manto_reflexo")
 		for v in ["cinco_chefes", "chefe_mei", "sussurro_mei", "aliado_laminas", "intro_laminas", "tetsu_ausente"]:
 			Game.data["vistos"].append(v)

@@ -109,6 +109,7 @@ const POWERS := {
 	"reflexo": {"nome": "Reflexo do Ferreiro", "desc": "Um reflexo verde de Ren luta ao seu lado por 8 segundos e repete cada golpe. (poder de Mei Shian)", "cor": Color(0.3, 0.95, 0.6), "custo": 40},
 	"ilusao": {"nome": "Véu da Ilusão", "desc": "Deixa uma miragem rosa de Ren no lugar: os inimigos comuns perdem o alvo e vão atrás dela; depois ela estoura em pétalas. (poder de Shuyin)", "cor": Color(1.0, 0.42, 0.62), "custo": 35},
 	"aereo": {"nome": "Queda do Monarca", "desc": "Salta alto e despenca com a katana: a onda de choque fere tudo em volta. No ar, despenca na hora. (poder de Seiran)", "cor": Color(0.72, 0.5, 1.0), "custo": 35},
+	"corrente": {"nome": "Corrente do Ferreiro", "desc": "Ren lança a corrente dos selos, forjada na bigorna do mestre: puxa o inimigo mais perto à frente e o deixa tonto, quebra projéteis no caminho. Nos chefes só pega na brecha (Seiran no alto, Shuyin dançando, Mei preparando o espelho, um golpe sendo carregado); fora dela, só tira postura. (poder do próprio Ren)", "cor": Color(0.85, 0.3, 0.15), "custo": 25},
 	"carmesim": {"nome": "Forma Carmesim", "desc": "Desperta o sangue da Lua Vermelha: golpes mais fortes e mais velocidade por 12 segundos. Exige a Ruptura cheia e deixa Ren ofegante ao terminar.", "cor": Color(0.95, 0.08, 0.15), "custo": 100},
 }
 

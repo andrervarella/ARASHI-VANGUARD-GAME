@@ -159,3 +159,11 @@ func die() -> void:
 	if dead:
 		return
 	boss_death_sequence(Color(0.75, 0.5, 1.0))
+
+# Corrente do Ferreiro: enganchada enquanto prepara o espelho ou a lâmina, a duelista perde o passo
+func _brecha_corrente() -> bool:
+	if state in ["espelho_wind", "lamina_wind", "clones"]:
+		_exposta(1.5)
+		Game.sfx_voz("mei", "hurt", "boss_hurt", -4.0)
+		return true
+	return false

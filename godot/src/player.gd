@@ -73,6 +73,7 @@ var charge_t := 0.0
 var _charge_lvl := 0
 var _jade_fx: Node2D
 var slow_t := 0.0             # névoa da apatia (Wu): Ren fica lento
+var chain_t := 0.0            # Corrente do Ferreiro: tempo firmando os pés
 
 func _ready() -> void:
 	collision_layer = 2
@@ -165,7 +166,7 @@ func _process(dt: float) -> void:
 			set_carmesim(false, 0.0, true)
 	if _hand_fire and _hand_fire.emitting:
 		_hand_fire.position = Vector2(0, -6)
-	if Game.data["equipado"] in ["jade", "vazio", "coleta", "reflexo", "ilusao", "aereo"]:
+	if Game.data["equipado"] in ["jade", "vazio", "coleta", "reflexo", "ilusao", "aereo", "corrente"]:
 		_orb_t += dt
 		queue_redraw()
 	if spr:
@@ -312,6 +313,15 @@ func _physics_process(dt: float) -> void:
 			if hurt_t <= 0.0:
 				state = "normal"
 			_blink()
+			return
+		"chain":
+			# Corrente do Ferreiro: Ren firma os pés enquanto a corrente vai e volta
+			chain_t -= dt
+			velocity.x = move_toward(velocity.x, 0.0, 2600.0 * dt)
+			velocity.y = minf(velocity.y + GRAVITY * dt, FALL_MAX)
+			move_and_slide()
+			if chain_t <= 0.0:
+				state = "normal"
 			return
 		"tired":
 			tired_t -= dt
@@ -838,7 +848,7 @@ func _use_power() -> void:
 		return
 	ki -= cost
 	Game.sfx("power", -2.0)
-	_cutin({"furia": "GOLPE DA FÚRIA", "jade": "BOCARRA DE JADE", "carmesim": "FORMA CARMESIM", "vazio": "SINO DO VAZIO", "coleta": "MÃO COLETORA", "reflexo": "REFLEXO DO FERREIRO", "ilusao": "VÉU DA ILUSÃO", "aereo": "QUEDA DO MONARCA"}.get(p, ""))
+	_cutin({"furia": "GOLPE DA FÚRIA", "jade": "BOCARRA DE JADE", "carmesim": "FORMA CARMESIM", "vazio": "SINO DO VAZIO", "coleta": "MÃO COLETORA", "reflexo": "REFLEXO DO FERREIRO", "ilusao": "VÉU DA ILUSÃO", "aereo": "QUEDA DO MONARCA", "corrente": "CORRENTE DO FERREIRO"}.get(p, ""))
 	match p:
 		"furia":
 			state = "dash"
@@ -917,6 +927,21 @@ func _use_power() -> void:
 				velocity = Vector2(0, 1900.0)
 			spr.play_anim("attack", true, 1.4)
 			load("res://src/fx.gd").spawn(level, "rise", global_position + Vector2(0, -60), {"col": Color(0.72, 0.5, 1.0), "r": 120.0, "life": 0.35})
+		"corrente":
+			# Corrente do Ferreiro (poder do próprio Ren, v0.28): lança a corrente dos selos
+			# e puxa o alvo; nos chefes só funciona na brecha de cada um (chain_pull)
+			state = "chain"
+			chain_t = 0.42
+			velocity.x = 0.0
+			Game.sfx("slash3", -6.0)
+			Game.sfx("chains", -2.0)
+			spr.play_anim("corrente" if spr.has_anim("corrente") else "attack", true, 1.3)
+			var ch = load("res://src/corrente.gd").new()
+			ch.ren = self
+			ch.level = level
+			ch.dir = facing
+			ch.alvo = _alvo_corrente()
+			level.add_child(ch)
 		"coleta":
 			# mãos de jade puxam os inimigos próximos e recolhem itens e projéteis
 			Game.sfx("absorb", -2.0)
@@ -946,6 +971,22 @@ func _use_power() -> void:
 				if pk.global_position.distance_to(global_position) < 700.0:
 					MF.spawn(level, hand, pk.global_position, Color(1.0, 0.85, 0.4), 0.4)
 					pk.magnet = true
+
+# alvo da corrente: o inimigo vivo mais perto à frente de Ren (mira automática, pensada para o toque)
+func _alvo_corrente() -> Node:
+	var melhor: Node = null
+	var md := 1e9
+	for f in get_tree().get_nodes_in_group("foes"):
+		if not is_instance_valid(f) or f.get("dead"):
+			continue
+		var dx: float = (f.global_position.x - global_position.x) * facing
+		var dy: float = absf((f.global_position.y - f.h * 0.5) - (global_position.y - 80.0))
+		if dx < -10.0 or dx > 600.0 or dy > 300.0:
+			continue
+		if dx < md:
+			md = dx
+			melhor = f
+	return melhor
 
 # Queda do Monarca: onda de choque ao tocar o chão
 func _plunge_land() -> void:
@@ -1030,6 +1071,16 @@ func _draw() -> void:
 		var pul := 0.5 + 0.5 * sin(_orb_t * 4.0)
 		draw_colored_polygon(PackedVector2Array([cc + Vector2(0, -9), cc + Vector2(6, 0), cc + Vector2(0, 10), cc + Vector2(-5, 1)]), Color(0.7, 0.5, 1.0, 0.85))
 		draw_circle(cc, 14.0, Color(0.75, 0.5, 1.0, 0.06 + 0.08 * pul))
+	elif Game.data["equipado"] == "corrente" and state != "dead" and state != "chain":
+		# rolo da corrente no quadril com a fita vermelha do selo
+		var rc := Vector2(-facing * 12.0, -76.0)
+		var pulc := 0.5 + 0.5 * sin(_orb_t * 3.0)
+		for k in range(3):
+			draw_arc(rc + Vector2(0, k * 2.0), 9.0 - k, 0, TAU, 12, Color(0.32, 0.3, 0.3), 3.0)
+			draw_arc(rc + Vector2(0, k * 2.0), 9.0 - k, PI * 1.1, PI * 1.6, 6, Color(0.7, 0.66, 0.6), 1.5)
+		var sw2 := sin(_orb_t * 4.0) * 3.0
+		draw_line(rc + Vector2(0, 8), rc + Vector2(sw2 - facing * 4.0, 24), Color(0.8, 0.1, 0.1), 3.0)
+		draw_circle(rc, 18.0, Color(1.0, 0.4, 0.2, 0.04 + 0.05 * pulc))
 	elif Game.data["equipado"] == "coleta" and state != "dead":
 		# braçadeira com mãos de jade no antebraço (elemento do poder de Kairen)
 		var c := Vector2(facing * 14.0, -84.0)
