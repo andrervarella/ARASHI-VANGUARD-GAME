@@ -1,0 +1,47 @@
+{
+ "corrida": {
+  "src": "corrida",
+  "a": 331,
+  "cx": 960
+ },
+ "baku": {
+  "src": "baku",
+  "a": 359,
+  "cx": 139
+ },
+ "wu_pw": {
+  "src": "wu",
+  "a": 394,
+  "cx": 519
+ },
+ "seiran": {
+  "src": "seiran",
+  "a": 92,
+  "cx": 780
+ },
+ "seiran2": {
+  "src": "seiran",
+  "a": 127,
+  "cx": 240
+ },
+ "shin": {
+  "src": "shin",
+  "a": 386,
+  "cx": 384
+ },
+ "shin2": {
+  "src": "shin",
+  "a": 620,
+  "cx": 191
+ },
+ "rua_pw": {
+  "src": "rua",
+  "a": 384,
+  "cx": 960
+ },
+ "baku_pw": {
+  "src": "baku",
+  "a": 78,
+  "cx": 1111
+ }
+}
