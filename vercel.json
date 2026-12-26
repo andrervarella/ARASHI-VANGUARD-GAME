@@ -1,0 +1,12 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/music/:f", "destination": "https://arashi-vanguard-prototipo.vercel.app/music/:f" },
+    { "source": "/sfx/:f", "destination": "https://arashi-vanguard-prototipo.vercel.app/sfx/:f" },
+    { "source": "/video/:f", "destination": "https://arashi-vanguard-prototipo.vercel.app/video/:f" }
+  ],
+  "headers": [
+    { "source": "/index.html", "headers": [ { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" } ] },
+    { "source": "/", "headers": [ { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" } ] }
+  ]
+}
