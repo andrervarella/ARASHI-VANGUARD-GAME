@@ -307,6 +307,11 @@ func _build_world() -> void:
 		_setup_escolha()
 	if level_id == "masmorra":
 		_setup_masmorra()
+	# demo: sem o Refúgio, o mestre Tetsu fala no começo do Vale das Torii (história + aparar e rolar)
+	if Game.DEMO and level_id == "torii" and not Game.seen("demo_tetsu"):
+		Game.mark("demo_tetsu")
+		Game.save()
+		get_tree().create_timer(1.0).timeout.connect(func(): say("tetsu_1"))
 
 var _luke_caged := Vector2.ZERO
 var terra: Node2D = null
@@ -1844,6 +1849,7 @@ func _on_boss_defeated() -> void:
 func _on_player_died() -> void:
 	_dead = true
 	frozen = true
+	Game.data["quedas"] = int(Game.data.get("quedas", 0)) + 1
 	if _arena_on and D.has("chefe"):
 		var m: Dictionary = Game.data.get("mortes", {})
 		m[D["chefe"]] = int(m.get(D["chefe"], 0)) + 1

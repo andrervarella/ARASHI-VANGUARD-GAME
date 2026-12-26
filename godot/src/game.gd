@@ -1,8 +1,10 @@
 extends Node
 # Autoload "Game": progresso, troca de cenas, sprites, sons e música.
 
-const VERSION := "v0.29 · cenas pintadas e corrente animada · 23/12/2026"
-const SAVE_PATH := "user://arashi_save.json"
+const VERSION := "v0.30 · demo pública · 25/12/2026"
+# (v0.30) demo pública: build com o recurso "demo" (preset WebDemo). Começo da história + 1º chefe e tela de resultado para compartilhar.
+var DEMO := OS.has_feature("demo") or OS.get_cmdline_user_args().has("--demo")
+var SAVE_PATH := "user://arashi_demo.json" if (OS.has_feature("demo") or OS.get_cmdline_user_args().has("--demo")) else "user://arashi_save.json"
 var FONT_SERIF: Font = load("res://assets/fonts/DejaVuSerif-Bold.ttf")
 var FONT_SANS: Font = load("res://assets/fonts/DejaVuSans-Bold.ttf")
 
@@ -171,7 +173,12 @@ func _shots(dir: String, at: PackedStringArray) -> void:
 
 # ---------------- progresso ----------------
 func new_game() -> void:
-	data = {"etapa": "abertura", "vencidos": [], "itens": [], "poderes": [], "equipado": "", "vistos": []}
+	data = {"etapa": "abertura", "vencidos": [], "itens": [], "poderes": [], "equipado": "", "vistos": [], "tempo": 0.0, "quedas": 0}
+
+# tempo de jogo (só conta com o jogo rodando numa fase ou cena; usado na tela de resultado da demo)
+func _process(dt: float) -> void:
+	if current != null and not get_tree().paused and not _going and (current.get("level_id") != null or current.get("story_id") != null):
+		data["tempo"] = float(data.get("tempo", 0.0)) + dt
 
 func has_save() -> bool:
 	return FileAccess.file_exists(SAVE_PATH)
@@ -236,6 +243,7 @@ func goto(kind: String, arg = null) -> void:
 		"story": n = load("res://src/story.gd").new(); n.set("story_id", arg)
 		"level": n = load("res://src/level.gd").new(); n.set("level_id", arg)
 		"reward": n = load("res://src/reward.gd").new(); n.set("boss", arg)
+		"demo_fim": n = load("res://src/demo_fim.gd").new()
 		_: n = load("res://src/title.gd").new()
 	current = n
 	n.add_to_group("cena")
@@ -245,6 +253,12 @@ func goto(kind: String, arg = null) -> void:
 
 # Para onde ir depois de cada etapa (roteiro das fases 1 e 2).
 func advance(from: String) -> void:
+	if DEMO:
+		# demo: depois da chegada à vila vai direto ao Vale das Torii (Baku); vencer Baku encerra a demo
+		if from == "vila_chegada":
+			data["etapa"] = "torii"; data["cp"] = {}; mark("tetsu_1"); save(); goto("level", "torii"); return
+		if from == "reward_baku":
+			data["etapa"] = "demo_fim"; save(); goto("demo_fim"); return
 	match from:
 		"intro": goto("story", "abertura")
 		"abertura": data["etapa"] = "masmorra"; save(); goto("level", "masmorra")
@@ -298,6 +312,7 @@ func continue_game() -> void:
 	var e: String = data["etapa"]
 	match e:
 		"abertura", "cicatriz", "vila_chegada", "dois_chefes", "quatro_chefes", "luto", "cinco_chefes", "pos_shuyin", "pos_seiran", "seis_chefes", "sete_chefes", "revelacao", "final_bom", "final_ruim": goto("story", e)
+		"demo_fim": goto("demo_fim")
 		_: goto("level", e)
 
 func fade_out(t := 0.35) -> void:

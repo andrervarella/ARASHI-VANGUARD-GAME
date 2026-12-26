@@ -2,13 +2,23 @@
 
 > Leitura obrigatória de quem chega. Se divergir do Git, vale o Git.
 
-- Atualizado em: 2026-12-23 (America/Sao_Paulo)
+- Atualizado em: 2026-12-25 (America/Sao_Paulo)
+- **Demo pública (para divulgar):** https://arashi-vanguard-demo.vercel.app (branch `demo-build`, projeto Vercel `arashi-vanguard-demo`)
 - Fonte de verdade: https://github.com/andrervarella/ARASHI-VANGUARD-GAME
 - Branch canônica: `main` (só docs antigos até o dono aprovar o PR) · **Branch de trabalho: `dev`** (tem tudo)
 - Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.29 · 22 imagens pintadas e corrente animada** · antes: v0.24 · finais com imagens cinematográficas (estilo pintado)**, versão visível na tela-título e na pausa)
 - Método: Prompt Mestre Universal **V4.4** (`andrervarella/PROMPT-MESTRE-CRIACAO-DE-GAMES-GAMES`)
 - Estágio: **demo jogável das fases 1 a 6 (T-026/T-027)**, aguardando o dono jogar no celular
 - Quem está com a vez: dono (jogar e dar retorno)
+
+## v0.30 — 25/12/2026 — Demo pública para divulgar
+- **Link separado:** https://arashi-vanguard-demo.vercel.app — build com o recurso `demo` (preset `WebDemo`), save próprio (`arashi_demo.json`).
+- **Roteiro da demo:** entrada → abertura → masmorra → ferreiros (Baku vence, o Luke salva) → cicatriz → chegada ao Refúgio → **direto ao Vale das Torii**, com o mestre Tetsu falando no começo (história + aparar/rolar) → vencer Baku → recompensa (rouba o poder) → **tela de resultado**.
+- **Tela de resultado (`src/demo_fim.gd`):** tempo, quedas, poder roubado, rank pelas quedas (0 = S "Lenda de Arashi", 1 = A, 2–3 = B, 4+ = C "Salvo pelo vira-lata"), "Faltam 6 demônios", botões DESAFIAR UM AMIGO (compartilhar do celular; sem suporte, copia o texto), SEGUIR @_avgames e JOGAR DE NOVO; endereço do site escrito na tela para quem tirar print.
+- **Link bonito no WhatsApp/Instagram:** título, descrição e imagem de prévia (`og.jpg`).
+- **Mais leve:** a demo não leva as ilustrações, narrações e sprites dos chefes que não aparecem (pacote de 39 MB → 20 MB). Músicas, efeitos e vídeos vêm do site principal (rewrites no `vercel.json`).
+- Testado por execução do pacote exportado (EMULADO): título, abertura, fase do Baku, recompensa e tela final sem erro de script; chegada ao Refúgio leva direto ao Baku. Não jogado no celular; não joguei a demo inteira do começo ao fim.
+- Pendência: o Tetsu fala no Vale das Torii sem estar lá (só retrato na caixa de diálogo).
 
 ## v0.29 — 23/12/2026 — 22 imagens do ChatGPT no jogo
 - **Corrente do Ferreiro animada:** folha P01 (4 quadros) — Ren gira, lança, estica e puxa; a corrente do jogo sai da mão. Se o Ren apanha no meio, a corrente escapa da mão.

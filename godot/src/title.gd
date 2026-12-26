@@ -8,6 +8,7 @@ var _creditos: Control
 var _press: Label
 var _started := false
 var _langs: HBoxContainer
+var _gancho: Label
 
 func _ready() -> void:
 	Game.preload_remote_sfx()
@@ -65,9 +66,15 @@ func _ready() -> void:
 	_langs.add_theme_constant_override("separation", 6)
 	add_child(_langs)
 	_monta_langs()
-	var ver := Game.label(Game.VERSION, 13, Color(1, 1, 1, 0.55), false)
+	var ver := Game.label("DEMO GRATUITA" if Game.DEMO else Game.VERSION, 15 if Game.DEMO else 13, Color(1, 0.8, 0.35, 0.9) if Game.DEMO else Color(1, 1, 1, 0.55), false)
 	ver.position = Vector2(12, 8)
 	add_child(ver)
+	if Game.DEMO:
+		_gancho = Game.label("Derrote o primeiro demônio e roube o poder dele.", 17, Color(1, 0.92, 0.8, 0.95), false)
+		_gancho.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_gancho.add_theme_constant_override("outline_size", 6)
+		_gancho.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+		add_child(_gancho)
 	Game.music("titulo", -6.0)
 	Game.ambience("amb_rain", -22.0)
 	get_viewport().size_changed.connect(_layout)
@@ -105,6 +112,9 @@ func _layout() -> void:
 	if _press:
 		_press.size = Vector2(vs.x, 40)
 		_press.position = Vector2(0, vs.y - 58.0)
+	if _gancho:
+		_gancho.size = Vector2(vs.x, 24)
+		_gancho.position = Vector2(0, vs.y - 96.0)
 
 func _process(dt: float) -> void:
 	_t += dt
