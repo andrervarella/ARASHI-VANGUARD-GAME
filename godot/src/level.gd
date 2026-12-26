@@ -307,11 +307,6 @@ func _build_world() -> void:
 		_setup_escolha()
 	if level_id == "masmorra":
 		_setup_masmorra()
-	# demo: sem o Refúgio, o mestre Tetsu fala no começo do Vale das Torii (história + aparar e rolar)
-	if Game.DEMO and level_id == "torii" and not Game.seen("demo_tetsu"):
-		Game.mark("demo_tetsu")
-		Game.save()
-		get_tree().create_timer(1.0).timeout.connect(func(): say("tetsu_1"))
 
 var _luke_caged := Vector2.ZERO
 var terra: Node2D = null
@@ -382,7 +377,7 @@ func _add_npc(who: String, x: float) -> void:
 		n.add_child(s)
 		s.play_anim("idle")
 		s.set_facing(1)
-	_interactables.append({"rect": Rect2(x - 120, GY - 200, 240, 200), "prompt": "ATACAR: falar", "cb": _talk_tetsu, "pos": Vector2(x, GY - 190)})
+	_interactables.append({"rect": Rect2(x - 120, GY - 200, 240, 200), "prompt": "ESPADA: falar", "cb": _talk_tetsu, "pos": Vector2(x, GY - 190)})
 
 var _refugees: Array = []   # [x, textura, flip]
 func _spawn_refugees() -> void:
@@ -414,11 +409,11 @@ func _spawn_refugees() -> void:
 				tw.tween_property(v, "position:x", x, 2.2)
 				tw.tween_callback(func(): v.play_anim("idle"))
 				tw.tween_interval(1.5)
-		_interactables.append({"rect": Rect2(x - 70, GY - 170, 140, 170), "prompt": "ATACAR: ouvir", "cb": func(): banner(fala), "pos": Vector2(x, GY - 170)})
+		_interactables.append({"rect": Rect2(x - 70, GY - 170, 140, 170), "prompt": "ESPADA: ouvir", "cb": func(): banner(fala), "pos": Vector2(x, GY - 170)})
 		i += 1
 	if lst.size() > 0 and int(Game.data.get("refugio_visto", 0)) < lst.size():
 		Game.data["refugio_visto"] = lst.size()
-		call_deferred("banner", tr("O refúgio cresce: %d almas libertas.") % lst.size())
+		call_deferred("banner", tr("O Refúgio cresce: %d almas libertas.") % lst.size())
 
 func _talk_tetsu() -> void:
 	var v: Array = Game.data["vencidos"]
@@ -451,7 +446,7 @@ func _talk_tetsu() -> void:
 func _add_door(d: Array) -> void:
 	var x: float = d[0]
 	_doors.append(d)
-	_interactables.append({"rect": Rect2(x - 110, GY - 300, 220, 300), "prompt": "ATACAR: entrar", "cb": func(): _enter_door(d), "pos": Vector2(x, GY - 250)})
+	_interactables.append({"rect": Rect2(x - 110, GY - 300, 220, 300), "prompt": "ESPADA: entrar", "cb": func(): _enter_door(d), "pos": Vector2(x, GY - 250)})
 
 var _doors: Array = []
 
@@ -932,9 +927,10 @@ func banner(t: String) -> void:
 
 func _layout_ui() -> void:
 	var vs := get_viewport().get_visible_rect().size
-	_toast.position = Vector2(0, vs.y * 0.3)
+	# (v0.31) avisos abaixo do painel do poder (antes se sobrepunham a ele no canto de cima)
+	_toast.position = Vector2(0, vs.y * 0.42)
 	_toast.size = Vector2(vs.x, 40)
-	_banner.position = Vector2(vs.x * 0.18, 64)
+	_banner.position = Vector2(vs.x * 0.18, 118)
 	_banner.size = Vector2(vs.x * 0.64, 80)
 
 # ---------------- diálogos e eventos ----------------
@@ -1012,6 +1008,9 @@ func _event(id: String) -> void:
 				if Game.seen(id):
 					return
 				Game.mark(id)
+			# demo: sem o Refúgio, a entrada do Vale das Torii traz a lembrança do mestre (história + aparar e rolar)
+			if Game.DEMO and id == "intro_torii":
+				id = "tetsu_demo"
 			say(id)
 
 func _on_broken(id: String) -> void:
@@ -1157,7 +1156,7 @@ func _add_tumulo(x: float) -> void:
 		n.draw_texture_rect(tt, Rect2(-w / 2.0, -h + 4.0, w, h), false))
 	n.queue_redraw()
 	var k := {"n": 0}
-	_interactables.append({"rect": Rect2(x - 110, GY - 200, 220, 200), "prompt": "ATACAR: lembrar o mestre", "cb": func():
+	_interactables.append({"rect": Rect2(x - 110, GY - 200, 220, 200), "prompt": "ESPADA: lembrar o mestre", "cb": func():
 		var ids := ["tumulo_tetsu_2" if Game.seen("seis_chefes") else "tumulo_tetsu", "tetsu_memoria_1", "tetsu_memoria_2", "tetsu_memoria_3"]
 		say(ids[k["n"] % ids.size()])
 		k["n"] += 1, "pos": Vector2(x, GY - 200)})
@@ -1202,7 +1201,7 @@ func _free_prisoner(id: String) -> void:
 			n += 1
 	if R.has("grito"):
 		load("res://src/fx.gd").spawn(self, "text", Vector2(br_x, GY - 210), {"txt": "Obrigado, ferreiro!", "col": Color(1, 0.92, 0.75), "life": 1.4})
-	banner(tr("Libertos nesta terra: %d/3 — eles esperarão no refúgio.") % n)
+	banner(tr("Libertos nesta terra: %d/3 — eles esperarão no Refúgio.") % n)
 
 # ---------------- prólogo: cerca, o cão sem dono e o soldado ----------------
 func _setup_prologue() -> void:
@@ -1625,7 +1624,7 @@ func _forja_corrente() -> void:
 	player.locked = false
 	banner("Novo poder: Corrente do Ferreiro")
 	await get_tree().create_timer(1.6).timeout
-	toast("Equipe no ícone de PODER. Nos chefes, a corrente só pega na brecha.")
+	toast("Troque tocando no nome do poder, no alto da tela. Nos chefes, a corrente só pega na brecha.")
 
 # ---------------- Baku reivindica as oferendas ----------------
 func _baku_prologue() -> void:
@@ -1657,7 +1656,7 @@ func _baku_prologue() -> void:
 	_arena_walls.append(_static_rect(arena_x1, GY - 3000.0, 100.0, 3000.0, 1))
 	no_death = true
 	hud.boss = b
-	hud.boss_name = "BAKU — a Ira"
+	hud.boss_name = "BAKU — General da Fúria"
 	Game.music("chefe_" + String(D.get("chefe", "")), -7.0)
 	banner("Resista!")
 	b.start()
@@ -1746,10 +1745,8 @@ func _start_arena() -> void:
 	if not Game.seen("chefe_" + ch):
 		frozen = true
 		player.locked = true
-		await get_tree().create_timer(1.4).timeout
-		Game.sfx("impact", 0.0)
-		Game.sfx("boss_effort", -2.0)
-		shake(10.0)
+		hud.release_all()
+		await _boss_intro()
 		Game.mark("chefe_" + ch)
 		await say("chefe_" + ch)
 		frozen = false
@@ -1761,9 +1758,73 @@ func _start_arena() -> void:
 		await get_tree().create_timer(0.7).timeout
 	if n_mortes >= 3 and n_mortes % 3 == 0 and LV_D().has("dica_" + ch):
 		await say("dica_" + ch)
+	# (v0.31) ajuda honesta: a partir da 3ª queda no mesmo chefe, ele começa ferido (-20% de vida)
+	if n_mortes >= 3 and boss.get("hp_max") != null:
+		boss.hp = maxi(1, int(round(float(boss.hp_max) * 0.8)))
+		toast(tr("Cada queda te ensinou algo: o demônio começa ferido."))
 	await _duelo()
 	Game.music("chefe_" + String(D.get("chefe", "")), -7.0)
 	boss.start()
+
+# (v0.31) entrada de chefe: faixas de cinema, rugido, nome enorme e barra de vida enchendo do zero
+func _boss_intro() -> void:
+	var vs := get_viewport().get_visible_rect().size
+	hud.boss_fill = 0.0
+	hud.show_controls = false
+	var barras: Array = []
+	for i in range(2):
+		var r := ColorRect.new()
+		r.color = Color(0, 0, 0, 0.92)
+		r.size = Vector2(vs.x, 56)
+		r.position = Vector2(0, -56.0 if i == 0 else vs.y)
+		r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_ui.add_child(r)
+		_ui.move_child(r, 0)   # atrás do HUD: a barra de vida do chefe enche por cima da faixa
+		barras.append(r)
+		create_tween().tween_property(r, "position:y", 0.0 if i == 0 else vs.y - 56.0, 0.45).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	await get_tree().create_timer(0.9).timeout
+	Game.sfx("impact", 0.0)
+	Game.sfx("boss_effort", -2.0)
+	shake(12.0)
+	Game.flash(Color(0.9, 0.15, 0.05, 0.45), 0.3)
+	var partes: PackedStringArray = tr(boss.display_name).split("—")
+	var card := VBoxContainer.new()
+	card.alignment = BoxContainer.ALIGNMENT_CENTER
+	card.size = Vector2(vs.x, 160)
+	card.position = Vector2(0, vs.y * 0.5 - 110)
+	card.pivot_offset = Vector2(vs.x * 0.5, 80)
+	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var nome := Game.label(partes[0].strip_edges(), 72, Color(1, 0.86, 0.55))
+	nome.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	nome.add_theme_constant_override("outline_size", 12)
+	nome.add_theme_color_override("font_outline_color", Color(0.15, 0.02, 0.02))
+	card.add_child(nome)
+	if partes.size() > 1:
+		var sub := Game.label(partes[1].strip_edges().to_upper(), 22, Color(1, 0.55, 0.4))
+		sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		sub.add_theme_constant_override("outline_size", 6)
+		sub.add_theme_color_override("font_outline_color", Color(0, 0, 0))
+		card.add_child(sub)
+	card.scale = Vector2(1.6, 1.6)
+	card.modulate.a = 0.0
+	_ui.add_child(card)
+	var tw := create_tween()
+	tw.tween_property(card, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.parallel().tween_property(card, "modulate:a", 1.0, 0.18)
+	await get_tree().create_timer(0.5).timeout
+	Game.sfx("chains", -4.0)
+	create_tween().tween_property(hud, "boss_fill", 1.0, 0.9).set_trans(Tween.TRANS_SINE)
+	await get_tree().create_timer(1.6).timeout
+	var tw2 := create_tween()
+	tw2.tween_property(card, "modulate:a", 0.0, 0.35)
+	for i in range(2):
+		tw2.parallel().tween_property(barras[i], "position:y", -56.0 if i == 0 else vs.y, 0.4)
+	await tw2.finished
+	card.queue_free()
+	for b in barras:
+		b.queue_free()
+	hud.boss_fill = 1.0
+	hud.show_controls = true
 
 func LV_D() -> Dictionary:
 	return load("res://src/levels.gd").D
@@ -1790,7 +1851,7 @@ func luke_alert() -> void:
 var _altar_tex: Texture2D
 func _add_altar(x: float) -> void:
 	var done := {"v": false}
-	_interactables.append({"rect": Rect2(x - 120, GY - 220, 240, 220), "prompt": "ATACAR: descansar na lanterna", "cb": func(): _rest_at_altar(x, done), "pos": Vector2(x, GY - 210)})
+	_interactables.append({"rect": Rect2(x - 120, GY - 220, 240, 220), "prompt": "ESPADA: descansar na lanterna", "cb": func(): _rest_at_altar(x, done), "pos": Vector2(x, GY - 210)})
 	_altares.append(x)
 
 var _altares: Array = []
@@ -1921,6 +1982,7 @@ func _toggle_pause() -> void:
 	golpes.custom_minimum_size = Vector2(620, 0)
 	vb.add_child(golpes)
 	vb.add_child(Game.button("CONTINUAR", _toggle_pause))
+	vb.add_child(Game.button("OPÇÕES", func(): Game.abrir_opcoes()))
 	if not D.get("hub", false):
 		vb.add_child(Game.button("RECOMEÇAR FASE", func():
 			get_tree().paused = false
@@ -2156,7 +2218,7 @@ func _memory_gate() -> void:
 	await say("memoria_porta")
 	var gx: float = D["portao_x"]
 	var done := {"v": false}
-	_interactables.append({"rect": Rect2(gx - 260, GY - 300, 300, 300), "prompt": "ATACAR: romper o eixo-mestre", "pos": Vector2(gx - 120, GY - 250), "cb": func():
+	_interactables.append({"rect": Rect2(gx - 260, GY - 300, 300, 300), "prompt": "ESPADA: romper o eixo-mestre", "pos": Vector2(gx - 120, GY - 250), "cb": func():
 		if done["v"]:
 			return
 		done["v"] = true
@@ -2621,8 +2683,8 @@ func _setup_escolha() -> void:
 				n.draw_circle(Vector2(0, -hh * 0.5), r, glow)
 			n.draw_texture_rect(tt, Rect2(-ww / 2.0, -hh + 4.0, ww, hh), false))
 		n.queue_redraw()
-	_interactables.append({"rect": Rect2(150, GY - 260, 360, 260), "prompt": "ATACAR: reforjar o selo", "cb": func(): _escolhe("bom"), "pos": Vector2(330, GY - 230)})
-	_interactables.append({"rect": Rect2(1400, GY - 340, 360, 340), "prompt": "ATACAR: sentar no trono", "cb": func(): _escolhe("ruim"), "pos": Vector2(1580, GY - 330)})
+	_interactables.append({"rect": Rect2(150, GY - 260, 360, 260), "prompt": "ESPADA: reforjar o selo", "cb": func(): _escolhe("bom"), "pos": Vector2(330, GY - 230)})
+	_interactables.append({"rect": Rect2(1400, GY - 340, 360, 340), "prompt": "ESPADA: sentar no trono", "cb": func(): _escolhe("ruim"), "pos": Vector2(1580, GY - 330)})
 
 func _process_escolha(dt: float) -> void:
 	_escolha_t = maxf(0.0, _escolha_t - dt)
@@ -2637,9 +2699,9 @@ func _escolhe(qual: String) -> void:
 		_escolha_t = 4.0
 		Game.sfx("ui_ok", -6.0)
 		if qual == "bom":
-			toast("Reforjar o selo: Ren abre mão de TODOS os poderes dos demônios. Ataque de novo para confirmar.")
+			toast("Reforjar o selo: Ren abre mão de TODOS os poderes dos demônios. Toque ESPADA de novo para confirmar.")
 		else:
-			toast("Sentar no trono: a máscara será sua. Ataque de novo para confirmar.")
+			toast("Sentar no trono: a máscara será sua. Toque ESPADA de novo para confirmar.")
 		return
 	_escolhido = true
 	frozen = false

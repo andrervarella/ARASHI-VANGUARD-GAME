@@ -154,6 +154,85 @@ Crie uma ilustração cinematográfica 16:9 (1672x941) do jogo ARASHI VANGUARD, 
 
 ---
 
+## Lote 2 (25/12/2026) — as 12 cenas que ainda estão em pixel art
+**Para que serve:** deixar todas as cenas da história no mesmo estilo pintado (hoje 12 ainda são pixel art provisória e destoam das outras). Salvar no Drive em **`GAMES_IA/ARASHI VANGUARD/01_ASSETS_EM_PRODUCAO/pedidos_25-12/`**, com o nome exato.
+
+### P23 · `mapa.jpg` — o mapa das Sete Terras
+**Onde entra:** Abertura: "Houve um tempo em que as trevas cobriram as Sete Terras."
+```
+Crie uma ilustração cinematográfica 16:9 (1672x941) do jogo ARASHI VANGUARD, no mesmo estilo de pintura de godot/assets/story/esperanca.jpg, godot/assets/story/selos_forjados.jpg e godot/assets/story/luke_grades.jpg do repositório andrervarella/ARASHI-VANGUARD-GAME (branch dev): pintura digital cinematográfica, noite, lua vermelha, cores ricas com vermelho e dourado em pontos focais, mundo feudal do leste asiático (madeira, telhados curvos, torii, lanternas). Sem texto, sem sangue, sem marca d'água, personagens inteiros. Cena: um mapa antigo pintado em pergaminho escuro, visto de cima e um pouco em perspectiva, mostrando sete regiões (montanhas com torii, um palácio, um mosteiro na montanha, um porto, uma cidade de lâminas, um deserto de lanternas, uma corte sob lua roxa), com uma névoa negra e vermelha avançando sobre ele e sete pontos de brasa marcando as terras. Sem nenhum nome ou letra escrita no mapa.
+```
+
+### P24 · `ritual.jpg` — o ritual de sacrifício
+**Onde entra:** Abertura: "Do coração corrompido dos homens nasceu uma maldição... Sacrificando vidas diante dos selos, eles bebiam a força dos sacrificados."
+```
+Crie uma ilustração cinematográfica 16:9 (1672x941) do jogo ARASHI VANGUARD, no mesmo estilo de pintura de godot/assets/story/esperanca.jpg, godot/assets/story/selos_forjados.jpg e godot/assets/story/luke_grades.jpg do repositório andrervarella/ARASHI-VANGUARD-GAME (branch dev): pintura digital cinematográfica, noite, lua vermelha, cores ricas com vermelho e dourado em pontos focais, mundo feudal do leste asiático (madeira, telhados curvos, torii, lanternas). Sem texto, sem sangue, sem marca d'água, personagens inteiros. Cena: um grande selo de pedra com cordas sagradas (shimenawa) e correntes num pátio de templo à noite; sete figuras encapuzadas de túnicas escuras com brasões dourados das Sete Casas estendem as mãos; um brilho vermelho sobe do selo; ao redor, silhuetas de prisioneiros ajoelhados vistos de longe, sem violência explícita.
+```
+
+### P25 · `sete_silhuetas.jpg` — os sete demônios
+**Onde entra:** Abertura: "Eram sete. Cada um trazia na carne um pecado: Ira, Gula, Preguiça, Avareza, Inveja, Luxúria e Soberba."
+```
+Crie uma ilustração cinematográfica 16:9 (1672x941) do jogo ARASHI VANGUARD, no mesmo estilo de pintura de godot/assets/story/esperanca.jpg, godot/assets/story/selos_forjados.jpg e godot/assets/story/luke_grades.jpg do repositório andrervarella/ARASHI-VANGUARD-GAME (branch dev): pintura digital cinematográfica, noite, lua vermelha, cores ricas com vermelho e dourado em pontos focais, mundo feudal do leste asiático (madeira, telhados curvos, torii, lanternas). Sem texto, sem sangue, sem marca d'água, personagens inteiros. Cena: sete silhuetas gigantes de demônios lado a lado contra um céu de lua vermelha, só em contraluz com contornos de brilho, cada uma com uma cor de aura (vermelho da Ira, verde da Gula, violeta da Preguiça, dourado da Avareza, verde-espelho da Inveja, rosa da Luxúria, roxo da Soberba). Use as silhuetas dos chefes do pôster godot/assets/story/demonios.jpg como guia de forma. Formato que funcione também como fundo de tela (centro um pouco mais escuro).
+```
+
+### P26 · `riqueza.jpg` — a riqueza das Sete Casas
+**Onde entra:** Abertura: "Quanto mais vidas ofereciam, mais ricos ficavam. E maior se tornava a sua fome."
+```
+Crie uma ilustração cinematográfica 16:9 (1672x941) do jogo ARASHI VANGUARD, no mesmo estilo de pintura de godot/assets/story/esperanca.jpg, godot/assets/story/selos_forjados.jpg e godot/assets/story/luke_grades.jpg do repositório andrervarella/ARASHI-VANGUARD-GAME (branch dev): pintura digital cinematográfica, noite, lua vermelha, cores ricas com vermelho e dourado em pontos focais, mundo feudal do leste asiático (madeira, telhados curvos, torii, lanternas). Sem texto, sem sangue, sem marca d'água, personagens inteiros. Cena: um salão luxuoso de uma das Sete Casas, mesas com ouro, joias e banquete exagerado, nobres de quimonos ricos com brasões dourados rindo; pelas janelas de papel, ao fundo, a cidade pobre e escura sob a lua vermelha.
+```
+
+### P27 · `dominio.jpg` — o domínio sobre as mentes
+**Onde entra:** Abertura: "A energia roubada lhes deu domínio sobre as mentes. O povo obedecia de olhos baixos, sem saber por quê."
+```
+Crie uma ilustração cinematográfica 16:9 (1672x941) do jogo ARASHI VANGUARD, no mesmo estilo de pintura de godot/assets/story/esperanca.jpg, godot/assets/story/selos_forjados.jpg e godot/assets/story/luke_grades.jpg do repositório andrervarella/ARASHI-VANGUARD-GAME (branch dev): pintura digital cinematográfica, noite, lua vermelha, cores ricas com vermelho e dourado em pontos focais, mundo feudal do leste asiático (madeira, telhados curvos, torii, lanternas). Sem texto, sem sangue, sem marca d'água, personagens inteiros. Cena: uma rua de cidade feudal, o povo em fila de cabeça baixa e olhar vazio, fios finos de luz vermelha saindo das testas e subindo até uma varanda alta onde um senhor das Casas observa com o brasão dourado no peito.
+```
+
+### P28 · `humildes.jpg` — os humildes que desaparecem
+**Onde entra:** Abertura: "Em noites sem lua, os humildes desapareciam. O povo chamava aquilo de lenda. Não era lenda."
+```
+Crie uma ilustração cinematográfica 16:9 (1672x941) do jogo ARASHI VANGUARD, no mesmo estilo de pintura de godot/assets/story/esperanca.jpg, godot/assets/story/selos_forjados.jpg e godot/assets/story/luke_grades.jpg do repositório andrervarella/ARASHI-VANGUARD-GAME (branch dev): pintura digital cinematográfica, noite, lua vermelha, cores ricas com vermelho e dourado em pontos focais, mundo feudal do leste asiático (madeira, telhados curvos, torii, lanternas). Sem texto, sem sangue, sem marca d'água, personagens inteiros. Cena: um beco pobre de casas de madeira numa noite sem lua, uma lanterna caída e apagada no chão, uma porta aberta, sombras encapuzadas levando silhuetas para a névoa ao fundo, sem violência explícita; clima de medo e silêncio.
+```
+
+### P29 · `aldeia.jpg` — a cidade de Arashi e o ferreiro
+**Onde entra:** Abertura: "Na cidade de Arashi, ao pé das montanhas, vivia Ren, o ferreiro. Seu pai forjou as engrenagens dos portões."
+```
+Crie uma ilustração cinematográfica 16:9 (1672x941) do jogo ARASHI VANGUARD, no mesmo estilo de pintura de godot/assets/story/esperanca.jpg, godot/assets/story/selos_forjados.jpg e godot/assets/story/luke_grades.jpg do repositório andrervarella/ARASHI-VANGUARD-GAME (branch dev): pintura digital cinematográfica, noite, lua vermelha, cores ricas com vermelho e dourado em pontos focais, mundo feudal do leste asiático (madeira, telhados curvos, torii, lanternas). Sem texto, sem sangue, sem marca d'água, personagens inteiros. Ren Arashi fiel a assets/referencias-aprovadas/protagonistas/Ren_Guerreiro_Errante_prancha_OFICIAL.png (homem adulto, cabelo preto preso, barba curta, cicatriz no rosto, manto preto rasgado, faixa vermelha, katana). Cena: entardecer na cidade de Arashi ao pé das montanhas, Ren trabalhando na bigorna de uma forja aberta para a rua, faíscas; ao fundo, os grandes portões da cidade com engrenagens de ferro enormes. Pessoas simples passando. Clima de paz antes da tragédia (céu ainda sem lua vermelha).
+```
+
+### P30 · `lua_vermelha.jpg` — a noite da Lua Vermelha
+**Onde entra:** Abertura: "Até que, numa noite de Lua Vermelha, as Casas decidiram oferecer ao selo da Ira uma cidade inteira." (também é o quadro do vídeo da abertura)
+```
+Crie uma ilustração cinematográfica 16:9 (1672x941) do jogo ARASHI VANGUARD, no mesmo estilo de pintura de godot/assets/story/esperanca.jpg, godot/assets/story/selos_forjados.jpg e godot/assets/story/luke_grades.jpg do repositório andrervarella/ARASHI-VANGUARD-GAME (branch dev): pintura digital cinematográfica, noite, lua vermelha, cores ricas com vermelho e dourado em pontos focais, mundo feudal do leste asiático (madeira, telhados curvos, torii, lanternas). Sem texto, sem sangue, sem marca d'água, personagens inteiros. Cena: a cidade de Arashi vista do alto à noite, uma lua vermelha enorme no céu, tochas das tropas das Sete Casas cercando os muros, estandartes com brasões dourados; os portões começando a fechar.
+```
+
+### P31 · `portao_trancado.jpg` — os portões trancados
+**Onde entra:** Abertura: "Os portões foram fechados. O povo foi arrastado para a praça e marcado na testa para o sacrifício."
+```
+Crie uma ilustração cinematográfica 16:9 (1672x941) do jogo ARASHI VANGUARD, no mesmo estilo de pintura de godot/assets/story/esperanca.jpg, godot/assets/story/selos_forjados.jpg e godot/assets/story/luke_grades.jpg do repositório andrervarella/ARASHI-VANGUARD-GAME (branch dev): pintura digital cinematográfica, noite, lua vermelha, cores ricas com vermelho e dourado em pontos focais, mundo feudal do leste asiático (madeira, telhados curvos, torii, lanternas). Sem texto, sem sangue, sem marca d'água, personagens inteiros. Cena: os grandes portões de madeira e ferro de Arashi fechados com correntes por soldados das Sete Casas; na praça, o povo reunido de joelhos com uma marca vermelha brilhando na testa; lua vermelha no céu; sem violência explícita.
+```
+
+### P32 · `fuga.jpg` — o povo foge para as montanhas
+**Onde entra:** História depois da primeira luta: "Enquanto Ren enfrentava a Ira, o povo de Arashi fugia rumo às montanhas."
+```
+Crie uma ilustração cinematográfica 16:9 (1672x941) do jogo ARASHI VANGUARD, no mesmo estilo de pintura de godot/assets/story/esperanca.jpg, godot/assets/story/selos_forjados.jpg e godot/assets/story/luke_grades.jpg do repositório andrervarella/ARASHI-VANGUARD-GAME (branch dev): pintura digital cinematográfica, noite, lua vermelha, cores ricas com vermelho e dourado em pontos focais, mundo feudal do leste asiático (madeira, telhados curvos, torii, lanternas). Sem texto, sem sangue, sem marca d'água, personagens inteiros. Cena: uma longa fila de pessoas (famílias, idosos, crianças, artesãos) saindo pelos portões abertos de Arashi e subindo uma trilha de montanha com lanternas e trouxas, a cidade com brilho vermelho ao fundo, lua vermelha; sensação de esperança e urgência.
+```
+
+### P33 · `ren_luke_estrada.jpg` — Ren apontado como culpado
+**Onde entra:** História: "E as Sete Casas, para esconder o próprio crime, apontaram um único culpado: Ren Arashi."
+```
+Crie uma ilustração cinematográfica 16:9 (1672x941) do jogo ARASHI VANGUARD, no mesmo estilo de pintura de godot/assets/story/esperanca.jpg, godot/assets/story/selos_forjados.jpg e godot/assets/story/luke_grades.jpg do repositório andrervarella/ARASHI-VANGUARD-GAME (branch dev): pintura digital cinematográfica, noite, lua vermelha, cores ricas com vermelho e dourado em pontos focais, mundo feudal do leste asiático (madeira, telhados curvos, torii, lanternas). Sem texto, sem sangue, sem marca d'água, personagens inteiros. Ren Arashi fiel a assets/referencias-aprovadas/protagonistas/Ren_Guerreiro_Errante_prancha_OFICIAL.png (homem adulto, cabelo preto preso, barba curta, cicatriz no rosto, manto preto rasgado, faixa vermelha, katana). Luke fiel a assets/referencias-aprovadas/luke/Luke_ficha_conceitual_original.png e assets/recortes-referencia/luke/Luke_pingente.png (cão pequeno branco e caramelo, olhos azuis, lenço vermelho, medalhão DOURADO). Cena: Ren e Luke caminhando sozinhos numa estrada de montanha ao amanhecer cinzento, de costas para a câmera em três quartos; num poste à beira da estrada, um cartaz de procurado com o rosto do Ren desenhado (sem letras legíveis) e o brasão dourado das Sete Casas.
+```
+
+### P34 · `refugio.jpg` — o Refúgio nas montanhas
+**Onde entra:** História: "Nas montanhas, os sobreviventes de Arashi ergueram um refúgio entre os pinheiros."
+```
+Crie uma ilustração cinematográfica 16:9 (1672x941) do jogo ARASHI VANGUARD, no mesmo estilo de pintura de godot/assets/story/esperanca.jpg, godot/assets/story/selos_forjados.jpg e godot/assets/story/luke_grades.jpg do repositório andrervarella/ARASHI-VANGUARD-GAME (branch dev): pintura digital cinematográfica, noite, lua vermelha, cores ricas com vermelho e dourado em pontos focais, mundo feudal do leste asiático (madeira, telhados curvos, torii, lanternas). Sem texto, sem sangue, sem marca d'água, personagens inteiros. Cena: um pequeno vilarejo improvisado entre pinheiros nas montanhas, cabanas de madeira, fogueiras, lanternas, pessoas trabalhando juntas, uma forja simples com fumaça ao fundo (a forja do mestre Tetsu), neblina e lua no céu; clima de recomeço.
+```
+
+> Para o Claude: quando chegarem, apagar o `.png` provisório do mesmo nome em `godot/assets/story/` (o jogo procura o `.png` antes do `.jpg`) e trocar `demo_fim.gd` para o fundo `sete_silhuetas.jpg`.
+
+---
+
 ## Depois (o dono faz no Google Flow, "Frames to Video", 16:9, 8 s)
 Não é para o ChatGPT. Quando as imagens chegarem, o Claude manda cada prompt de vídeo, um por vez, com os dois quadros.
 

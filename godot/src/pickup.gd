@@ -33,7 +33,7 @@ func _process(dt: float) -> void:
 				Game.save()
 				Game.data["vida_extra"] = int(Game.data.get("vida_extra", 0)) + 1
 				p.heal(99)
-				level.toast("Fragmento de selo: +1 de vida máxima!")
+				level.toast("Lasca de aço consagrado: +1 de vida máxima!")
 		Game.sfx("pickup", -4.0)
 		load("res://src/fx.gd").spawn(level, "ring", global_position, {"col": _col(), "r": 50.0, "life": 0.3})
 		queue_free()

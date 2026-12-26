@@ -19,6 +19,8 @@ func _ready() -> void:
 		if a.has("--x"):
 			Game.data["cp"] = {"fase": a[i + 2], "x": float(a[a.find("--x") + 1])}
 		Game.goto.call_deferred(a[i + 1], a[i + 2])
+		if a.has("--testopcoes"):
+			Game.abrir_opcoes.call_deferred()
 		if a.has("--testescolha"):
 			_test_escolha(a[a.find("--testescolha") + 1])
 		if a.has("--testpoder"):

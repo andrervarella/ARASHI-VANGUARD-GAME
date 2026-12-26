@@ -6,7 +6,7 @@ const RANKS := {
 	"S": ["LENDA DE ARASHI", Color(1.0, 0.82, 0.3)],
 	"A": ["LÂMINA DE ELITE", Color(0.95, 0.35, 0.25)],
 	"B": ["FERREIRO TEIMOSO", Color(0.75, 0.75, 0.85)],
-	"C": ["SALVO PELO VIRA-LATA", Color(0.7, 0.55, 0.4)],
+	"C": ["SALVO PELO LUKE", Color(0.7, 0.55, 0.4)],
 }
 const INSTAGRAM := "https://www.instagram.com/_avgames/"
 
@@ -24,7 +24,8 @@ func _ready() -> void:
 	var vs := get_viewport().get_visible_rect().size
 
 	var bg := TextureRect.new()
-	bg.texture = load("res://assets/story/sete_silhuetas.png")
+	var fp := "res://assets/story/sete_silhuetas.jpg"
+	bg.texture = load(fp if ResourceLoader.exists(fp) else "res://assets/story/sete_silhuetas.png")
 	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	bg.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -133,7 +134,7 @@ func _ready() -> void:
 	em.size = Vector2(vs.x, 20)
 	em.position = Vector2(0, 420)
 	add_child(em)
-	var site := Game.label("Jogue grátis no celular: " + _host(), 15, Color(1, 0.82, 0.4), false)
+	var site := Game.label(tr("Jogue grátis no celular: ") + _host(), 15, Color(1, 0.82, 0.4), false)
 	site.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	site.size = Vector2(vs.x, 20)
 	site.position = Vector2(0, vs.y - 34)
@@ -175,6 +176,7 @@ func _msg(t: String) -> void:
 
 func _desafiar() -> void:
 	Game.sfx("ui_ok")
+	Game.marco("compartilhou")
 	var txt := "Derrotei Baku, a Ira, em %s no ARASHI VANGUARD. Rank %s: %s. É um jogo brasileiro feito só no celular. Duvido você bater 👉" % [_tempo, _rank, RANKS[_rank][0]]
 	if not OS.has_feature("web"):
 		_msg("Compartilhar só funciona no navegador.")
@@ -191,6 +193,7 @@ func _desafiar() -> void:
 
 func _seguir() -> void:
 	Game.sfx("ui_ok")
+	Game.marco("seguiu")
 	if OS.has_feature("web"):
 		JavaScriptBridge.eval("window.open('%s','_blank')" % INSTAGRAM)
 

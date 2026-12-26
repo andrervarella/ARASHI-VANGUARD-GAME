@@ -60,6 +60,7 @@ func _ready() -> void:
 	if Game.has_save():
 		_menu.add_child(Game.button("CONTINUAR", _on_continue, 18))
 	_menu.add_child(Game.button("NOVO JOGO", _on_new, 18))
+	_menu.add_child(Game.button("OPÇÕES", func(): Game.sfx("ui_ok"); Game.abrir_opcoes(), 15))
 	_menu.add_child(Game.button("CRÉDITOS", _on_credits, 15))
 	# (v0.25) idioma: português / inglês / chinês (legendas e narração seguem a escolha)
 	_langs = HBoxContainer.new()
@@ -123,6 +124,7 @@ func _process(dt: float) -> void:
 	_bg.scale = Vector2.ONE * (1.0 + 0.01 * sin(_t * 0.15))
 
 func _on_new() -> void:
+	Game.marco("comecou")
 	Game.new_game()
 	Game.ambience("")
 	Game.stop_music()

@@ -19,10 +19,17 @@ var _voz: AudioStreamPlayer
 # (v0.18) cenas do dono que devem aparecer inteiras, sem corte nem zoom
 const INTEIRAS := ["intro_heroi", "sete_silhuetas", "pingente_luz", "cerco", "tetsu_morte", "tumulo", "wu", "kairen", "mei", "shuyin", "seiran", "esperanca", "fortaleza", "revelacao", "shin_memoria", "escolha", "bom_reforja", "bom_portao", "bom_epilogo", "ruim_trono", "ruim_luke", "ruim_ciclo", "selos_forjados", "seita", "luke_grades", "selos_rompidos", "tetsu_forja", "forma_carmesim", "reconstrucao", "marcas_ren", "shin_trono", "aliados_selos", "sete_marcas"]
 var _subbg: TextureRect
+var _voz_idx: Array = []   # demo: índice original de cada quadro (para achar a narração certa)
 
 func _ready() -> void:
 	var st: Dictionary = load("res://src/stories.gd").S.get(story_id, {})
 	_slides = st.get("quadros", [])
+	if Game.DEMO and st.has("demo"):
+		var sel: Array = []
+		for k in st["demo"]:
+			sel.append(_slides[k])
+		_voz_idx = st["demo"]
+		_slides = sel
 	Game.music(st.get("musica", "titulo"), -6.0 if st.get("musica", "") == "abertura" else -10.0)
 	var bg := ColorRect.new()
 	bg.color = Color.BLACK
@@ -70,6 +77,7 @@ func _ready() -> void:
 	hint.name = "hint"
 	add_child(hint)
 	_voz = AudioStreamPlayer.new()
+	_voz.bus = "Efeitos"
 	_voz.bus = "Master"
 	_voz.finished.connect(func(): Game.music_volume_fade(-10.0, 0.8))
 	add_child(_voz)
@@ -189,7 +197,7 @@ func _narrar(s: Dictionary) -> void:
 		_manter_voz = false   # o vídeo acabou: o quadro volta como imagem e a voz continua
 		return
 	_voz.stop()
-	var p := Game.voz_path(story_id, _i)
+	var p := Game.voz_path(story_id, int(_voz_idx[_i]) if _i < _voz_idx.size() else _i)
 	if ResourceLoader.exists(p):
 		_voz.stream = load(p)
 		_voz.volume_db = 2.0

@@ -93,7 +93,9 @@ func take_hit(dmg: int, dir: int, _kind: String) -> void:
 				if uses_gravity:
 					velocity.y = -700.0
 					stun_t = maxf(stun_t, 0.5)
-	Game.sfx("hit1" if randf() < 0.5 else "hit2", -3.0)
+	# (v0.31) 4 sons de acerto sorteados + tom variando mais, para nunca soar igual
+	var hs: String = ["hit1", "hit2", "hit3", "hit4"][randi() % 4]
+	Game.sfx(hs, -5.0 if hs in ["hit3", "hit4"] else -3.0, 0.1)
 	load("res://src/fx.gd").spawn(level, "text", global_position + Vector2(randf_range(-20, 20), -h - 10), {"txt": str(d), "col": Color(1, 0.85, 0.5) if d < 3 else Color(1, 0.4, 0.2), "life": 0.6})
 	if knock_mult > 0.0 and _kind != "anti" and _kind != "corrente":
 		velocity.x = dir * 320.0 * knock_mult
@@ -313,6 +315,7 @@ func boss_death_sequence(col: Color) -> void:
 	Game.stop_music()
 	var quem := String(get_script().resource_path).get_file().get_basename().trim_prefix("boss_")
 	Game.sfx_voz(quem, "death", "boss_death", 0.0)
+	Game.vibra(180)
 	Game.flash(Color(1, 1, 1, 0.9), 0.5)
 	Engine.time_scale = 0.35
 	level.shake(18.0)

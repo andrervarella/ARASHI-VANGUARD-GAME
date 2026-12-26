@@ -34,6 +34,7 @@ var _power_prev := false
 var player: Node
 var boss: Node
 var boss_name := ""
+var boss_fill := 1.0   # (v0.31) barra do chefe enchendo na entrada
 var show_controls := true
 
 var _fingers := {}
@@ -48,6 +49,8 @@ const MARGIN_R := 104.0
 var _portrait: Texture2D
 var _icons := {}
 var _btn_tex := {}
+var _stick_base: Texture2D
+var _stick_knob: Texture2D
 var _placa: Texture2D
 var _q_prev := false
 var _esc_prev := false
@@ -68,6 +71,10 @@ func _ready() -> void:
 			_btn_tex[k] = load(bp)
 	if ResourceLoader.exists("res://assets/ui/placa.png"):
 		_placa = load("res://assets/ui/placa.png")
+	# (v0.31) direcional com arte própria (PixelLab): aro dourado com rubis e botão de joia
+	if ResourceLoader.exists("res://assets/ui/stick_base.png"):
+		_stick_base = load("res://assets/ui/stick_base.png")
+		_stick_knob = load("res://assets/ui/stick_knob.png")
 	_layout()
 	if OS.get_cmdline_user_args().has("--demo-stick"):
 		_demo_vec = Vector2(STICK_R * 0.8, STICK_R * 0.8)
@@ -351,7 +358,7 @@ func _draw() -> void:
 		var bp := Vector2((vs.x - bw2) / 2.0, 22)
 		draw_string_outline(font, bp + Vector2(0, -2), tr(boss_name), HORIZONTAL_ALIGNMENT_CENTER, bw2, 16, 5, Color(0, 0, 0, 0.95))
 		draw_string(font, bp + Vector2(0, -2), tr(boss_name), HORIZONTAL_ALIGNMENT_CENTER, bw2, 16, Color(1, 0.88, 0.7))
-		_bar(bp + Vector2(0, 6), Vector2(bw2, 12), float(boss.hp) / float(boss.hp_max), Color(0.7, 0.05, 0.1), Color(1, 0.5, 0.2))
+		_bar(bp + Vector2(0, 6), Vector2(bw2, 12), float(boss.hp) / float(boss.hp_max) * boss_fill, Color(0.7, 0.05, 0.1), Color(1, 0.5, 0.2))
 		# postura: enche com aparos e golpes seguidos; cheia = chefe atordoado
 		var pf: float = float(boss.get("posture")) / float(boss.get("posture_max"))
 		var brk: bool = float(boss.get("broken_t")) > 0.0
@@ -377,11 +384,15 @@ func _draw() -> void:
 	var c := STICK_C
 	draw_circle(c + Vector2(0, 4), STICK_R + 3.0, Color(0, 0, 0, 0.3))
 	draw_circle(c, STICK_R, Color(0.06, 0.05, 0.07, 0.62))
-	draw_arc(c, STICK_R - 2.0, 0, TAU, 64, Color(0.86, 0.66, 0.25, 0.95), 5.0)
-	draw_arc(c, STICK_R - 6.5, 0, TAU, 64, Color(0.45, 0.3, 0.1, 0.9), 2.0)
-	draw_arc(c, STICK_R - 12.0, 0, TAU, 64, Color(RED.r, RED.g, RED.b, 0.55), 2.0)
-	for ang in [0.0, PI / 2.0, PI, 3.0 * PI / 2.0]:
-		draw_circle(c + Vector2(cos(ang + PI / 4.0), sin(ang + PI / 4.0)) * (STICK_R - 2.0), 4.0, Color(0.95, 0.8, 0.4))
+	if _stick_base:
+		var bs := STICK_R * 2.0 * 124.0 / 121.0
+		draw_texture_rect(_stick_base, Rect2(c - Vector2(bs, bs) / 2.0, Vector2(bs, bs)), false, Color(1, 1, 1, 0.95))
+	else:
+		draw_arc(c, STICK_R - 2.0, 0, TAU, 64, Color(0.86, 0.66, 0.25, 0.95), 5.0)
+		draw_arc(c, STICK_R - 6.5, 0, TAU, 64, Color(0.45, 0.3, 0.1, 0.9), 2.0)
+		draw_arc(c, STICK_R - 12.0, 0, TAU, 64, Color(RED.r, RED.g, RED.b, 0.55), 2.0)
+		for ang in [0.0, PI / 2.0, PI, 3.0 * PI / 2.0]:
+			draw_circle(c + Vector2(cos(ang + PI / 4.0), sin(ang + PI / 4.0)) * (STICK_R - 2.0), 4.0, Color(0.95, 0.8, 0.4))
 	var u := STICK_R * 0.20
 	var off := STICK_R * 0.68
 	_arrow(c + Vector2(-off, 0), Vector2(-1, 0), u, _sl)
@@ -392,13 +403,17 @@ func _draw() -> void:
 		v = v.normalized() * STICK_R * 0.55
 	var active := _stick_finger != -1 or _demo_vec != Vector2.ZERO
 	draw_circle(c + v + Vector2(0, 3), 27.0, Color(0, 0, 0, 0.35))
-	draw_circle(c + v, 26.0, Color(0.12, 0.08, 0.09, 0.95))
-	var kc := Color(0.95, 0.62, 0.2) if walking else RED
-	draw_circle(c + v, 20.0, Color(kc.r, kc.g, kc.b, 0.95 if active else 0.75))
 	# marca da zona de corrida (empurre até aqui para correr)
 	draw_arc(c, STICK_R * 0.62, 0, TAU, 48, Color(1, 0.85, 0.5, 0.18), 1.5)
-	draw_circle(c + v + Vector2(-6, -6), 7.0, Color(1, 0.6, 0.6, 0.35))
-	draw_arc(c + v, 26.0, 0, TAU, 40, Color(0.86, 0.66, 0.25, 0.95), 3.0)
+	if _stick_knob:
+		var km := Color(1.15, 0.95, 0.75, 1.0) if walking else (Color(1.15, 1.1, 1.1, 1.0) if active else Color(1, 1, 1, 0.85))
+		draw_texture_rect(_stick_knob, Rect2(c + v - Vector2(28, 28), Vector2(56, 56)), false, km)
+	else:
+		draw_circle(c + v, 26.0, Color(0.12, 0.08, 0.09, 0.95))
+		var kc := Color(0.95, 0.62, 0.2) if walking else RED
+		draw_circle(c + v, 20.0, Color(kc.r, kc.g, kc.b, 0.95 if active else 0.75))
+		draw_circle(c + v + Vector2(-6, -6), 7.0, Color(1, 0.6, 0.6, 0.35))
+		draw_arc(c + v, 26.0, 0, TAU, 40, Color(0.86, 0.66, 0.25, 0.95), 3.0)
 	# --- botões ---
 	for k in BTN:
 		if k == "power" and Game.data["poderes"].is_empty():

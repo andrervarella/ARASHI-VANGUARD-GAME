@@ -1125,6 +1125,7 @@ func take_damage(n: int, src_x: float, src: Node = null, heavy := false) -> void
 			level.shake(6.0)
 			load("res://src/fx.gd").spawn(level, "ring", front, {"col": Color(1, 0.85, 0.35), "r": 90.0, "life": 0.35})
 			level.toast("Aparo perfeito!")
+			Game.vibra(25)
 			if src and src.has_method("parried"):
 				src.parried()
 			if src and src.has_method("add_posture"):
@@ -1161,6 +1162,7 @@ func take_damage(n: int, src_x: float, src: Node = null, heavy := false) -> void
 	if level and level.get("no_death") and hp < 2:
 		hp = 2
 	hp_changed.emit()
+	Game.vibra(70 if heavy else 40)
 	Game.sfx("ren_hurt", -4.0)
 	Game.sfx("hit2", -6.0)
 	level.shake(8.0)
@@ -1210,6 +1212,7 @@ func _die() -> void:
 	# cai de costas no chão (animação própria, sem girar o sprite)
 	spr.play_anim("fall" if spr.has_anim("fall") else "hurt", true)
 	Game.sfx("ren_death", -2.0)
+	Game.vibra(220)
 	var tw := create_tween()
 	tw.tween_interval(1.3)
 	tw.tween_callback(func(): died.emit())

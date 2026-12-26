@@ -95,7 +95,7 @@ const L := {
 	"mosteiro": {
 		"bg_chao": 0.862,
 		"nevoa_chao": Color(0.16, 0.10, 0.22),
-		"nome": "Fase 3 — Mosteiro de Wu",
+		"nome": "Mosteiro de Wu",
 		"bg": "mosteiro", "musica": "fase_mosteiro", "amb": "amb_water", "particulas": "nevoa_violeta",
 		"chao": Color(0.11, 0.09, 0.14), "borda": Color(0.34, 0.28, 0.40),
 		"largura": 8200.0, "inicio": 200.0, "luke_inicio": true,
@@ -106,14 +106,14 @@ const L := {
 		"nevoas": [[1000.0, 1450.0], [2900.0, 3500.0], [5150.0, 5700.0], [6250.0, 6750.0]],
 		"sinos": [880.0, 2780.0, 5050.0, 6150.0],
 		"foes": [["monge", 1200], ["espirito", 1900, 320], ["guarda", 2600], ["monge", 3300], ["monge", 4100], ["espirito", 4400, 300], ["monge", 5400], ["guarda", 6000], ["monge", 6500]],
-		"prompts": [[150, "Fase 3 — Mosteiro de Wu"], [900, "A névoa violeta deixa Ren lento. Toque ESPADA perto do sino para dissipá-la."]],
+		"prompts": [[150, "Mosteiro de Wu"], [900, "A névoa violeta deixa Ren lento. Toque ESPADA perto do sino para dissipá-la."]],
 		"events": [[40, "intro_mosteiro"], [3650, "aliado_mosteiro"]],
 		"breakables": [[2380, 110, 100, "caixa", "caixa_1"], [4700, 110, 100, "caixa", "caixa_2"], [1700, 90, 120, "jaula", "jaula_1"], [3600, 90, 120, "jaula", "jaula_2"], [6820, 90, 120, "jaula", "jaula_3"]],
 		"pickups": [[3150, 490, "cura"], [4650, 290, "ki"], [6600, 60, "cura"], [5950, 420, "vida"]],
 		"altares": [5000.0],
 		"emboscadas": [{"x": 4150.0, "x0": 3700.0, "x1": 4560.0, "ondas": [[["monge", 4500, 0, "sino"], ["guarda", 3760]], [["espirito", 4100, 300], ["monge", 4520]]]}],
 		"decor": [["estatua_monge", 600, 170], ["lanterna_pedra", 2000, 130], ["estatua_monge", 4300, 170], ["lanterna_pedra", 5300, 130], ["lanterna_pedra", 6900, 130]],
-		"aliado": [3700.0, "velho_verde"],
+		"aliado": [3700.0, "erveira"],
 		# "sino" = monge que toca o sino e cria a névoa ao redor: ensina a pergunta de Wu
 		"arranjos": [
 			[["monge", 1200], ["espirito", 1900, 320], ["guarda", 2600], ["monge", 3300, 0, "sino"], ["monge", 4100], ["espirito", 4400, 300], ["monge", 5400, 0, "sino"], ["guarda", 6000], ["monge", 6500]],
@@ -124,7 +124,7 @@ const L := {
 	"porto": {
 		"bg_chao": 0.862,
 		"nevoa_chao": Color(0.06, 0.10, 0.12),
-		"nome": "Fase 4 — Porto de Qinglong",
+		"nome": "Porto de Qinglong",
 		"bg": "porto", "musica": "fase_porto", "amb": "amb_water", "particulas": "chuva",
 		"chao": Color(0.12, 0.09, 0.07), "borda": Color(0.36, 0.26, 0.18),
 		"largura": 8200.0, "inicio": 200.0, "luke_inicio": true,
@@ -135,7 +135,7 @@ const L := {
 		# baús da cobiça: abrir dá prêmio... e chama os ladrões
 		"baus": [1350.0, 4450.0, 6050.0],
 		"foes": [["ladrao", 900], ["guarda", 1400], ["ladrao", 2600], ["ladrao", 2900, 370], ["guarda", 3700], ["ladrao", 4200], ["guarda", 4700], ["ladrao", 5600], ["guarda", 6100], ["ladrao", 6500]],
-		"prompts": [[150, "Fase 4 — Porto de Qinglong"], [1250, "Um baú de tesouro... ESPADA perto dele para abrir. A cobiça cobra o seu preço."]],
+		"prompts": [[150, "Porto de Qinglong"], [1250, "Um baú de tesouro... ESPADA perto dele para abrir. A cobiça cobra o seu preço."]],
 		"events": [[40, "intro_porto"], [3650, "aliado_porto"]],
 		"breakables": [[2300, 110, 100, "caixa", "caixa_1"], [5400, 110, 100, "caixa", "caixa_2"], [2050, 90, 120, "jaula", "jaula_1"], [4000, 90, 120, "jaula", "jaula_2"], [6780, 90, 120, "jaula", "jaula_3"]],
 		"pickups": [[2850, 460, "cura"], [4350, 320, "ki"], [6650, 60, "cura"], [5850, 340, "vida"]],
@@ -182,7 +182,7 @@ const L := {
 	"laminas": {
 		"bg_chao": 0.862,
 		"nevoa_chao": Color(0.16, 0.06, 0.22),
-		"nome": "Fase 6 — Cidade das Lâminas",
+		"nome": "Cidade das Lâminas",
 		"bg": "laminas", "chao_de": "laminas", "musica": "fase_laminas", "amb": "", "particulas": "petalas",
 		"chao": Color(0.09, 0.07, 0.12), "borda": Color(0.50, 0.38, 0.20),
 		"largura": 8200.0, "inicio": 200.0, "luke_inicio": true,
@@ -192,7 +192,7 @@ const L := {
 		# espelhos da inveja: ao passar, o reflexo de Ren sai do vidro e luta
 		"espelhos": [1000.0, 2700.0, 4300.0, 5400.0, 6500.0],
 		"foes": [["guarda", 1500], ["espirito", 2000, 320], ["guarda", 3100], ["guarda", 3600], ["espirito", 4200, 300], ["guarda", 5100], ["guarda", 6000], ["espirito", 6300, 320]],
-		"prompts": [[150, "Fase 6 — Cidade das Lâminas"], [900, "Um espelho... o seu reflexo tem inveja de você. Ele sai do vidro e copia os seus golpes."]],
+		"prompts": [[150, "Cidade das Lâminas"], [900, "Um espelho... o seu reflexo tem inveja de você. Ele sai do vidro e copia os seus golpes."]],
 		"events": [[40, "intro_laminas"], [3650, "aliado_laminas"]],
 		"breakables": [[2300, 110, 100, "caixa", "caixa_1"], [1750, 90, 120, "jaula", "jaula_1"], [3700, 90, 120, "jaula", "jaula_2"], [6820, 90, 120, "jaula", "jaula_3"]],
 		"pickups": [[3350, 490, "cura"], [4560, 290, "ki"], [6700, 60, "cura"], [6050, 460, "vida"]],
@@ -209,7 +209,7 @@ const L := {
 	"zafir": {
 		"bg_chao": 0.86,
 		"nevoa_chao": Color(0.24, 0.05, 0.11),
-		"nome": "Fase 7 — Zafir, a cidade-miragem",
+		"nome": "Zafir, a cidade-miragem",
 		"bg": "zafir", "chao_de": "zafir", "musica": "fase_zafir", "amb": "", "particulas": "petalas",
 		"chao": Color(0.14, 0.08, 0.08), "borda": Color(0.55, 0.36, 0.22),
 		"largura": 8200.0, "inicio": 200.0, "luke_inicio": true,
@@ -219,7 +219,7 @@ const L := {
 		# lanternas do desejo: a fumaça rosa troca esquerda e direita (apagar com a katana)
 		"lanternas": [1100.0, 2000.0, 2900.0, 3900.0, 4700.0, 5600.0, 6500.0],
 		"foes": [["veu", 1600], ["espirito", 2200, 320], ["miragem", 3000], ["veu", 3700], ["espirito", 4400, 300], ["miragem", 4850], ["veu", 5700], ["miragem", 6200], ["espirito", 6600, 320]],
-		"prompts": [[150, "Fase 7 — Zafir, a cidade-miragem"], [850, "Lanterna do desejo: a fumaça rosa troca esquerda e direita. Golpeie a lanterna para apagá-la."]],
+		"prompts": [[150, "Zafir, a cidade-miragem"], [850, "Lanterna do desejo: a fumaça rosa troca esquerda e direita. Golpeie a lanterna para apagá-la."]],
 		"events": [[40, "intro_zafir"], [3800, "aliado_zafir"]],
 		"breakables": [[2700, 110, 100, "caixa", "caixa_1"], [1800, 90, 120, "jaula", "jaula_1"], [4000, 90, 120, "jaula", "jaula_2"], [6850, 90, 120, "jaula", "jaula_3"]],
 		"pickups": [[3550, 480, "cura"], [5060, 290, "ki"], [6800, 60, "cura"], [6350, 480, "vida"]],
@@ -235,7 +235,7 @@ const L := {
 	"luaroxa": {
 		"bg_chao": 0.86,
 		"nevoa_chao": Color(0.13, 0.05, 0.22),
-		"nome": "Fase 8 — Corte da Lua Roxa",
+		"nome": "Corte da Lua Roxa",
 		"bg": "luaroxa", "chao_de": "luaroxa", "musica": "fase_luaroxa", "amb": "", "particulas": "petalas",
 		"chao": Color(0.07, 0.05, 0.10), "borda": Color(0.45, 0.35, 0.55),
 		"largura": 8600.0, "inicio": 200.0, "luke_inicio": true,
@@ -245,7 +245,7 @@ const L := {
 		# estandartes da soberba: enquanto de pé, lâminas da lua caem sobre Ren (cortar o estandarte)
 		"estandartes": [[1100.0, 500.0, 1900.0], [3300.0, 2400.0, 3850.0], [5300.0, 4300.0, 5950.0], [6900.0, 6400.0, 7250.0]],
 		"foes": [["guardalua", 1300], ["guardalua", 1800], ["arqueiro", 3300], ["guardalua", 3450], ["guardalua", 4500], ["arqueiro", 5700], ["guardalua", 5650], ["guardalua", 6650], ["guardalua", 7050]],
-		"prompts": [[150, "Fase 8 — Corte da Lua Roxa"], [700, "Estandarte da Soberba: enquanto estiver de pé, lâminas da lua caem sobre você. Corte o estandarte."]],
+		"prompts": [[150, "Corte da Lua Roxa"], [700, "Estandarte da Soberba: enquanto estiver de pé, lâminas da lua caem sobre você. Corte o estandarte."]],
 		"events": [[40, "intro_luaroxa"], [4450, "aliado_luaroxa"]],
 		"breakables": [[4900, 110, 100, "caixa", "caixa_1"], [1600, 90, 120, "jaula", "jaula_1"], [3550, 90, 120, "jaula", "jaula_2"], [7150, 90, 120, "jaula", "jaula_3"]],
 		"pickups": [[3080, 560, "cura"], [5470, 690, "ki"], [7200, 60, "cura"], [5070, 540, "vida"]],
@@ -361,7 +361,7 @@ const L := {
 			[3520, "laminas", "Cidade das Lâminas", "Mei Shian — Inveja"],
 			[4000, "zafir", "Zafir, a miragem", "Shuyin — Luxúria"],
 			[4480, "luaroxa", "Corte da Lua Roxa", "Seiran — Soberba"],
-			[4960, "fortaleza", "Fortaleza das Torres", "O Senhor dos Sete Pecados"],
+			[4960, "fortaleza", "Fortaleza das Sete Torres", "O Senhor dos Sete Pecados"],
 		],
 	},
 }
@@ -376,7 +376,7 @@ const D := {
 	],
 	"masmorra_chave": [
 		["ren", "As chaves do carcereiro! Pequeno... você é mais esperto que todos os guardas desta masmorra."],
-		["ren", "Meu pai forjou as engrenagens destes portões. Se alguém sabe abri-los por dentro, sou eu. Vamos!"],
+		["ren", "Agora, o portão da cidade. Eu sei onde fica o ponto fraco das engrenagens. Vamos!"],
 	],
 	"intro_ferreiros_2": [
 		["ren", "Ar livre... e a cidade inteira em chamas. Pequeno, mostra o caminho!"],
@@ -393,13 +393,13 @@ const D := {
 		["guarda", "Gente ou cachorro, tanto faz! O selo não escolhe a carne. Esta noite até os vira-latas sangram por ele. Quieto, sarnento!"],
 		["luke", "Caim! Caim!... (o cãozinho chora, encolhido no chão)"],
 		["ren", "Solta o animal, soldado."],
-		["guarda", "Um marcado fora da praça? Melhor ainda. O selo não se importa se a oferenda chega inteira."],
+		["guarda", "Um marcado fugido da masmorra? Melhor ainda. O selo não se importa se a oferenda chega inteira."],
 	],
 	"amizade_1": [
 		["ren", "Pronto, pequeno. Ninguém mais vai te ferir esta noite."],
 		["luke", "Cai... cai..."],
 		["ren", "Você está sangrando. A bota dele abriu um corte no seu pescoço... Fica quieto, deixa eu ver."],
-		["ren", "E que medalhão é esse? Ouro antigo... com o símbolo de Arashi, gravado por uma mão que não conheço."],
+		["ren", "E que pingente é esse? Ouro antigo... com o símbolo de Arashi, gravado por uma mão que não conheço."],
 		["ren", "Não tenho atadura. Mas tenho isto."],
 	],
 	"amizade_2": [
@@ -439,7 +439,7 @@ const D := {
 	"fim_baku": [
 		["baku", "Impossível... a Ira... não se apaga..."],
 		["baku", "Essa marca nas engrenagens do selo... é marca de ferreiro. Igual à sua."],
-		["baku", "Pergunta ao velho... quem forjou a nossa prisão..."],
+		["baku", "Pergunte aos velhos ferreiros... quem forjou a nossa prisão..."],
 		["ren", "Fala, demônio! O que você sabe do meu ofício?"],
 	],
 	"intro_vila": [
@@ -454,12 +454,20 @@ const D := {
 		["tetsu", "Os sete selos estão ligados uns aos outros. Quando a oferenda de Arashi se rompeu pela metade, todos racharam na mesma noite."],
 		["ren", "Então ainda há um jeito de prendê-los outra vez?"],
 		["tetsu", "Há. Cada demônio carrega dentro de si o fragmento do próprio selo. Derrote-o, e o fragmento volta a dormir. Sete fragmentos, e o mundo terá uma chance."],
-		["tetsu", "Baku, a Ira, recuou para o Vale das Torii. A luz daquele medalhão o feriu, mas não o venceu."],
-		["ren", "O medalhão de Luke... o que é ele, mestre?"],
+		["tetsu", "Baku, a Ira, recuou para o Vale das Torii. A luz daquele pingente o feriu, mas não o venceu."],
+		["ren", "O pingente de Luke... o que é ele, mestre?"],
 		["tetsu", "...Uma pergunta para outro dia. Cuide bem desse cão. Ele escolheu você antes que você o escolhesse."],
 		["tetsu", "Antes de partir, lembre: segure DEFESA diante do golpe; no instante exato, o inimigo vacila. Toque DEFESA duas vezes para rolar."],
 		["tetsu", "Cada aparo perfeito e cada esquiva no limite alimentam a sua Ruptura, a força do espírito. É ela que desperta os poderes."],
-		["tetsu", "Vá. A torii do Vale das Torii já está aberta. E volte com vida."],
+		["tetsu", "Vá. O caminho para o Vale das Torii já está aberto. E volte com vida."],
+	],
+	# (v0.31) demo: sem o Refúgio, o Ren lembra o que o mestre disse (curto)
+	"tetsu_demo": [
+		["ren", "Vale das Torii. Antes de eu partir do Refúgio, o mestre Tetsu me avisou..."],
+		["tetsu", "(Na memória de Ren) Baku, a Ira, recuou para o Vale das Torii. A luz do pingente o feriu, mas não o venceu."],
+		["tetsu", "(Na memória de Ren) Cada demônio guarda o fragmento do próprio selo. Derrote-o, e o poder dele será seu."],
+		["tetsu", "(Na memória de Ren) Diante do golpe, segure DEFESA: no instante exato, o inimigo vacila. Toque DEFESA duas vezes para rolar."],
+		["ren", "Vamos, Luke. Hoje a Ira cai."],
 	],
 	"tetsu_2": [
 		["tetsu", "Sente isto? A ira de Baku agora corre na sua mão. Toque no nome do poder, no alto, para empunhá-la; o botão PODER a desperta quando a Ruptura bastar."],
@@ -528,7 +536,7 @@ const D := {
 	# ---- v0.17: Porto de Qinglong (Avareza) ----
 	"intro_porto": [
 		["ren", "O porto de Qinglong. Navios cheios de ouro... e pescadores que não têm uma rede inteira."],
-		["ren", "Cada baú aqui foi tirado das mãos de alguém. Cuidado com o que abres, Ren."],
+		["ren", "Cada baú aqui foi tirado das mãos de alguém. Cuidado com o que abrir, Ren."],
 	],
 	"aliado_porto": [
 		["jun", "Ei, ferreiro! Não toque nesse ouro. Tudo o que brilha neste cais tem dono... e o dono tem mil mãos."],
@@ -597,14 +605,14 @@ const D := {
 	],
 	"tetsu_morte": [
 		["ren", "MESTRE!"],
-		["tetsu", "...Ugh. Velho demais para correr... mas não para isto."],
+		["tetsu", "...Argh. Velho demais para correr... mas não para isto."],
 		["ren", "Mestre! Não, não, não... aguenta, por favor!"],
 		["tetsu", "Escute, filho. Não há tempo para a história inteira, então ouça só a verdade."],
 		["tetsu", "Os sete selos não foram feitos pelas Casas. Foram forjados por ferreiros, fundidores, cordoeiros, tecelões. Gente comum."],
 		["tetsu", "As Casas mataram os artesãos, apagaram os nomes e gravaram os delas no aço. Meu mestre foi o último dessa linhagem. Eu era aprendiz dele. Fugi. Me calei por medo a vida inteira."],
 		["tetsu", "O seu sangue de ferreiro reconhece o selo porque foi o seu povo que o fez. Você não é o culpado, Ren. É o herdeiro."],
 		["luke", "Ainn... ainn..."],
-		["tetsu", "Cuide do cão... ele escolheu você... como um dia escolheu outro ferreiro..."],
+		["tetsu", "Cuide do cão... ele escolheu você... como um cão, um dia, escolheu outro ferreiro..."],
 		["ren", "Mestre? ...MESTRE!"],
 	],
 	"tumulo_tetsu": [
@@ -646,8 +654,8 @@ const D := {
 		["tetsu", "Quando ele se curva, ofegante, é a sua hora."],
 	],
 	"fim_shin": [
-		["shinoni", "Ugh... esse cão... o medalhão..."],
-		["shinoni", "Eu tive um igual. Ele latia junto às grades... na noite em que abri o meu portão."],
+		["shinoni", "Argh... esse cão... o pingente..."],
+		["shinoni", "Eu tive um cão com um igual. Ele latia junto às grades... na noite em que abri o meu portão."],
 		["ren", "Você... era um ferreiro."],
 		["shinoni", "Ainda sou. Debaixo disto tudo."],
 	],
@@ -681,12 +689,12 @@ const D := {
 	"chefe_shuyin": [
 		["shuyin", "Você chegou tão cansado, ferreiro... Fique. Aqui ninguém morre, ninguém trabalha, ninguém chora."],
 		["shuyin", "Quer o seu mestre de volta? Olhe: ele está ali, sorrindo diante da forja. Basta largar a espada."],
-		["ren", "O meu mestre dorme debaixo das pedras que eu mesmo empilhei. Não me vendas fumaça."],
+		["ren", "O meu mestre dorme debaixo das pedras que eu mesmo empilhei. Não me venda fumaça."],
 		["shuyin", "Então dance comigo até esquecer o caminho de casa."],
 	],
 	"fim_shuyin": [
-		["shuyin", "Ninguém... nunca recusou o meu paraíso..."],
-		["ren", "Um paraíso de onde ninguém volta para casa é só uma jaula mais bonita."],
+		["shuyin", "Ninguém... nunca recusou o meu jardim..."],
+		["ren", "Um jardim de onde ninguém volta para casa é só uma jaula mais bonita."],
 		["shuyin", "A seda do meu selo... tecida por mãos calejadas... eu queria tanto que fossem macias..."],
 	],
 	"dica_shuyin": [
@@ -743,8 +751,8 @@ const D := {
 		["hana", "Mei Shian inveja até isso: o que foi feito com amor. Cuidado: ela vai te mostrar quem você podia ser."],
 	],
 	"chefe_mei": [
-		["mei", "Que olhos tristes, ferreiro. Perdeste alguém? Eu posso ser ele. Posso ser qualquer um."],
-		["mei", "Mas você... você tem algo que eu nunca tive. Alguém que morreu por você. Isso eu quero."],
+		["mei", "Que olhos tristes, ferreiro. Perdeu alguém? Eu posso ser ele. Posso ser qualquer um."],
+		["mei", "Mas você... você tem algo que eu nunca tive. Alguém que deu a vida pelos seus. Isso eu quero."],
 		["ren", "Não se rouba o amor de ninguém, demônio. Nem com mil espelhos."],
 		["mei", "Então vou te quebrar até você ser só reflexo."],
 	],
@@ -781,7 +789,7 @@ const D := {
 		["shin", "A fome também é sua agora. Você a sentiu rasgar o seu peito, não sentiu?"],
 		["shin", "O vermelho dos seus olhos é o mesmo da minha lua. Você já está ficando parecido comigo."],
 		["luke", "Grrr... Au! Au!"],
-		["shin", "...Esse cão. Esse medalhão. Não pode ser."],
+		["shin", "...Esse cão. Esse pingente. Não pode ser."],
 	],
 	# ---- v0.13: a origem da Forma Carmesim (Tetsu explica no Refúgio) ----
 	"tetsu_carmesim": [
@@ -797,7 +805,7 @@ const D := {
 	# ---- v0.13: memória jogável — a noite do portão ----
 	"memoria_porta": [
 		["ren", "(Outra vez este sonho.) O eixo-mestre... foi aqui. Meu pai o forjou para nunca ceder."],
-		["ren", "Eu sabia que, se o rompesse, as engrenagens dos selos girariam juntas. Sabia... e rompi assim mesmo."],
+		["ren", "Eu não sabia que, ao rompê-lo, as engrenagens dos selos girariam juntas. E, se soubesse... teria rompido assim mesmo."],
 	],
 	"memoria_fim": [
 		["ren", "O povo passou. E atrás dele, saindo das sombras, sete vozes riram ao mesmo tempo."],
@@ -826,7 +834,7 @@ const D := {
 		["tetsu", "Quando ele saltar com a barriga, pule a onda. Depois ele arqueja: é a sua hora."],
 	],
 	"segredo_nevoa": [
-		["ren", "A Bocarra de Jade engoliu a névoa... e atrás dela dormia um fragmento de selo esquecido."],
+		["ren", "A Bocarra de Jade engoliu a névoa... e atrás dela dormia uma lasca de aço consagrado."],
 	],
 	"segredo_selo": [
 		["ren", "O selo carmesim cedeu ao meu sangue. Que poder é este, que abre o que nem a fúria abria?"],
@@ -856,7 +864,7 @@ const D := {
 		["ren", "Fica ao meu lado, amigo. Enquanto eu ouvir você latir, sempre vou voltar."],
 	],
 	"segredo": [
-		["ren", "Uma câmara oculta... e um fragmento de selo, ainda morno."],
+		["ren", "Uma câmara oculta... e uma lasca de aço consagrado, ainda morna."],
 	],
 }
 
@@ -866,7 +874,7 @@ const RESGATE := {
 		"grito": "Os soldados das Sete Casas nos prenderam aqui para a Ira!",
 		"falas": [
 			"Íamos ser executados por gritar de fome diante dos soldados. Você nos deu outra noite de vida.",
-			"Meu irmão ficou no Vale. Se você o vir... diga a ele que eu esperei.",
+			"Meu irmão foi levado para outra jaula deste Vale. Se você o vir... diga a ele que eu esperei.",
 			"A Ira deles era maior que a nossa culpa. Obrigado, ferreiro.",
 		],
 	},

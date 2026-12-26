@@ -7,6 +7,7 @@ const ART := {"baku": "baku2", "xui": "xui", "wu": "wu", "kairen": "kairen", "me
 const OUTFIT := {"furia": "Com este poder equipado, a mão de Ren arde em chamas e uma aura de brasas o envolve.", "jade": "Com este poder equipado, três contas de jade orbitam Ren e uma névoa verde o acompanha.", "vazio": "Com este poder equipado, um sininho de bronze balança no cinto de Ren e uma névoa violeta fria o acompanha.", "coleta": "Com este poder equipado, uma braçadeira com mãos de jade envolve o braço de Ren.", "reflexo": "Com este poder equipado, um caco de espelho verde brilha preso à faixa de Ren.", "ilusao": "Com este poder equipado, um leque rubro pende da faixa de Ren e pétalas rosadas o acompanham.", "aereo": "Com este poder equipado, uma coroa de pontas dourada brilha às costas de Ren."}
 
 var _picked := false
+var _pronto := false   # só aceita a escolha depois da revelação
 
 func _ready() -> void:
 	var bg := TextureRect.new()
@@ -49,7 +50,7 @@ func _ready() -> void:
 	hbp.add_child(pl)
 	pc.add_child(hbp)
 	root.add_child(pc)
-	var sub := Game.label("Escolha 1 item (fica com você para sempre):", 19, Color(1, 0.9, 0.75))
+	var sub := Game.label("Escolha 1 item:" if Game.DEMO else "Escolha 1 item (fica com você para sempre):", 19, Color(1, 0.9, 0.75))
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	root.add_child(sub)
 	var hb := HBoxContainer.new()
@@ -79,10 +80,76 @@ func _ready() -> void:
 		hb.add_child(b)
 	if pool.is_empty():
 		hb.add_child(Game.button("CONTINUAR", func(): _pick("")))
-	Game.sfx("powerup", -2.0)
+	_revelar(root, p, info["cor"], vs)
+
+# (v0.31) revelação do poder roubado: o ícone surge grande com anel de luz e faíscas, treme e só então o painel aparece
+func _revelar(root: Control, p: String, cor: Color, vs: Vector2) -> void:
+	root.modulate.a = 0.0
+	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var centro := vs * 0.5
+	var anel := Line2D.new()
+	anel.width = 6.0
+	anel.default_color = Color(cor.r, cor.g, cor.b, 0.9)
+	for i in range(49):
+		var a := TAU * i / 48.0
+		anel.add_point(Vector2(cos(a), sin(a)) * 60.0)
+	anel.position = centro
+	anel.scale = Vector2(0.2, 0.2)
+	add_child(anel)
+	var fa := CPUParticles2D.new()
+	fa.position = centro
+	fa.emitting = false
+	fa.one_shot = true
+	fa.amount = 60
+	fa.lifetime = 1.0
+	fa.explosiveness = 0.95
+	fa.spread = 180.0
+	fa.initial_velocity_min = 180.0
+	fa.initial_velocity_max = 420.0
+	fa.gravity = Vector2(0, 260)
+	fa.scale_amount_min = 3.0
+	fa.scale_amount_max = 6.0
+	fa.color = cor.lightened(0.3)
+	add_child(fa)
+	var ic := TextureRect.new()
+	var ipp := "res://assets/icons/%s.png" % p
+	if ResourceLoader.exists(ipp):
+		ic.texture = load(ipp)
+	ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	ic.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	ic.size = Vector2(180, 180)
+	ic.pivot_offset = Vector2(90, 90)
+	ic.position = centro - Vector2(90, 90)
+	ic.scale = Vector2(0.1, 0.1)
+	add_child(ic)
+	var nome := Game.label(tr("PODER ROUBADO"), 30, Color(1, 0.88, 0.55))
+	nome.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	nome.add_theme_constant_override("outline_size", 8)
+	nome.add_theme_color_override("font_outline_color", Color(0.1, 0.02, 0.02))
+	nome.size = Vector2(vs.x, 40)
+	nome.position = Vector2(0, centro.y + 105)
+	nome.modulate.a = 0.0
+	add_child(nome)
+	Game.sfx("power", -2.0)
+	var tw := create_tween()
+	tw.tween_property(ic, "scale", Vector2(1.35, 1.35), 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.parallel().tween_property(anel, "scale", Vector2(2.6, 2.6), 0.6).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+	tw.parallel().tween_property(anel, "modulate:a", 0.0, 0.7)
+	tw.tween_callback(func(): fa.emitting = true; Game.sfx("powerup", -2.0); Game.flash(Color(cor.r, cor.g, cor.b, 0.5), 0.25))
+	tw.tween_property(ic, "scale", Vector2.ONE, 0.2)
+	tw.parallel().tween_property(nome, "modulate:a", 1.0, 0.2)
+	for i in range(6):
+		tw.tween_property(ic, "position:x", centro.x - 90 + (6.0 if i % 2 == 0 else -6.0), 0.04)
+	tw.tween_property(ic, "position:x", centro.x - 90, 0.04)
+	tw.tween_interval(0.7)
+	tw.tween_property(ic, "modulate:a", 0.0, 0.3)
+	tw.parallel().tween_property(nome, "modulate:a", 0.0, 0.3)
+	tw.parallel().tween_property(root, "modulate:a", 1.0, 0.35)
+	tw.tween_callback(func(): root.mouse_filter = Control.MOUSE_FILTER_PASS; _pronto = true)
 
 func _pick(k: String) -> void:
-	if _picked:
+	if _picked or not _pronto:
 		return
 	_picked = true
 	if k != "":

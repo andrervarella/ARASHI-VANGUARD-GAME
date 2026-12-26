@@ -24,26 +24,26 @@ func setup(lv: Node) -> void:
 	for x in D.get("sinos", []):
 		var b := {"x": float(x), "t": 0.0}
 		bells.append(b)
-		lv._interactables.append({"rect": Rect2(x - 110, GY - 260, 220, 260), "prompt": "ATACAR: tocar o sino", "cb": func(): ring_bell(b), "pos": Vector2(x, GY - 250)})
+		lv._interactables.append({"rect": Rect2(x - 110, GY - 260, 220, 260), "prompt": "ESPADA: tocar o sino", "cb": func(): ring_bell(b), "pos": Vector2(x, GY - 250)})
 	for x in D.get("baus", []):
 		var c := {"x": float(x), "open": false}
 		chests.append(c)
-		lv._interactables.append({"rect": Rect2(x - 90, GY - 140, 180, 140), "prompt": "ATACAR: abrir o baú", "cb": func(): open_chest(c), "pos": Vector2(x, GY - 130)})
+		lv._interactables.append({"rect": Rect2(x - 90, GY - 140, 180, 140), "prompt": "ESPADA: abrir o baú", "cb": func(): open_chest(c), "pos": Vector2(x, GY - 130)})
 	for x in D.get("espelhos", []):
 		mirrors.append({"x": float(x), "usado": false})
 	for x in D.get("lanternas", []):
 		var ln := {"x": float(x), "on": true, "cd": 0.0, "warn": 0.0}
 		lanterns.append(ln)
-		lv._interactables.append({"rect": Rect2(x - 100, GY - 300, 200, 300), "prompt": "ATACAR: apagar a lanterna", "cb": func(): apaga_lanterna(ln), "pos": Vector2(x, GY - 290)})
+		lv._interactables.append({"rect": Rect2(x - 100, GY - 300, 200, 300), "prompt": "ESPADA: apagar a lanterna", "cb": func(): apaga_lanterna(ln), "pos": Vector2(x, GY - 290)})
 	for e in D.get("estandartes", []):
 		var bn := {"x": float(e[0]), "x0": float(e[1]), "x1": float(e[2]), "on": true, "cd": 1.6, "alvo": 0.0, "aviso": 0.0}
 		banners.append(bn)
-		lv._interactables.append({"rect": Rect2(float(e[0]) - 90, GY - 330, 180, 330), "prompt": "ATACAR: cortar o estandarte", "cb": func(): corta_estandarte(bn), "pos": Vector2(e[0], GY - 320)})
+		lv._interactables.append({"rect": Rect2(float(e[0]) - 90, GY - 330, 180, 330), "prompt": "ESPADA: cortar o estandarte", "cb": func(): corta_estandarte(bn), "pos": Vector2(e[0], GY - 320)})
 	if D.has("aliado"):
 		var al: Array = D["aliado"]
 		var v = lv._villager(al[1], Vector2(al[0], GY + 2.0), -1, "idle")
 		var key := "aliado_" + String(lv.level_id)
-		lv._interactables.append({"rect": Rect2(float(al[0]) - 80, GY - 170, 160, 170), "prompt": "ATACAR: ouvir", "cb": func(): lv.say(key), "pos": Vector2(al[0], GY - 175)})
+		lv._interactables.append({"rect": Rect2(float(al[0]) - 80, GY - 170, 160, 170), "prompt": "ESPADA: ouvir", "cb": func(): lv.say(key), "pos": Vector2(al[0], GY - 175)})
 		v.z_index = 0
 	_fog_layer = Node2D.new()
 	_fog_layer.z_index = 22

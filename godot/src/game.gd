@@ -1,7 +1,7 @@
 extends Node
 # Autoload "Game": progresso, troca de cenas, sprites, sons e música.
 
-const VERSION := "v0.30 · demo pública · 25/12/2026"
+const VERSION := "v0.31 · polimento e demo enxuta · 25/12/2026"
 # (v0.30) demo pública: build com o recurso "demo" (preset WebDemo). Começo da história + 1º chefe e tela de resultado para compartilhar.
 var DEMO := OS.has_feature("demo") or OS.get_cmdline_user_args().has("--demo")
 var SAVE_PATH := "user://arashi_demo.json" if (OS.has_feature("demo") or OS.get_cmdline_user_args().has("--demo")) else "user://arashi_save.json"
@@ -16,6 +16,10 @@ const LANGS := ["pt", "en", "zh"]
 const LANG_NOMES := {"pt": "PORTUGUÊS", "en": "ENGLISH", "zh": "中文"}
 const CFG_PATH := "user://arashi_cfg.json"
 var lang := "pt"
+# (v0.31) opções do jogador (salvas em CFG_PATH junto com o idioma)
+var vol_musica := 0.8
+var vol_efeitos := 1.0
+var vibrar := true
 var _traducoes := {}
 
 func _init_lang() -> void:
@@ -31,6 +35,9 @@ func _init_lang() -> void:
 		var d = JSON.parse_string(FileAccess.get_file_as_string(CFG_PATH))
 		if typeof(d) == TYPE_DICTIONARY:
 			l = String(d.get("lang", ""))
+			vol_musica = clampf(float(d.get("vol_musica", 0.8)), 0.0, 1.0)
+			vol_efeitos = clampf(float(d.get("vol_efeitos", 1.0)), 0.0, 1.0)
+			vibrar = bool(d.get("vibrar", true))
 	if not l in LANGS:
 		var so := OS.get_locale_language()
 		l = so if so in ["en", "zh"] else "pt"
@@ -53,9 +60,103 @@ func set_lang(l: String, gravar := true) -> void:
 				_traducoes[l] = t
 	TranslationServer.set_locale(l)
 	if gravar:
-		var f := FileAccess.open(CFG_PATH, FileAccess.WRITE)
-		if f:
-			f.store_string(JSON.stringify({"lang": l}))
+		salvar_cfg()
+
+func salvar_cfg() -> void:
+	var f := FileAccess.open(CFG_PATH, FileAccess.WRITE)
+	if f:
+		f.store_string(JSON.stringify({"lang": lang, "vol_musica": vol_musica, "vol_efeitos": vol_efeitos, "vibrar": vibrar}))
+	aplicar_volumes()
+
+# volumes por barramento (sem efeitos de áudio nos barramentos: na web o filtro silenciava tudo, v0.13.1)
+func aplicar_volumes() -> void:
+	for par in [["Musica", vol_musica], ["Efeitos", vol_efeitos]]:
+		var i := AudioServer.get_bus_index(par[0])
+		if i == -1:
+			AudioServer.add_bus()
+			i = AudioServer.bus_count - 1
+			AudioServer.set_bus_name(i, par[0])
+			AudioServer.set_bus_send(i, "Master")
+		AudioServer.set_bus_volume_db(i, linear_to_db(maxf(float(par[1]), 0.001)))
+		AudioServer.set_bus_mute(i, float(par[1]) <= 0.01)
+
+# (v0.31) tela de opções (título e pausa): volume da música, dos efeitos e vozes, vibração
+func abrir_opcoes(ao_fechar := Callable()) -> void:
+	var cl := CanvasLayer.new()
+	cl.layer = 60
+	cl.process_mode = Node.PROCESS_MODE_ALWAYS
+	get_tree().root.add_child(cl)
+	var vs := get_viewport().get_visible_rect().size
+	var fundo := ColorRect.new()
+	fundo.color = Color(0, 0, 0, 0.7)
+	fundo.set_anchors_preset(Control.PRESET_FULL_RECT)
+	cl.add_child(fundo)
+	var pc := PanelContainer.new()
+	pc.add_theme_stylebox_override("panel", panel_style(0.94))
+	pc.custom_minimum_size = Vector2(440, 0)
+	cl.add_child(pc)
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 14)
+	pc.add_child(vb)
+	var t := label("OPÇÕES", 28, Color(1, 0.86, 0.55))
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	vb.add_child(t)
+	for item in [["Música", "vol_musica"], ["Efeitos e vozes", "vol_efeitos"]]:
+		var hb := HBoxContainer.new()
+		hb.add_theme_constant_override("separation", 12)
+		var l := label(item[0], 18, Color(1, 0.95, 0.85), false)
+		l.custom_minimum_size = Vector2(170, 0)
+		hb.add_child(l)
+		var sl := HSlider.new()
+		sl.min_value = 0.0
+		sl.max_value = 1.0
+		sl.step = 0.05
+		sl.value = float(get(item[1]))
+		sl.custom_minimum_size = Vector2(220, 36)
+		var trilho := StyleBoxFlat.new()
+		trilho.bg_color = Color(0.08, 0.05, 0.05)
+		trilho.border_color = Color(0.78, 0.6, 0.3)
+		trilho.set_border_width_all(2)
+		trilho.set_corner_radius_all(6)
+		trilho.content_margin_top = 5
+		trilho.content_margin_bottom = 5
+		var cheio := trilho.duplicate()
+		cheio.bg_color = Color(0.7, 0.08, 0.08)
+		sl.add_theme_stylebox_override("slider", trilho)
+		sl.add_theme_stylebox_override("grabber_area", cheio)
+		sl.add_theme_stylebox_override("grabber_area_highlight", cheio)
+		if ResourceLoader.exists("res://assets/ui/slider_knob.png"):
+			var kt: Texture2D = load("res://assets/ui/slider_knob.png")
+			sl.add_theme_icon_override("grabber", kt)
+			sl.add_theme_icon_override("grabber_highlight", kt)
+		sl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var campo: String = item[1]
+		sl.value_changed.connect(func(v): set(campo, v); aplicar_volumes(); if campo == "vol_efeitos": sfx("ui_ok", -4.0))
+		hb.add_child(sl)
+		vb.add_child(hb)
+	var bv := button("", func(): pass, 18)
+	var _txt_vib := func(): bv.text = tr("Vibração: LIGADA") if vibrar else tr("Vibração: DESLIGADA")
+	_txt_vib.call()
+	bv.pressed.connect(func(): vibrar = not vibrar; _txt_vib.call(); vibra(60); sfx("ui_ok"))
+	vb.add_child(bv)
+	var bf := button("FECHAR", func():
+		salvar_cfg()
+		sfx("ui_back")
+		cl.queue_free()
+		if ao_fechar.is_valid():
+			ao_fechar.call(), 20)
+	vb.add_child(bf)
+	pc.reset_size()
+	pc.position = (vs - pc.size) / 2.0
+
+# vibração curta no celular (navegador Android); desligável nas opções
+func vibra(ms: int) -> void:
+	if not vibrar:
+		return
+	if OS.has_feature("web"):
+		JavaScriptBridge.eval("try{navigator.vibrate&&navigator.vibrate(%d)}catch(e){}" % ms)
+	else:
+		Input.vibrate_handheld(ms)
 
 # Pasta da narração: o português fica em assets/voz/; os outros em assets/voz/<lang>/
 func voz_path(story_id: String, n: int) -> String:
@@ -128,6 +229,7 @@ var _sfx_cache := {}
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	aplicar_volumes()
 	_fade_layer = CanvasLayer.new()
 	_fade_layer.layer = 100
 	add_child(_fade_layer)
@@ -138,15 +240,18 @@ func _ready() -> void:
 	_fade_layer.add_child(_fade)
 	for i in range(10):
 		var p := AudioStreamPlayer.new()
-		p.bus = "Master"
+		p.bus = "Efeitos"
 		add_child(p)
 		_sfx_players.append(p)
 	_music = AudioStreamPlayer.new()
+	_music.bus = "Musica"
 	add_child(_music)
 	# (v0.13.1) sem barramento/filtro extra: o filtro passa-baixa silenciava TODO o áudio na web
 	_amb = AudioStreamPlayer.new()
+	_amb.bus = "Musica"
 	add_child(_amb)
 	_init_lang()
+	aplicar_volumes()
 	new_game()
 	var la := OS.get_cmdline_user_args().find("--lang")
 	if la != -1:
@@ -246,10 +351,18 @@ func goto(kind: String, arg = null) -> void:
 		"demo_fim": n = load("res://src/demo_fim.gd").new()
 		_: n = load("res://src/title.gd").new()
 	current = n
+	if kind == "level" or kind == "demo_fim":
+		marco(String(arg) if kind == "level" else "venceu")
 	n.add_to_group("cena")
 	get_tree().root.add_child(n)
 	_going = false
 	fade_in()
+
+# (v0.31) demo: marco de progresso para a contagem do Vercel (cada marco vira uma "página" no painel)
+func marco(nome: String) -> void:
+	if not DEMO or not OS.has_feature("web"):
+		return
+	JavaScriptBridge.eval("try{history.pushState({},'','/%s')}catch(e){}" % nome)
 
 # Para onde ir depois de cada etapa (roteiro das fases 1 e 2).
 func advance(from: String) -> void:

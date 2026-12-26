@@ -14,6 +14,7 @@ const S := {
 	},
 	"abertura": {
 		"musica": "abertura",
+		"demo": [1, 2, 11, 12, 13, 14],   # (v0.31) na demo: só o essencial (~1 min até jogar)
 		"quadros": [
 			{"img": "mapa", "txt": "Houve um tempo em que as trevas cobriram as Sete Terras.", "texto_tela": true},
 			{"img": "ritual", "txt": "Do coração corrompido dos homens nasceu uma maldição. E da maldição nasceram demônios.", "texto_tela": true},
@@ -34,6 +35,7 @@ const S := {
 	},
 	"cicatriz": {
 		"musica": "titulo",
+		"demo": [1, 3, 4, 5],
 		"quadros": [
 			{"img": "fuga", "txt": "Enquanto Ren enfrentava a Ira, o povo de Arashi fugia rumo às montanhas."},
 			{"img": "baku2", "txt": "Ren caiu ferido. A lâmina de Baku deixou em seu rosto uma marca que arde como brasa."},

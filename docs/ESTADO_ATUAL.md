@@ -11,6 +11,18 @@
 - Estágio: **demo jogável das fases 1 a 6 (T-026/T-027)**, aguardando o dono jogar no celular
 - Quem está com a vez: dono (jogar e dar retorno)
 
+## v0.31 — 25/12/2026 — Polimento e demo mais enxuta
+- **Demo:** abertura com 4 quadros (~45 s até jogar, antes ~2 min), cena depois da primeira derrota com 3 quadros, lembrança curta do mestre Tetsu na entrada do Vale das Torii (no lugar da fala longa; deixa claro que é lembrança). Contagem de progresso no Vercel (Web Analytics): cada marco vira uma "página" no painel — `/comecou`, `/masmorra`, `/ferreiros`, `/torii`, `/venceu`, `/compartilhou`, `/seguiu`.
+- **Entrada de chefe (todos):** faixas de cinema, rugido, tremida, nome enorme com o título e a barra de vida enchendo do zero.
+- **Ajuda honesta:** a dica do Tetsu na 3ª queda já existia; agora, a partir da 3ª queda no mesmo chefe, ele também começa com 20% menos vida (aviso na tela).
+- **Vitória:** revelação do poder roubado (ícone grande, anel de luz, faíscas, tremida) antes do painel de itens; a escolha só vale depois da revelação.
+- **Opções** (título e pausa): volume da música, volume de efeitos e vozes, vibração liga/desliga (salvo). Vibração curta ao levar golpe, no aparo perfeito, ao cair e na morte do chefe.
+- **Som dos golpes:** 4 sons de acerto sorteados (2 novos do PixelLab) com tom variando ±10%.
+- **Direcional de toque com arte própria** (PixelLab): aro dourado com rubis e botão de joia, no mesmo estilo dos botões.
+- **Avisos na tela** mais baixos, sem cobrir o painel do poder.
+- **Pedidos:** lote 2 de imagens (P23–P34, as 12 cenas ainda em pixel art) em `docs/PEDIDOS_DE_IMAGEM.md`; prompts do Google Flow das cutscenes C3–C7 em `docs/PROMPTS_FLOW_C3_C7.md`.
+- Testado (EMULADO): entrada dos 9 chefes sem erro, vitória, opções, abertura curta da demo levando à masmorra. Não jogado no celular; som não ouvido.
+
 ## v0.30 — 25/12/2026 — Demo pública para divulgar
 - **Link separado:** https://arashi-vanguard-demo.vercel.app — build com o recurso `demo` (preset `WebDemo`), save próprio (`arashi_demo.json`).
 - **Roteiro da demo:** entrada → abertura → masmorra → ferreiros (Baku vence, o Luke salva) → cicatriz → chegada ao Refúgio → **direto ao Vale das Torii**, com o mestre Tetsu falando no começo (história + aparar/rolar) → vencer Baku → recompensa (rouba o poder) → **tela de resultado**.
