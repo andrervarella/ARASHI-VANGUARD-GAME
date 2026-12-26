@@ -22,6 +22,7 @@
 - **Avisos na tela** mais baixos, sem cobrir o painel do poder.
 - **Revisão independente de texto (30 itens, quase todos corrigidos):** abertura/cicatriz da demo com os quadros que explicam demônios, povo marcado e cicatriz; lembrança do Tetsu marcada como memória; "ATACAR" → "ESPADA" nas interações; "medalhão" → "pingente" nas falas (igual à narração); fragmento de selo do cenário virou "lasca de aço consagrado"; Shuyin sem "paraíso" (fica só no título do Xui); fases de ordem livre sem número; Yuna com sprite de moça; cor da Mei verde; tu/você padronizado; traduções EN/ZH das frases novas e fonte chinesa refeita.
 - Pendências: narração gravada da cicatriz quadro 2 diz "a cidade não foi tomada" (contradiz o incêndio; precisa regravar no MiniMax); conferir no celular se a vibração funciona no navegador.
+- Pendências visuais vistas ao gravar o reel (26/12): enfeites do alto do primeiro plano são formas chapadas (retângulos laranja no prólogo e na Cidade das Lâminas, folhas no Vale das Torii); nome "Corrente do Ferreiro" cortado na placa do poder; o portão do prólogo termina em corte reto; o Luke segue o Ren pelo ar entre plataformas; a corrente sai um pouco abaixo da mão no fim do lançamento.
 - **Pedidos:** lote 2 de imagens (P23–P34, as 12 cenas ainda em pixel art) em `docs/PEDIDOS_DE_IMAGEM.md`; prompts do Google Flow das cutscenes C3–C7 em `docs/PROMPTS_FLOW_C3_C7.md`.
 - Testado (EMULADO): entrada dos 9 chefes sem erro, vitória, opções, abertura curta da demo levando à masmorra. Não jogado no celular; som não ouvido.
 

@@ -3,6 +3,9 @@ extends Node
 
 func _ready() -> void:
 	var a := OS.get_cmdline_user_args()
+	# gravação de marketing: um "diretor" externo joga o Ren (marketing/gameplay-reel/); não vai no jogo publicado
+	if a.has("--diretor"):
+		get_tree().root.add_child.call_deferred(load(a[a.find("--diretor") + 1]).new())
 	var i := a.find("--go")
 	if i != -1 and a.size() > i + 2:
 		if a.has("--power"):

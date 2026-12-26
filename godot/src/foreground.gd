@@ -6,6 +6,7 @@ var level: Node
 var theme := "ferreiros"
 var largura := 6000.0
 var GY := 900.0
+var sem_topo := false   # só a gravação de marketing liga (marketing/gameplay-reel)
 const K := 0.35
 const SIL := Color(0.03, 0.02, 0.04, 0.93)
 
@@ -29,7 +30,8 @@ func _draw() -> void:
 	for i in range(n):
 		var x := 500.0 + i * 900.0 + (i % 3) * 120.0
 		if i % 2 == 0:
-			_top(x, i)
+			if not sem_topo:
+				_top(x, i)
 		else:
 			_low(x, i)
 	_grass()

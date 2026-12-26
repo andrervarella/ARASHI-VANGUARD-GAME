@@ -349,9 +349,10 @@ func _draw() -> void:
 			draw_string(font, r.position + Vector2(56, 40), tr("toque para trocar"), HORIZONTAL_ALIGNMENT_LEFT, 150, 10, Color(1, 0.85, 0.6, 0.7))
 	# --- pausa ---
 	var pr := _pause_rect()
-	draw_rect(pr, Color(0.05, 0.02, 0.04, 0.45))
-	draw_rect(Rect2(pr.get_center() + Vector2(-9, -11), Vector2(6, 22)), Color(1, 0.95, 0.85, 0.8))
-	draw_rect(Rect2(pr.get_center() + Vector2(3, -11), Vector2(6, 22)), Color(1, 0.95, 0.85, 0.8))
+	if not _gravar:
+		draw_rect(pr, Color(0.05, 0.02, 0.04, 0.45))
+		draw_rect(Rect2(pr.get_center() + Vector2(-9, -11), Vector2(6, 22)), Color(1, 0.95, 0.85, 0.8))
+		draw_rect(Rect2(pr.get_center() + Vector2(3, -11), Vector2(6, 22)), Color(1, 0.95, 0.85, 0.8))
 	# --- chefe ---
 	if boss and is_instance_valid(boss) and boss.get("hp") != null and boss.hp > 0:
 		var bw2 := clampf(vs.x - 640.0, 260.0, 460.0)
