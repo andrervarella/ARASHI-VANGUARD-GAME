@@ -9,6 +9,9 @@ Substitui a divisão anterior ("conceito no Fable, execução no Sonnet", item 9
 - **Fable:** só quando a parte criativa realmente pedir (visual de personagem, chefe ou cenário novo, coreografia de golpes, falas e cenas importantes). Ajustes criativos pequenos ficam no Opus.
 - Tudo passa por revisão antes de entrar no jogo.
 
+## Pedidos pendentes do dono (26/12/2026)
+Ler e aplicar `pedidos-do-dono/2026-12-26_ideias_gamedev_juan.md` (itens PENDENTES, marcar FEITO ao terminar). Capas da Steam em camadas: `steam/CAPAS_STEAM.md` (o ChatGPT gera as camadas; esta conversa monta as 10 imagens).
+
 ## Luz HD-2D leve — SÓ USO PONTUAL (dono, 22/12/2026, DEC-033)
 Sistema em `godot/src/luz_hd2d.gd` (chamas pintadas acesas, focos de fogo, tocha dos guardas). **Não é padrão**: só onde a luz é a cena e for muito necessário. Regra e fases: `docs/LUZ_HD2D_PONTUAL.md`. Hoje: Cerco do Refúgio e Prólogo da Masmorra.
 
