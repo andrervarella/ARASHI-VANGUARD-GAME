@@ -92,3 +92,12 @@ Ferramentas novas em `tools/testes/` (`rodar.sh`, `teste_combate.gd`, `busca_bre
 - EXECUTADO (celular EMULADO, Chrome com toque, link publicado): título com a versão, diálogos por toque e esquiva com dois toques em DEFESA (Ren azulado).
 - Revisão independente (outro agente): 2 defeitos, corrigidos (Guarda da Miragem invisível quando encantada; tom vermelho do final sombrio apagado).
 - NÃO TESTADO: Android real, sensação do tempo da esquiva, sons (não ouvidos), legibilidade da flecha cravada na mão.
+
+## 2026-12-27 — v0.33 (DEC-036)
+Ferramenta nova: `tools/testes/teclas.gd` (toca uma sequência de teclas e grava posição do Ren e do Luke).
+- EXECUTADO: 14 fases rodadas com robô, sem erro de script; Desafio dos Demônios inteiro (8 chefes derrubados pelo teste) até a tela de resultado.
+- EXECUTADO: arranque no chão, no ar e com pulo sobre o abismo de 250 px; Luke salta o mesmo abismo e pousa do outro lado.
+- EXECUTADO (celular EMULADO, link publicado): título, Desafio, botão de arranque por toque no Refúgio, contador de visitas recebendo.
+- EXECUTADO: versão de PC (Linux) abre, toca o vídeo da entrada e navega nos menus pelo teclado. A do Windows foi só exportada.
+- Revisão independente (outro agente): 10 pontos, todos corrigidos. Principais: quem já tinha terminado o jogo não recebia o Desafio nem as conquistas; recarregar a página dava 404 (corrigido também na demo); recomeçar no Desafio enchia a vida sem contar queda; morrer logo depois de vencer um chefe tirava a vitória.
+- NÃO TESTADO: Android real (fluidez, tamanho e posição do botão novo), Windows real, controle físico, sons (não ouvidos), balanceamento de História e Lenda jogado por uma pessoa.
