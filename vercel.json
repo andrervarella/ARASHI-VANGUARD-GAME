@@ -1,5 +1,6 @@
 {
   "cleanUrls": true,
+  "rewrites": [ { "source": "/:marco((?!music|sfx|video|_vercel)[^./]+)", "destination": "/" } ],
   "headers": [
     { "source": "/(.*)", "headers": [ { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" } ] }
   ]
