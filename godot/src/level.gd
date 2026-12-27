@@ -2502,7 +2502,7 @@ func super_cutin(nome: String, carm := false) -> void:
 		var ts := c.create_tween().set_ignore_time_scale(true)
 		ts.tween_property(st, "position:x", vs.x * 0.2, 0.25 + k * 0.05)
 	var face := TextureRect.new()
-	face.texture = load("res://assets/portraits/ren.jpg")
+	face.texture = Game.retrato_ren()
 	face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	face.size = Vector2(vs.y * 0.36, vs.y * 0.36)

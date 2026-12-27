@@ -11,6 +11,13 @@
 - Estágio: **demo jogável das fases 1 a 6 (T-026/T-027)**, aguardando o dono jogar no celular
 - Quem está com a vez: dono (jogar e dar retorno)
 
+## Auditoria de imagens — 27/12/2026 (no `dev`, ainda não publicada no link de teste)
+- Lote 2 (P23–P34): recebidas 0 de 12; nada foi conferido nem integrado. Lote 3 (P35–P49) e prompt único em `docs/PEDIDOS_DE_IMAGEM.md`.
+- Resolvido com arte já aprovada, sem gerar nada: retratos de Yuna, Jun, Hana, Leila, Goro e do Ferreiro Antigo; Tetsu deixou de ser pixel art; Ren aparece com a cicatriz depois do prólogo (`Game.retrato_ren()`); "Ren caiu ferido" usa a pintura P04; "As Sete Casas também sabem contar" usa `seita.jpg`.
+- O fim da demo usa filtro suave quando `sete_silhuetas.jpg` existir.
+- Já prontos, sem pedido: fundos das fases, ícones, itens, botões, golpes e efeitos, sprites, capas da Steam, quadros de início e fim dos vídeos C3–C7 (o C6 deve esperar o P35).
+- Testado: importação, 9 fases sem erro de script, capturas das histórias e dos diálogos. Não testado: Android.
+
 ## v0.33 TESTE — 27/12/2026 — Arranque, dificuldade, Desafio, conquistas (DEC-036)
 - Novidades: ver DEC-036. Atalho: `?teste=desafio` libera o Desafio dos Demônios na tela inicial.
 - Visual: portão do prólogo refeito (japonês, com muro dos dois lados; o antigo parecia castelo europeu e terminava em corte reto), enfeites do alto em pixel art, poeira em pixel art, corrente saindo da mão certa.

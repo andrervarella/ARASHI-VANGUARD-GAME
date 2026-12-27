@@ -28,7 +28,8 @@ func _ready() -> void:
 	bg.texture = load(fp if ResourceLoader.exists(fp) else "res://assets/story/sete_silhuetas.png")
 	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	bg.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	# pintura (.jpg) usa filtro suave; a pixel art provisória (.png) continua nítida
+	bg.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR if ResourceLoader.exists(fp) else CanvasItem.TEXTURE_FILTER_NEAREST
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	bg.modulate = Color(0.32, 0.22, 0.24)
 	add_child(bg)

@@ -88,6 +88,8 @@ func _show() -> void:
 		pw = "luke_rua"
 	var p := "res://assets/portraits/%s.jpg" % pw
 	_portrait.texture = load(p) if ResourceLoader.exists(p) else null
+	if who == "ren":
+		_portrait.texture = Game.retrato_ren()
 	_frame.visible = _portrait.texture != null
 	_text.text = l[1]
 	_text.visible_ratio = 0.0

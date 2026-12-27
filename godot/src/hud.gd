@@ -68,7 +68,7 @@ var _gravar := OS.get_cmdline_user_args().has("--gravar")
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_portrait = load("res://assets/portraits/ren.jpg")
+	_portrait = Game.retrato_ren()
 	for k in ["attack", "jump", "power", "guard", "kick", "dash"]:
 		var bp := "res://assets/ui/btn_%s.png" % k
 		if ResourceLoader.exists(bp):

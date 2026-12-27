@@ -235,6 +235,156 @@ Crie uma ilustração cinematográfica 16:9 (1672x941) do jogo ARASHI VANGUARD, 
 
 ---
 
+## Lote 3 (27/12/2026) — P35 a P49, da auditoria completa
+**Situação do Lote 2 em 27/12:** recebidas **0 de 12**. A pasta `pedidos_25-12/` está vazia (o ChatGPT teve erro 503) e os arquivos não estão em outro lugar do Drive nem do repositório. Primeiro entregar, depois gerar.
+
+Salvar em **`GAMES_IA/ARASHI VANGUARD/01_ASSETS_EM_PRODUCAO/pedidos_27-12/`**. O jogo já procura os nomes abaixo; enquanto não chegam, mostra a imagem antiga.
+
+| Pedido | Arquivo | Por que é preciso |
+|---|---|---|
+| P35 | `bom_reforja.jpg` (edição) | mostra 5 fragmentos; a história diz sete. Também é o quadro inicial do vídeo C6 |
+| P36 | `ren_luke_juntos.jpg` | a atual corta o Luke, e a frase é sobre ele |
+| P37 | `luke_traz_de_volta.jpg` | a atual corta a cabeça do Ren |
+| P38 | `selos_adormecidos.jpg` | recorte de baixa resolução, sem nenhum selo |
+| P39 | `dois_selos.jpg` | mostra o Xui bebendo, com o texto dizendo que ele caiu |
+| P40–P44 | `selo_preguica`, `selo_avareza`, `selo_inveja`, `selo_luxuria`, `selo_soberba` (.jpg) | hoje são pôsteres em pé com título escrito e laterais borradas |
+| P45 | `casas_fogem.jpg` | hoje mostra um banquete, com o texto dizendo que fugiram |
+| P46 | `forja_refugio.jpg` | baixa resolução e lugar errado |
+| P47 | `povo_ergue_olhar.jpg` | hoje repete o povo de cabeça baixa, o contrário do texto |
+| P48 | `heranca_ren.jpg` | recorte de pôster com um rosto cortado ao fundo |
+| P49 | `guarda.jpg` (retrato 1024x1024) | único falante sem retrato |
+
+### Prompt único (Lote 2 + Lote 3)
+```
+Você é o artista de imagens do meu jogo ARASHI VANGUARD. Repositório: andrervarella/ARASHI-VANGUARD-GAME, branch dev. Todos os caminhos de referência abaixo são desse repositório: abra cada um antes de gerar. Se não conseguir abrir algum, pare e me peça o arquivo; não invente a aparência. Gere uma imagem por vez, na ordem, sem perguntar entre uma e outra. Se não couber tudo, pare e diga até qual número chegou.
+
+=== PARTE A — ENTREGAR AS 12 QUE VOCÊ JÁ GEROU (P23 a P34) ===
+Nenhuma chegou ao Drive (deu erro 503). NÃO gere de novo as que já existem nesta conversa: entregue os arquivos originais.
+Destino: Drive, GAMES_IA/ARASHI VANGUARD/01_ASSETS_EM_PRODUCAO/pedidos_25-12/
+Nomes exatos: P23 mapa.jpg | P24 ritual.jpg | P25 sete_silhuetas.jpg | P26 riqueza.jpg | P27 dominio.jpg | P28 humildes.jpg | P29 aldeia.jpg | P30 lua_vermelha.jpg | P31 portao_trancado.jpg | P32 fuga.jpg | P33 ren_luke_estrada.jpg | P34 refugio.jpg
+Se o Drive falhar de novo, entregue aqui na conversa um link de download para cada arquivo, com o nome certo (ou um .zip com todos). Só diga "salvo" depois de abrir a pasta e ver o arquivo lá. Se alguma tiver se perdido, refaça só ela com o prompt do mesmo número em docs/PEDIDOS_DE_IMAGEM.md.
+
+Antes de entregar, corrija por EDIÇÃO (mantendo o resto da imagem igual):
+- P27 dominio.jpg: um fio de energia vermelha está interrompido. Cada fio deve ir, sem falha, da testa de uma pessoa até a varanda do senhor das Casas.
+- P29 aldeia.jpg: uma mão do Ren está escondida na bigorna. Mostre as duas: uma segura o martelo, a outra segura a peça em brasa com uma tenaz; cinco dedos em cada, a peça apoiada na bigorna. Ren SEM cicatriz, roupa de ferreiro com avental, sem katana.
+- P29 e P33: compare o Ren com assets/referencias-aprovadas/protagonistas/Ren_Guerreiro_Errante_prancha_OFICIAL.png (rosto, cabelo preto preso, barba, proporção adulta). Corrija se estiver diferente. No P33 ele TEM a cicatriz.
+- P33: compare o Luke com assets/referencias-aprovadas/luke/Luke_ficha_conceitual_original.png e assets/recortes-referencia/luke/Luke_pingente.png (tamanho pequeno, focinho, pelo desgrenhado branco com manchas caramelo, olhos azuis, lenço vermelho, medalhão dourado). Corrija se estiver diferente.
+- P29, P30, P31 e P32 mostram o MESMO portão: folhas de madeira avermelhada com ferragens, engrenagens de ferro grandes, telhado de telhas curvas, muros de pedra com reboco. Referências: godot/assets/story/portao_eixo.jpg e godot/assets/props/portao.png. Aberto só no P32. Corrija a que destoar.
+Exceções que devem continuar: P28 sem lua; P33 amanhecer cinzento; P34 lua clara comum.
+
+=== PARTE B — 15 IMAGENS (P35 a P49) ===
+Destino: Drive, GAMES_IA/ARASHI VANGUARD/01_ASSETS_EM_PRODUCAO/pedidos_27-12/
+Formato: JPG de qualidade máxima, 16:9, 1672x941. Exceção: P49, quadrado, 1024x1024.
+
+REGRAS DE TODAS
+- Estilo: pintura digital cinematográfica igual a godot/assets/story/esperanca.jpg, godot/assets/story/selos_forjados.jpg e godot/assets/story/luke_grades.jpg. Mundo feudal do leste asiático. Nada de pixel art, anime ou arquitetura europeia.
+- Sem texto, letras, logo, moldura ou marca d'água. Sem sangue. Uma cena única que ocupa a largura toda, sem laterais borradas e sem montagem.
+- Personagens principais inteiros, sem cortar cabeça nem pés. Nada importante nos 15% de baixo, porque a legenda fica ali.
+- REN: assets/referencias-aprovadas/protagonistas/Ren_Guerreiro_Errante_prancha_OFICIAL.png. Homem adulto, cabelo preto preso, barba curta, cicatriz no rosto (no mesmo lado da prancha), manto preto rasgado, faixa vermelha, katana.
+- LUKE: assets/referencias-aprovadas/luke/Luke_ficha_conceitual_original.png e assets/recortes-referencia/luke/Luke_pingente.png. Cão pequeno, branco com manchas caramelo, olhos azuis, lenço vermelho, medalhão DOURADO redondo com cruz.
+- ALIADOS: iguais aos de godot/assets/story/aliados_selos.jpg. Da esquerda para a direita: Leila (véu), Goro (pedra), Jun (corrente), Yuna (sino), Hana (chapéu e espelho).
+- SELOS: discos de pedra entalhada iguais aos de godot/assets/story/selos_rompidos.jpg, mas inteiros. As sete cores: vermelho, jade, violeta, dourado, esmeralda, rosa e roxo.
+- Demônios vencidos aparecem só como espírito translúcido adormecido, sem ferimento.
+
+P35 · bom_reforja.jpg (EDIÇÃO de godot/assets/story/bom_reforja.jpg)
+Uso: final bom, "Ren martelou os sete fragmentos até virarem um só selo".
+Problema: só aparecem 5 fragmentos. Cena: mantenha tudo igual (Ren, Luke, aliados, bigorna, forja, luz de brasa à noite) e deixe exatamente SETE fragmentos em volta do selo dourado, um de cada cor da lista, cada um com seu fio de luz. Amplie para 1672x941.
+Conferir: contar 7 fragmentos; rostos iguais aos do original.
+
+P36 · ren_luke_juntos.jpg
+Uso: "Agora, ao lado de Luke, vai caçar cada um deles". A atual corta o Luke para fora do quadro.
+Cena: Ren e Luke lado a lado, inteiros, de frente em três quartos, no alto de uma rocha. Ren com a mão no cabo da katana embainhada, olhar decidido; Luke em pé, alerta. Ao fundo, um vale com torii e cachoeiras e sete luzes coloridas distantes. Folhas vermelhas ao vento, noite de lua vermelha. Clima de juramento.
+Referência extra: godot/assets/story/fortaleza.jpg (atmosfera).
+Conferir: Luke inteiro e visível; cicatriz do Ren; 7 luzes.
+
+P37 · luke_traz_de_volta.jpg
+Uso: "Só uma presença consegue trazê-lo de volta: o pequeno cão do pingente". A atual corta a cabeça do Ren.
+Cena: Ren de joelhos, inteiro, com a aura vermelha da Forma Carmesim se desfazendo em fagulhas, a katana largada no chão. Luke encosta a testa na mão dele e o medalhão brilha em dourado, empurrando o vermelho para longe. O rosto do Ren volta a ficar sereno. Penhasco enevoado à noite, metade vermelha, metade dourada.
+Referência extra: godot/assets/story/forma_carmesim.jpg (aura).
+Conferir: cabeça do Ren no quadro; luz sai do medalhão dourado.
+
+P38 · selos_adormecidos.jpg
+Uso: abertura, "sete selos aprisionaram os sete demônios, cada um numa região do mundo. Por gerações, houve paz".
+Cena: a MESMA paisagem de godot/assets/story/selos_rompidos.jpg, gerações antes: sete selos de pedra inteiros, com cordas sagradas (shimenawa) e correntes, cada um com um brilho calmo da sua cor, sem raios subindo. Torii nas colinas, cachoeiras, amanhecer dourado e limpo. Sem lua vermelha. Sem personagens.
+Conferir: 7 selos inteiros, 7 cores, clima de paz.
+
+P39 · dois_selos.jpg
+Uso: "Dois demônios caíram. Dois selos voltaram a dormir. Mas as cicatrizes de Ren se espalham".
+Cena: Ren de pé, inteiro, entre dois selos de pedra: um vermelho (Ira) e um jade (Gula). Dentro do brilho de cada um dorme o espírito translúcido do demônio: Baku e Xui. Ren olha o próprio antebraço, onde duas marcas brilham, uma vermelha e uma jade. Luke ao lado. Santuário de pedra à noite, lua prateada comum.
+Referências extras: assets/referencias-aprovadas/chefes/Baku_Ira_original.png e assets/referencias-aprovadas/chefes/Xui_Gula_original.png.
+Conferir: só 2 selos e 2 marcas; demônios sem ferimento.
+
+P40 · selo_preguica.jpg
+Uso: "A Preguiça adormeceu de novo no seu sino".
+Cena: um enorme sino de bronze no Mosteiro da montanha; dentro da sua névoa violeta, o espírito translúcido de Wu dorme sentado em meditação. A neblina se abre e entra a primeira luz do dia. Yuna, em primeiro plano, inteira, toca o sino com a palma da mão.
+Referências extras: assets/referencias-aprovadas/chefes/Wu_Preguica_original.png e godot/assets/bg/mosteiro.png (lugar).
+Conferir: Wu fiel e adormecido; Yuna igual à de aliados_selos.jpg.
+
+P41 · selo_avareza.jpg
+Uso: "A Avareza largou, enfim, as mãos que roubou" e "aço de ferreiro, sino de fundidor, corda de cordoeiro".
+Cena: Porto de Qinglong à noite, luar esverdeado. O espírito translúcido de Kairen, com seus muitos braços agora abertos e soltos, afunda adormecido num selo de brilho dourado. Dos dedos dele se soltam pequenas luzes que voltam para trabalhadores no cais. Ren e o velho Jun, inteiros, em primeiro plano; Jun mostra no selo as marcas de martelo, sino e corda (símbolos entalhados, sem letras).
+Referências extras: assets/referencias-aprovadas/chefes/Kairen_Avareza_original.png e godot/assets/bg/porto.png (lugar).
+Conferir: sem mãos decepadas; símbolos sem letras.
+
+P42 · selo_inveja.jpg
+Uso: "Os espelhos da Cidade das Lâminas se partiram. A Inveja voltou a dormir no vidro que cem mãos poliram".
+Cena: salão com molduras douradas de espelhos partidos no chão. No centro, um grande espelho redondo inteiro, de moldura simples, onde dorme o reflexo translúcido de Mei Shian em brilho esmeralda. Hana, inteira, pousa a mão no vidro com carinho. Ren e Luke observam ao lado, inteiros. Noite, luz violeta suave.
+Referências extras: assets/referencias-aprovadas/chefes/Mei_Shian_ficha_AV-FIC-008.png e godot/assets/bg/laminas.png (lugar).
+Conferir: Mei só no reflexo; reflexos coerentes; ninguém ferido.
+
+P43 · selo_luxuria.jpg
+Uso: "As lanternas de Zafir se apagaram. Pela primeira vez em anos, o povo da cidade-miragem lembrou o caminho de casa".
+Cena: rua de Zafir na madrugada, com sedas e cúpulas douradas e as lanternas rosadas apagadas, com um fio de fumaça. Famílias despertam e caminham de mãos dadas rumo às dunas e ao primeiro sol. Leila, inteira, recolhe um grande véu de seda onde dorme, bordado em brilho rosa, o perfil translúcido de Shuyin.
+Referências extras: assets/referencias-aprovadas/chefes/Shuyin_visual_AV-FIC-010.png (rosto e adornos) e godot/assets/bg/zafir.png (lugar).
+Conferir: todos vestidos e sem sensualidade; todas as lanternas apagadas.
+
+P44 · selo_soberba.jpg
+Uso: "A lua roxa desceu do céu e virou só uma lua. Debaixo do trono caído, cem nomes voltaram à luz".
+Cena: terraço do palácio da Lua Roxa. Um trono de pedra tombado; as pedras viradas mostram fileiras de entalhes que brilham (marcas abstratas, sem letra legível). Goro, inteiro, ajoelhado, passa a mão nos entalhes, emocionado. A lua no céu é prateada e comum, com um último halo roxo. O espírito translúcido de Seiran dorme dentro de um selo roxo ao fundo. Ren e Luke, inteiros, em respeito.
+Referências extras: assets/referencias-aprovadas/chefes/Seiran_corpo_AV-FIC-012.png e godot/assets/bg/luaroxa.png (lugar).
+Conferir: lua prateada; entalhes sem letras; Goro igual ao de aliados_selos.jpg.
+
+P45 · casas_fogem.jpg
+Uso: "Sem a Soberba para servir, as Sete Casas fugiram para a fortaleza do seu verdadeiro senhor".
+Cena: comitiva dos sete senhores das Casas, assustados, com quimonos ricos e máscaras, subindo às pressas uma ponte de pedra com liteiras, baús de ouro caindo e soldados com estandartes. No alto, a fortaleza negra de Shin-Oni entre penhascos, com as torres ainda APAGADAS. Noite de tempestade, luz de tochas.
+Referências extras: godot/assets/story/seita.jpg (os senhores) e godot/assets/story/fortaleza.jpg (a fortaleza).
+Conferir: 7 senhores; torres apagadas; Ren não aparece.
+
+P46 · forja_refugio.jpg
+Uso: "Se o povo forjou os selos, o povo pode reforjá-los. A forja do Refúgio voltou a acender". A atual é de baixa resolução e mostra outro lugar.
+Cena: a forja simples do Refúgio, entre pinheiros na montanha, ao anoitecer. Ren, inteiro, ergue o martelo do mestre Tetsu (faixa vermelha amarrada no cabo) enquanto as chamas reacendem. Yuna, Jun, Hana, Leila e Goro alimentam o fogo e trazem ferramentas. Luke sentado perto do calor. Clima de esperança. Tetsu já morreu: NÃO aparece.
+Referências extras: godot/assets/story/esperanca.jpg (martelo e Refúgio) e godot/assets/story/tetsu_forja.jpg (forja).
+Conferir: 5 aliados, Ren e Luke; nenhum Tetsu.
+
+P47 · povo_ergue_olhar.jpg
+Uso: final bom, "As Sete Casas perderam o domínio sobre as mentes. O povo olhou para cima pela primeira vez".
+Cena: a MESMA rua e a MESMA varanda do P27 dominio.jpg, agora de manhã. Os fios vermelhos se rompem e viram pétalas. O povo ergue o rosto para o sol, com espanto e lágrimas de alívio; uma criança aponta para o céu. A varanda está vazia, com um estandarte dourado caído.
+Referência extra: sua imagem P27 dominio.jpg.
+Conferir: mesma rua do P27; ninguém de cabeça baixa; nenhum fio preso.
+
+P48 · heranca_ren.jpg
+Uso: depois da morte do mestre, "Ren já não carrega a culpa. Carrega uma herança. E três terras ainda esperam por ele".
+Cena: Ren, inteiro, parte do Refúgio ao amanhecer, de lado em três quartos, com um pequeno saco de ferramentas de ferreiro no ombro e a katana na cintura. Luke caminha à frente. Atrás, o túmulo de pedras com o martelo e a faixa vermelha. No horizonte, três terras distintas: uma cidade de lâminas e espelhos, dunas com cúpulas e um palácio sob halo roxo. Céu claro, sem lua vermelha.
+Referência extra: godot/assets/story/tumulo.jpg (túmulo; o martelo continua lá).
+Conferir: três terras visíveis; martelo no túmulo, não com o Ren.
+
+P49 · guarda.jpg (retrato quadrado, 1024x1024)
+Uso: caixa de diálogo do soldado das Sete Casas que ameaça o Luke no começo do jogo.
+Cena: busto de um soldado comum, de frente em três quartos, expressão cruel e debochada, capacete e armadura escuros de laminado com detalhes vermelhos e brasão dourado simples, luz de tocha de um lado, fundo escuro desfocado. Rosto grande, legível mesmo pequeno.
+Referências: os soldados de assets/cutscenes/c4_morte_tetsu/quadro_inicial.jpg e o estilo de godot/assets/portraits/executor.jpg.
+Conferir: mesma armadura dos soldados; não pode parecer o Executor.
+
+=== CONTROLE DE QUALIDADE (em cada imagem, antes de salvar) ===
+1. Nome e tamanho exatos. 2. Rosto, cabelo, barba, cicatriz e roupa do Ren iguais à prancha. 3. Luke pequeno, olhos azuis, lenço vermelho, medalhão dourado. 4. Mãos com cinco dedos, armas e ferramentas bem seguradas. 5. Quantidades certas (selos, fragmentos, senhores, aliados). 6. Lua, luz e hora do dia como no pedido. 7. Sem texto, sangue, corte de cabeça ou lateral borrada. Se falhar em algo, corrija antes de entregar.
+
+=== NO FIM ===
+Mande uma tabela com P23 a P49: número, nome do arquivo, situação (salvo no Drive e conferido / link aqui / faltou) e o que foi corrigido.
+```
+
+> Para o Claude: conferir cada arquivo, guardar o original no Drive, pôr em `godot/assets/story/` (P49 em `godot/assets/portraits/`, 256x256) e apagar o `.png` provisório de mesmo nome.
+
+---
+
 ## Depois (o dono faz no Google Flow, "Frames to Video", 16:9, 8 s)
 Não é para o ChatGPT. Quando as imagens chegarem, o Claude manda cada prompt de vídeo, um por vez, com os dois quadros.
 

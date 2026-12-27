@@ -351,6 +351,14 @@ func has_item(k: String) -> bool:
 func hp_max() -> int:
 	return 10 + (6 if dif() == "historia" else 0) + (3 if has_item("coracao") else 0) + (2 if has_item("coroa_pontas") else 0) + int(data.get("vida_extra", 0))
 
+# (v0.34) retrato do Ren: a cicatriz só existe depois do ferimento de Baku (história "cicatriz").
+# No prólogo e na lembrança do portão, o rosto ainda está limpo.
+func retrato_ren() -> Texture2D:
+	var antes: bool = String(data.get("etapa", "")) in ["abertura", "masmorra", "ferreiros"]
+	if current != null and current.get("level_id") != null and String(current.level_id) in ["masmorra", "ferreiros", "memoria"]:
+		antes = true
+	return load("res://assets/portraits/%s.jpg" % ("ren" if antes and not em_desafio() else "ren_cicatriz"))
+
 func seen(flag: String) -> bool:
 	return data["vistos"].has(flag)
 

@@ -17,7 +17,7 @@ var _bars: Array = []
 var _fill: TextureRect
 var _voz: AudioStreamPlayer
 # (v0.18) cenas do dono que devem aparecer inteiras, sem corte nem zoom
-const INTEIRAS := ["intro_heroi", "sete_silhuetas", "pingente_luz", "cerco", "tetsu_morte", "tumulo", "wu", "kairen", "mei", "shuyin", "seiran", "esperanca", "fortaleza", "revelacao", "shin_memoria", "escolha", "bom_reforja", "bom_portao", "bom_epilogo", "ruim_trono", "ruim_luke", "ruim_ciclo", "selos_forjados", "seita", "luke_grades", "selos_rompidos", "tetsu_forja", "forma_carmesim", "reconstrucao", "marcas_ren", "shin_trono", "aliados_selos", "sete_marcas"]
+const INTEIRAS := ["intro_heroi", "sete_silhuetas", "pingente_luz", "cerco", "tetsu_morte", "tumulo", "wu", "kairen", "mei", "shuyin", "seiran", "esperanca", "fortaleza", "revelacao", "shin_memoria", "escolha", "bom_reforja", "bom_portao", "bom_epilogo", "ruim_trono", "ruim_luke", "ruim_ciclo", "selos_forjados", "seita", "luke_grades", "selos_rompidos", "tetsu_forja", "forma_carmesim", "reconstrucao", "marcas_ren", "shin_trono", "aliados_selos", "sete_marcas", "ren_caido", "ren_luke_juntos", "luke_traz_de_volta", "selos_adormecidos", "dois_selos", "selo_preguica", "selo_avareza", "selo_inveja", "selo_luxuria", "selo_soberba", "casas_fogem", "forja_refugio", "povo_ergue_olhar", "heranca_ren"]
 var _subbg: TextureRect
 var _voz_idx: Array = []   # demo: índice original de cada quadro (para achar a narração certa)
 
@@ -150,7 +150,8 @@ func _next() -> void:
 	var target_mod := Color(0.42, 0.38, 0.42, 1) if dim else Color(1, 1, 1, 1)
 	var tw := create_tween()
 	tw.tween_property(_img, "modulate", target_mod, 0.8)
-	var inteira: bool = s.get("inteira", false) or INTEIRAS.has(String(s["img"])) and (ResourceLoader.exists("res://assets/story/%s.jpg" % s["img"]) or ResourceLoader.exists("res://assets/story/%s.png" % s["img"]))
+	# vale o arquivo realmente carregado (a cena nova ou a alternativa enquanto ela não chega)
+	var inteira: bool = s.get("inteira", false) or INTEIRAS.has(ip.get_file().get_basename())
 	var vs := get_viewport().get_visible_rect().size
 	for bar in _bars:
 		bar.visible = not inteira
