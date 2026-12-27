@@ -263,23 +263,22 @@ func _end_video() -> void:
 	if _web_video:
 		_web_video = false
 		JavaScriptBridge.eval("var e=document.getElementById('avcut'); if(e){var v=e.querySelector('video'); if(v){v.pause(); v.src='';} e.remove();}")
-		# depois do vídeo, o mesmo quadro aparece como imagem, com o texto e a narração seguindo
-		Game.music_volume_fade(-18.0 if _voz.playing else -10.0, 0.6)
-		_video_falhou[_i] = true
-		if _slides[_i].get("so_video", false):
-			# (v0.26) cena só de vídeo (a entrada): terminou, segue direto
-			Game.music_volume_fade(-10.0, 0.6)
-			_next()
-			return
-		_manter_voz = true
-		_i -= 1
-		_next()
-		return
-	if _video:
+	elif _video:
 		_video.stop()
 		_video.queue_free()
 		_video = null
-	Game.music_volume_fade(-10.0, 1.0)
+	else:
+		return
+	# depois do vídeo, o mesmo quadro aparece como imagem, com o texto e a narração seguindo (web e PC iguais)
+	Game.music_volume_fade(-18.0 if _voz.playing else -10.0, 0.6)
+	_video_falhou[_i] = true
+	if _slides[_i].get("so_video", false):
+		# (v0.26) cena só de vídeo (a entrada): terminou, segue direto
+		Game.music_volume_fade(-10.0, 0.6)
+		_next()
+		return
+	_manter_voz = true
+	_i -= 1
 	_next()
 
 var _auto := OS.get_cmdline_user_args().has("--autostory")   # teste: avança sozinho

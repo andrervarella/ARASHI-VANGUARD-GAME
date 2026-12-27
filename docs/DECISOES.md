@@ -214,3 +214,14 @@ Origem: `pedidos-do-dono/2026-12-26_ideias_gamedev_juan.md`. Aplicado na v0.32 (
 - Defeito achado e corrigido: arqueiro encurralado ficava pulando para trás sem nunca atirar; agora dá um salto por flecha.
 
 **Não fazer (dono):** final secreto no New Game+.
+
+## DEC-036 — Arranque, dificuldade, Desafio dos Demônios, conquistas e golpe forte (dono, 27/12/2026) — PEDIDO PELO DONO, aguarda ele jogar
+Aplicado na v0.33 (versão de teste). A demo pública não muda até o dono aprovar.
+
+- **Arranque (dash):** botão próprio acima do PULAR (E ou Ctrl no teclado, LT no controle). 0,18 s a 1080 px/s, espera de 0,40 s, uma vez no ar. **Não deixa intocável**: quem protege é o rolamento (DEC-035); o arranque é mobilidade. Cancela em estocada (ESPADA), chute ou pulo com embalo. Só aparece a partir do Vale das Torii, para não ensinar tudo no prólogo.
+- **Dificuldade:** História (vida do inimigo ×0,75, dano ×0,5, +4 de vida), Normal (como era) e Lenda (inimigo ×1,25, chefe ×1,3, dano ×1,5, menos cura, sem a ajuda da 3ª queda). Números em `DIFICULDADES`, em `godot/src/game.gd`. Demo e Desafio são sempre no Normal.
+- **Desafio dos Demônios:** os 8 demônios em sequência, com o mesmo equipamento para todos. Libera ao terminar a história. Cair recomeça o mesmo demônio e conta queda. Rank pelas quedas: 0 = S, até 2 = A, até 5 = B. Nunca mexe no jogo salvo.
+- **Conquistas:** 20, guardadas no aparelho, em arquivo separado do jogo salvo. Os ids servem depois para as conquistas da Steam.
+- **Golpe forte:** pincelada de tinta (dourada no fim do combo, vermelha no carregado) e, no carregado máximo, o ideograma 嵐, "tempestade", o mesmo do portão da tela-título. O letreiro com o rosto do Ren saiu desse golpe porque tapava o próprio golpe.
+- **Fluidez:** opção de mostrar FPS. O link de teste e a demo mandam só a média e a mínima por fase para o contador de visitas do Vercel, sem dado pessoal.
+- **PC:** `tools/exportar_pc.sh` gera Windows e Linux com músicas e vídeos dentro; menus por teclado e controle; F11 alterna a tela cheia.

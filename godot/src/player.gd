@@ -1227,6 +1227,9 @@ func take_damage(n: int, src_x: float, src: Node = null, heavy := false) -> void
 		return
 	if invuln > 0.0 or state == "dead" or locked:
 		return
+	var bs = level.get("boss")
+	if bs != null and is_instance_valid(bs) and bs.dead:
+		return   # o chefe já caiu: nada mais tira a vitória do jogador
 	if guarding and (src_x - global_position.x) * facing >= 0.0:
 		var front := global_position + Vector2(facing * 34.0, -78.0)
 		if guard_t < 0.2:

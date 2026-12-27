@@ -147,20 +147,29 @@ func abrir_opcoes(ao_fechar := Callable()) -> void:
 	bfps.pressed.connect(func(): mostrar_fps = not mostrar_fps; _txt_fps.call())
 	vb.add_child(bfps)
 	# (v0.33) dificuldade: só dentro de uma fase (vale para os próximos inimigos); a demo e o desafio são sempre no Normal
+	var nova := {"d": ""}
 	if not DEMO and not em_desafio() and current != null and current.get("level_id") != null:
 		var bd := button("", func(): pass, 18)
-		var _txt_d := func(): bd.text = tr("Dificuldade: ") + tr(DIFICULDADES[dif()]["nome"])
+		var av := label("", 13, Color(1, 0.9, 0.75, 0.75), false)
+		nova["d"] = dif()
+		var _txt_d := func():
+			bd.text = tr("Dificuldade: ") + tr(DIFICULDADES[nova["d"]]["nome"])
+			av.text = "Sair da Lenda cancela a conquista desta jornada." if data.get("lenda_pura", false) and nova["d"] != "lenda" else "Vale ao fechar. A vida dos inimigos muda na próxima área."
 		_txt_d.call()
 		bd.pressed.connect(func():
 			var ks: Array = DIFICULDADES.keys()
-			mudar_dificuldade(ks[(ks.find(dif()) + 1) % ks.size()])
+			nova["d"] = ks[(ks.find(nova["d"]) + 1) % ks.size()]
 			_txt_d.call())
 		vb.add_child(bd)
-		var av := label("A mudança vale a partir da próxima área.", 13, Color(1, 0.9, 0.75, 0.7), false)
 		av.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		vb.add_child(av)
 	var bf := button("FECHAR", func():
 		salvar_cfg()
+		if nova["d"] != "" and nova["d"] != dif():
+			mudar_dificuldade(nova["d"])
+			save()
+			if current != null and current.get("player") != null:
+				current.player.hp = mini(current.player.hp, hp_max())
 		sfx("ui_back")
 		cl.queue_free()
 		if ao_fechar.is_valid():
@@ -168,6 +177,7 @@ func abrir_opcoes(ao_fechar := Callable()) -> void:
 	vb.add_child(bf)
 	pc.reset_size()
 	pc.position = (vs - pc.size) / 2.0
+	focar_janela(cl)
 
 # vibração curta no celular (navegador Android); desligável nas opções
 func vibra(ms: int) -> void:
@@ -274,6 +284,10 @@ func _ready() -> void:
 	aplicar_volumes()
 	new_game()
 	_carregar_perfil()
+	if has_save():
+		var ds = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH))
+		if typeof(ds) == TYPE_DICTIONARY:
+			_retroativo(ds)
 	_preparar_pc()
 	var la := OS.get_cmdline_user_args().find("--lang")
 	if la != -1:
@@ -328,13 +342,14 @@ func load_save() -> bool:
 	new_game()
 	for k in d:
 		data[k] = d[k]
+	_retroativo(data)
 	return true
 
 func has_item(k: String) -> bool:
 	return data["itens"].has(k)
 
 func hp_max() -> int:
-	return 10 + (4 if dif() == "historia" else 0) + (3 if has_item("coracao") else 0) + (2 if has_item("coroa_pontas") else 0) + int(data.get("vida_extra", 0))
+	return 10 + (6 if dif() == "historia" else 0) + (3 if has_item("coracao") else 0) + (2 if has_item("coroa_pontas") else 0) + int(data.get("vida_extra", 0))
 
 func seen(flag: String) -> bool:
 	return data["vistos"].has(flag)
@@ -391,7 +406,11 @@ func goto(kind: String, arg = null) -> void:
 func marco(nome: String) -> void:
 	if not DEMO or not OS.has_feature("web"):
 		return
-	JavaScriptBridge.eval("try{history.pushState({},'','/%s')}catch(e){}" % nome)
+	_visita_marco(nome)
+
+# conta como "página vista" e devolve o endereço original: recarregar a página continua funcionando
+func _visita_marco(nome: String) -> void:
+	JavaScriptBridge.eval("try{window._avUrl=window._avUrl||location.href;history.pushState({},'','/%s');setTimeout(function(){history.replaceState({},'',window._avUrl)},1200)}catch(e){}" % nome)
 
 # Para onde ir depois de cada etapa (roteiro das fases 1 e 2).
 func advance(from: String) -> void:
@@ -723,7 +742,7 @@ func label(text: String, size: int, col := Color.WHITE, serif := true) -> Label:
 
 # ================= v0.33: dificuldade =================
 const DIFICULDADES := {
-	"historia": {"nome": "HISTÓRIA", "desc": "Para curtir a aventura. Mais vida, golpes inimigos mais fracos.", "cor": Color(0.45, 0.8, 0.6), "vida": 0.75, "chefe": 0.75, "dano": 0.5, "cura": 0.40},
+	"historia": {"nome": "HISTÓRIA", "desc": "Para curtir a aventura. Bem mais vida, e os golpes fortes doem a metade.", "cor": Color(0.45, 0.8, 0.6), "vida": 0.75, "chefe": 0.75, "dano": 0.5, "cura": 0.40},
 	"normal": {"nome": "NORMAL", "desc": "O desafio do jeito que o jogo foi pensado.", "cor": Color(0.95, 0.75, 0.35), "vida": 1.0, "chefe": 1.0, "dano": 1.0, "cura": 0.28},
 	"lenda": {"nome": "LENDA", "desc": "Para quem quer sofrer. Inimigos resistentes, dano maior e pouca cura.", "cor": Color(0.95, 0.25, 0.2), "vida": 1.25, "chefe": 1.3, "dano": 1.5, "cura": 0.16},
 }
@@ -741,7 +760,13 @@ func mudar_dificuldade(d: String) -> void:
 
 # dano que o Ren sofre (sempre pelo menos 1)
 func dano_recebido(n: int) -> int:
-	return maxi(1, int(ceil(n * float(DIFICULDADES[dif()]["dano"]))))
+	# a fração sobra para o próximo golpe: na Lenda, golpes de 1 viram 1, 2, 1, 2...
+	var t := n * float(DIFICULDADES[dif()]["dano"]) + _dano_resto
+	var d := maxi(1, int(t))
+	_dano_resto = clampf(t - d, 0.0, 0.99)
+	return d
+
+var _dano_resto := 0.0
 
 func ajustar_vida(foe: Node) -> void:
 	var m := float(DIFICULDADES[dif()]["chefe" if foe.get("is_boss") else "vida"])
@@ -762,6 +787,23 @@ func _carregar_perfil() -> void:
 		for k in perfil:
 			if d.has(k) and typeof(d[k]) == typeof(perfil[k]):
 				perfil[k] = d[k]
+
+# quem já tinha vencido demônios ou terminado o jogo antes da v0.33 recebe o que já conquistou (sem avisos)
+func _retroativo(d: Dictionary) -> void:
+	if DEMO:
+		return
+	var ids: Array = d.get("vencidos", []).duplicate()
+	var vistos: Array = d.get("vistos", [])
+	if vistos.has("shin_vencido"):
+		ids.append("shin")
+	for f in ["final_bom", "final_ruim"]:
+		if vistos.has(f):
+			ids.append(f)
+			perfil["terminou"] = true
+	for i in ids:
+		if CONQUISTAS.has(i) and not perfil["conquistas"].has(i):
+			perfil["conquistas"].append(i)
+	salvar_perfil()
 
 func salvar_perfil() -> void:
 	var f := FileAccess.open(_perfil_path(), FileAccess.WRITE)
@@ -905,6 +947,7 @@ func escolher_dificuldade(ao_escolher: Callable) -> void:
 	vb.add_child(nota)
 	vb.add_child(button("VOLTAR", func(): cl.queue_free(), 17))
 	centralizar(vb)
+	focar_janela(cl)
 
 func abrir_conquistas() -> void:
 	var tem: Array = perfil["conquistas"]
@@ -943,6 +986,7 @@ func abrir_conquistas() -> void:
 		gr.add_child(pc)
 	vb.add_child(button("VOLTAR", func(): cl.queue_free(), 18))
 	centralizar(vb)
+	focar_janela(cl)
 
 # ================= v0.33: Desafio dos Demônios (todos os chefes em sequência) =================
 # Mesmo equipamento para todo mundo, para os tempos serem comparáveis. Não toca no jogo salvo.
@@ -968,6 +1012,8 @@ func iniciar_desafio() -> void:
 	goto("level", DESAFIO_FASES[0])
 
 func desafio_proximo(hp: int) -> void:
+	if _going:
+		return
 	desafio["hp"] = hp
 	desafio["i"] += 1
 	if int(desafio["i"]) >= DESAFIO_FASES.size():
@@ -1046,7 +1092,7 @@ func _enviar_fluidez() -> void:
 		return
 	if OS.has_feature("web"):
 		var fase := String(current.level_id) if current and current.get("level_id") != null else "x"
-		JavaScriptBridge.eval("try{history.pushState({},'','/fluidez-%s-media-%d-minima-%d')}catch(e){}" % [fase, int(f[0] / 5) * 5, int(f[1] / 5) * 5])
+		_visita_marco("fluidez-%s-media-%d-minima-%d" % [fase, int(f[0] / 5) * 5, int(f[1] / 5) * 5])
 	_fl_hist.fill(0)
 	_fl_n = 0
 	_fl_soma = 0.0
@@ -1066,6 +1112,23 @@ func _input(e: InputEvent) -> void:
 	if e is InputEventKey and e.pressed and not e.echo and (e.keycode == KEY_F11 or (e.keycode == KEY_ENTER and e.alt_pressed)):
 		var cheia := DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if cheia else DisplayServer.WINDOW_MODE_FULLSCREEN)
+
+# janela aberta por cima: no teclado/controle, só os botões dela recebem foco até ela fechar
+func focar_janela(janela: Node) -> void:
+	if toque:
+		return
+	var de_tras: Array = []
+	for b in get_tree().root.find_children("*", "Button", true, false):
+		if b.focus_mode != Control.FOCUS_NONE and not janela.is_ancestor_of(b):
+			b.focus_mode = Control.FOCUS_NONE
+			de_tras.append(b)
+	var bs := janela.find_children("*", "Button", true, false)
+	if not bs.is_empty():
+		bs[0].grab_focus.call_deferred()
+	janela.tree_exited.connect(func():
+		for b in de_tras:
+			if is_instance_valid(b):
+				b.focus_mode = Control.FOCUS_ALL)
 
 # menus por teclado/controle: a primeira seta (ou direcional) acende o primeiro botão do menu de cima
 func _unhandled_input(e: InputEvent) -> void:

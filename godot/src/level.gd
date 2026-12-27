@@ -1220,10 +1220,12 @@ func _free_prisoner(id: String) -> void:
 	var total := 0
 	var fases: Dictionary = load("res://src/levels.gd").L
 	for lv in fases:
+		if lv == "cerco":
+			continue   # não dá para voltar ao Cerco: não pode fazer falta para a conquista
 		for b in fases[lv]["breakables"]:
 			if b[3] == "jaula":
 				total += 1
-	if lst.size() >= total:
+	if lst.filter(func(q): return not String(q).begins_with("cerco:")).size() >= total:
 		Game.conquista("resgate")
 	var br_x := 0.0
 	for b in D["breakables"]:
@@ -1922,7 +1924,7 @@ func _rest_at_altar(x: float, done: Dictionary) -> void:
 		toast("Vigor restaurado.")
 
 func _on_boss_defeated() -> void:
-	if _boss_done:
+	if _boss_done or _dead:
 		return
 	_boss_done = true
 	hud.boss = null
@@ -2061,7 +2063,7 @@ func _toggle_pause() -> void:
 		vb.add_child(Game.label(tr("Fluidez nesta fase: média %d FPS · mínima %d FPS") % fl, 13, Color(0.75, 1.0, 0.75, 0.8), false))
 	vb2.add_child(Game.button("CONTINUAR", _toggle_pause))
 	vb2.add_child(Game.button("OPÇÕES", func(): Game.abrir_opcoes()))
-	if not D.get("hub", false):
+	if not D.get("hub", false) and not Game.em_desafio():   # no desafio, recomeçar encheria a vida sem contar queda
 		vb2.add_child(Game.button("RECOMEÇAR FASE", func():
 			get_tree().paused = false
 			Game.goto("level", level_id)))
@@ -2079,6 +2081,7 @@ func _toggle_pause() -> void:
 	hb.reset_size()
 	hb.position = ((vs - hb.size) / 2.0).max(Vector2(6, 6))
 	_pause = c
+	Game.focar_janela(c)
 
 
 # ================= v0.13 (DEC-026): profundidade, música que reage, emboscadas, sussurros, memória =================

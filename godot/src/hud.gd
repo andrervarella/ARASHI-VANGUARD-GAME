@@ -233,7 +233,7 @@ func _process(_dt: float) -> void:
 	if Input.is_key_pressed(KEY_K) or Input.is_key_pressed(KEY_C): pw = true
 	if Input.is_key_pressed(KEY_U) or Input.is_key_pressed(KEY_Z): kk = true
 	if Input.is_key_pressed(KEY_L) or Input.is_key_pressed(KEY_V): gd = true
-	if Input.is_key_pressed(KEY_E) or Input.is_key_pressed(KEY_CTRL): ds = true
+	if Input.is_key_pressed(KEY_E) or (Input.is_key_pressed(KEY_CTRL) and not OS.has_feature("web")): ds = true
 	var q := Input.is_key_pressed(KEY_Q)
 	if q and not _q_prev:
 		power_cycle_requested.emit()

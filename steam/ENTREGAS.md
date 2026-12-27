@@ -12,7 +12,7 @@ O ChatGPT registra aqui cada imagem entregue (nome do arquivo + link do Drive). 
 
 ## Conferência e montagem
 
-**O logo da camada D aguarda aprovação do André** (as capas já foram montadas com ele, sem redesenhar; só vão para a Steam com o OK dele). A proposta segue a arte de `godot/assets/ui/title.jpg`. A grafia ARASHI VANGUARD foi conferida em miniatura.
+**Logo da camada D APROVADO pelo André em 27/12/2026.** A proposta segue a arte de `godot/assets/ui/title.jpg`. A grafia ARASHI VANGUARD foi conferida em miniatura.
 
 - Os cinco arquivos estão em `GAMES_IA/ARASHI VANGUARD/STEAM/` com acesso restrito. A integridade dos PNGs foi verificada após o envio ao Drive.
 - A e B seguem a fortaleza de `godot/assets/story/fortaleza.jpg` com a vila e a Lua Vermelha. A deixa espaço à esquerda. B reserva o terço inferior para o título.
@@ -28,7 +28,7 @@ O ChatGPT registra aqui cada imagem entregue (nome do arquivo + link do Drive). 
 - A foi ampliada 4× com Real-ESRGAN para o Hero (`steam/fontes/ampliar.py`), sem custo.
 
 ## Imagens finais (27/12/2026)
-**Status: revisadas uma a uma (tamanho, corte, leitura em miniatura, regras da Steam) · AGUARDANDO APROVAÇÃO DO ANDRÉ.**
+**Status: revisadas uma a uma (tamanho, corte, leitura em miniatura, regras da Steam) · ✅ LOGO E CAPAS APROVADOS PELO ANDRÉ em 27/12/2026.**
 Pasta: `steam/FINAL/` · Drive: [STEAM/FINAL](https://drive.google.com/drive/folders/18Pe2kbEruG46kLiKIEIjKuMeyXqeCK_v) (acesso restrito).
 
 | Arquivo (o tamanho está no nome) | Uso | Links | O que tem |
@@ -54,9 +54,9 @@ Pasta: `steam/FINAL/` · Drive: [STEAM/FINAL](https://drive.google.com/drive/fol
 - Sugestão para marcar como "suitable for all ages" (a Steam pede ao menos 4): 03, 05, 06 e 10.
 
 ## Pendências
-1. André aprovar o logo e as 10 imagens.
-2. A capa de evento mostra o chefe final (Shin-Oni): decidir se tudo bem revelar.
-3. Fora da parte gráfica, para publicar: conta Steamworks e taxa, textos da loja, trailer, classificação indicativa e versão de PC do jogo.
+1. ✅ Logo e capas aprovados (27/12/2026).
+2. ✅ Capa de evento com o Shin-Oni: aprovada junto com as demais.
+3. Fora da parte gráfica, para publicar: conta Steamworks e taxa, textos da loja, trailer, classificação indicativa. A versão de PC já é gerada por `tools/exportar_pc.sh` (testada só em Linux; falta rodar num Windows de verdade).
 4. Reconferir as medidas na página da Steam no dia de subir (conferidas em 27/12/2026).
 
 Refazer: `python3 steam/fontes/montar.py PASTA_CAMADAS PASTA_SAIDA [números]` e `steam/fontes/capturas.sh IDIOMA PASTA`.

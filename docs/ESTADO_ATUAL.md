@@ -6,15 +6,25 @@
 - **Demo pública (para divulgar):** https://arashi-vanguard-demo.vercel.app (branch `demo-build`, projeto Vercel `arashi-vanguard-demo`)
 - Fonte de verdade: https://github.com/andrervarella/ARASHI-VANGUARD-GAME
 - Branch canônica: `main` (só docs antigos até o dono aprovar o PR) · **Branch de trabalho: `dev`** (tem tudo)
-- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.32 TESTE** · antes: **v0.29 · 22 imagens pintadas e corrente animada** · antes: v0.24 · finais com imagens cinematográficas (estilo pintado)**, versão visível na tela-título e na pausa)
+- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.33 TESTE** · antes: v0.32 · **v0.29 · 22 imagens pintadas e corrente animada** · antes: v0.24 · finais com imagens cinematográficas (estilo pintado)**, versão visível na tela-título e na pausa)
 - Método: Prompt Mestre Universal **V4.4** (`andrervarella/PROMPT-MESTRE-CRIACAO-DE-GAMES-GAMES`)
 - Estágio: **demo jogável das fases 1 a 6 (T-026/T-027)**, aguardando o dono jogar no celular
 - Quem está com a vez: dono (jogar e dar retorno)
 
+## v0.33 TESTE — 27/12/2026 — Arranque, dificuldade, Desafio, conquistas (DEC-036)
+- Novidades: ver DEC-036. Atalho: `?teste=desafio` libera o Desafio dos Demônios na tela inicial.
+- Visual: portão do prólogo refeito (japonês, com muro dos dois lados; o antigo parecia castelo europeu e terminava em corte reto), enfeites do alto em pixel art, poeira em pixel art, corrente saindo da mão certa.
+- Luke não anda mais no ar: para na beira e salta o abismo quando o Ren já passou.
+- Pausa em duas colunas (os últimos botões ficavam fora da tela).
+- Contador da demo conferido: funciona. Estava zerado porque ninguém tinha aberto (a visita `/teste-claude` de 27/12 é do Claude).
+- O vídeo do final ruim não está no site (404); a cena usa a imagem. Resolve quando o vídeo C7 chegar.
+- **Depende do dono:** jogar a v0.33 no Android; 12 imagens P23–P34 (prompt enviado em 27/12); vídeos C3–C7; regravar a frase da cicatriz.
+- **Falta provar:** fluidez em Android de verdade (o medidor já está no link); versão de PC num Windows de verdade; controle físico.
+
 ## 27/12/2026 — Imagens da Steam montadas
-- 10 imagens, ícones e 20 capturas em `steam/FINAL/` (detalhes, links e pendências em `steam/ENTREGAS.md`). **Aguardando aprovação do dono, inclusive do logo.** Nada foi publicado na Steam.
-- Correções no código, **ainda fora do link de teste e da demo**: nomes de poder e de chefe não ficam mais cortados, avisos flutuantes ("POSTURA QUEBRADA!") inteiros e "toque para trocar" some quando não há botões de toque.
-- Pendência visual: a poeira do impacto são círculos cinza chapados.
+- 10 imagens, ícones e 20 capturas em `steam/FINAL/` (detalhes, links e pendências em `steam/ENTREGAS.md`). **✅ Logo e capas aprovados pelo dono em 27/12/2026.** Nada foi publicado na Steam.
+- Correções no código, já na v0.33 de teste (fora da demo): nomes de poder e de chefe não ficam mais cortados, avisos flutuantes ("POSTURA QUEBRADA!") inteiros e "toque para trocar" some quando não há botões de toque.
+- Poeira do impacto refeita na v0.33.
 
 ## v0.32 TESTE — 26/12/2026 — Esquiva de tempo fixo e 1º ataque de aviso (DEC-035)
 - Só no link de teste (https://arashi-vanguard-prototipo.vercel.app); a **demo pública continua na v0.31** até o dono aprovar.
@@ -35,7 +45,7 @@
 - **Avisos na tela** mais baixos, sem cobrir o painel do poder.
 - **Revisão independente de texto (30 itens, quase todos corrigidos):** abertura/cicatriz da demo com os quadros que explicam demônios, povo marcado e cicatriz; lembrança do Tetsu marcada como memória; "ATACAR" → "ESPADA" nas interações; "medalhão" → "pingente" nas falas (igual à narração); fragmento de selo do cenário virou "lasca de aço consagrado"; Shuyin sem "paraíso" (fica só no título do Xui); fases de ordem livre sem número; Yuna com sprite de moça; cor da Mei verde; tu/você padronizado; traduções EN/ZH das frases novas e fonte chinesa refeita.
 - Pendências: narração gravada da cicatriz quadro 2 diz "a cidade não foi tomada" (contradiz o incêndio; precisa regravar no MiniMax); conferir no celular se a vibração funciona no navegador.
-- Pendências visuais vistas ao gravar o reel (26/12): enfeites do alto do primeiro plano são formas chapadas (retângulos laranja no prólogo e na Cidade das Lâminas, folhas no Vale das Torii); o portão do prólogo termina em corte reto; o Luke segue o Ren pelo ar entre plataformas; a corrente sai um pouco abaixo da mão no fim do lançamento.
+- (RESOLVIDAS na v0.33) Pendências visuais vistas ao gravar o reel (26/12): enfeites do alto do primeiro plano são formas chapadas (retângulos laranja no prólogo e na Cidade das Lâminas, folhas no Vale das Torii); o portão do prólogo termina em corte reto; o Luke segue o Ren pelo ar entre plataformas; a corrente sai um pouco abaixo da mão no fim do lançamento.
 - **Pedidos:** lote 2 de imagens (P23–P34, as 12 cenas ainda em pixel art) em `docs/PEDIDOS_DE_IMAGEM.md`; prompts do Google Flow das cutscenes C3–C7 em `docs/PROMPTS_FLOW_C3_C7.md`.
 - Testado (EMULADO): entrada dos 9 chefes sem erro, vitória, opções, abertura curta da demo levando à masmorra. Não jogado no celular; som não ouvido.
 

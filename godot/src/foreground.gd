@@ -6,21 +6,31 @@ var level: Node
 var theme := "ferreiros"
 var largura := 6000.0
 var GY := 900.0
-var sem_topo := false   # só a gravação de marketing liga (marketing/gameplay-reel)
+var sem_topo := false:   # só a gravação de marketing liga (marketing/gameplay-reel)
+	set(v):
+		sem_topo = v
+		if _topo:
+			_topo.queue_redraw()
 const K := 0.35
+var _topo: Node2D
 const SIL := Color(0.03, 0.02, 0.04, 0.93)
 
 func _ready() -> void:
 	z_index = 23
+	_topo = Node2D.new()
+	add_child(_topo)
+	_topo.draw.connect(func():
+		if sem_topo:
+			return
+		var n := int(largura * (1.0 + K) / 900.0) + 2
+		for i in range(0, n, 2):
+			_top(500.0 + i * 900.0 + (i % 3) * 120.0, i))
 
 func _process(_dt: float) -> void:
 	if level and level.cam:
 		position.x = -level.cam.get_screen_center_position().x * K
 		var c: Vector2 = level.cam.get_screen_center_position()
-		var ty: float = c.y - get_viewport().get_visible_rect().size.y * 0.5 / level.cam.zoom.y
-		if absf(ty - _topo_y) > 0.5:
-			_topo_y = ty
-			queue_redraw()
+		_topo.position.y = c.y - get_viewport().get_visible_rect().size.y * 0.5 / level.cam.zoom.y
 
 func _draw() -> void:
 	# (v0.14) nada de colunas de cima a baixo: elas pareciam faixas pretas (defeito).
@@ -29,8 +39,7 @@ func _draw() -> void:
 	for i in range(n):
 		var x := 500.0 + i * 900.0 + (i % 3) * 120.0
 		if i % 2 == 0:
-			if not sem_topo:
-				_top(x, i)
+			pass   # enfeites do alto: nó separado (_topo), desenhado uma vez só
 		else:
 			_low(x, i)
 	_grass()
@@ -42,7 +51,6 @@ func _sil(a := 0.9) -> Color:
 # (v0.33) enfeites do alto em pixel art (PixelLab, assets/topo/), presos à borda de cima da tela:
 # antes eram formas chapadas desenhadas por código, e apareciam soltas no ar quando a câmera subia
 const TOPO := {"torii": "bordo", "palacio": "borla", "mosteiro": "bandeiras", "porto": "rede", "zafir": "veu", "luaroxa": "estandarte", "vila": "pinheiro"}
-var _topo_y := 0.0
 var _topo_tx: Texture2D
 
 func _top(x: float, i: int) -> void:
@@ -52,7 +60,7 @@ func _top(x: float, i: int) -> void:
 	var esc := 1.45
 	var tam := Vector2(tx.get_width(), tx.get_height()) * esc
 	var vira := -1.0 if theme in ["torii", "vila"] and i % 4 == 0 else 1.0
-	draw_texture_rect(tx, Rect2(x - tam.x * 0.5, _topo_y - 8.0, tam.x * vira, tam.y), false)
+	_topo.draw_texture_rect(tx, Rect2(x - tam.x * 0.5, -8.0, tam.x * vira, tam.y), false)
 
 func _low(x: float, i: int) -> void:
 	# arbusto/pedras escuros na beira de baixo (passam na frente dos pés)

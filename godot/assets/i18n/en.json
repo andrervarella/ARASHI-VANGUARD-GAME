@@ -698,11 +698,9 @@
 "Mostrar fluidez (FPS): SIM": "Show frame rate (FPS): YES",
 "Mostrar fluidez (FPS): NÃO": "Show frame rate (FPS): NO",
 "Dificuldade: ": "Difficulty: ",
-"A mudança vale a partir da próxima área.": "The change applies from the next area on.",
 "HISTÓRIA": "STORY",
 "NORMAL": "NORMAL",
 "LENDA": "LEGEND",
-"Para curtir a aventura. Mais vida, golpes inimigos mais fracos.": "Enjoy the adventure. More health, weaker enemy strikes.",
 "O desafio do jeito que o jogo foi pensado.": "The challenge as the game was meant to be.",
 "Para quem quer sofrer. Inimigos resistentes, dano maior e pouca cura.": "For those who want to suffer. Tougher enemies, heavier damage, little healing.",
 "ESCOLHA A DIFICULDADE": "CHOOSE THE DIFFICULTY",
@@ -760,5 +758,8 @@
 "Tempo %s   ·   Quedas %d": "Time %s   ·   Falls %d",
 "NOVO RECORDE!": "NEW RECORD!",
 "Seu recorde: %s com %d quedas": "Your record: %s with %d falls",
-"TENTAR DE NOVO": "TRY AGAIN"
+"TENTAR DE NOVO": "TRY AGAIN",
+"Para curtir a aventura. Bem mais vida, e os golpes fortes doem a metade.": "Enjoy the adventure. Much more health, and heavy strikes hurt half as much.",
+"Sair da Lenda cancela a conquista desta jornada.": "Leaving Legend cancels this journey's achievement.",
+"Vale ao fechar. A vida dos inimigos muda na próxima área.": "Applies when you close. Enemy health changes in the next area."
 }

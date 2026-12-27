@@ -21,4 +21,4 @@ Especificação e pedido ao ChatGPT já estão em `steam/` (`CAPAS_STEAM.md`, `P
 
 **Conferido em 26/12/2026:** pasta `steam/` completa (3 arquivos). `steam/ENTREGAS.md` ainda vazio: as 10 imagens ficam PENDENTES até o ChatGPT entregar as camadas.
 
-**Atualização 27/12/2026:** camadas entregues e 10 imagens montadas em `steam/FINAL/`; aguardando aprovação do dono.
+**Atualização 27/12/2026:** camadas entregues e 10 imagens montadas em `steam/FINAL/`; **aprovadas pelo dono** no mesmo dia.

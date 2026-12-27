@@ -698,11 +698,9 @@
 "Mostrar fluidez (FPS): SIM": "显示帧率 (FPS)：开",
 "Mostrar fluidez (FPS): NÃO": "显示帧率 (FPS)：关",
 "Dificuldade: ": "难度：",
-"A mudança vale a partir da próxima área.": "更改将从下一区域开始生效。",
 "HISTÓRIA": "故事",
 "NORMAL": "普通",
 "LENDA": "传说",
-"Para curtir a aventura. Mais vida, golpes inimigos mais fracos.": "享受冒险。生命更多，敌人攻击更弱。",
 "O desafio do jeito que o jogo foi pensado.": "游戏原本设想的挑战。",
 "Para quem quer sofrer. Inimigos resistentes, dano maior e pouca cura.": "献给渴望磨难之人。敌人更强韧，伤害更高，治疗稀少。",
 "ESCOLHA A DIFICULDADE": "选择难度",
@@ -760,5 +758,8 @@
 "Tempo %s   ·   Quedas %d": "时间 %s   ·   倒下 %d 次",
 "NOVO RECORDE!": "新纪录！",
 "Seu recorde: %s com %d quedas": "你的纪录：%s，倒下 %d 次",
-"TENTAR DE NOVO": "再试一次"
+"TENTAR DE NOVO": "再试一次",
+"Para curtir a aventura. Bem mais vida, e os golpes fortes doem a metade.": "享受冒险。生命大幅增加，重击伤害减半。",
+"Sair da Lenda cancela a conquista desta jornada.": "离开传说难度将取消本次旅程的成就。",
+"Vale ao fechar. A vida dos inimigos muda na próxima área.": "关闭后生效。敌人生命将在下一区域改变。"
 }
