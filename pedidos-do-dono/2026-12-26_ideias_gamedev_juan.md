@@ -20,3 +20,5 @@
 Especificação e pedido ao ChatGPT já estão em `steam/` (`CAPAS_STEAM.md`, `PEDIDO_CHATGPT_CAPAS.md`, `ENTREGAS.md`). O ChatGPT gera as camadas e registra em `steam/ENTREGAS.md`; **quando chegarem, esta conversa monta as 10 imagens nos tamanhos exatos** e confere. Nada a fazer agora além de conferir que a pasta está lá.
 
 **Conferido em 26/12/2026:** pasta `steam/` completa (3 arquivos). `steam/ENTREGAS.md` ainda vazio: as 10 imagens ficam PENDENTES até o ChatGPT entregar as camadas.
+
+**Atualização 27/12/2026:** camadas entregues e 10 imagens montadas em `steam/FINAL/`; aguardando aprovação do dono.

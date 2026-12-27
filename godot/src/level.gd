@@ -2431,6 +2431,11 @@ func super_cutin(nome: String, carm := false) -> void:
 	c.add_child(face)
 	var lb := Game.label(nome, 40, Color(1, 0.88, 0.5))
 	lb.position = Vector2(vs.x, vs.y * 0.43)
+	# nome comprido (ex.: Reflexo do Ferreiro) encolhe para caber ao lado do rosto
+	var _larg: float = vs.x * 0.88 - vs.y * 0.36 - 40.0
+	var _nec: float = lb.get_combined_minimum_size().x
+	if _nec > _larg:
+		lb.scale = Vector2.ONE * (_larg / _nec)
 	c.add_child(lb)
 	Engine.time_scale = 0.05
 	Game.sfx("power", 0.0)

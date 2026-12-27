@@ -1,7 +1,8 @@
 extends Node
 # Diretor de gravação (só para marketing; o jogo publicado não carrega este arquivo).
 # Joga o Ren pelos MESMOS comandos do jogador (ESPADA, CHUTE, PULO, PODER...), reagindo aos inimigos.
-# Uso: ver gravar.sh. Cenas: combate | chefe | poder | corrente | luke | plataforma
+# Uso: ver gravar.sh. Cenas: combate | chefe | poder | corrente | luke | plataforma | chefe2 (qualquer chefe) | andar
+# --fotos PASTA --cada N   salva capturas PNG da tela a cada N quadros (capturas da Steam, ver steam/fontes/capturas.sh)
 
 var cena := ""
 var lv: Node
@@ -205,6 +206,17 @@ func _troca(para: String) -> void:
 	Game.data["equipado"] = ps[(i - 1 + ps.size()) % ps.size()]
 	lv._cycle_power()
 
+var _qf := 0
+func _process(_dt: float) -> void:
+	var a := OS.get_cmdline_user_args()
+	if not a.has("--fotos") or p == null or t < 0.8:
+		return
+	_qf += 1
+	if _qf % int(a[a.find("--cada") + 1]) == 0:
+		var n := "%s/%s_%04d.png" % [a[a.find("--fotos") + 1], cena, _qf]
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png(n)
+
 func _physics_process(dt: float) -> void:
 	if p == null or not is_instance_valid(p):
 		lv = Game.current
@@ -359,3 +371,23 @@ func _c_plataforma(dt: float) -> void:
 		_seg = rota[_rk][1]
 		_duplo = rota[_rk][2]
 		_rk += 1
+
+# qualquer chefe: entra na arena e luta de verdade; a vida é reposta só para a sessão de fotos não acabar cedo
+func _c_chefe2(dt: float) -> void:
+	p.hp = maxi(p.hp, Game.hp_max() - 2)
+	p.ki = maxf(p.ki, 45.0)
+	if not lv._arena_on:
+		hud.move = 1.0
+		return
+	var b = lv.boss
+	if b == null or b.state == "intro":
+		return
+	feito["b"] = feito.get("b", 0.0) + dt
+	if fmod(feito["b"], 5.0) < dt and p.is_on_floor():
+		_poder()
+		return
+	_luta(dt, 150.0)
+
+func _c_andar(_dt: float) -> void:
+	hud.move = 0.42
+	hud.walking = true

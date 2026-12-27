@@ -2,7 +2,7 @@
 
 Repositório `andrervarella/ARASHI-VANGUARD-GAME`, branch `dev`. Especificação completa: `steam/CAPAS_STEAM.md`.
 
-**Status: PENDENTE.**
+**Status: ENTREGUE e conferido em 27/12/2026.** Nada a refazer.
 
 ## Prompt curto que o André cola no ChatGPT
 ```

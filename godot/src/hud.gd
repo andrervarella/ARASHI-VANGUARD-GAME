@@ -344,9 +344,10 @@ func _draw() -> void:
 			if _icons.has(pi):
 				draw_texture_rect(_icons[pi], Rect2(r.position + Vector2(8, 5), Vector2(40, 40)), false)
 			var pn: String = tr(pname if Game.data["equipado"] != "" else "Katana de Ren")
-			draw_string_outline(font, r.position + Vector2(56, 24), pn, HORIZONTAL_ALIGNMENT_LEFT, 150, 14, 4, Color(0, 0, 0, 0.9))
-			draw_string(font, r.position + Vector2(56, 24), pn, HORIZONTAL_ALIGNMENT_LEFT, 150, 14, Color(1, 0.93, 0.78))
-			draw_string(font, r.position + Vector2(56, 40), tr("toque para trocar"), HORIZONTAL_ALIGNMENT_LEFT, 150, 10, Color(1, 0.85, 0.6, 0.7))
+			draw_string_outline(font, r.position + Vector2(56, 24), pn, HORIZONTAL_ALIGNMENT_LEFT, -1, _cabe(pn, r.size.x - 66.0, 14), 4, Color(0, 0, 0, 0.9))
+			draw_string(font, r.position + Vector2(56, 24), pn, HORIZONTAL_ALIGNMENT_LEFT, -1, _cabe(pn, r.size.x - 66.0, 14), Color(1, 0.93, 0.78))
+			if show_controls and not _gravar:   # no PC não há toque
+				draw_string(font, r.position + Vector2(56, 40), tr("toque para trocar"), HORIZONTAL_ALIGNMENT_LEFT, 150, 10, Color(1, 0.85, 0.6, 0.7))
 	# --- pausa ---
 	var pr := _pause_rect()
 	if not _gravar:
@@ -357,8 +358,8 @@ func _draw() -> void:
 	if boss and is_instance_valid(boss) and boss.get("hp") != null and boss.hp > 0:
 		var bw2 := clampf(vs.x - 640.0, 260.0, 460.0)
 		var bp := Vector2((vs.x - bw2) / 2.0, 22)
-		draw_string_outline(font, bp + Vector2(0, -2), tr(boss_name), HORIZONTAL_ALIGNMENT_CENTER, bw2, 16, 5, Color(0, 0, 0, 0.95))
-		draw_string(font, bp + Vector2(0, -2), tr(boss_name), HORIZONTAL_ALIGNMENT_CENTER, bw2, 16, Color(1, 0.88, 0.7))
+		draw_string_outline(font, bp + Vector2(0, -2), tr(boss_name), HORIZONTAL_ALIGNMENT_CENTER, bw2, _cabe(tr(boss_name), bw2, 16), 5, Color(0, 0, 0, 0.95))
+		draw_string(font, bp + Vector2(0, -2), tr(boss_name), HORIZONTAL_ALIGNMENT_CENTER, bw2, _cabe(tr(boss_name), bw2, 16), Color(1, 0.88, 0.7))
 		_bar(bp + Vector2(0, 6), Vector2(bw2, 12), float(boss.hp) / float(boss.hp_max) * boss_fill, Color(0.7, 0.05, 0.1), Color(1, 0.5, 0.2))
 		# postura: enche com aparos e golpes seguidos; cheia = chefe atordoado
 		var pf: float = float(boss.get("posture")) / float(boss.get("posture_max"))
@@ -489,3 +490,10 @@ func _icon(k: String, c: Vector2, rad: float, on: bool) -> void:
 				pts.append(c + Vector2(sin(ang), -cos(ang)) * rr)
 			draw_colored_polygon(pts, Color(col.r, col.g, col.b, 0.85))
 			draw_circle(c, u * 0.45, Color(0.1, 0.05, 0.05, 0.9))
+
+# maior letra (até tam) em que o texto cabe na largura: nomes longos não saem mais cortados
+func _cabe(txt: String, larg: float, tam: int) -> int:
+	var font := Game.FONT_SERIF
+	while tam > 8 and font.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, tam).x > larg:
+		tam -= 1
+	return tam

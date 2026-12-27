@@ -1,6 +1,6 @@
 # Capas da Steam — ARASHI VANGUARD
 
-**Pedido do dono (26/12/2026, vale para todos os jogos da AV Games):** deixar pronto tudo o que a Steam pede de imagem, para na hora de publicar só subir. Status: **PENDENTE** (ainda não gerado).
+**Pedido do dono (26/12/2026, vale para todos os jogos da AV Games):** deixar pronto tudo o que a Steam pede de imagem, para na hora de publicar só subir. Status: **MONTADAS em 27/12/2026**, em `steam/FINAL/`, aguardando aprovação do dono (ver `steam/ENTREGAS.md`).
 
 ## Método: arte em CAMADAS (para não refazer tudo a cada tamanho)
 O ChatGPT não gera nos tamanhos exatos da Steam. Então:
@@ -44,4 +44,4 @@ O ChatGPT não gera nos tamanhos exatos da Steam. Então:
 - `godot/assets/ui/title.jpg` — arte da tela-título (referência do nome ARASHI VANGUARD)
 
 ## Atenção
-Ainda não existe arquivo de logo isolado do ARASHI no repositório; a camada D cria o logo. Mostrar ao dono antes de usar.
+O logo isolado é a camada D (final em `steam/FINAL/09_library_logo_1280x531.png`). Aguarda aprovação do dono.
