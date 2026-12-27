@@ -254,6 +254,8 @@ Salvar em **`GAMES_IA/ARASHI VANGUARD/01_ASSETS_EM_PRODUCAO/pedidos_27-12/`**. O
 | P48 | `heranca_ren.jpg` | recorte de pôster com um rosto cortado ao fundo |
 | P49 | `guarda.jpg` (retrato 1024x1024) | único falante sem retrato |
 
+**Entrega conferida em 27/12, 18h:** P35 a P46 recebidas, aprovadas e no jogo (originais no Drive, `pedidos_27-12/`). Faltam P47, P48, P49 e todo o Lote 2 (P23 a P34). Ressalva pequena: no P41 a faixa da roupa do Kairen tem rabiscos parecidos com letras, sem leitura; não pede refação.
+
 ### Prompt único (Lote 2 + Lote 3)
 ```
 Você é o artista de imagens do meu jogo ARASHI VANGUARD. Repositório: andrervarella/ARASHI-VANGUARD-GAME, branch dev. Todos os caminhos de referência abaixo são desse repositório: abra cada um antes de gerar. Se não conseguir abrir algum, pare e me peça o arquivo; não invente a aparência. Gere uma imagem por vez, na ordem, sem perguntar entre uma e outra. Se não couber tudo, pare e diga até qual número chegou.
