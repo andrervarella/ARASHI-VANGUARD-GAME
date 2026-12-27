@@ -26,7 +26,8 @@ Resolução-base 960×540, `stretch=canvas_items`, `aspect=expand` (a tela larga
 ## Pedidos do dono ainda NÃO especificados nem implementados
 - **Botão de magia/poder:** Ren terá poder sobrenatural (ligado à Ruptura, ver `docs/04`). O dono quer um botão para isso. Falta decidir disposição: três botões sob o polegar direito (pular, atacar, magia) respeitando a regra do centro limpo e da folga de 104 px. Convenção comum: arco de botões sob o polegar, ataque maior e mais fácil de achar. **Proposta, não decisão:** magia acima/à esquerda do ATACAR em arco; segurar para carregar.
 - **Combos:** o dono quer trabalhar combos no personagem. Ideias a avaliar (propostas): sequência de toques em ATACAR (3 golpes), ATACAR + direção (▼ = golpe baixo, ▲/diagonal = golpe ascendente), segurar ATACAR = golpe forte, golpes no ar, cancelamentos para o poder. Precisa de janela de entrada, buffer, feedback (hit-stop, tremor) e hitboxes por golpe. **Especificar antes de implementar** (T-008).
-- Esquiva, bloqueio/parry, interação, pausa e mapa: listados em `docs/04`, sem controle definido.
+- **Esquiva (DEC-035):** DEFESA duas vezes rápido = rolamento de 0,40 s, intocável do começo ao fim (Ren azulado).
+- Bloqueio/parry, interação, pausa e mapa: listados em `docs/04`, sem controle definido.
 
 ## Lista de conferência antes de entregar controle/HUD
 1. Segui a convenção do gênero? 2. Centro limpo? 3. Folga à direita de 104 px? 4. Renderizei e **olhei** a imagem (EXECUTADO (EMULADO))? 5. Avisei que toque real só o dono testa?

@@ -10,6 +10,8 @@ var _hit_done := false
 var _bob := 0.0
 var _toque_hit := false
 var hold := false
+var _recuou := false         # arqueiro: um salto para trás por flecha (encurralado, ficava pulando sem nunca atirar)
+var avisou := false          # (v0.32, dono) arqueiro e guarda com tocha erram o 1º ataque de propósito: mostra o perigo sem tirar vida
 var variant := ""            # oni "salto": ensina a pergunta de Baku · servo "arremesso": atira restos do banquete (a Bocarra de Jade só é ganha depois de Xui)
                              # monge "sino": ensina a névoa de Wu · ladrao "puxao": ensina as mãos de Kairen
 
@@ -189,8 +191,14 @@ func _oni(dt: float, dx: float, near: bool) -> void:
 			telegraph_t -= dt
 			if t >= 0.4:
 				var p := player()
-				var tgt: Vector2 = p.global_position + Vector2(0, -60)
 				var src := global_position + Vector2(facing * 30.0, -95)
+				if variant == "tocha" and not avisou:
+					avisou = true
+					_tocha_raspando(p, src)
+					state = "chase"
+					cd = randf_range(2.0, 2.8)
+					return
+				var tgt: Vector2 = p.global_position + Vector2(0, -60)
 				var tt := 0.85
 				var v := Vector2((tgt.x - src.x) / tt, (tgt.y - src.y - 0.5 * 1400.0 * tt * tt) / tt)
 				shoot(src, v, {"grav": 1400.0, "kind": "ember", "radius": 14.0, "dmg": 1})
@@ -791,7 +799,8 @@ func _arqueiro(dt: float, dx: float, near: bool) -> void:
 				state = "patrol"
 				return
 			var want := 0.0
-			if absf(dx) < 260.0 and is_on_floor() and cd < 1.0:
+			if absf(dx) < 260.0 and is_on_floor() and cd < 1.0 and not _recuou:
+				_recuou = true
 				# salto para trás
 				velocity = Vector2(-signf(dx) * 360.0, -520.0)
 				Game.sfx("land", -12.0)
@@ -816,12 +825,47 @@ func _arqueiro(dt: float, dx: float, near: bool) -> void:
 			if t >= 0.6:
 				telegraph_t = 0.0
 				spr.play_anim(_anim_attack(), false, 1.6)
-				shoot(global_position + Vector2(facing * 60.0, -100.0), Vector2(facing * 880.0, 0), {"kind": "flecha", "radius": 10.0, "dmg": 1, "life": 1.4, "col": Color(0.75, 0.5, 1.0), "absorbable": true})
+				if not avisou:
+					avisou = true
+					_flecha_aviso()
+				else:
+					shoot(global_position + Vector2(facing * 60.0, -100.0), Vector2(facing * 880.0, 0), {"kind": "flecha", "radius": 10.0, "dmg": 1, "life": 1.4, "col": Color(0.75, 0.5, 1.0), "absorbable": true})
 				Game.sfx("slash1", -8.0)
 				state = "pos"
 				t = 0.0
+				_recuou = false
 		"pos":
 			velocity.x = 0.0
 			if t > 0.45:
 				state = "chase"
 				cd = randf_range(1.6, 2.4)
+
+# 1ª flecha: crava no chão logo à frente de Ren (some depois de um instante). Não fere nem se ele correr para cima dela.
+func _flecha_aviso() -> void:
+	var p := player()
+	var src := global_position + Vector2(facing * 60.0, -100.0)
+	var lado := signf(global_position.x - p.global_position.x)
+	var voo: float = clampf(absf(p.global_position.x - src.x) / 880.0, 0.1, 1.0)
+	var x: float = p.global_position.x + lado * 95.0 + p.velocity.x * voo
+	if (x - src.x) * facing < 40.0:
+		x = src.x + facing * 40.0   # Ren colado no arqueiro: crava aos pés dele
+	var y: float = p.global_position.y if p.is_on_floor() else level.ground_at(x)
+	if y > level.GY + 50.0:
+		y = level.GY
+	shoot(src, (Vector2(x, y) - src).normalized() * 880.0, {"kind": "flecha", "radius": 10.0, "life": 1.6, "col": Color(0.75, 0.5, 1.0), "absorbable": true, "aviso": true})
+
+# 1ª tocha: passa por cima da cabeça de Ren e cai atrás dele.
+func _tocha_raspando(p: Node, src: Vector2) -> void:
+	const G := 1400.0
+	var px: float = p.global_position.x + p.velocity.x * 0.5
+	var d: float = maxf(60.0, absf(px - src.x))
+	var topo: float = p.global_position.y - 138.0 - 34.0   # rente à cabeça de Ren em pé
+	var chao: float = p.global_position.y - 8.0
+	# parábola que passa por (px, topo) e cai no chão ~110 px atrás dele
+	var d2 := d + 110.0
+	# y(s) = src.y + b*s + a*s², com s = distância horizontal; a = G / (2 vx²)
+	var a: float = ((chao - src.y) / d2 - (topo - src.y) / d) / (d2 - d)
+	var b: float = (topo - src.y) / d - a * d
+	var vx: float = sqrt(G / (2.0 * a)) if a > 0.0 else 400.0
+	shoot(src, Vector2(facing * vx, b * vx), {"grav": G, "kind": "ember", "radius": 14.0, "aviso": true})
+	Game.sfx("power", -14.0)

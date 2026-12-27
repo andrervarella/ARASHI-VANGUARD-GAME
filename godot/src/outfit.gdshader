@@ -9,6 +9,12 @@ uniform vec4 flash_color : source_color = vec4(1.0, 1.0, 1.0, 1.0);
 
 uniform float rim = 1.0;
 
+// (v0.32) cor/transparência do nó (modulate): sem isto o pisca do dano, a morte sumindo e os tons não apareciam
+varying vec4 tom;
+void vertex() {
+	tom = COLOR;
+}
+
 void fragment() {
 	vec4 c = texture(TEXTURE, UV);
 	float mx = max(c.r, max(c.g, c.b));
@@ -31,5 +37,5 @@ void fragment() {
 		}
 	}
 	c.rgb = mix(c.rgb, flash_color.rgb, flash * step(0.5, base_a));
-	COLOR = c;
+	COLOR = c * tom;
 }

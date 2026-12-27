@@ -2,14 +2,22 @@
 
 > Leitura obrigatória de quem chega. Se divergir do Git, vale o Git.
 
-- Atualizado em: 2026-12-25 (America/Sao_Paulo)
+- Atualizado em: 2026-12-26 (America/Sao_Paulo)
 - **Demo pública (para divulgar):** https://arashi-vanguard-demo.vercel.app (branch `demo-build`, projeto Vercel `arashi-vanguard-demo`)
 - Fonte de verdade: https://github.com/andrervarella/ARASHI-VANGUARD-GAME
 - Branch canônica: `main` (só docs antigos até o dono aprovar o PR) · **Branch de trabalho: `dev`** (tem tudo)
-- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.29 · 22 imagens pintadas e corrente animada** · antes: v0.24 · finais com imagens cinematográficas (estilo pintado)**, versão visível na tela-título e na pausa)
+- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.32 TESTE** · antes: **v0.29 · 22 imagens pintadas e corrente animada** · antes: v0.24 · finais com imagens cinematográficas (estilo pintado)**, versão visível na tela-título e na pausa)
 - Método: Prompt Mestre Universal **V4.4** (`andrervarella/PROMPT-MESTRE-CRIACAO-DE-GAMES-GAMES`)
 - Estágio: **demo jogável das fases 1 a 6 (T-026/T-027)**, aguardando o dono jogar no celular
 - Quem está com a vez: dono (jogar e dar retorno)
+
+## v0.32 TESTE — 26/12/2026 — Esquiva de tempo fixo e 1º ataque de aviso (DEC-035)
+- Só no link de teste (https://arashi-vanguard-prototipo.vercel.app); a **demo pública continua na v0.31** até o dono aprovar.
+- Esquiva intocável o rolamento inteiro (0,40 s, azulado); pós-dano fixo 1,10 s com pisca que agora aparece na tela.
+- Arqueiro e guarda com tocha erram o 1º ataque de propósito. Arqueiro encurralado volta a atirar.
+- Atalhos (substituem o jogo salvo): `?teste=fase5` (tochas, Executor) e `?teste=fase7` (porta da Lua Roxa: arqueiros).
+- Pendência a sentir jogando: fase 2 do Executor (chefe + soldados + flechas) é o único trecho em que a esquiva sozinha não basta.
+- Capas da Steam: pasta `steam/` conferida; esperando as camadas do ChatGPT em `steam/ENTREGAS.md`.
 
 ## v0.31 — 25/12/2026 — Polimento e demo mais enxuta
 - **Demo:** abertura com 4 quadros (~45 s até jogar, antes ~2 min), cena depois da primeira derrota com 3 quadros, lembrança curta do mestre Tetsu na entrada do Vale das Torii (no lugar da fala longa; deixa claro que é lembrança). Contagem de progresso no Vercel (Web Analytics): cada marco vira uma "página" no painel — `/comecou`, `/masmorra`, `/ferreiros`, `/torii`, `/venceu`, `/compartilhou`, `/seguiu`.

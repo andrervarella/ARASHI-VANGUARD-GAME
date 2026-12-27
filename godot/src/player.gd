@@ -57,6 +57,17 @@ var drop_t := 0.0
 var guarding := false
 var _last_guard_tap := -10.0
 var roll_t := 0.0
+# (v0.32) invencibilidade fixa, no espírito do Mega Man (DEC-035): o jogador aprende o tempo e confia nele.
+# Esquiva: intocável do primeiro ao último instante do rolamento, nem mais nem menos (o corpo fica azulado).
+# Dano: tempo fixo piscando; o pisca acelera no final para avisar que vai acabar.
+const INV_ESQUIVA := 0.40
+const INV_ESQUIVA_NEVOA := 0.55   # Sandálias da Névoa: o rolamento inteiro dura mais
+const INV_DANO := 1.10
+const INV_DANO_MANTO := 1.80      # Manto do Reflexo
+const PISCA_FIM := 0.35
+var roll_dur := INV_ESQUIVA
+var _azul := false
+var _pisca := false               # só pisca depois de levar dano (ou voltar da queda), não no aparo/defesa
 var roll_dir := 1
 var guard_t := 0.0
 var tired_t := 0.0
@@ -264,6 +275,7 @@ func apply_charm(t: float) -> void:
 
 func _physics_process(dt: float) -> void:
 	invuln = maxf(0.0, invuln - dt)
+	_blink()
 	slow_t = maxf(0.0, slow_t - dt)
 	if charm_t > 0.0:
 		charm_t = maxf(0.0, charm_t - dt)
@@ -334,7 +346,7 @@ func _physics_process(dt: float) -> void:
 			return
 		"roll":
 			roll_t -= dt
-			velocity.x = roll_dir * (770.0 if Game.has_item("sandalia_nevoa") else 640.0) * (0.4 + 0.6 * clampf(roll_t / 0.4, 0.0, 1.0)) * (0.7 if slow_t > 0.0 else 1.0)
+			velocity.x = roll_dir * 640.0 * (0.4 + 0.6 * clampf(roll_t / roll_dur, 0.0, 1.0)) * (0.7 if slow_t > 0.0 else 1.0)
 			velocity.y = minf(velocity.y + GRAVITY * dt, FALL_MAX)
 			move_and_slide()
 			spr.play_anim("roll" if spr.has_anim("roll") else "crouch")
@@ -482,16 +494,16 @@ func _physics_process(dt: float) -> void:
 func _start_roll(dir: float) -> void:
 	state = "roll"
 	_dodged = false
-	roll_t = 0.4
+	roll_dur = INV_ESQUIVA_NEVOA if Game.has_item("sandalia_nevoa") else INV_ESQUIVA
+	roll_t = roll_dur
 	guarding = false
 	spr.position.y = 0.0
 	roll_dir = int(signf(dir)) if dir != 0.0 else facing
 	if dir != 0.0:
 		facing = roll_dir
 		spr.set_facing(facing)
-	invuln = maxf(invuln, 0.55 if Game.has_item("sandalia_nevoa") else 0.42)
 	_set_crouch(true)
-	spr.play_anim("roll" if spr.has_anim("roll") else "crouch", true, 1.6)
+	spr.play_anim("roll" if spr.has_anim("roll") else "crouch", true, 1.6 * INV_ESQUIVA / roll_dur)
 	Game.sfx("jump", -6.0, 0.15)
 	load("res://src/fxsprite.gd").play(level, "choque", global_position, {"scale_px": 0.9})
 
@@ -1100,7 +1112,9 @@ func _draw() -> void:
 			draw_circle(c + Vector2(-2, -2), 1.8, Color(0.85, 1, 0.9, col.a))
 
 func take_damage(n: int, src_x: float, src: Node = null, heavy := false) -> void:
-	if state == "roll" and not _dodged and not locked:
+	if state == "roll" and _dodged:
+		return   # o rolamento inteiro é intocável
+	if state == "roll" and not locked:
 		# esquiva no limite: o golpe passou pelo rolamento
 		_dodged = true
 		gain_ki(15.0)
@@ -1172,6 +1186,7 @@ func take_damage(n: int, src_x: float, src: Node = null, heavy := false) -> void
 		hp = 3
 		hp_changed.emit()
 		invuln = 2.2
+		_pisca = true
 		state = "hurt"
 		hurt_t = 0.5
 		return
@@ -1180,6 +1195,7 @@ func take_damage(n: int, src_x: float, src: Node = null, heavy := false) -> void
 		hp = 1
 		hp_changed.emit()
 		invuln = 1.6
+		_pisca = true
 		Game.flash(Color(1, 0.6, 0.7, 0.6), 0.5)
 		level.toast("O Colar Protetor segurou o golpe!")
 	if hp <= 0:
@@ -1188,6 +1204,7 @@ func take_damage(n: int, src_x: float, src: Node = null, heavy := false) -> void
 			hp = int(Game.hp_max() / 2)
 			hp_changed.emit()
 			invuln = 2.0
+			_pisca = true
 			Game.flash(Color(1, 0.2, 0.25, 0.7), 0.6)
 			level.toast("O Omamori Vermelho te protegeu!")
 			return
@@ -1195,7 +1212,8 @@ func take_damage(n: int, src_x: float, src: Node = null, heavy := false) -> void
 		return
 	state = "hurt"
 	hurt_t = 0.35
-	invuln = 1.1 + (0.7 if Game.has_item("manto_reflexo") else 0.0)
+	invuln = INV_DANO_MANTO if Game.has_item("manto_reflexo") else INV_DANO
+	_pisca = true
 	var away := -1.0 if src_x > global_position.x else 1.0
 	velocity = Vector2(away * 420.0, -380.0)
 	_set_crouch(false)
@@ -1221,7 +1239,19 @@ func _blink() -> void:
 	if state == "dead":
 		spr.modulate.a = 1.0
 		return
-	spr.modulate.a = 0.35 if invuln > 0.0 and state != "roll" and int(invuln * 16.0) % 2 == 0 else 1.0
+	if invuln <= 0.0:
+		_pisca = false
+	if state == "roll":
+		spr.modulate.a = 1.0
+		_azul = true
+		mat.set_shader_parameter("flash_color", Color(0.45, 0.8, 1.0))
+		mat.set_shader_parameter("flash", 0.34)
+		return
+	if _azul:
+		_azul = false
+		mat.set_shader_parameter("flash", 0.0)
+	var some := _pisca and int(invuln * (24.0 if invuln < PISCA_FIM else 12.0)) % 2 == 0
+	spr.modulate.a = 0.3 if some else 1.0   # só a transparência: a cor é das cenas (ex.: final sombrio)
 
 func _animate(dt: float) -> void:
 	if state == "dead" or (posing and locked):

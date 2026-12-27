@@ -227,6 +227,7 @@ func _physics_process(dt: float) -> void:
 	if encanto_t > 0.0 and not is_boss:
 		encanto_t -= dt
 		telegraph_t = 0.0
+		spr.modulate.a = maxf(spr.modulate.a, 0.85)   # (v0.32) Guarda da Miragem encantada no meio do sumiço não fica invisível
 		if isca and is_instance_valid(isca):
 			var dx: float = isca.global_position.x - global_position.x
 			velocity.x = move_toward(velocity.x, (signf(dx) * 90.0 if absf(dx) > 50.0 else 0.0), 900.0 * dt)

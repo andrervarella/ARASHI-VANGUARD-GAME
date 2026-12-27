@@ -17,6 +17,8 @@ var puxa := 0.0          # mão de Kairen: ao tocar, puxa Ren em vez de empurrar
 var on_ground := ""      # "nevoa": ao tocar o chão, abre um campo de névoa lenta
 var encanta := 0.0       # Shuyin: ao tocar, troca esquerda e direita de Ren por N segundos
 var spin := 0.0
+var aviso := false       # (v0.32) 1º ataque de arqueiro/tocha: erra de propósito e nunca fere; a flecha crava
+var _cravada := -1.0
 
 func _ready() -> void:
 	add_to_group("enemy_shot")
@@ -32,10 +34,26 @@ func _physics_process(dt: float) -> void:
 	if slow_t > 0.0:
 		slow_t -= dt
 		dt *= 0.3
+	if _cravada >= 0.0:
+		_cravada += dt
+		modulate.a = clampf((1.6 - _cravada) / 0.4, 0.0, 1.0)
+		queue_redraw()
+		if _cravada > 1.6:
+			queue_free()
+		return
 	_t += dt
 	life -= dt
 	vel.y += grav * dt
+	var antes := position
 	position += vel * dt
+	if aviso and kind == "flecha":
+		# chão, plataforma ou parede: a flecha crava onde bater
+		var q := PhysicsRayQueryParameters2D.create(antes, position + vel * dt * 0.5, 1 | 4)
+		var bate := get_world_2d().direct_space_state.intersect_ray(q)
+		if bate:
+			position = bate.position - vel.normalized() * 24.0
+			_crava()
+			return
 	if life <= 0.0:
 		queue_free()
 		return
@@ -46,7 +64,12 @@ func _physics_process(dt: float) -> void:
 		queue_free()
 		return
 	var p = level.player if level else null
-	if p and p.state != "dead":
+	if p and p.state != "dead" and aviso:
+		if absorbable and p.absorbs(position):
+			load("res://src/fx.gd").spawn(level, "ring", position, {"r": 40.0, "col": Color(0.3, 1, 0.6), "life": 0.25})
+			queue_free()
+			return
+	elif p and p.state != "dead":
 		if absorbable and p.absorbs(position):
 			load("res://src/fx.gd").spawn(level, "ring", position, {"r": 40.0, "col": Color(0.3, 1, 0.6), "life": 0.25})
 			queue_free()
@@ -71,6 +94,12 @@ func _physics_process(dt: float) -> void:
 			queue_free()
 			return
 	queue_redraw()
+
+func _crava() -> void:
+	_cravada = 0.0
+	remove_from_group("enemy_shot")
+	Game.sfx("hit3", -8.0)
+	load("res://src/fx.gd").spawn(level, "dust", position + vel.normalized() * 24.0, {"r": 34.0, "life": 0.4})
 
 func _draw() -> void:
 	var FS = load("res://src/fxsprite.gd")
@@ -145,6 +174,17 @@ func _draw() -> void:
 			# flecha da corte: haste escura, ponta violeta brilhante e rastro
 			var FX7 = load("res://src/fx.gd")
 			var d := vel.normalized()
+			if _cravada >= 0.0:
+				# presa no chão: treme um pouco e fica só a haste com as penas
+				d = d.rotated(sin(_cravada * 70.0) * 0.10 * maxf(0.0, 1.0 - _cravada * 3.0))
+				draw_texture_rect(FX7.tex("brilho"), Rect2(-d * 10.0 - Vector2(13, 13), Vector2(26, 26)), false, Color(col.r, col.g, col.b, 0.5))
+				draw_line(-d * 46.0, d * 24.0, Color(0.85, 0.75, 1.0, 0.95), 3.0)
+				var n3 := Vector2(-d.y, d.x)
+				for k in range(3):
+					var b: Vector2 = -d * (46.0 - k * 7.0)
+					draw_line(b, b - d * 8.0 + n3 * 7.0, Color(col.r, col.g, col.b, 0.9), 2.0)
+					draw_line(b, b - d * 8.0 - n3 * 7.0, Color(col.r, col.g, col.b, 0.9), 2.0)
+				return
 			draw_texture_rect(FX7.tex("brilho"), Rect2(d * 22.0 - Vector2(16, 16), Vector2(32, 32)), false, Color(col.r, col.g, col.b, 0.7))
 			draw_line(-d * 46.0, d * 18.0, Color(0.85, 0.75, 1.0, 0.9), 3.0)
 			draw_line(-d * 90.0, -d * 30.0, Color(col.r, col.g, col.b, 0.35), 5.0)

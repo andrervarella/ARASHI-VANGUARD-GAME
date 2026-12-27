@@ -192,3 +192,25 @@ Uma entrada por decisão relevante. Não apague: marque como substituída. Ideia
 - Arte: ícone feito no PixelLab (1 geração); a corrente é desenhada por código (objeto, não personagem); o Ren usa o golpe de espada até chegar a folha "Ren lançando a corrente" (P01 de `docs/PEDIDOS_DE_IMAGEM.md`). O jogo já usa a animação `corrente` sozinho quando ela existir.
 - Aprendizado aplicado (`aprendizados/RECOMENDACOES-DESTE-JOGO.md` item 1): o enganche tem os 5 do acerto (clarão/anel, faíscas, som no quadro, tremida e congelamento curto), maior quando acerta a brecha.
 - Testado por gravação (EMULADO): Seiran arrancado do céu e exposto, Shuyin fora da brecha, inimigos comuns puxados. Não jogado no celular.
+
+## DEC-035 — Esquiva de tempo fixo (estilo Mega Man) e 1º ataque de aviso (dono, 26/12/2026) — APROVADO
+Origem: `pedidos-do-dono/2026-12-26_ideias_gamedev_juan.md`. Aplicado na v0.32 (versão de teste).
+
+**1. Invencibilidade com tempo fixo.** Regra única para o jogador: **rolando = intocável; parou de rolar = pode levar golpe**.
+
+| Situação | Tempo | Como aparece |
+|---|---|---|
+| Esquiva (rolamento) | **0,40 s** (o rolamento inteiro; antes 0,42 s, com sobra invisível) | Ren fica azulado |
+| Esquiva com Sandálias da Névoa | **0,55 s** (o rolamento também dura isso e vai mais longe) | azulado |
+| Depois de levar golpe | **1,10 s** | Ren pisca; nos últimos 0,35 s pisca mais rápido |
+| Depois de levar golpe com Manto do Reflexo | **1,80 s** | idem |
+
+- Constantes no topo de `godot/src/player.gd` (`INV_ESQUIVA`, `INV_ESQUIVA_NEVOA`, `INV_DANO`, `INV_DANO_MANTO`). Não espalhar números soltos.
+- Aparo e defesa não piscam mais (confundia com o pisca do dano).
+- Defeito achado e corrigido: o pisca do dano **nunca aparecia na tela** (o shader do Ren e o dos inimigos ignoravam a cor/transparência do nó). Com isso também passaram a aparecer a morte dos inimigos sumindo em vermelho e os tons do Sino do Vazio e dos reflexos.
+- Brecha dos chefes: todo golpe de corpo dos chefes fere por no máximo 0,40 s; ao fim do ciclo cada chefe fica aberto de 1,3 a 2,6 s. Prova por busca automática em `docs/TESTES.md`.
+
+**2. Primeiro ataque erra de propósito.** Cada arqueiro e cada guarda com tocha erra o 1º ataque: a flecha crava no chão à frente do Ren; a tocha passa rente à cabeça e cai atrás. Esse 1º tiro não fere nem se o Ren correr para cima dele. Do 2º em diante, normal. Chefes (e as flechas de fogo da luta do Executor) ficam de fora.
+- Defeito achado e corrigido: arqueiro encurralado ficava pulando para trás sem nunca atirar; agora dá um salto por flecha.
+
+**Não fazer (dono):** final secreto no New Game+.

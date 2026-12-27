@@ -68,3 +68,27 @@ Não aplicado (Portão 2 ainda longe).
 ## 2026-11-17 — v0.16
 - EXECUTADO (EMULADO): masmorra do começo ao fim (cela, chaves, porta, saída); duelo antes do Baku (resultado "cedo demais" com o robô); todas as fases sem erro.
 - NÃO TESTADO: acertar o duelo no toque real; golpe com retrato na web (usa Engine.time_scale); Luke ao resgate em luta real.
+
+## 2026-12-26 — v0.32 (DEC-035: esquiva de tempo fixo e 1º ataque de aviso)
+Ferramentas novas em `tools/testes/` (`rodar.sh`, `teste_combate.gd`, `busca_brechas.py`); não vão no jogo publicado.
+- EXECUTADO: um golpe por instante durante o rolamento e depois do dano. Medido: rolamento 0,39 s e pós-dano 1,09 s (0,54 s com Sandálias; 1,79 s com Manto). A diferença para 0,40/1,10 é um quadro.
+- EXECUTADO: 1º ataque de arqueiro e de guarda com tocha em 18 situações (perto, médio e longe; Ren parado, indo e voltando): nenhum tirou vida; do 2º em diante fere normalmente. Em 3 casos a tocha cruza o corpo de quem corre para baixo dela, sem ferir.
+- EXECUTADO: 12 fases rodadas sem erro de script.
+- EXECUTADO (busca automática, 20 s de luta por fase de chefe, Ren usando SÓ a esquiva, sem pular, defender nem atacar):
+
+| Chefe | Golpes evitados só rolando | Não evitados |
+|---|---|---|
+| Baku fases 1 / 2 | 6 / 13 | 0 / 0 |
+| Xui fases 1 / 2 | 6 / 11 | 0 / 1 (onda depois do salto) |
+| Wu fases 1 / 2 | 7 / 10 | 0 / 0 |
+| Kairen fases 1 / 2 | 6 / 9 | 0 / 0 |
+| Executor fases 1 / 2 | 7 / 14 | 0 / 8 |
+| Mei fases 1 / 2 | 9 / 12 | 0 / 0 |
+| Shuyin fases 1 / 2 | 6 / 7 | 0 / 1 |
+| Seiran fases 1 / 2 | 6 / 9 | 0 / 0 |
+| Shin-Oni fases 1 / 2 / 3 | 7 / 6 / 8 | 0 / 0 / 1 |
+
+- Leitura: a esquiva resolve quase tudo. A exceção é a **fase 2 do Executor**: chefe + 2 soldados + flechas ao mesmo tempo; na busca os soldados nunca eram derrotados, o que exagera a dificuldade. O dono precisa sentir jogando; se pesar, espaçar as flechas (hoje a cada 1,9 s).
+- EXECUTADO (celular EMULADO, Chrome com toque, link publicado): título com a versão, diálogos por toque e esquiva com dois toques em DEFESA (Ren azulado).
+- Revisão independente (outro agente): 2 defeitos, corrigidos (Guarda da Miragem invisível quando encantada; tom vermelho do final sombrio apagado).
+- NÃO TESTADO: Android real, sensação do tempo da esquiva, sons (não ouvidos), legibilidade da flecha cravada na mão.
