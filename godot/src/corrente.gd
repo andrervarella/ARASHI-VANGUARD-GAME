@@ -26,8 +26,9 @@ func _ready() -> void:
 func _mao() -> Vector2:
 	if not is_instance_valid(ren):
 		return tip
-	if fase == "volta":
-		return ren.global_position + Vector2(ren.facing * 70.0, -104.0)
+	# (v0.33) o ponto segue o quadro que está na tela, não a fase: antes a corrente descia da mão no meio do lançamento
+	if ren.spr.animation == "corrente" and ren.spr.frame >= 5:
+		return ren.global_position + Vector2(ren.facing * 72.0, -110.0)
 	return ren.global_position + Vector2(ren.facing * 96.0, -119.0)
 
 func _centro(f: Node) -> Vector2:

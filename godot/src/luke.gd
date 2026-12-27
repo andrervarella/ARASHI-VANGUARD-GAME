@@ -43,6 +43,18 @@ func _scan_secrets(dt: float) -> void:
 			_sniff_t = 2.6
 			return
 
+var _salto_t := -1.0
+var _salto_de := Vector2.ZERO
+var _salto_para := Vector2.ZERO
+func _saltar(dt: float) -> void:
+	var dist := absf(_salto_para.x - _salto_de.x)
+	_salto_t += dt / maxf(0.35, dist / 640.0)
+	var k := minf(1.0, _salto_t)
+	global_position = _salto_de.lerp(_salto_para, k) + Vector2(0, -sin(k * PI) * (50.0 + dist * 0.22))
+	spr.play_anim("run", false, 0.6)
+	if k >= 1.0:
+		_salto_t = -1.0
+
 func _physics_process(dt: float) -> void:
 	if target == null or level == null:
 		return
@@ -74,20 +86,38 @@ func _physics_process(dt: float) -> void:
 				_sniff_target = null
 				spr.position.y = 0.0
 			return
+	if _salto_t >= 0.0:
+		_saltar(dt)
+		return
 	var tx: float = target.global_position.x - 90.0 * target.get("facing")
 	var dx: float = tx - global_position.x
-	if absf(dx) > 900.0:
-		global_position.x = tx
+	var pisa: bool = target.has_method("is_on_floor") and target.is_on_floor()
+	if absf(dx) > 900.0 and pisa and level.ground_at(tx) < 5000.0:
+		global_position = Vector2(tx, level.piso_em(tx))
 		dx = 0.0
 	var want := 0.0
 	if absf(dx) > 40.0:
 		want = signf(dx) * minf(560.0, absf(dx) * 3.0)
 	vx = move_toward(vx, want, 2400.0 * dt)
+	# (v0.33) o Luke não anda mais no ar: para na beira e salta o abismo quando o Ren já está do outro lado
+	if level.ground_at(global_position.x + signf(vx) * 34.0 + vx * dt) > 5000.0 and absf(vx) > 1.0 and level.ground_at(global_position.x) < 5000.0:
+		var s := signf(vx)
+		var x := global_position.x + s * 40.0
+		while level.ground_at(x) > 5000.0 and absf(x - global_position.x) < 700.0:
+			x += s * 20.0
+		x += s * 50.0
+		vx = 0.0
+		if pisa and level.ground_at(x) < 5000.0 and (target.global_position.x - x) * s > -60.0:
+			_salto_de = global_position
+			_salto_para = Vector2(x, level.piso_em(x))
+			_salto_t = 0.0
+			spr.set_facing(int(s))
+			return
 	global_position.x += vx * dt
-	var gy: float = level.ground_at(global_position.x)
+	var gy: float = level.piso_em(global_position.x)
 	if gy > 5000.0:
-		gy = target.global_position.y
-	global_position.y = move_toward(global_position.y, gy, 1400.0 * dt)
+		gy = global_position.y
+	global_position.y = move_toward(global_position.y, gy, 1100.0 * dt)
 	if absf(vx) > 30.0:
 		spr.play_anim("run", false, clampf(absf(vx) / 400.0, 0.7, 1.4))
 		spr.set_facing(1 if vx > 0 else -1)

@@ -4,7 +4,8 @@ extends Control
 #  - ESPADA e PULAR à direita; PODER em arco acima deles (proposta do doc de controles)
 #  - toque no ícone do poder (canto superior esquerdo) troca o poder equipado
 #  - ❚❚ no canto superior direito pausa
-# Teclado: A/D ou setas, S/↓ agachar, espaço/W/↑ pular, J/X atacar, K/C poder, L/V defesa, Q trocar poder, Esc pausa.
+#  - (v0.33) ARRANQUE ao lado do PULAR, a partir do Vale das Torii; sem tela de toque, os botões somem
+# Teclado: E/Ctrl arranque; A/D ou setas, S/↓ agachar, espaço/W/↑ pular, J/X atacar, K/C poder, L/V defesa, Q trocar poder, Esc pausa.
 
 signal pause_requested
 signal power_cycle_requested
@@ -20,6 +21,9 @@ var kick_pressed := false
 var _kick_prev := false
 var power_down := false
 var guard_down := false
+var dash_down := false
+var dash_pressed := false
+var _dash_prev := false
 var guard_pressed := false
 var _guard_prev := false
 var crouch_down := false
@@ -65,7 +69,7 @@ func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_portrait = load("res://assets/portraits/ren.jpg")
-	for k in ["attack", "jump", "power", "guard", "kick"]:
+	for k in ["attack", "jump", "power", "guard", "kick", "dash"]:
 		var bp := "res://assets/ui/btn_%s.png" % k
 		if ResourceLoader.exists(bp):
 			_btn_tex[k] = load(bp)
@@ -95,6 +99,7 @@ func _layout() -> void:
 		"jump": {"pos": jmp, "r": rj},
 		"power": {"pos": Vector2((atk.x + jmp.x) / 2.0 - 8.0, h - 160.0), "r": 34.0},
 		"guard": {"pos": Vector2(atk.x - 86.0, h - 170.0), "r": 32.0},
+		"dash": {"pos": Vector2(jmp.x + 32.0, h - 164.0), "r": 32.0},
 		"kick": {"pos": Vector2(atk.x - ra * 2.0 - 12.0, h - MARGIN - ra + 4.0), "r": 36.0},
 	}
 
@@ -105,11 +110,15 @@ func _pause_rect() -> Rect2:
 	var vs := get_viewport_rect().size
 	return Rect2(Vector2(vs.x - 64, 8), Vector2(52, 44))
 
+# botões que ainda não existem para o jogador: poder (antes do 1º demônio) e arranque (antes do Vale das Torii)
+func _oculto(k: String) -> bool:
+	return (k == "power" and Game.data["poderes"].is_empty()) or (k == "dash" and not (player and player.has_method("pode_arrancar") and player.pode_arrancar()))
+
 func _button_at(p: Vector2) -> String:
 	var best := ""
 	var best_d := 1e9
 	for k in BTN:
-		if k == "power" and Game.data["poderes"].is_empty():
+		if _oculto(k):
 			continue
 		var d: float = p.distance_to(BTN[k]["pos"])
 		if d <= BTN[k]["r"] * 1.3 and d < best_d:
@@ -129,7 +138,7 @@ func _input(event: InputEvent) -> void:
 			if _icon_power_rect().has_point(event.position):
 				power_cycle_requested.emit()
 				return
-			if not show_controls:
+			if not show_controls or not Game.toque:
 				return
 			if _stick_finger == -1 and event.position.distance_to(STICK_C) <= STICK_R * 1.8:
 				_stick_finger = event.index
@@ -168,6 +177,7 @@ func _process(_dt: float) -> void:
 	var pw := false
 	var gd := false
 	var kk := false
+	var ds := false
 	for idx in _fingers:
 		match _fingers[idx]:
 			"jump": j = true
@@ -175,6 +185,7 @@ func _process(_dt: float) -> void:
 			"kick": kk = true
 			"power": pw = true
 			"guard": gd = true
+			"dash": ds = true
 	var v := _stick_vec if _stick_finger != -1 else _demo_vec
 	var dead := STICK_R * 0.30
 	var l := v.x < -dead
@@ -205,6 +216,7 @@ func _process(_dt: float) -> void:
 		if Input.is_joy_button_pressed(d, JOY_BUTTON_Y): pw = true
 		if Input.is_joy_button_pressed(d, JOY_BUTTON_B): kk = true
 		if Input.is_joy_button_pressed(d, JOY_BUTTON_RIGHT_SHOULDER) or Input.get_joy_axis(d, JOY_AXIS_TRIGGER_RIGHT) > 0.5: gd = true
+		if Input.get_joy_axis(d, JOY_AXIS_TRIGGER_LEFT) > 0.5: ds = true
 		var lb := Input.is_joy_button_pressed(d, JOY_BUTTON_LEFT_SHOULDER)
 		if lb and not _lb_prev:
 			power_cycle_requested.emit()
@@ -221,6 +233,7 @@ func _process(_dt: float) -> void:
 	if Input.is_key_pressed(KEY_K) or Input.is_key_pressed(KEY_C): pw = true
 	if Input.is_key_pressed(KEY_U) or Input.is_key_pressed(KEY_Z): kk = true
 	if Input.is_key_pressed(KEY_L) or Input.is_key_pressed(KEY_V): gd = true
+	if Input.is_key_pressed(KEY_E) or Input.is_key_pressed(KEY_CTRL): ds = true
 	var q := Input.is_key_pressed(KEY_Q)
 	if q and not _q_prev:
 		power_cycle_requested.emit()
@@ -282,6 +295,9 @@ func _process(_dt: float) -> void:
 	guard_pressed = gd and not _guard_prev
 	_guard_prev = gd
 	guard_down = gd
+	dash_pressed = ds and not _dash_prev
+	_dash_prev = ds
+	dash_down = ds
 	_sl = l
 	_sr = r
 	_sd = dn
@@ -346,7 +362,7 @@ func _draw() -> void:
 			var pn: String = tr(pname if Game.data["equipado"] != "" else "Katana de Ren")
 			draw_string_outline(font, r.position + Vector2(56, 24), pn, HORIZONTAL_ALIGNMENT_LEFT, -1, _cabe(pn, r.size.x - 66.0, 14), 4, Color(0, 0, 0, 0.9))
 			draw_string(font, r.position + Vector2(56, 24), pn, HORIZONTAL_ALIGNMENT_LEFT, -1, _cabe(pn, r.size.x - 66.0, 14), Color(1, 0.93, 0.78))
-			if show_controls and not _gravar:   # no PC não há toque
+			if show_controls and Game.toque and not _gravar:   # no PC não há toque
 				draw_string(font, r.position + Vector2(56, 40), tr("toque para trocar"), HORIZONTAL_ALIGNMENT_LEFT, 150, 10, Color(1, 0.85, 0.6, 0.7))
 	# --- pausa ---
 	var pr := _pause_rect()
@@ -381,6 +397,9 @@ func _draw() -> void:
 		draw_string_outline(font, hp0 + Vector2(tw + 6, -4), tr("GOLPES"), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, 5, Color(0, 0, 0, 0.95))
 		draw_string(font, hp0 + Vector2(tw + 6, -4), tr("GOLPES"), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(1, 0.95, 0.85))
 	if not show_controls or _gravar:
+		return
+	if not Game.toque:
+		_dica_teclas(vs)
 		return
 	# --- direcional ---
 	var c := STICK_C
@@ -418,9 +437,9 @@ func _draw() -> void:
 		draw_arc(c + v, 26.0, 0, TAU, 40, Color(0.86, 0.66, 0.25, 0.95), 3.0)
 	# --- botões ---
 	for k in BTN:
-		if k == "power" and Game.data["poderes"].is_empty():
+		if _oculto(k):
 			continue
-		var on: bool = {"jump": jump_down, "attack": attack_down, "power": power_down, "guard": guard_down, "kick": kick_down}[k]
+		var on: bool = {"jump": jump_down, "attack": attack_down, "power": power_down, "guard": guard_down, "kick": kick_down, "dash": dash_down}[k]
 		var bc: Vector2 = BTN[k]["pos"]
 		var rad: float = BTN[k]["r"] * (0.94 if on else 1.0)
 		var ring := RED
@@ -497,3 +516,16 @@ func _cabe(txt: String, larg: float, tam: int) -> int:
 	while tam > 8 and font.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, tam).x > larg:
 		tam -= 1
 	return tam
+
+# PC: nas fases do prólogo, as teclas (ou os botões do controle) ficam escritas no rodapé
+func _dica_teclas(vs: Vector2) -> void:
+	if player == null or not (player.level.level_id in ["masmorra", "ferreiros", "torii"]):
+		return
+	var pad := not Input.get_connected_joypads().is_empty()
+	var t := tr("A/D andar · S agachar · ESPAÇO pular · J espada · U chute · L defesa · K poder · Q trocar poder · E arranque · ESC pausa")
+	if pad:
+		t = tr("X espada · B chute · A pular · RB defesa · Y poder · LB trocar poder · LT arranque · START pausa")
+	var font := Game.FONT_SANS
+	var tam := _cabe(t, vs.x - 40.0, 13)
+	draw_string_outline(font, Vector2(20, vs.y - 12), t, HORIZONTAL_ALIGNMENT_CENTER, vs.x - 40.0, tam, 5, Color(0, 0, 0, 0.85))
+	draw_string(font, Vector2(20, vs.y - 12), t, HORIZONTAL_ALIGNMENT_CENTER, vs.x - 40.0, tam, Color(1, 0.94, 0.82, 0.85))

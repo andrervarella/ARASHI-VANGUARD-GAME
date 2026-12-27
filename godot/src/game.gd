@@ -1,7 +1,7 @@
 extends Node
 # Autoload "Game": progresso, troca de cenas, sprites, sons e música.
 
-const VERSION := "v0.32 · TESTE · esquiva fixa e 1º ataque de aviso · 26/12/2026"
+const VERSION := "v0.33 · TESTE · arranque, dificuldade, desafio e conquistas · 27/12/2026"
 # (v0.30) demo pública: build com o recurso "demo" (preset WebDemo). Começo da história + 1º chefe e tela de resultado para compartilhar.
 var DEMO := OS.has_feature("demo") or OS.get_cmdline_user_args().has("--demo")
 var SAVE_PATH := "user://arashi_demo.json" if (OS.has_feature("demo") or OS.get_cmdline_user_args().has("--demo")) else "user://arashi_save.json"
@@ -20,6 +20,7 @@ var lang := "pt"
 var vol_musica := 0.8
 var vol_efeitos := 1.0
 var vibrar := true
+var mostrar_fps := false   # (v0.33) medidor de fluidez na tela
 var _traducoes := {}
 
 func _init_lang() -> void:
@@ -38,6 +39,7 @@ func _init_lang() -> void:
 			vol_musica = clampf(float(d.get("vol_musica", 0.8)), 0.0, 1.0)
 			vol_efeitos = clampf(float(d.get("vol_efeitos", 1.0)), 0.0, 1.0)
 			vibrar = bool(d.get("vibrar", true))
+			mostrar_fps = bool(d.get("mostrar_fps", false))
 	if not l in LANGS:
 		var so := OS.get_locale_language()
 		l = so if so in ["en", "zh"] else "pt"
@@ -65,7 +67,7 @@ func set_lang(l: String, gravar := true) -> void:
 func salvar_cfg() -> void:
 	var f := FileAccess.open(CFG_PATH, FileAccess.WRITE)
 	if f:
-		f.store_string(JSON.stringify({"lang": lang, "vol_musica": vol_musica, "vol_efeitos": vol_efeitos, "vibrar": vibrar}))
+		f.store_string(JSON.stringify({"lang": lang, "vol_musica": vol_musica, "vol_efeitos": vol_efeitos, "vibrar": vibrar, "mostrar_fps": mostrar_fps}))
 	aplicar_volumes()
 
 # volumes por barramento (sem efeitos de áudio nos barramentos: na web o filtro silenciava tudo, v0.13.1)
@@ -139,6 +141,24 @@ func abrir_opcoes(ao_fechar := Callable()) -> void:
 	_txt_vib.call()
 	bv.pressed.connect(func(): vibrar = not vibrar; _txt_vib.call(); vibra(60); sfx("ui_ok"))
 	vb.add_child(bv)
+	var bfps := button("", func(): pass, 18)
+	var _txt_fps := func(): bfps.text = tr("Mostrar fluidez (FPS): SIM") if mostrar_fps else tr("Mostrar fluidez (FPS): NÃO")
+	_txt_fps.call()
+	bfps.pressed.connect(func(): mostrar_fps = not mostrar_fps; _txt_fps.call())
+	vb.add_child(bfps)
+	# (v0.33) dificuldade: só dentro de uma fase (vale para os próximos inimigos); a demo e o desafio são sempre no Normal
+	if not DEMO and not em_desafio() and current != null and current.get("level_id") != null:
+		var bd := button("", func(): pass, 18)
+		var _txt_d := func(): bd.text = tr("Dificuldade: ") + tr(DIFICULDADES[dif()]["nome"])
+		_txt_d.call()
+		bd.pressed.connect(func():
+			var ks: Array = DIFICULDADES.keys()
+			mudar_dificuldade(ks[(ks.find(dif()) + 1) % ks.size()])
+			_txt_d.call())
+		vb.add_child(bd)
+		var av := label("A mudança vale a partir da próxima área.", 13, Color(1, 0.9, 0.75, 0.7), false)
+		av.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		vb.add_child(av)
 	var bf := button("FECHAR", func():
 		salvar_cfg()
 		sfx("ui_back")
@@ -253,6 +273,8 @@ func _ready() -> void:
 	_init_lang()
 	aplicar_volumes()
 	new_game()
+	_carregar_perfil()
+	_preparar_pc()
 	var la := OS.get_cmdline_user_args().find("--lang")
 	if la != -1:
 		set_lang(OS.get_cmdline_user_args()[la + 1], false)
@@ -278,10 +300,11 @@ func _shots(dir: String, at: PackedStringArray) -> void:
 
 # ---------------- progresso ----------------
 func new_game() -> void:
-	data = {"etapa": "abertura", "vencidos": [], "itens": [], "poderes": [], "equipado": "", "vistos": [], "tempo": 0.0, "quedas": 0}
+	data = {"etapa": "abertura", "vencidos": [], "itens": [], "poderes": [], "equipado": "", "vistos": [], "tempo": 0.0, "quedas": 0, "dificuldade": "normal"}
 
 # tempo de jogo (só conta com o jogo rodando numa fase ou cena; usado na tela de resultado da demo)
 func _process(dt: float) -> void:
+	_medir_fluidez()
 	if current != null and not get_tree().paused and not _going and (current.get("level_id") != null or current.get("story_id") != null):
 		data["tempo"] = float(data.get("tempo", 0.0)) + dt
 
@@ -289,6 +312,8 @@ func has_save() -> bool:
 	return FileAccess.file_exists(SAVE_PATH)
 
 func save() -> void:
+	if em_desafio():
+		return   # o desafio nunca mexe no jogo salvo
 	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if f:
 		f.store_string(JSON.stringify(data))
@@ -309,7 +334,7 @@ func has_item(k: String) -> bool:
 	return data["itens"].has(k)
 
 func hp_max() -> int:
-	return 10 + (3 if has_item("coracao") else 0) + (2 if has_item("coroa_pontas") else 0) + int(data.get("vida_extra", 0))
+	return 10 + (4 if dif() == "historia" else 0) + (3 if has_item("coracao") else 0) + (2 if has_item("coroa_pontas") else 0) + int(data.get("vida_extra", 0))
 
 func seen(flag: String) -> bool:
 	return data["vistos"].has(flag)
@@ -332,7 +357,10 @@ func goto(kind: String, arg = null) -> void:
 	if _going:
 		return
 	_going = true
+	_enviar_fluidez()
 	await fade_out()
+	if kind == "title":
+		sair_desafio()
 	get_tree().paused = false
 	Engine.time_scale = 1.0
 	if current:
@@ -349,6 +377,7 @@ func goto(kind: String, arg = null) -> void:
 		"level": n = load("res://src/level.gd").new(); n.set("level_id", arg)
 		"reward": n = load("res://src/reward.gd").new(); n.set("boss", arg)
 		"demo_fim": n = load("res://src/demo_fim.gd").new()
+		"desafio_fim": n = load("res://src/desafio_fim.gd").new()
 		_: n = load("res://src/title.gd").new()
 	current = n
 	if kind == "level" or kind == "demo_fim":
@@ -418,7 +447,13 @@ func advance(from: String) -> void:
 		# v0.20: o final
 		"fortaleza": data["etapa"] = "revelacao"; save(); goto("story", "revelacao")
 		"revelacao": data["etapa"] = "trono"; data["cp"] = {}; save(); goto("level", "trono")
-		"final_bom", "final_ruim": data["etapa"] = "vila"; data["cp"] = {}; save(); goto("title")
+		"final_bom", "final_ruim":
+			perfil["terminou"] = true   # libera o Desafio dos Demônios na tela inicial
+			salvar_perfil()
+			conquista(from)
+			if data.get("lenda_pura", false):
+				conquista("lenda")
+			data["etapa"] = "vila"; data["cp"] = {}; save(); goto("title")
 		_: goto("level", "vila")
 
 func continue_game() -> void:
@@ -647,7 +682,7 @@ func panel_style(alpha := 0.82, border := Color(0.78, 0.6, 0.3)) -> StyleBoxFlat
 func button(text: String, cb: Callable, size := 22) -> Button:
 	var b := Button.new()
 	b.text = text
-	b.focus_mode = Control.FOCUS_NONE
+	b.focus_mode = Control.FOCUS_NONE if toque else Control.FOCUS_ALL   # no PC, os menus funcionam por teclado e controle
 	b.add_theme_font_override("font", FONT_SERIF)
 	b.add_theme_font_size_override("font_size", size)
 	b.add_theme_color_override("font_color", Color(0.97, 0.9, 0.78))
@@ -661,7 +696,14 @@ func button(text: String, cb: Callable, size := 22) -> Button:
 	b.add_theme_stylebox_override("normal", n)
 	b.add_theme_stylebox_override("hover", h)
 	b.add_theme_stylebox_override("pressed", p)
-	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	var fs: StyleBox = StyleBoxEmpty.new()
+	if not toque:
+		fs = StyleBoxFlat.new()
+		fs.draw_center = false
+		fs.border_color = Color(1.0, 0.85, 0.4)
+		fs.set_border_width_all(3)
+		fs.set_corner_radius_all(6)
+	b.add_theme_stylebox_override("focus", fs)
 	b.pressed.connect(func():
 		sfx("ui_ok", -4.0)
 		cb.call())
@@ -677,3 +719,371 @@ func label(text: String, size: int, col := Color.WHITE, serif := true) -> Label:
 	l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
 	l.add_theme_constant_override("outline_size", max(4, size / 5))
 	return l
+
+
+# ================= v0.33: dificuldade =================
+const DIFICULDADES := {
+	"historia": {"nome": "HISTÓRIA", "desc": "Para curtir a aventura. Mais vida, golpes inimigos mais fracos.", "cor": Color(0.45, 0.8, 0.6), "vida": 0.75, "chefe": 0.75, "dano": 0.5, "cura": 0.40},
+	"normal": {"nome": "NORMAL", "desc": "O desafio do jeito que o jogo foi pensado.", "cor": Color(0.95, 0.75, 0.35), "vida": 1.0, "chefe": 1.0, "dano": 1.0, "cura": 0.28},
+	"lenda": {"nome": "LENDA", "desc": "Para quem quer sofrer. Inimigos resistentes, dano maior e pouca cura.", "cor": Color(0.95, 0.25, 0.2), "vida": 1.25, "chefe": 1.3, "dano": 1.5, "cura": 0.16},
+}
+
+func dif() -> String:
+	if DEMO or em_desafio():
+		return "normal"
+	var d := String(data.get("dificuldade", "normal"))
+	return d if DIFICULDADES.has(d) else "normal"
+
+func mudar_dificuldade(d: String) -> void:
+	data["dificuldade"] = d
+	if d != "lenda":
+		data["lenda_pura"] = false   # a conquista da Lenda exige a jornada inteira nela
+
+# dano que o Ren sofre (sempre pelo menos 1)
+func dano_recebido(n: int) -> int:
+	return maxi(1, int(ceil(n * float(DIFICULDADES[dif()]["dano"]))))
+
+func ajustar_vida(foe: Node) -> void:
+	var m := float(DIFICULDADES[dif()]["chefe" if foe.get("is_boss") else "vida"])
+	if m != 1.0:
+		foe.hp_max = maxi(1, int(round(float(foe.hp_max) * m)))
+		foe.hp = foe.hp_max
+
+# ================= v0.33: perfil do jogador (conquistas, recordes); separado do jogo salvo =================
+var perfil := {"conquistas": [], "cont": {}, "terminou": false, "recorde": {}}
+func _perfil_path() -> String:
+	return "user://arashi_perfil_demo.json" if DEMO else "user://arashi_perfil.json"
+
+func _carregar_perfil() -> void:
+	if not FileAccess.file_exists(_perfil_path()):
+		return
+	var d = JSON.parse_string(FileAccess.get_file_as_string(_perfil_path()))
+	if typeof(d) == TYPE_DICTIONARY:
+		for k in perfil:
+			if d.has(k) and typeof(d[k]) == typeof(perfil[k]):
+				perfil[k] = d[k]
+
+func salvar_perfil() -> void:
+	var f := FileAccess.open(_perfil_path(), FileAccess.WRITE)
+	if f:
+		f.store_string(JSON.stringify(perfil))
+
+# id: [nome, descrição, ícone, quantas vezes]
+const CONQUISTAS := {
+	"baku": ["A Ira Adormece", "Derrote Baku.", "furia", 1],
+	"xui": ["Fome Saciada", "Derrote Xui.", "jade", 1],
+	"wu": ["O Sino Acordou", "Derrote Wu.", "vazio", 1],
+	"kairen": ["Mãos Vazias", "Derrote Kairen.", "coleta", 1],
+	"mei": ["Espelho Partido", "Derrote Mei Shian.", "reflexo", 1],
+	"shuyin": ["Fim da Miragem", "Derrote Shuyin.", "ilusao", 1],
+	"seiran": ["A Queda do Monarca", "Derrote Seiran.", "aereo", 1],
+	"shin": ["O Trono Vazio", "Derrote Shin-Oni.", "carmesim", 1],
+	"final_bom": ["Um Só Selo", "Reforje o selo e encerre o ciclo.", "selo", 1],
+	"final_ruim": ["O Novo Senhor", "Sente-se no trono.", "coroa_pontas", 1],
+	"aparo": ["Olho de Ferreiro", "Faça 10 aparos perfeitos.", "espelho_obsidiana", 10],
+	"esquiva": ["Sombra da Lua", "Faça 10 esquivas perfeitas.", "sandalia_nevoa", 10],
+	"sequencia": ["Tempestade de Aço", "Acerte 20 golpes em sequência.", "fio", 1],
+	"carregado": ["Corte da Tempestade", "Acerte o golpe carregado no máximo.", "espada_superior", 1],
+	"intocavel": ["Intocável", "Vença um demônio sem levar nenhum golpe.", "omamori", 1],
+	"luke": ["Melhor Amigo", "Seja salvo pelo Luke.", "pena", 1],
+	"resgate": ["Ninguém Fica para Trás", "Liberte todos os prisioneiros.", "coracao", 1],
+	"lenda": ["Lenda de Arashi", "Termine o jogo inteiro na dificuldade Lenda.", "anel", 1],
+	"desafio": ["Oito em Fila", "Complete o Desafio dos Demônios.", "sino", 1],
+	"desafio_s": ["Mão Firme", "Complete o Desafio dos Demônios sem cair.", "talisma", 1],
+}
+var _fila_conq: Array = []
+var _conq_na_tela := false
+
+func conquista(id: String) -> void:
+	if DEMO or not CONQUISTAS.has(id) or perfil["conquistas"].has(id):
+		return
+	perfil["conquistas"].append(id)
+	salvar_perfil()
+	if OS.get_cmdline_user_args().has("--gravar"):
+		return
+	_fila_conq.append(id)
+	if not _conq_na_tela:
+		_mostra_conquista()
+
+# conquistas de contagem (ex.: 10 aparos)
+func conta(id: String) -> void:
+	if DEMO or perfil["conquistas"].has(id):
+		return
+	perfil["cont"][id] = int(perfil["cont"].get(id, 0)) + 1
+	if int(perfil["cont"][id]) >= int(CONQUISTAS[id][3]):
+		conquista(id)
+	elif int(perfil["cont"][id]) % 3 == 0:
+		salvar_perfil()
+
+func _mostra_conquista() -> void:
+	_conq_na_tela = true
+	while not _fila_conq.is_empty():
+		var c: Array = CONQUISTAS[_fila_conq.pop_front()]
+		var cl := CanvasLayer.new()
+		cl.layer = 95
+		cl.process_mode = Node.PROCESS_MODE_ALWAYS
+		add_child(cl)
+		var pc := PanelContainer.new()
+		pc.add_theme_stylebox_override("panel", panel_style(0.95, Color(1.0, 0.8, 0.35)))
+		pc.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var hb := HBoxContainer.new()
+		hb.add_theme_constant_override("separation", 12)
+		pc.add_child(hb)
+		hb.add_child(_icone(c[2], 44))
+		var vb := VBoxContainer.new()
+		vb.add_child(label("CONQUISTA", 12, Color(1, 0.8, 0.4), false))
+		vb.add_child(label(c[0], 19, Color(1, 0.95, 0.85)))
+		hb.add_child(vb)
+		cl.add_child(pc)
+		pc.reset_size()
+		var vs := get_viewport().get_visible_rect().size
+		pc.position = Vector2((vs.x - pc.size.x) / 2.0, -90)
+		sfx("powerup", -4.0, 0.0)
+		var tw := cl.create_tween().set_ignore_time_scale(true)
+		tw.tween_property(pc, "position:y", 74.0, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		tw.tween_interval(2.4)
+		tw.tween_property(pc, "position:y", -90.0, 0.3)
+		await tw.finished
+		cl.queue_free()
+	_conq_na_tela = false
+
+func _icone(nome: String, tam: float) -> TextureRect:
+	var t := TextureRect.new()
+	var p := "res://assets/icons/%s.png" % nome
+	if ResourceLoader.exists(p):
+		t.texture = load(p)
+	t.custom_minimum_size = Vector2(tam, tam)
+	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return t
+
+# painel de tela cheia para menus (dificuldade, conquistas); devolve [camada, coluna]
+func painel_menu(titulo: String, larg: float) -> Array:
+	var cl := CanvasLayer.new()
+	cl.layer = 60
+	cl.process_mode = Node.PROCESS_MODE_ALWAYS
+	get_tree().root.add_child(cl)
+	var fundo := ColorRect.new()
+	fundo.color = Color(0, 0, 0, 0.78)
+	fundo.set_anchors_preset(Control.PRESET_FULL_RECT)
+	cl.add_child(fundo)
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 12)
+	vb.custom_minimum_size = Vector2(larg, 0)
+	cl.add_child(vb)
+	var t := label(titulo, 28, Color(1, 0.86, 0.55))
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	vb.add_child(t)
+	return [cl, vb]
+
+func centralizar(c: Control) -> void:
+	c.reset_size()
+	c.position = ((get_viewport().get_visible_rect().size - c.size) / 2.0).max(Vector2(8, 6))
+
+func escolher_dificuldade(ao_escolher: Callable) -> void:
+	var pm := painel_menu("ESCOLHA A DIFICULDADE", 820)
+	var cl: CanvasLayer = pm[0]
+	var vb: VBoxContainer = pm[1]
+	var hb := HBoxContainer.new()
+	hb.add_theme_constant_override("separation", 14)
+	vb.add_child(hb)
+	for k in DIFICULDADES:
+		var d: Dictionary = DIFICULDADES[k]
+		var b := button("%s\n\n%s" % [tr(d["nome"]), tr(d["desc"])], func():
+			cl.queue_free()
+			ao_escolher.call(k), 17)
+		b.custom_minimum_size = Vector2(264, 170)
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		var sb: StyleBoxFlat = b.get_theme_stylebox("normal").duplicate()
+		sb.border_color = d["cor"]
+		sb.set_border_width_all(4 if k == "normal" else 2)
+		b.add_theme_stylebox_override("normal", sb)
+		hb.add_child(b)
+	var nota := label("Você pode mudar depois, na pausa, em OPÇÕES.", 15, Color(1, 1, 1, 0.75), false)
+	nota.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	vb.add_child(nota)
+	vb.add_child(button("VOLTAR", func(): cl.queue_free(), 17))
+	centralizar(vb)
+
+func abrir_conquistas() -> void:
+	var tem: Array = perfil["conquistas"]
+	var pm := painel_menu(tr("CONQUISTAS") + "  %d/%d" % [tem.size(), CONQUISTAS.size()], 900)
+	var cl: CanvasLayer = pm[0]
+	var vb: VBoxContainer = pm[1]
+	var sc := ScrollContainer.new()
+	sc.custom_minimum_size = Vector2(900, 370)
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	vb.add_child(sc)
+	var gr := GridContainer.new()
+	gr.columns = 2
+	gr.add_theme_constant_override("h_separation", 10)
+	gr.add_theme_constant_override("v_separation", 8)
+	sc.add_child(gr)
+	for id in CONQUISTAS:
+		var c: Array = CONQUISTAS[id]
+		var ok: bool = tem.has(id)
+		var pc := PanelContainer.new()
+		pc.add_theme_stylebox_override("panel", panel_style(0.85, Color(1.0, 0.8, 0.35) if ok else Color(0.35, 0.3, 0.3)))
+		pc.custom_minimum_size = Vector2(436, 64)
+		pc.mouse_filter = Control.MOUSE_FILTER_PASS
+		var hb := HBoxContainer.new()
+		hb.add_theme_constant_override("separation", 12)
+		pc.add_child(hb)
+		var ic := _icone(c[2], 44)
+		ic.modulate = Color.WHITE if ok else Color(0.12, 0.1, 0.12, 0.9)
+		hb.add_child(ic)
+		var tx := VBoxContainer.new()
+		tx.add_child(label(c[0], 17, Color(1, 0.93, 0.78) if ok else Color(0.7, 0.66, 0.64)))
+		var ds := tr(c[1])
+		if not ok and int(c[3]) > 1:
+			ds += "  %d/%d" % [int(perfil["cont"].get(id, 0)), int(c[3])]
+		tx.add_child(label(ds, 13, Color(1, 1, 1, 0.8 if ok else 0.55), false))
+		hb.add_child(tx)
+		gr.add_child(pc)
+	vb.add_child(button("VOLTAR", func(): cl.queue_free(), 18))
+	centralizar(vb)
+
+# ================= v0.33: Desafio dos Demônios (todos os chefes em sequência) =================
+# Mesmo equipamento para todo mundo, para os tempos serem comparáveis. Não toca no jogo salvo.
+const DESAFIO_FASES := ["torii", "palacio", "mosteiro", "porto", "laminas", "zafir", "luaroxa", "fortaleza"]
+const DESAFIO_KIT := ["coracao", "pena", "contas", "luva", "manto_reflexo", "colar_protetor", "coroa_pontas"]
+var desafio := {}
+var _data_guardada := {}
+
+func em_desafio() -> bool:
+	return not desafio.is_empty()
+
+func desafio_liberado() -> bool:
+	return not DEMO and bool(perfil["terminou"])
+
+func iniciar_desafio() -> void:
+	_data_guardada = data
+	desafio = {"i": 0, "hp": -1}
+	new_game()
+	data["itens"] = DESAFIO_KIT.duplicate()
+	data["poderes"] = ["furia", "jade", "carmesim", "vazio", "coleta", "reflexo", "ilusao", "aereo", "corrente"]
+	data["equipado"] = "furia"
+	data["vistos"] = ["luke_salvo", "tetsu_morte", "dica_encanto", "dica_faro", "dica_arranque"]
+	goto("level", DESAFIO_FASES[0])
+
+func desafio_proximo(hp: int) -> void:
+	desafio["hp"] = hp
+	desafio["i"] += 1
+	if int(desafio["i"]) >= DESAFIO_FASES.size():
+		goto("desafio_fim")
+	else:
+		goto("level", DESAFIO_FASES[desafio["i"]])
+
+func sair_desafio() -> void:
+	if em_desafio():
+		desafio = {}
+		data = _data_guardada
+
+# ================= v0.33: medidor de fluidez =================
+# Conta o tempo real entre quadros durante as fases. No link de teste e na demo, manda só a média
+# e a mínima para o contador de visitas (sem nenhum dado da pessoa), para medirmos em celulares de verdade.
+var _fl_ant := 0
+var _fl_hist := PackedInt32Array()
+var _fl_n := 0
+var _fl_soma := 0.0
+var _fl_lbl: Label
+var _fl_quadros: Array = []
+
+func _medir_fluidez() -> void:
+	var agora := Time.get_ticks_usec()
+	var d := (agora - _fl_ant) / 1000.0
+	_fl_ant = agora
+	if _fl_hist.is_empty():
+		_fl_hist.resize(251)
+	if mostrar_fps:
+		if _fl_lbl == null:
+			_fl_lbl = label("", 14, Color(0.7, 1.0, 0.7), false)
+			_fl_layer().add_child(_fl_lbl)
+		_fl_quadros.append(d)
+		if _fl_quadros.size() >= 30:
+			var s := 0.0
+			var mx := 0.0
+			for q in _fl_quadros:
+				s += q
+				mx = maxf(mx, q)
+			_fl_lbl.text = "%d FPS · mín %d" % [int(round(30000.0 / maxf(s, 0.1))), int(1000.0 / maxf(mx, 0.1))]
+			_fl_quadros.clear()
+			_fl_lbl.position = Vector2(get_viewport().get_visible_rect().size.x - 230.0, 14.0)
+	if _fl_lbl:
+		_fl_lbl.visible = mostrar_fps
+	# só vale jogo rodando; pausas longas (aba escondida, carregamento) ficam de fora
+	if current == null or current.get("level_id") == null or get_tree().paused or _going or d > 250.0:
+		return
+	_fl_hist[int(d)] += 1
+	_fl_n += 1
+	_fl_soma += d
+
+var _fl_cl: CanvasLayer
+func _fl_layer() -> CanvasLayer:
+	if _fl_cl == null:
+		_fl_cl = CanvasLayer.new()
+		_fl_cl.layer = 96
+		add_child(_fl_cl)
+	return _fl_cl
+
+# [média, mínima]: a mínima é o ritmo dos 1% de quadros mais lentos (os engasgos)
+func fluidez() -> Array:
+	if _fl_n < 60:
+		return []
+	var resta := int(ceil(_fl_n * 0.01))
+	var ms := 250
+	while ms > 0:
+		resta -= _fl_hist[ms]
+		if resta <= 0:
+			break
+		ms -= 1
+	return [int(round(1000.0 * _fl_n / _fl_soma)), int(round(1000.0 / maxf(ms, 1.0)))]
+
+func _enviar_fluidez() -> void:
+	var f := fluidez()
+	if _fl_soma < 20000.0 or f.is_empty():
+		return
+	if OS.has_feature("web"):
+		var fase := String(current.level_id) if current and current.get("level_id") != null else "x"
+		JavaScriptBridge.eval("try{history.pushState({},'','/fluidez-%s-media-%d-minima-%d')}catch(e){}" % [fase, int(f[0] / 5) * 5, int(f[1] / 5) * 5])
+	_fl_hist.fill(0)
+	_fl_n = 0
+	_fl_soma = 0.0
+
+# ================= v0.33: PC (teclado e controle) =================
+var toque := DisplayServer.is_touchscreen_available() or OS.get_cmdline_user_args().has("--toque")
+
+func _preparar_pc() -> void:
+	if OS.has_feature("pc") and OS.has_feature("template"):
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+
+func _input(e: InputEvent) -> void:
+	if e is InputEventScreenTouch and not toque:
+		toque = true   # notebook com tela de toque: os botões aparecem no primeiro toque
+	if OS.has_feature("web"):
+		return
+	if e is InputEventKey and e.pressed and not e.echo and (e.keycode == KEY_F11 or (e.keycode == KEY_ENTER and e.alt_pressed)):
+		var cheia := DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if cheia else DisplayServer.WINDOW_MODE_FULLSCREEN)
+
+# menus por teclado/controle: a primeira seta (ou direcional) acende o primeiro botão do menu de cima
+func _unhandled_input(e: InputEvent) -> void:
+	if toque or get_viewport().gui_get_focus_owner() != null:
+		return
+	for a in ["ui_up", "ui_down", "ui_left", "ui_right", "ui_focus_next"]:
+		if e.is_action_pressed(a):
+			var melhor: Button = null
+			var cam := -9999
+			for b in get_tree().root.find_children("*", "Button", true, false):
+				if not b.is_visible_in_tree() or b.focus_mode == Control.FOCUS_NONE:
+					continue
+				var c: CanvasLayer = b.get_canvas_layer_node()
+				var l := c.layer if c else 0
+				if l > cam:
+					cam = l
+					melhor = b
+			if melhor:
+				melhor.grab_focus()
+				get_viewport().set_input_as_handled()
+			return

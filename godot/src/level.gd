@@ -31,6 +31,8 @@ var _luke_free := false
 var _arena_walls: Array = []
 var _pause: Control
 var _dead := false
+var _dica_arr := false
+var _dica_arr_t := 0.0
 
 func _ready() -> void:
 	var LV = load("res://src/levels.gd")
@@ -45,9 +47,14 @@ func _ready() -> void:
 	var cp: Dictionary = Game.data.get("cp", {})
 	if cp.get("fase", "") == level_id:
 		start_x = float(cp["x"])
+	if Game.em_desafio():
+		start_x = float(D["arena"][0]) + 270.0   # direto na arena
+		_carm_done = true
 	player.position = Vector2(start_x, GY - 2.0)
 	add_child(player)
 	player.died.connect(_on_player_died)
+	if Game.em_desafio() and int(Game.desafio["hp"]) > 0:
+		player.hp = mini(Game.hp_max(), int(Game.desafio["hp"]) + 5)   # um respiro entre um demônio e outro
 	_safe_x = start_x
 	# eventos antes do ponto de partida já contam como vistos
 	for e in D["events"]:
@@ -263,6 +270,8 @@ func _build_world() -> void:
 			ix = int(ua[ua.find("--arranjo") + 1]) % arr.size()
 		foes = arr[ix]
 	var liberta: bool = D.has("chefe") and Game.data["vencidos"].has(D["chefe"])
+	if Game.em_desafio():
+		foes = []
 	var k := 0
 	for f in foes:
 		k += 1
@@ -326,6 +335,7 @@ func spawn_enemy(kind: String, x: float, y: float, variant := "") -> Node:
 	e.level = self
 	e.position = Vector2(x, y)
 	add_child(e)
+	Game.ajustar_vida(e)
 	return e
 
 func spawn_pickup(kind: String, pos: Vector2) -> void:
@@ -357,7 +367,18 @@ func _spawn_boss() -> void:
 	boss.facing = -1
 	boss.position = Vector2(arena_x1 - 320.0, GY - 2.0)
 	add_child(boss)
+	Game.ajustar_vida(boss)
 	boss.defeated.connect(_on_boss_defeated)
+
+# altura em que um bicho pequeno pisa: chão ou o topo dos blocos apoiados nele (999xx = abismo)
+func piso_em(x: float) -> float:
+	var y := ground_at(x)
+	if y > 5000.0:
+		return y
+	for b in D["blocks"]:
+		if x >= b[0] and x <= b[0] + b[2] and float(b[1]) - float(b[3]) < 10.0 and float(b[1]) <= 170.0:
+			y = minf(y, GY - float(b[1]))
+	return y
 
 func ground_at(x: float) -> float:
 	for g in D["ground"]:
@@ -625,14 +646,24 @@ func _draw() -> void:
 		var gtx := prop("portao_aberto" if _gate_open and prop("portao_aberto") else "portao")
 		var glow := _gate_glow
 		if gtx:
-			draw_texture_rect(gtx, Rect2(gx - 300, GY - 600, 600, 610), false)
+			# (v0.33) portão japonês com muro dos dois lados até sumir atrás das barracas; nada de corte reto
+			var ph := 460.0
+			var pw := ph * gtx.get_width() / float(gtx.get_height())
+			var mw := pw * 40.0 / gtx.get_width()
+			var my := ph * 104.0 / gtx.get_height()
+			for lado in [-1, 1]:
+				for q in range(5):
+					var src := Rect2(1, 104, 40, gtx.get_height() - 113)
+					var mx: float = gx + lado * (pw * 0.5 + mw * (q + 0.5)) - lado * 4.0 * (q + 1)
+					draw_texture_rect_region(gtx, Rect2(mx - mw * 0.5, GY - ph + 8 + my, mw * (1.0 if (q % 2 == 0) == (lado > 0) else -1.0), ph * src.size.y / gtx.get_height()), src)
+			draw_texture_rect(gtx, Rect2(gx - pw * 0.5, GY - ph + 8, pw, ph), false)
 		else:
 			draw_rect(Rect2(gx - 260, GY - 560, 520, 560), Color(0.12, 0.1, 0.1))
 			draw_circle(Vector2(gx, GY - 300), 120.0, Color(0.5, 0.35, 0.15))
 		if glow > 0.0:
 			# brilho só no vão do portão, não na arte inteira
-			draw_circle(Vector2(gx, GY - 220), 180.0 * glow, Color(1, 0.85, 0.6, 0.18 * glow))
-			draw_rect(Rect2(gx - 90, GY - 420, 180, 420), Color(1, 0.9, 0.7, 0.22 * glow))
+			draw_circle(Vector2(gx, GY - 160), 150.0 * glow, Color(1, 0.7, 0.4, 0.10 * glow))
+			draw_rect(Rect2(gx - 112, GY - 250, 224, 250), Color(1, 0.7, 0.35, 0.05 * glow))
 	if level_id == "ferreiros":
 		_draw_fence()
 	_draw_ghosts()
@@ -842,6 +873,13 @@ func _process(dt: float) -> void:
 		_interact_lbl.visible = false
 		return
 	var px := player.global_position.x
+	if not _dica_arr and player.pode_arrancar() and not D.get("hub", false):
+		_dica_arr_t += dt
+		if _dica_arr_t > 9.0:
+			_dica_arr = true
+			if not Game.seen("dica_arranque"):
+				Game.mark("dica_arranque")
+				banner("ARRANQUE (botão do corredor): dispara para a frente, no chão ou no ar. Pule e arranque para ir mais longe.")
 	_check_ambush(px)
 	if player.is_on_floor() and ground_at(px) < 5000.0:
 		_safe_x = px
@@ -1179,6 +1217,14 @@ func _free_prisoner(id: String) -> void:
 		lst.append(key)
 	Game.data["resgatados"] = lst
 	Game.save()
+	var total := 0
+	var fases: Dictionary = load("res://src/levels.gd").L
+	for lv in fases:
+		for b in fases[lv]["breakables"]:
+			if b[3] == "jaula":
+				total += 1
+	if lst.size() >= total:
+		Game.conquista("resgate")
 	var br_x := 0.0
 	for b in D["breakables"]:
 		if b[4] == id:
@@ -1370,6 +1416,7 @@ func _gate_sequence() -> void:
 	player.spr.set_facing(1)
 	player.facing = 1
 	player.pose("run")
+	create_tween().tween_property(cam, "zoom", Vector2(0.95, 0.95), 1.2).set_trans(Tween.TRANS_SINE)   # abre a câmera: o portão aparece inteiro
 	tw.tween_property(player, "position:x", gx - 330.0, absf(gx - 330.0 - player.position.x) / 400.0)
 	await tw.finished
 	for i in range(3):
@@ -1725,6 +1772,7 @@ func _baku_prologue() -> void:
 
 func _start_arena() -> void:
 	_arena_on = true
+	player.levou_dano = false
 	Game.data["cp"] = {"fase": level_id, "x": arena_x0 + 120.0}
 	Game.save()
 	cam.limit_left = int(arena_x0)
@@ -1742,7 +1790,11 @@ func _start_arena() -> void:
 	var ch: String = D["chefe"]
 	var mortes: Dictionary = Game.data.get("mortes", {})
 	var n_mortes := int(mortes.get(ch, 0))
-	if not Game.seen("chefe_" + ch):
+	if Game.em_desafio():
+		banner("%d/%d · %s" % [int(Game.desafio["i"]) + 1, Game.DESAFIO_FASES.size(), tr(boss.display_name)])
+		Game.sfx("impact", -2.0)
+		await get_tree().create_timer(0.9).timeout
+	elif not Game.seen("chefe_" + ch):
 		frozen = true
 		player.locked = true
 		hud.release_all()
@@ -1756,13 +1808,14 @@ func _start_arena() -> void:
 		banner(boss.display_name)
 		Game.sfx("impact", -2.0)
 		await get_tree().create_timer(0.7).timeout
-	if n_mortes >= 3 and n_mortes % 3 == 0 and LV_D().has("dica_" + ch):
+	if not Game.em_desafio() and n_mortes >= 3 and n_mortes % 3 == 0 and LV_D().has("dica_" + ch):
 		await say("dica_" + ch)
 	# (v0.31) ajuda honesta: a partir da 3ª queda no mesmo chefe, ele começa ferido (-20% de vida)
-	if n_mortes >= 3 and boss.get("hp_max") != null:
+	if n_mortes >= 3 and Game.dif() != "lenda" and not Game.em_desafio() and boss.get("hp_max") != null:
 		boss.hp = maxi(1, int(round(float(boss.hp_max) * 0.8)))
 		toast(tr("Cada queda te ensinou algo: o demônio começa ferido."))
-	await _duelo()
+	if not Game.em_desafio():
+		await _duelo()
 	Game.music("chefe_" + String(D.get("chefe", "")), -7.0)
 	boss.start()
 
@@ -1875,11 +1928,22 @@ func _on_boss_defeated() -> void:
 	hud.boss = null
 	Game.stop_music()
 	Game.sfx("victory", -2.0)
+	if D["chefe"] != "executor":
+		Game.conquista(D["chefe"])
+		if not player.levou_dano:
+			Game.conquista("intocavel")
 	for f in get_tree().get_nodes_in_group("foes"):
 		f.die()
 	for s in get_tree().get_nodes_in_group("enemy_shot"):
 		s.queue_free()
 	await get_tree().create_timer(1.0).timeout
+	if Game.em_desafio():
+		frozen = true
+		player.locked = true
+		hud.release_all()
+		await get_tree().create_timer(0.8).timeout
+		Game.desafio_proximo(player.hp)
+		return
 	if player.carmesim:
 		await _carmesim_calm()
 	if D["chefe"] == "executor":
@@ -1911,6 +1975,8 @@ func _on_player_died() -> void:
 	_dead = true
 	frozen = true
 	Game.data["quedas"] = int(Game.data.get("quedas", 0)) + 1
+	if Game.em_desafio():
+		Game.desafio["hp"] = -1   # recomeça o mesmo demônio com a vida cheia; a queda conta no resultado
 	if _arena_on and D.has("chefe"):
 		var m: Dictionary = Game.data.get("mortes", {})
 		m[D["chefe"]] = int(m.get(D["chefe"], 0)) + 1
@@ -1957,9 +2023,18 @@ func _toggle_pause() -> void:
 	dim.color = Color(0, 0, 0, 0.6)
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
 	c.add_child(dim)
+	# (v0.33) duas colunas: antes os últimos botões caíam fora da tela do celular
+	var hb := HBoxContainer.new()
+	hb.add_theme_constant_override("separation", 28)
+	c.add_child(hb)
 	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 10)
-	c.add_child(vb)
+	vb.add_theme_constant_override("separation", 8)
+	hb.add_child(vb)
+	var vb2 := VBoxContainer.new()
+	vb2.add_theme_constant_override("separation", 10)
+	vb2.alignment = BoxContainer.ALIGNMENT_CENTER
+	vb2.custom_minimum_size = Vector2(290, 0)
+	hb.add_child(vb2)
 	vb.add_child(Game.label(tr("PAUSA — ") + tr(D["nome"]), 26, Color(1, 0.9, 0.7)))
 	vb.add_child(Game.label(Game.VERSION, 12, Color(1, 1, 1, 0.5), false))
 	var inv := tr("Itens: ")
@@ -1975,31 +2050,34 @@ func _toggle_pause() -> void:
 		pw += ", " + tr(Game.POWERS[k]["nome"])
 	var info := Game.label(inv + "\n" + pw, 15, Color(0.9, 0.88, 0.85), false)
 	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	info.custom_minimum_size = Vector2(420, 0)
+	info.custom_minimum_size = Vector2(540, 0)
 	vb.add_child(info)
 	var golpes := Game.label("GOLPES — espada ×5 combo · segurar ESPADA: golpe carregado · cima+ESPADA: anti-aéreo · baixo+ESPADA: rasteira\nCHUTE ×3: alto, giratório, voadora · sequências (E = espada, C = chute) — E-C-E: Lâmina Giratória · E-E-C: Chute Ascendente · C-C-E: Investida do Ferreiro · C-E-C: Pisão do Trovão\nDEFESA no instante do golpe: aparo perfeito · rolar no golpe: esquiva perfeita · aparos quebram a postura do chefe", 13, Color(1, 0.85, 0.55), false)
 	golpes.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	golpes.custom_minimum_size = Vector2(620, 0)
+	golpes.custom_minimum_size = Vector2(540, 0)
 	vb.add_child(golpes)
-	vb.add_child(Game.button("CONTINUAR", _toggle_pause))
-	vb.add_child(Game.button("OPÇÕES", func(): Game.abrir_opcoes()))
+	var fl: Array = Game.fluidez()
+	if not fl.is_empty():
+		vb.add_child(Game.label(tr("Fluidez nesta fase: média %d FPS · mínima %d FPS") % fl, 13, Color(0.75, 1.0, 0.75, 0.8), false))
+	vb2.add_child(Game.button("CONTINUAR", _toggle_pause))
+	vb2.add_child(Game.button("OPÇÕES", func(): Game.abrir_opcoes()))
 	if not D.get("hub", false):
-		vb.add_child(Game.button("RECOMEÇAR FASE", func():
+		vb2.add_child(Game.button("RECOMEÇAR FASE", func():
 			get_tree().paused = false
 			Game.goto("level", level_id)))
 		if Game.data["vencidos"].size() > 0 and not level_id in ["cerco", "trono", "memoria"]:
-			vb.add_child(Game.button("VOLTAR AO REFÚGIO", func():
+			vb2.add_child(Game.button("VOLTAR AO REFÚGIO", func():
 				get_tree().paused = false
 				Game.data["cp"] = {}
 				Game.goto("level", "vila")))
-	vb.add_child(Game.button("MENU INICIAL", func():
+	vb2.add_child(Game.button("MENU INICIAL", func():
 		get_tree().paused = false
 		Game.save()
 		Game.goto("title")))
 	_ui.add_child(c)
 	var vs := get_viewport().get_visible_rect().size
-	vb.reset_size()
-	vb.position = Vector2((vs.x - 420.0) / 2.0, vs.y * 0.16)
+	hb.reset_size()
+	hb.position = ((vs - hb.size) / 2.0).max(Vector2(6, 6))
 	_pause = c
 
 
@@ -2451,9 +2529,12 @@ func super_cutin(nome: String, carm := false) -> void:
 # LUKE AO RESGATE: uma vez por fase, quando Ren cairia, o Luke morde o inimigo e o arrasta
 var _luke_salvou := false
 func luke_resgate(src: Node) -> bool:
+	if Game.em_desafio():
+		return false
 	if _luke_salvou or luke == null or not _luke_free or D.get("hub", false):
 		return false
 	_luke_salvou = true
+	Game.conquista("luke")
 	var alvo = src if src and is_instance_valid(src) and src.has_method("take_hit") else null
 	if alvo == null:
 		var best := 99999.0

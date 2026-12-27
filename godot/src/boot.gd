@@ -36,6 +36,10 @@ func _ready() -> void:
 			_half_boss_later()
 		if a.has("--killboss"):
 			_kill_boss_later(16.0 if a.has("--halfboss") else 4.0)
+	elif a.has("--desafio"):
+		Game.iniciar_desafio.call_deferred()
+		if a.has("--killboss"):
+			_mata_todos()
 	elif _atalho_web():
 		pass
 	else:
@@ -47,6 +51,11 @@ func _atalho_web() -> bool:
 	if not OS.has_feature("web"):
 		return false
 	var q = JavaScriptBridge.eval("window.location.search", true)
+	# ?teste=desafio libera o Desafio dos Demônios na tela inicial
+	if typeof(q) == TYPE_STRING and String(q).contains("teste=desafio"):
+		Game.perfil["terminou"] = true
+		Game.salvar_perfil()
+		return false
 	if typeof(q) != TYPE_STRING or not String(q).contains("teste=fase"):
 		return false
 	var f5 := String(q).contains("teste=fase5")
@@ -144,3 +153,13 @@ func _test_escolha(q: String) -> void:
 	lv._escolhe(q)
 	await get_tree().create_timer(0.3).timeout
 	lv._escolhe(q)
+
+# teste: vence o Desafio inteiro sozinho (derruba cada chefe 3 s depois de ele começar)
+func _mata_todos() -> void:
+	while true:
+		await get_tree().create_timer(1.0).timeout
+		var lv = Game.current
+		if lv and lv.get("boss") != null and is_instance_valid(lv.boss) and lv._arena_on and not lv.boss.dead:
+			await get_tree().create_timer(3.0).timeout
+			if is_instance_valid(lv) and is_instance_valid(lv.boss) and not lv.boss.dead:
+				lv.boss.take_hit(9999, 1, "teste")

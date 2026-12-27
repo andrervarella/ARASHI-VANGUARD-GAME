@@ -76,11 +76,11 @@ func _draw() -> void:
 			var w := r * (0.3 + k * 1.2)
 			draw_arc(Vector2.ZERO, w, PI, TAU, 32, Color(col.r, col.g, col.b, a), 8.0 * a + 1.0)
 		"dust":
-			var rng2 := RandomNumberGenerator.new()
-			rng2.seed = _seed
-			for i in range(6):
-				var off := Vector2(rng2.randf_range(-1, 1) * r * (0.3 + k), -rng2.randf() * r * 0.4 * k)
-				draw_circle(off, r * 0.18 * (1.0 - k * 0.5), Color(0.7, 0.62, 0.55, 0.5 * a))
+			# (v0.33) nuvem de poeira em pixel art (PixelLab), no lugar dos círculos cinza
+			var q := mini(6, int(k * 7.0))
+			var lg := r * 2.4
+			var at := lg * 0.5
+			draw_texture_rect_region(tex("poeira"), Rect2(-lg * 0.5, -at * 0.84, lg * (1.0 if _seed % 2 == 0 else -1.0), at), Rect2(q * 96, 0, 96, 48), Color(col.r, col.g, col.b, 0.9 * minf(1.0, (1.0 - k) * 3.0)))
 		"text":
 			var font := Game.FONT_SERIF
 			draw_string_outline(font, Vector2(-260, 0), tr(txt), HORIZONTAL_ALIGNMENT_CENTER, 520, 30, 8, Color(0, 0, 0, a))

@@ -179,9 +179,10 @@ func die() -> void:
 	Game.sfx("foe_die", -6.0)
 	load("res://src/fx.gd").spawn(level, "ring", global_position + Vector2(0, -h / 2.0), {"col": Color(1, 0.3, 0.2), "r": 90.0, "life": 0.4})
 	var r := randf()
-	if r < 0.28:
+	var cura: float = Game.DIFICULDADES[Game.dif()]["cura"]
+	if r < cura:
 		level.spawn_pickup("cura", global_position + Vector2(0, -40))
-	elif r < 0.45:
+	elif r < cura + 0.17:
 		level.spawn_pickup("ki", global_position + Vector2(0, -40))
 	var tw := create_tween()
 	tw.tween_property(spr, "modulate", Color(1, 0.3, 0.3, 0.0), 0.4)

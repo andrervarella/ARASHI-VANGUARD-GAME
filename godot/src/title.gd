@@ -5,6 +5,7 @@ var _bg: TextureRect
 var _t := 0.0
 var _menu: HBoxContainer
 var _creditos: Control
+var _menu2: HBoxContainer   # (v0.33) segunda linha: opções, conquistas, desafio, créditos
 var _press: Label
 var _started := false
 var _langs: HBoxContainer
@@ -57,11 +58,20 @@ func _ready() -> void:
 	_menu.add_theme_constant_override("separation", 10)
 	_menu.alignment = BoxContainer.ALIGNMENT_CENTER
 	add_child(_menu)
+	_menu2 = HBoxContainer.new()
+	_menu2.add_theme_constant_override("separation", 10)
+	add_child(_menu2)
 	if Game.has_save():
 		_menu.add_child(Game.button("CONTINUAR", _on_continue, 18))
 	_menu.add_child(Game.button("NOVO JOGO", _on_new, 18))
-	_menu.add_child(Game.button("OPÇÕES", func(): Game.sfx("ui_ok"); Game.abrir_opcoes(), 15))
-	_menu.add_child(Game.button("CRÉDITOS", _on_credits, 15))
+	if Game.desafio_liberado():
+		_menu.add_child(Game.button("DESAFIO DOS DEMÔNIOS", _on_desafio, 18))
+	_menu2.add_child(Game.button("OPÇÕES", func(): Game.sfx("ui_ok"); Game.abrir_opcoes(), 15))
+	if not Game.DEMO:
+		_menu2.add_child(Game.button("CONQUISTAS", Game.abrir_conquistas, 15))
+	_menu2.add_child(Game.button("CRÉDITOS", _on_credits, 15))
+	if OS.has_feature("pc") and not OS.has_feature("web"):
+		_menu2.add_child(Game.button("SAIR", func(): get_tree().quit(), 15))
 	# (v0.25) idioma: português / inglês / chinês (legendas e narração seguem a escolha)
 	_langs = HBoxContainer.new()
 	_langs.add_theme_constant_override("separation", 6)
@@ -83,8 +93,10 @@ func _ready() -> void:
 	# PRESS START: o navegador só libera o som depois do primeiro toque
 	_menu.modulate.a = 0.0
 	_menu.visible = false
+	_menu2.modulate.a = 0.0
+	_menu2.visible = false
 	_langs.visible = false
-	_press = Game.label("TOQUE PARA COMEÇAR", 22, Color(1, 0.9, 0.75), false)
+	_press = Game.label("TOQUE PARA COMEÇAR" if Game.toque else "APERTE QUALQUER BOTÃO", 22, Color(1, 0.9, 0.75), false)
 	_press.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(_press)
 	_layout()
@@ -92,13 +104,15 @@ func _ready() -> void:
 func _input(e: InputEvent) -> void:
 	if _started:
 		return
-	if (e is InputEventScreenTouch and e.pressed) or (e is InputEventMouseButton and e.pressed) or (e is InputEventKey and e.pressed):
+	if (e is InputEventScreenTouch and e.pressed) or (e is InputEventMouseButton and e.pressed) or (e is InputEventKey and e.pressed) or (e is InputEventJoypadButton and e.pressed):
 		_started = true
 		get_viewport().set_input_as_handled()
 		Game.sfx("ui_ok", -4.0)
 		Game.music_restart("titulo", -6.0)
 		_press.visible = false
 		_menu.visible = true
+		_menu2.visible = true
+		create_tween().tween_property(_menu2, "modulate:a", 1.0, 0.6)
 		_langs.visible = true
 		create_tween().tween_property(_menu, "modulate:a", 1.0, 0.6)
 
@@ -106,7 +120,9 @@ func _layout() -> void:
 	var vs := get_viewport().get_visible_rect().size
 	_bg.pivot_offset = vs / 2.0
 	_menu.reset_size()
-	_menu.position = Vector2((vs.x - _menu.size.x) / 2.0, vs.y - _menu.size.y - 18.0)
+	_menu2.reset_size()
+	_menu2.position = Vector2((vs.x - _menu2.size.x) / 2.0, vs.y - _menu2.size.y - 12.0)
+	_menu.position = Vector2((vs.x - _menu.size.x) / 2.0, _menu2.position.y - _menu.size.y - 8.0)
 	if _langs:
 		_langs.reset_size()
 		_langs.position = Vector2(vs.x - _langs.size.x - 12.0, 8.0)
@@ -115,7 +131,7 @@ func _layout() -> void:
 		_press.position = Vector2(0, vs.y - 58.0)
 	if _gancho:
 		_gancho.size = Vector2(vs.x, 24)
-		_gancho.position = Vector2(0, vs.y - 96.0)
+		_gancho.position = Vector2(0, vs.y - 138.0)
 
 func _process(dt: float) -> void:
 	_t += dt
@@ -123,9 +139,22 @@ func _process(dt: float) -> void:
 		_press.modulate.a = 0.55 + 0.45 * sin(_t * 3.0)
 	_bg.scale = Vector2.ONE * (1.0 + 0.01 * sin(_t * 0.15))
 
+func _on_desafio() -> void:
+	Game.ambience("")
+	Game.stop_music()
+	Game.iniciar_desafio()
+
 func _on_new() -> void:
+	if Game.DEMO:
+		_comecar("normal")   # demo: um toque e já está jogando
+	else:
+		Game.escolher_dificuldade(_comecar)
+
+func _comecar(d: String) -> void:
 	Game.marco("comecou")
 	Game.new_game()
+	Game.data["dificuldade"] = d
+	Game.data["lenda_pura"] = d == "lenda"
 	Game.ambience("")
 	Game.stop_music()
 	Game.goto("story", "intro")   # (v0.26) cutscene de entrada antes da abertura

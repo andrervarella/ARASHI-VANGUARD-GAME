@@ -360,5 +360,24 @@
    216,
    216
   ]
+ },
+ "arranque": {
+  "frames": [
+   "arranque_00.png",
+   "arranque_01.png",
+   "arranque_02.png",
+   "arranque_03.png",
+   "arranque_04.png"
+  ],
+  "fps": 24,
+  "loop": false,
+  "anchor": [
+   120.2,
+   183
+  ],
+  "size": [
+   216,
+   216
+  ]
  }
 }

@@ -69,6 +69,17 @@ var roll_dur := INV_ESQUIVA
 var _azul := false
 var _pisca := false               # só pisca depois de levar dano (ou voltar da queda), não no aparo/defesa
 var roll_dir := 1
+# (v0.33) ARRANQUE: disparo curto para a frente, no chão e uma vez no ar. É mobilidade, não defesa:
+# não deixa o Ren intocável (quem faz isso é o rolamento, DEC-035/036).
+const ARR_TEMPO := 0.18
+const ARR_VEL := 1080.0
+const ARR_ESPERA := 0.40
+var arr_t := 0.0
+var arr_cd := 0.0
+var arr_ar := true
+var arr_buf := 0.0
+var impulso := false          # pulou no meio do arranque: leva a velocidade para o ar
+var levou_dano := false       # para a conquista "Intocável" (zerado quando a luta com o chefe começa)
 var guard_t := 0.0
 var tired_t := 0.0
 var _dodged := false
@@ -82,6 +93,7 @@ var hit_count := 0
 var hit_count_t := 0.0
 var charge_t := 0.0
 var _charge_lvl := 0
+var _carga_cheia := false
 var _jade_fx: Node2D
 var slow_t := 0.0             # névoa da apatia (Wu): Ren fica lento
 var chain_t := 0.0            # Corrente do Ferreiro: tempo firmando os pés
@@ -273,7 +285,52 @@ func apply_charm(t: float) -> void:
 	charm_t = maxf(charm_t, t)
 	queue_redraw()
 
+func pode_arrancar() -> bool:
+	# aprende no Vale das Torii: o prólogo já ensina coisas demais
+	return level != null and not (level.level_id in ["masmorra", "ferreiros"])
+
+func _start_arranque(dir: float) -> void:
+	if state == "attack":
+		queued = false
+		combo = 0
+		kchain = 0
+	state = "arranque"
+	arr_t = ARR_TEMPO
+	arr_cd = ARR_ESPERA
+	arr_buf = 0.0
+	if not is_on_floor():
+		arr_ar = false
+	guarding = false
+	impulso = false
+	spr.position.y = 0.0
+	if dir != 0.0:
+		facing = 1 if dir > 0.0 else -1
+		spr.set_facing(facing)
+	_set_crouch(false)
+	velocity = Vector2(facing * ARR_VEL, 0.0)
+	spr.play_anim("arranque" if spr.has_anim("arranque") else "run", true, 1.0)
+	Game.sfx("esquiva", -4.0, 0.12)
+	if is_on_floor():
+		load("res://src/fx.gd").spawn(level, "dust", global_position + Vector2(-facing * 20.0, 0), {"r": 70.0, "life": 0.35})
+
+# rastro do arranque: cópias do quadro atual que somem depressa
+func _rastro() -> void:
+	var g := Sprite2D.new()
+	g.texture = spr.sprite_frames.get_frame_texture(spr.animation, spr.frame)
+	g.centered = false
+	g.offset = spr.offset
+	g.flip_h = spr.flip_h
+	g.global_position = spr.global_position
+	g.modulate = Color(1.0, 0.25, 0.2, 0.5) if not carmesim else Color(1.0, 0.1, 0.15, 0.65)
+	g.z_index = -1
+	level.add_child(g)
+	var tw := g.create_tween()
+	tw.tween_property(g, "modulate:a", 0.0, 0.22)
+	tw.tween_callback(g.queue_free)
+
 func _physics_process(dt: float) -> void:
+	arr_cd = maxf(0.0, arr_cd - dt)
+	arr_buf = 0.12 if (_inp("dash_pressed") and pode_arrancar()) else maxf(0.0, arr_buf - dt)
 	invuln = maxf(0.0, invuln - dt)
 	_blink()
 	slow_t = maxf(0.0, slow_t - dt)
@@ -301,6 +358,9 @@ func _physics_process(dt: float) -> void:
 	var on_floor := is_on_floor()
 	if on_floor:
 		coyote = 0.1
+		arr_ar = true
+		if velocity.y >= 0.0:
+			impulso = false
 		air_jumps = (1 if Game.has_item("pena") else 0) + (1 if Game.has_item("manto_alado") else 0)
 		if _plunge and _plunge_t > 0.2:
 			_plunge_land()
@@ -356,6 +416,34 @@ func _physics_process(dt: float) -> void:
 				if not _can_stand():
 					_set_crouch(true)
 			return
+		"arranque":
+			arr_t -= dt
+			velocity = Vector2(facing * ARR_VEL * (0.6 if slow_t > 0.0 else 1.0), 0.0 if not on_floor else 60.0)
+			move_and_slide()
+			if Engine.get_physics_frames() % 2 == 0:
+				_rastro()
+			was_floor = is_on_floor()
+			if _inp("attack_pressed"):
+				# espada no meio do arranque: estocada com o embalo
+				state = "normal"
+				combo = 2
+				combo_window = 0.2
+				seq.clear()
+				_press("S", is_on_floor())
+				return
+			if _inp("kick_pressed"):
+				state = "normal"
+				_press("K", is_on_floor())
+				return
+			if jump_buf > 0.0 and coyote > 0.0:
+				state = "normal"
+				_jump()
+				impulso = true
+				return
+			if arr_t <= 0.0 or is_on_wall():
+				state = "normal"
+				velocity.x = facing * speed()
+			return
 		"dash":
 			dash_t -= dt
 			velocity = Vector2(facing * 1150.0, 0.0)
@@ -368,6 +456,10 @@ func _physics_process(dt: float) -> void:
 				velocity.x = facing * 300.0
 			return
 	var dir: float = _inp("move")
+	# arranque: no chão ou no ar; também corta o fim de um golpe
+	if arr_buf > 0.0 and arr_cd <= 0.0 and (on_floor or arr_ar) and not _plunge and _can_stand() and (state == "normal" or (state == "attack" and atk_t > atk_to)):
+		_start_arranque(dir)
+		return
 	# esquiva: tocar DEFESA duas vezes rápido = rolamento
 	if _inp("guard_pressed") and is_on_floor() and state == "normal":
 		var now := Time.get_ticks_msec() / 1000.0
@@ -441,7 +533,7 @@ func _physics_process(dt: float) -> void:
 		if atk_lunge > 0.0 and atk_t < atk_from + 0.06 and on_floor:
 			velocity.x = facing * atk_lunge
 		else:
-			velocity.x = move_toward(velocity.x, dir * speed() * mult, 3000.0 * dt)
+			velocity.x = move_toward(velocity.x, dir * speed() * mult * (1.45 if impulso else 1.0), 3000.0 * dt)
 		if atk_t >= atk_from and atk_t <= atk_to:
 			_hit_check(atk_dmg, attack_rect(), "chute" if atk_kind in ["kick", "kick_air", "trovao", "ascendente"] else "katana")
 			if atk_kind == "giratoria":
@@ -466,7 +558,7 @@ func _physics_process(dt: float) -> void:
 		if dir != 0.0:
 			facing = 1 if dir > 0.0 else -1
 			spr.set_facing(facing)
-		var sp := speed() * (0.4 if crouching else (0.65 if charge_t > 0.2 else 1.0))
+		var sp := speed() * (0.4 if crouching else (0.65 if charge_t > 0.2 else 1.0)) * (1.45 if impulso and not on_floor else 1.0)
 		velocity.x = move_toward(velocity.x, dir * sp, 3400.0 * dt)
 	# pulo
 	if jump_buf > 0.0 and not crouching and state != "attack":
@@ -717,11 +809,19 @@ func _hit_check(dmg: int, rect: Rect2, kind: String) -> void:
 				k2 = {"low": "rasteira", "investida": "rasteira", "ascendente": "anti"}.get(atk_kind, atk_kind)
 			f.take_hit(dd, facing, k2)
 			hit_count += 1
+			if hit_count == 20:
+				Game.conquista("sequencia")
 			hit_count_t = 1.2
 			gain_ki(3.0)
 			if combo == COMBO.size() and atk_kind == "stand":
 				gain_ki(10.0)
 			var c: Rect2 = f.hurt_rect()
+			# (v0.33) o golpe forte tem um visual só dele: um corte de pincel e, no máximo, o ideograma da tempestade
+			if atk_kind == "carga" or (combo == COMBO.size() and atk_kind == "stand"):
+				var cheio: bool = atk_kind == "carga" and _carga_cheia
+				load("res://src/golpe_forte.gd").spawn(level, c.get_center(), facing, 2 if cheio else (1 if atk_kind == "carga" else 0))
+				if cheio:
+					Game.conquista("carregado")
 			load("res://src/fxsprite.gd").play(level, "acerto" if dmg < 3 else "aparo", Vector2(clampf(rect.get_center().x, c.position.x, c.end.x), rect.get_center().y), {"scale_px": 2.2 if dmg < 3 else 1.8})
 			# pausa de impacto que cresce com a sequência (peso de luta)
 			level.hitstop((0.065 + minf(hit_count, 6) * 0.006) if dmg < 3 else 0.13)
@@ -819,6 +919,7 @@ func _start_special(kind: String) -> void:
 		FX.spawn(self, "rise", Vector2(facing * 30.0, -130.0), {"dir": facing, "col": col, "r": 150.0, "life": 0.24})
 		return
 	var full := charge_t >= 1.1
+	_carga_cheia = full
 	atk_dmg = (4 if full else 2) + dmg_bonus()
 	atk_len = 0.46
 	atk_from = 0.1
@@ -839,7 +940,6 @@ func _start_special(kind: String) -> void:
 		o.dmg = 2 + dmg_bonus()
 		o.global_position = global_position + Vector2(facing * 60.0, -95.0)
 		level.add_child(o)
-		_cutin("CORTE DA TEMPESTADE")
 
 func _cutin(nome: String) -> void:
 	if level and level.has_method("super_cutin"):
@@ -847,7 +947,7 @@ func _cutin(nome: String) -> void:
 
 func _use_power() -> void:
 	var p: String = Game.data["equipado"]
-	if p == "" or state in ["dash", "hurt", "dead", "tired"]:
+	if p == "" or state in ["dash", "hurt", "dead", "tired", "arranque"]:
 		if p == "":
 			level.toast("Nenhum poder de demônio equipado ainda.")
 		return
@@ -1117,6 +1217,7 @@ func take_damage(n: int, src_x: float, src: Node = null, heavy := false) -> void
 	if state == "roll" and not locked:
 		# esquiva no limite: o golpe passou pelo rolamento
 		_dodged = true
+		Game.conta("esquiva")
 		gain_ki(15.0)
 		if src and src.has_method("add_posture"):
 			src.add_posture(12.0)
@@ -1139,6 +1240,7 @@ func take_damage(n: int, src_x: float, src: Node = null, heavy := false) -> void
 			level.shake(6.0)
 			load("res://src/fx.gd").spawn(level, "ring", front, {"col": Color(1, 0.85, 0.35), "r": 90.0, "life": 0.35})
 			level.toast("Aparo perfeito!")
+			Game.conta("aparo")
 			Game.vibra(25)
 			if src and src.has_method("parried"):
 				src.parried()
@@ -1170,6 +1272,8 @@ func take_damage(n: int, src_x: float, src: Node = null, heavy := false) -> void
 		level.toast("Guarda quebrada!")
 		n = int(ceil(n / 2.0))
 		guarding = false
+	n = Game.dano_recebido(n)
+	levou_dano = true
 	hp -= n
 	if not Game.has_item("incensario"):
 		gain_ki(-10.0)

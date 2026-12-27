@@ -315,7 +315,7 @@ func _process(dt: float) -> void:
 	h.modulate.a = 0.55 + 0.45 * sin(_timer * 4.0) if ready else 0.0
 
 func _input(e: InputEvent) -> void:
-	var tap: bool = (e is InputEventScreenTouch and e.pressed) or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT) or (e is InputEventKey and e.pressed and not e.echo and e.keycode in [KEY_SPACE, KEY_ENTER, KEY_J, KEY_X])
+	var tap: bool = (e is InputEventScreenTouch and e.pressed) or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT) or (e is InputEventKey and e.pressed and not e.echo and e.keycode in [KEY_SPACE, KEY_ENTER, KEY_J, KEY_X]) or (e is InputEventJoypadButton and e.pressed and e.button_index in [JOY_BUTTON_A, JOY_BUTTON_X])
 	if not tap:
 		return
 	if e is InputEventScreenTouch or e is InputEventMouseButton:
