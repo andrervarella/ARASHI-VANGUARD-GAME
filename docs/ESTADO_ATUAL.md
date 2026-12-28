@@ -6,10 +6,20 @@
 - **Demo pública (para divulgar):** https://arashi-vanguard-demo.vercel.app (branch `demo-build`, projeto Vercel `arashi-vanguard-demo`)
 - Fonte de verdade: https://github.com/andrervarella/ARASHI-VANGUARD-GAME
 - Branch canônica: `main` (só docs antigos até o dono aprovar o PR) · **Branch de trabalho: `dev`** (tem tudo)
-- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.37 TESTE** · antes: v0.36 · v0.35 · v0.34 · v0.33 · v0.32 · **v0.29 · 22 imagens pintadas e corrente animada** · antes: v0.24 · finais com imagens cinematográficas (estilo pintado)**, versão visível na tela-título e na pausa)
+- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.38 TESTE** · antes: v0.37 · v0.36 · v0.35 · v0.34 · v0.33 · v0.32 · **v0.29 · 22 imagens pintadas e corrente animada** · antes: v0.24 · finais com imagens cinematográficas (estilo pintado)**, versão visível na tela-título e na pausa)
 - Método: Prompt Mestre Universal **V4.4** (`andrervarella/PROMPT-MESTRE-CRIACAO-DE-GAMES-GAMES`)
 - Estágio: **demo jogável das fases 1 a 6 (T-026/T-027)**, aguardando o dono jogar no celular
 - Quem está com a vez: dono (jogar e dar retorno)
+
+## v0.38 TESTE — 28/12/2026 — rosto do Ren travado e cena do ferreiro refeita
+
+- Pedido do dono: o rosto do Ren não estava fiel nos vídeos; na morte do Tetsu, o Luke aparecia do nada.
+- Refeitos no vidIQ (MiniMax H3, 768p, 204 créditos aprovados): `luke_salva`, `tetsu`, `carmesim`, `final_bom`. `final_ruim` não mudou.
+- **Como travar o rosto:** usar imagens de referência (`ingredients`), com `assets/cutscenes/referencias_video/ren_rosto.jpg` e `ren_corpo.jpg` (recortes da ficha oficial). **Não** enviar junto cena antiga em que o Ren aparece com outro rosto: o gerador copia o rosto da cena. Nos planos de rosto, pedir plano médio.
+- Cena do Tetsu: Luke entre os dois desde o início, chefe mira no Luke, Tetsu larga o martelo e se joga por cima, clarão, Ren chega tarde.
+- Edição: planos com rosto antigo do Ren cortados ou escurecidos (`luke_salva`, `tetsu`); fiapo vermelho removido (`carmesim`); barras laterais cortadas e último plano espelhado para a cicatriz ficar do lado certo (`final_bom`).
+- As ilustrações paradas da história (ex.: `bom_portao`, `tetsu_morte`, `pingente_luz`) não foram alteradas.
+- Falta: aprovação do dono, som ouvido por alguém, Android de verdade.
 
 ## v0.37 TESTE — 28/12/2026 — vídeos C3 a C7 no jogo (vidIQ)
 - Gerados no vidIQ (MiniMax H3, 768p, imagem inicial + final), autorizados pelo dono: 264 créditos. Prontos em `assets/cutscenes/prontas/`; no site ficam em `video/`.
