@@ -225,3 +225,13 @@ Aplicado na v0.33 (versão de teste). A demo pública não muda até o dono apro
 - **Golpe forte:** pincelada de tinta (dourada no fim do combo, vermelha no carregado) e, no carregado máximo, o ideograma 嵐, "tempestade", o mesmo do portão da tela-título. O letreiro com o rosto do Ren saiu desse golpe porque tapava o próprio golpe.
 - **Fluidez:** opção de mostrar FPS. O link de teste e a demo mandam só a média e a mínima por fase para o contador de visitas do Vercel, sem dado pessoal.
 - **PC:** `tools/exportar_pc.sh` gera Windows e Linux com músicas e vídeos dentro; menus por teclado e controle; F11 alterna a tela cheia.
+
+## DEC-037 — Imagens pintadas em toda a história e regras de continuidade (dono pediu a integração em 27/12/2026; aguarda ele jogar)
+Aplicado nas v0.34 e v0.35 (versões de teste).
+
+- P23 a P53 integradas; nenhuma pixel art provisória restou nas cenas de história.
+- **Flor de 12 pétalas = cidade de Arashi** (portão). **Flor de 5 pétalas = Sete Casas.**
+- **Portão oficial de Arashi:** telhas curvas com frontão, folhas avermelhadas, uma engrenagem em cada folha, flor de 12 pétalas. O de `ruim_ciclo` é diferente de propósito: é "outra cidade".
+- **Forma Carmesim:** vale a ficha AV-FIC-002 (cabelo longo prateado com pontas vermelhas), agora em `assets/referencias-aprovadas/protagonistas/`. A pintura atual diverge e está no P54.
+- O fundo da recompensa de cada demônio é a pintura do selo dele, no lugar do pôster com título escrito.
+- **Vídeos:** C6 liberado (P51 chegou). C5 espera o P54.

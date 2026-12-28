@@ -1637,6 +1637,7 @@ func _forja_corrente() -> void:
 	if ResourceLoader.exists("res://assets/story/forja_corrente.jpg"):
 		var pin := TextureRect.new()
 		pin.texture = load("res://assets/story/forja_corrente.jpg")
+		pin.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 		pin.set_anchors_preset(Control.PRESET_FULL_RECT)
 		pin.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		pin.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -2319,6 +2320,7 @@ func _memory_break() -> void:
 	# a lembrança inteira, em pintura: o eixo partido, o povo fugindo, os demônios surgindo
 	var art := TextureRect.new()
 	art.texture = load("res://assets/story/portao_eixo.jpg")
+	art.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	art.set_anchors_preset(Control.PRESET_FULL_RECT)
 	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
@@ -2503,6 +2505,7 @@ func super_cutin(nome: String, carm := false) -> void:
 		ts.tween_property(st, "position:x", vs.x * 0.2, 0.25 + k * 0.05)
 	var face := TextureRect.new()
 	face.texture = Game.retrato_ren()
+	face.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	face.size = Vector2(vs.y * 0.36, vs.y * 0.36)

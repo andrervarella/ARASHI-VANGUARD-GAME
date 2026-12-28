@@ -18,9 +18,9 @@ Cinematic painted anime style, 16:9, night, the mountain refuge burning, red moo
 
 ## C5 · A Forma Carmesim
 - Quadro inicial: `assets/cutscenes/c5_forma_carmesim/quadro_inicial.jpg`
-- Quadro final: `godot/assets/story/forma_carmesim.jpg`
+- Quadro final: `godot/assets/story/forma_carmesim.jpg` (**esperar a versão corrigida, P54**)
 ```
-Cinematic painted anime style, 16:9, the opulent red-and-gold banquet hall of Xui, the obese demon of gluttony, lounging on his throne in the background, candles and lotus banners. Start: Ren kneels on the polished floor in pain, one hand on the ground, while the small dog with the red scarf watches worried. Red veins of light crawl up Ren's arms and neck, his eyes glow crimson, a red aura erupts around him like flames. He rises slowly to his feet, his katana igniting with a crimson glow, his torn black cloak whipping in the energy. The candles bend and flicker, the floor reflects the red light. Powerful, slow rise, camera low angle. End exactly on the second frame.
+Cinematic painted anime style, 16:9, the opulent red-and-gold banquet hall of Xui, the obese demon of gluttony, lounging on his throne in the background, candles and lotus banners. Start: Ren kneels on the polished floor in pain, one hand on the ground, while the small dog with the red scarf watches worried. Red veins of light crawl up Ren's arms and neck, his eyes glow crimson, a red aura erupts around him like flames. He rises slowly to his feet, his katana igniting with a crimson glow, his black hair coming loose and turning long and silver with crimson tips, his torn black clothes whipping in the energy. The candles bend and flicker, the floor reflects the red light. Powerful, slow rise, camera low angle. End exactly on the second frame.
 ```
 
 ## C6 · Final bom — o portão aberto

@@ -6,17 +6,23 @@
 - **Demo pública (para divulgar):** https://arashi-vanguard-demo.vercel.app (branch `demo-build`, projeto Vercel `arashi-vanguard-demo`)
 - Fonte de verdade: https://github.com/andrervarella/ARASHI-VANGUARD-GAME
 - Branch canônica: `main` (só docs antigos até o dono aprovar o PR) · **Branch de trabalho: `dev`** (tem tudo)
-- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.34 TESTE** · antes: v0.33 · v0.32 · **v0.29 · 22 imagens pintadas e corrente animada** · antes: v0.24 · finais com imagens cinematográficas (estilo pintado)**, versão visível na tela-título e na pausa)
+- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.35 TESTE** · antes: v0.34 · v0.33 · v0.32 · **v0.29 · 22 imagens pintadas e corrente animada** · antes: v0.24 · finais com imagens cinematográficas (estilo pintado)**, versão visível na tela-título e na pausa)
 - Método: Prompt Mestre Universal **V4.4** (`andrervarella/PROMPT-MESTRE-CRIACAO-DE-GAMES-GAMES`)
 - Estágio: **demo jogável das fases 1 a 6 (T-026/T-027)**, aguardando o dono jogar no celular
 - Quem está com a vez: dono (jogar e dar retorno)
+
+## v0.35 TESTE — 27/12/2026 — Lote 4 e auditoria de todas as imagens (DEC-037)
+- P50–P53 no jogo. Recompensas de Wu, Kairen, Mei, Shuyin e Seiran sem pôster com texto; retrato do Executor centralizado e com fundo; filtro suave também na tela-título, recompensa, Desafio e cenas dentro das fases.
+- Auditados: 56 cenas, 13 fundos, 33 ícones, 23 retratos, interface, objetos, efeitos e 35 personagens (pose parada e parte dos golpes; as animações não foram revistas quadro a quadro).
+- Pendente: P54 (Forma Carmesim), P55 (remendo na tela-título), P56 (elmo do soldado). `bg/vila.png` não é usado por nenhuma fase.
+- Demo pública não mudou. Não testado: Android de verdade.
 
 ## v0.34 TESTE — 27/12/2026 — imagens pintadas em toda a história
 - P23–P34 e P47–P49 integradas; os 12 PNGs provisórios saíram. Conferido quadro a quadro: `--autostory` imprime `QUADRO n arquivo`.
 - **Armadilha:** apagar o PNG não bastava. O `.png.import` (fora do Git) fazia o jogo abrir a versão velha. Agora a pintura vale primeiro e `tools/comprimir_pinturas.sh` avisa registro órfão. **Rodar esse script antes de todo export** (sem ele o pacote vai de ~50 para 99 MB).
 - Pinturas e retratos com filtro suave (antes saíam serrilhados); laterais desfocadas (a cópia nítida repetia personagens); os 3 primeiros textos da abertura foram para a legenda.
 - Brasões: flor de **12 pétalas = cidade de Arashi** (portão), flor de **5 pétalas = Sete Casas**. A do portão foi igualada em P29, P30 e P32; o portão da fase ganhou folhas avermelhadas e a flor (`tools/portao_flor.py`).
-- Aguarda o dono: P50–P53 (Lote 4). O vídeo **C6 deve esperar o P51**, porque termina no `bom_portao`.
+- P50–P53 chegaram na v0.35.
 - Testado: 15 histórias, 14 fases sem erro de script, pacote web. Não testado: Android de verdade. Demo pública não mudou.
 
 ## Auditoria de imagens — 27/12/2026 (no `dev`, ainda não publicada no link de teste)
@@ -24,7 +30,7 @@
 - Lote 2 (P23–P34): recebidas 0 de 12; nada foi conferido nem integrado. Lote 3 (P35–P49) e prompt único em `docs/PEDIDOS_DE_IMAGEM.md`.
 - Resolvido com arte já aprovada, sem gerar nada: retratos de Yuna, Jun, Hana, Leila, Goro e do Ferreiro Antigo; Tetsu deixou de ser pixel art; Ren aparece com a cicatriz depois do prólogo (`Game.retrato_ren()`); "Ren caiu ferido" usa a pintura P04; "As Sete Casas também sabem contar" usa `seita.jpg`.
 - O fim da demo usa filtro suave quando `sete_silhuetas.jpg` existir.
-- Já prontos, sem pedido: fundos das fases, ícones, itens, botões, golpes e efeitos, sprites, capas da Steam, quadros de início e fim dos vídeos C3–C7 (o C6 espera o P51).
+- Já prontos, sem pedido: fundos das fases, ícones, itens, botões, golpes e efeitos, sprites, capas da Steam, quadros de início e fim dos vídeos C3–C7 (o C6 está liberado, o C5 espera o P54).
 - Testado: importação, 9 fases sem erro de script, capturas das histórias e dos diálogos. Não testado: Android.
 
 ## v0.33 TESTE — 27/12/2026 — Arranque, dificuldade, Desafio, conquistas (DEC-036)

@@ -24,6 +24,7 @@ func _ready() -> void:
 		Game.salvar_perfil()
 	var bg := TextureRect.new()
 	bg.texture = load("res://assets/story/demonios.jpg")
+	bg.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)

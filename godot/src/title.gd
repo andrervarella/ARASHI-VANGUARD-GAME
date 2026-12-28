@@ -16,6 +16,7 @@ func _ready() -> void:
 	# fundo: a mesma arte ampliada e escurecida preenche as sobras da tela larga
 	var back := TextureRect.new()
 	back.texture = load("res://assets/ui/title.jpg")
+	back.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	back.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	back.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	back.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -24,6 +25,7 @@ func _ready() -> void:
 	# a arte inteira, sem cortar nada
 	_bg = TextureRect.new()
 	_bg.texture = load("res://assets/ui/title.jpg")
+	_bg.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	_bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_bg.set_anchors_preset(Control.PRESET_FULL_RECT)

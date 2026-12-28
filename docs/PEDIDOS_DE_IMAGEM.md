@@ -439,6 +439,52 @@ NO FIM: abra a pasta pedidos_27-12 e me diga quais das 4 você realmente vê lá
 
 ---
 
+**Lote 4 encerrado (27/12, 23h):** P50 a P53 recebidas, conferidas e no jogo (`fuga.jpg`, `bom_portao.jpg`, `nasce_maldicao.jpg`, `mapa_paz.jpg`). Na P50 a flor do portão foi igualada para 12 pétalas.
+
+## Lote 5 (27/12/2026, 23h) — P54 a P56, da auditoria de todas as imagens do jogo
+Ao chegar: `forma_carmesim_corrigida.jpg` → `godot/assets/story/forma_carmesim.jpg`; `tela_titulo.jpg` → `godot/assets/ui/title.jpg` (pôr `logo_alpha.png` por cima em `title.gd`, no mesmo lugar do logotipo atual); `guarda_corrigido.jpg` → `godot/assets/portraits/guarda.jpg` em 256x256.
+
+```
+Você é o artista de imagens do meu jogo ARASHI VANGUARD. Repositório: andrervarella/ARASHI-VANGUARD-GAME, branch dev. Os caminhos abaixo são desse repositório: abra cada referência antes de gerar. Se não conseguir abrir alguma, pare e me diga qual.
+
+As imagens P23 a P53 foram recebidas e estão no jogo. NÃO refaça nenhuma outra. Faltam só estas 3, todas por EDIÇÃO.
+
+Destino: Google Drive andrervarella@gmail.com, GAMES_IA/ARASHI VANGUARD/01_ASSETS_EM_PRODUCAO/pedidos_27-12/
+Formato: JPG de qualidade máxima. P54 e P55 em 16:9, 1672x941. P56 quadrada, 1024x1024. Nomes exatos.
+
+REGRAS DAS 3
+- Mesma pintura digital cinematográfica das anteriores. Sem texto, letras novas, moldura, marca d'água ou sangue.
+- Mãos com cinco dedos. Mude só o que está pedido; o resto da imagem fica igual.
+
+P54 · forma_carmesim_corrigida.jpg (EDIÇÃO de godot/assets/story/forma_carmesim.jpg)
+Uso: "Nas noites mais escuras, algo dentro dele quer sair". É também o quadro final do vídeo da transformação.
+Problema: Ren aparece com o cabelo preto e preso. Na ficha oficial e no jogo, a Forma Carmesim tem cabelo longo e prateado.
+Referência obrigatória: assets/referencias-aprovadas/protagonistas/Ren_Forma_Carmesim_ficha_AV-FIC-002.png.
+Mude só o Ren: cabelo solto, muito longo, prateado, com as pontas vermelhas, agitado pela energia; olhos vermelhos brilhando; marcas vermelhas como rachaduras de luz no rosto, peito e braços; colete preto e dourado aberto, sem mangas, com a faixa vermelha e o cinto da ficha. O rosto e a barba escura continuam os mesmos: é o Ren, não outra pessoa.
+Mantenha iguais: a pose, a katana em brasa, a aura vermelha, o salão, Xui ao fundo, Luke e o enquadramento.
+Conferir: cabelo igual ao da ficha; barba preta; Luke com lenço vermelho e medalhão dourado.
+
+P55 · tela_titulo.jpg (EDIÇÃO de godot/assets/ui/title.jpg)
+Uso: primeira tela do jogo.
+Problema: a parte de baixo tem um remendo. A partir da altura dos pés do Ren, as pedras e a água estão espelhadas e há uma emenda reta no meio.
+Mude: refaça toda a faixa de baixo como uma cena contínua e natural, com a rocha molhada onde Ren e Luke estão, folhas de bordo e a água refletindo a luz do portão. Deixe essa faixa calma e escura, porque o menu fica por cima dela.
+Retire o logotipo ARASHI VANGUARD e complete o céu atrás dele: o jogo coloca o logotipo oficial por cima.
+Mantenha iguais: Ren de costas com o manto ao vento, Luke sentado, o eclipse vermelho, o torii com o grande portão e o símbolo dele, as lanternas, as montanhas e as cores.
+Conferir: nenhuma simetria de espelho; nenhuma emenda; nenhum resto do logotipo.
+
+P56 · guarda_corrigido.jpg (EDIÇÃO da sua P49, guarda.jpg, na mesma pasta do Drive; quadrada, 1024x1024)
+Uso: retrato do soldado que ameaça o Luke. Na mesma tela aparece o boneco dele em pixel art.
+Problema: o retrato usa um chapéu de ferro redondo, e o boneco usa um elmo de samurai com enfeite dourado.
+Referência: godot/assets/sprites/guarda/attack_00.png.
+Mude só o elmo: kabuto escuro de lâminas, com enfeite dourado em forma de chifres na testa e proteção de nuca com frisos vermelhos e dourados, como no boneco. O rosto continua descoberto.
+Mantenha iguais: o rosto e o sorriso debochado, a armadura, a flor dourada de 5 pétalas, a luz de tocha e o fundo.
+Conferir: o elmo inteiro cabe no quadro; não pode parecer o Executor (godot/assets/portraits/executor.jpg).
+
+NO FIM: abra a pasta pedidos_27-12 e me diga quais das 3 você realmente vê lá, com nome e tamanho. Se o Drive der erro, entregue o link de download de cada uma aqui na conversa.
+```
+
+---
+
 ## Depois (o dono faz no Google Flow, "Frames to Video", 16:9, 8 s)
 Não é para o ChatGPT. Quando as imagens chegarem, o Claude manda cada prompt de vídeo, um por vez, com os dois quadros.
 

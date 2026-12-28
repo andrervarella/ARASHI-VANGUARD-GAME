@@ -101,3 +101,7 @@ Ferramenta nova: `tools/testes/teclas.gd` (toca uma sequência de teclas e grava
 - EXECUTADO: versão de PC (Linux) abre, toca o vídeo da entrada e navega nos menus pelo teclado. A do Windows foi só exportada.
 - Revisão independente (outro agente): 10 pontos, todos corrigidos. Principais: quem já tinha terminado o jogo não recebia o Desafio nem as conquistas; recarregar a página dava 404 (corrigido também na demo); recomeçar no Desafio enchia a vida sem contar queda; morrer logo depois de vencer um chefe tirava a vitória.
 - NÃO TESTADO: Android real (fluidez, tamanho e posição do botão novo), Windows real, controle físico, sons (não ouvidos), balanceamento de História e Lenda jogado por uma pessoa.
+
+## v0.35 TESTE — 27/12/2026
+- EXECUTADO: 15 histórias com o nome do arquivo de cada quadro conferido no pacote web; 14 fases e 7 telas de recompensa sem erro de script; capturas das 4 cenas novas.
+- NÃO TESTADO: Android real, sons, vídeos C3–C7 (ainda não existem).
