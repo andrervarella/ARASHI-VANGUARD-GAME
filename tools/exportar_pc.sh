@@ -7,7 +7,7 @@ T=$(mktemp -d); cp -r "$AQUI/godot" "$T/godot"; rm -rf "$T/godot/build"; mkdir -
 for m in titulo fase chefe memoria vila abertura fase_{ferreiros,torii,palacio,mosteiro,porto,cerco,laminas,zafir,luaroxa,fortaleza} chefe_{baku,xui,wu,kairen,executor,mei,shuyin,seiran,shin}; do
 	curl -fsS -o "$T/godot/assets/music/$m.mp3" "$B/music/$m.mp3"
 done
-for v in intro abertura final_bom; do   # final_ruim: vídeo C7 ainda não feito
+for v in intro abertura final_bom final_ruim luke_salva tetsu carmesim; do
 	curl -fsS -o "$T/$v.mp4" "$B/video/$v.mp4"; ffmpeg -v error -y -i "$T/$v.mp4" -c:v libtheora -q:v 8 -c:a libvorbis -q:a 5 "$T/godot/assets/video/$v.ogv"
 done
 cd "$T/godot"; "$GODOT" --headless --import >/dev/null 2>&1 || true

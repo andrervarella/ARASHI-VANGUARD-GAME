@@ -6,10 +6,17 @@
 - **Demo pública (para divulgar):** https://arashi-vanguard-demo.vercel.app (branch `demo-build`, projeto Vercel `arashi-vanguard-demo`)
 - Fonte de verdade: https://github.com/andrervarella/ARASHI-VANGUARD-GAME
 - Branch canônica: `main` (só docs antigos até o dono aprovar o PR) · **Branch de trabalho: `dev`** (tem tudo)
-- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.36 TESTE** · antes: v0.35 · v0.34 · v0.33 · v0.32 · **v0.29 · 22 imagens pintadas e corrente animada** · antes: v0.24 · finais com imagens cinematográficas (estilo pintado)**, versão visível na tela-título e na pausa)
+- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.37 TESTE** · antes: v0.36 · v0.35 · v0.34 · v0.33 · v0.32 · **v0.29 · 22 imagens pintadas e corrente animada** · antes: v0.24 · finais com imagens cinematográficas (estilo pintado)**, versão visível na tela-título e na pausa)
 - Método: Prompt Mestre Universal **V4.4** (`andrervarella/PROMPT-MESTRE-CRIACAO-DE-GAMES-GAMES`)
 - Estágio: **demo jogável das fases 1 a 6 (T-026/T-027)**, aguardando o dono jogar no celular
 - Quem está com a vez: dono (jogar e dar retorno)
+
+## v0.37 TESTE — 28/12/2026 — vídeos C3 a C7 no jogo (vidIQ)
+- Gerados no vidIQ (MiniMax H3, 768p, imagem inicial + final), autorizados pelo dono: 264 créditos. Prontos em `assets/cutscenes/prontas/`; no site ficam em `video/`.
+- C3 `luke_salva` (portão dos Ferreiros), C4 `tetsu` (fim do Cerco), C5 `carmesim` (despertar, luta com Xui), C6 `final_bom`, C7 `final_ruim`. Se o vídeo não carregar em 5 s, acontece a cena do próprio jogo (ou a imagem, nos finais).
+- C6 remontado: um clarão cobre 2 s em que o Ren saía de cabelo curto. C4: clarão no corte do golpe.
+- Testado no Chrome de celular simulado: os cinco tocando no momento certo, a volta ao jogo e o plano B do final bom. Não testado: Android de verdade; o som dos vídeos não foi ouvido, só medido.
+- Falta: regravar o quadro 2 da narração `cicatriz` (dono).
 
 ## v0.36 TESTE — 28/12/2026 — Lote 5, imagens concluídas
 - P54 (Forma Carmesim), P55 (tela-título sem letreiro) e P56 (elmo do soldado) no jogo. **Nenhum pedido de imagem em aberto.**

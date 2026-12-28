@@ -1097,62 +1097,75 @@ func _tetsu_morte_cena() -> void:
 	if luke and is_instance_valid(luke):
 		luke.global_position.x = lx
 		luke.spr.set_facing(1)
-	Game.sfx("bark", -2.0)
-	load("res://src/fx.gd").spawn(self, "text", Vector2(lx, GY - 95), {"txt": "!", "col": Color(1, 0.85, 0.3), "life": 0.6})
-	# o Executor se ergue e arremessa
-	if ex and is_instance_valid(ex):
-		ex.spr.set_facing(-1)
-		ex.spr.play_anim("arremessa", true, 1.0)
-	Game.sfx("boss_effort", -2.0)
-	# Tetsu entra correndo pela esquerda ao mesmo tempo
+	var alvo_t := lx + 50.0
 	var t = load("res://src/actor_sprite.gd").new()
 	t.setup("tetsu")
-	t.position = Vector2(maxf(arena_x0 - 40.0, player.global_position.x - 260.0), GY)
-	t.set_facing(1)
-	t.play_anim("corre", true, 1.3)
-	t.z_index = 2
-	add_child(t)
-	var alvo_t := lx + 50.0
-	create_tween().tween_property(t, "position:x", alvo_t, 0.75)
-	await get_tree().create_timer(0.55).timeout
-	# a naginata voa (sprite de verdade, girando de leve) do Executor até onde Tetsu está chegando
-	var lanca := Sprite2D.new()
-	lanca.texture = prop("naginata")
-	lanca.flip_h = true
-	lanca.scale = Vector2(0.8, 0.8)
-	lanca.z_index = 30
-	lanca.position = Vector2(ex_x - 70.0, GY - 150.0)
-	add_child(lanca)
-	Game.sfx("slash2", 0.0)
-	var tw := create_tween()
-	tw.tween_property(lanca, "position", Vector2(alvo_t + 40.0, GY - 105.0), 0.32).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	await tw.finished
-	# impacto: Tetsu recebe o golpe no peito, protegendo o cão atrás dele
-	t.position.x = alvo_t
-	t.play_anim("golpeado", true, 1.0)
-	Game.sfx("hit_big", 0.0)
-	Game.sfx("hit2", -2.0)
-	hitstop(0.22)
-	shake(12.0)
-	Game.flash(Color(0.9, 0.1, 0.1, 0.45), 0.35)
-	load("res://src/fx.gd").spawn(self, "spark", Vector2(alvo_t + 20.0, GY - 100.0), {"col": Color(1, 0.3, 0.2), "r": 120.0, "life": 0.35})
-	# a lança fica cravada e acompanha o corpo
-	lanca.reparent(t)
-	lanca.position = Vector2(70.0, -120.0)
-	lanca.rotation = 0.45
-	lanca.scale = Vector2(0.6, 0.6)
-	if luke and is_instance_valid(luke):
-		Game.sfx_remote("ganido", 0.0, "bark")
-	if ex and is_instance_valid(ex):
-		create_tween().tween_property(ex, "modulate:a", 0.0, 1.6).set_delay(0.6)
+	# (28/12) cutscene C4 em vídeo: Tetsu enfrenta o Executor e cai protegendo o Luke. Sem o vídeo, a cena acontece no próprio jogo.
 	Game.stop_music()
-	await get_tree().create_timer(0.7).timeout
-	# Tetsu cai de joelhos e tomba sobre o cão
-	t.play_anim("cai", true, 0.75)
-	create_tween().tween_property(lanca, "modulate:a", 0.0, 0.8).set_delay(0.6)
-	await get_tree().create_timer(1.6).timeout
-	t.pause()
-	t.frame = 4
+	if await _cut_video("tetsu"):
+		if ex and is_instance_valid(ex):
+			ex.modulate.a = 0.0
+		t.position = Vector2(alvo_t, GY)
+		t.set_facing(1)
+		t.z_index = 2
+		add_child(t)
+		t.play_anim("cai", true, 1.0)
+		t.pause()
+		t.frame = 4
+	else:
+		Game.sfx("bark", -2.0)
+		load("res://src/fx.gd").spawn(self, "text", Vector2(lx, GY - 95), {"txt": "!", "col": Color(1, 0.85, 0.3), "life": 0.6})
+		# o Executor se ergue e arremessa
+		if ex and is_instance_valid(ex):
+			ex.spr.set_facing(-1)
+			ex.spr.play_anim("arremessa", true, 1.0)
+		Game.sfx("boss_effort", -2.0)
+		# Tetsu entra correndo pela esquerda ao mesmo tempo
+		t.position = Vector2(maxf(arena_x0 - 40.0, player.global_position.x - 260.0), GY)
+		t.set_facing(1)
+		t.play_anim("corre", true, 1.3)
+		t.z_index = 2
+		add_child(t)
+		create_tween().tween_property(t, "position:x", alvo_t, 0.75)
+		await get_tree().create_timer(0.55).timeout
+		# a naginata voa (sprite de verdade, girando de leve) do Executor até onde Tetsu está chegando
+		var lanca := Sprite2D.new()
+		lanca.texture = prop("naginata")
+		lanca.flip_h = true
+		lanca.scale = Vector2(0.8, 0.8)
+		lanca.z_index = 30
+		lanca.position = Vector2(ex_x - 70.0, GY - 150.0)
+		add_child(lanca)
+		Game.sfx("slash2", 0.0)
+		var tw := create_tween()
+		tw.tween_property(lanca, "position", Vector2(alvo_t + 40.0, GY - 105.0), 0.32).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		await tw.finished
+		# impacto: Tetsu recebe o golpe no peito, protegendo o cão atrás dele
+		t.position.x = alvo_t
+		t.play_anim("golpeado", true, 1.0)
+		Game.sfx("hit_big", 0.0)
+		Game.sfx("hit2", -2.0)
+		hitstop(0.22)
+		shake(12.0)
+		Game.flash(Color(0.9, 0.1, 0.1, 0.45), 0.35)
+		load("res://src/fx.gd").spawn(self, "spark", Vector2(alvo_t + 20.0, GY - 100.0), {"col": Color(1, 0.3, 0.2), "r": 120.0, "life": 0.35})
+		# a lança fica cravada e acompanha o corpo
+		lanca.reparent(t)
+		lanca.position = Vector2(70.0, -120.0)
+		lanca.rotation = 0.45
+		lanca.scale = Vector2(0.6, 0.6)
+		if luke and is_instance_valid(luke):
+			Game.sfx_remote("ganido", 0.0, "bark")
+		if ex and is_instance_valid(ex):
+			create_tween().tween_property(ex, "modulate:a", 0.0, 1.6).set_delay(0.6)
+		Game.stop_music()
+		await get_tree().create_timer(0.7).timeout
+		# Tetsu cai de joelhos e tomba sobre o cão
+		t.play_anim("cai", true, 0.75)
+		create_tween().tween_property(lanca, "modulate:a", 0.0, 0.8).set_delay(0.6)
+		await get_tree().create_timer(1.6).timeout
+		t.pause()
+		t.frame = 4
 	Game.music("memoria", -12.0)
 	# Ren corre até o mestre
 	player.spr.play_anim("run", true, 1.2)
@@ -1513,9 +1526,11 @@ func carmesim_awaken() -> void:
 	player.pose("crouch")
 	Game.sfx("ren_effort", -4.0)
 	await say("carmesim_desperta")
+	# (23/12) cutscene C5 em vídeo (web: video/carmesim.mp4). Sem o arquivo, segue a cena do próprio jogo.
+	var viu: bool = await _cut_video("carmesim")
 	# 3) a explosão: grito, coluna vermelha, onda
 	veias.power = 1.0
-	for k in range(3):
+	for k in range(0 if viu else 3):
 		Game.sfx("coracao", 6.0)
 		shake(6.0 + k * 3.0)
 		load("res://src/fx.gd").spawn(self, "ring", player.position + Vector2(0, -90), {"col": Color(1, 0.1, 0.15), "r": 70.0 + k * 50.0, "life": 0.4})
@@ -1539,6 +1554,66 @@ func carmesim_awaken() -> void:
 	player.pose("idle")
 	frozen = false
 	player.locked = false
+
+# Vídeo curto no meio da fase, por cima do jogo (toque pula). Devolve true se tocou de verdade.
+func _cut_video(nome: String) -> bool:
+	if not OS.has_feature("web"):
+		return await _cut_video_pc(nome)
+	Game.music_volume_fade(-40.0, 0.4)
+	JavaScriptBridge.eval("""
+		(function(){
+		  window._avCut = '';
+		  var w = document.createElement('div'); w.id = 'avcut';
+		  w.style.cssText = 'position:fixed;inset:0;background:#000;z-index:9999';
+		  var v = document.createElement('video'); v.src = 'video/%s.mp4'; v.autoplay = true; v.playsInline = true;
+		  v.setAttribute('playsinline',''); v.volume = 0.9; v.style.cssText = 'width:100%%;height:100%%;object-fit:contain';
+		  var k = document.createElement('div'); k.textContent = '%s';
+		  k.style.cssText = 'position:absolute;right:14px;top:12px;color:#fff;font:700 14px sans-serif;padding:6px 10px;background:rgba(0,0,0,.5);border:1px solid #c9a15a;border-radius:4px';
+		  v.onended = function(){ window._avCut = 'fim'; }; v.onerror = function(){ window._avCut = 'erro'; };
+		  k.onclick = function(){ window._avCut = 'fim'; };
+		  w.appendChild(v); w.appendChild(k); document.body.appendChild(w);
+		  var p = v.play(); if (p && p.catch) p.catch(function(){ v.muted = true; v.play().catch(function(){ window._avCut = 'erro'; }); });
+		})();
+	""" % [nome, tr("PULAR CENA ▶▶")])
+	var r := ""
+	var t := 0.0
+	while r == "" and t < 14.0:
+		await get_tree().create_timer(0.15).timeout
+		t += 0.15
+		# internet lenta: 5 s sem começar, segue sem o vídeo
+		r = str(JavaScriptBridge.eval("(function(){var e=document.querySelector('#avcut video'); if(window._avCut) return window._avCut; return (e && e.currentTime < 0.05 && %f > 5.0) ? 'erro' : '';})()" % t))
+	JavaScriptBridge.eval("var e=document.getElementById('avcut'); if(e){var v=e.querySelector('video'); if(v){v.pause(); v.src='';} e.remove();}")
+	Game.music_volume_fade(-10.0, 0.6)
+	return r != "erro"
+
+# versão de PC: toca o .ogv que tools/exportar_pc.sh coloca no pacote; qualquer botão pula
+func _cut_video_pc(nome: String) -> bool:
+	var arq := "res://assets/video/%s.ogv" % nome
+	if not ResourceLoader.exists(arq):
+		return false
+	Game.music_volume_fade(-40.0, 0.4)
+	var fundo := ColorRect.new()
+	fundo.color = Color.BLACK
+	fundo.set_anchors_preset(Control.PRESET_FULL_RECT)
+	var asp := AspectRatioContainer.new()
+	asp.ratio = 1.75
+	asp.set_anchors_preset(Control.PRESET_FULL_RECT)
+	fundo.add_child(asp)
+	var v := VideoStreamPlayer.new()
+	v.stream = load(arq)
+	v.expand = true
+	asp.add_child(v)
+	_ui.add_child(fundo)
+	v.play()
+	var t := 0.0
+	while t < 14.0:
+		await get_tree().process_frame
+		t += get_process_delta_time()
+		if (t > 0.5 and not v.is_playing()) or (t > 0.6 and (Input.is_action_just_pressed("ui_accept") or Input.is_action_just_pressed("ui_cancel"))):
+			break
+	fundo.queue_free()
+	Game.music_volume_fade(-10.0, 0.6)
+	return true
 
 # coluna de energia vermelha subindo do Ren + brasas
 func _carm_pillar() -> void:
@@ -1737,25 +1812,34 @@ func _baku_prologue() -> void:
 	tw3.tween_property(player, "position:x", player.position.x - 90.0 * player.facing, 0.35)
 	Game.stop_music()
 	await get_tree().create_timer(1.0).timeout
-	# Baku avança para o golpe final... e o cão se põe na frente
-	b.spr.play_anim("walk")
-	var tw4 := create_tween()
-	tw4.tween_property(b, "position:x", player.position.x + 220.0 * signf(b.position.x - player.position.x), 1.0)
-	luke.target = null
-	luke.spr.play_anim("run")
-	var tw5 := create_tween()
-	tw5.tween_property(luke, "position:x", player.position.x + 90.0 * signf(b.position.x - player.position.x), 0.6)
-	await tw4.finished
-	luke.spr.play_anim("idle")
-	luke.spr.set_facing(1 if b.position.x > luke.position.x else -1)
-	Game.sfx("bark", 0.0)
-	await get_tree().create_timer(0.5).timeout
-	# o pingente brilha
-	Game.sfx("power", 0.0)
-	Game.sfx("absorb", 0.0)
-	for k in range(3):
-		load("res://src/fx.gd").spawn(self, "ring", luke.position + Vector2(0, -40), {"col": Color(1, 0.85, 0.4), "r": 300.0 + k * 140.0, "life": 0.9})
-		await get_tree().create_timer(0.15).timeout
+	# (28/12) cutscene C3 em vídeo: Luke se põe na frente e o pingente acende. Sem o vídeo, a cena acontece no próprio jogo.
+	var lado := signf(b.position.x - player.position.x)
+	if await _cut_video("luke_salva"):
+		b.position.x = player.position.x + 220.0 * lado
+		luke.target = null
+		luke.position.x = player.position.x + 90.0 * lado
+		luke.spr.play_anim("idle")
+		luke.spr.set_facing(1 if lado > 0.0 else -1)
+	else:
+		# Baku avança para o golpe final... e o cão se põe na frente
+		b.spr.play_anim("walk")
+		var tw4 := create_tween()
+		tw4.tween_property(b, "position:x", player.position.x + 220.0 * signf(b.position.x - player.position.x), 1.0)
+		luke.target = null
+		luke.spr.play_anim("run")
+		var tw5 := create_tween()
+		tw5.tween_property(luke, "position:x", player.position.x + 90.0 * signf(b.position.x - player.position.x), 0.6)
+		await tw4.finished
+		luke.spr.play_anim("idle")
+		luke.spr.set_facing(1 if b.position.x > luke.position.x else -1)
+		Game.sfx("bark", 0.0)
+		await get_tree().create_timer(0.5).timeout
+		# o pingente brilha
+		Game.sfx("power", 0.0)
+		Game.sfx("absorb", 0.0)
+		for k in range(3):
+			load("res://src/fx.gd").spawn(self, "ring", luke.position + Vector2(0, -40), {"col": Color(1, 0.85, 0.4), "r": 300.0 + k * 140.0, "life": 0.9})
+			await get_tree().create_timer(0.15).timeout
 	Game.flash(Color(1, 0.92, 0.65, 0.95), 1.4)
 	shake(14.0)
 	b.spr.play_anim("tired")

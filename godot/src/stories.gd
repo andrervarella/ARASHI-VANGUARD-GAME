@@ -132,7 +132,7 @@ const S := {
 	"final_bom": {
 		"musica": "vila",
 		"quadros": [
-			{"video": "final_bom", "img": "bom_reforja", "alt": "forja", "txt": "Na bigorna, com os aliados, Ren martelou os sete fragmentos até virarem um só selo. Cada pecado saiu do seu peito como brasa que se apaga."},
+			{"video": "final_bom", "depois": "bom_portao", "img": "bom_reforja", "alt": "forja", "txt": "Na bigorna, com os aliados, Ren martelou os sete fragmentos até virarem um só selo. Cada pecado saiu do seu peito como brasa que se apaga."},
 			{"img": "bom_portao", "alt": "pobres", "txt": "Ao amanhecer, a cicatriz tinha sumido. E o portão de Arashi voltou a ser só um portão."},
 			{"img": "povo_ergue_olhar", "alt": "dominio", "txt": "Sem demônios para servir, as Sete Casas perderam o domínio sobre as mentes. O povo olhou para cima pela primeira vez."},
 			{"img": "bom_epilogo", "alt": "esperanca", "txt": "Ren voltou à forja. O túmulo do mestre Tetsu floresceu. E Luke dormia ao sol, como qualquer cão."},
@@ -142,7 +142,7 @@ const S := {
 	"final_ruim": {
 		"musica": "memoria",
 		"quadros": [
-			{"video": "final_ruim", "img": "ruim_trono", "alt": "shin_sombra", "txt": "Ren se sentou no trono. \"Com este poder, ninguém mais será sacrificado.\" A máscara se fechou sobre o seu rosto. As Sete Casas se ajoelharam, e sorriram."},
+			{"video": "final_ruim", "depois": "ruim_luke", "img": "ruim_trono", "alt": "shin_sombra", "txt": "Ren se sentou no trono. \"Com este poder, ninguém mais será sacrificado.\" A máscara se fechou sobre o seu rosto. As Sete Casas se ajoelharam, e sorriram."},
 			{"img": "ruim_luke", "alt": "lua_vermelha", "txt": "Luke latiu uma vez. Depois outra. Ninguém respondeu. O pingente se apagou."},
 			{"img": "ruim_ciclo", "alt": "portao_trancado", "txt": "Anos depois, sob outra lua vermelha, outra cidade foi oferecida a um selo. E um jovem ferreiro olhou para o portão."},
 			{"img": "mapa", "txt": "FIM — final sombrio\nO ciclo continua. Existe outro caminho...", "titulo": true},

@@ -1,5 +1,7 @@
 # PROMPTS DO GOOGLE FLOW — CUTSCENES C3 a C7 (25/12/2026)
 
+> **28/12/2026: os cinco foram feitos no vidIQ e estão no jogo (v0.37).** Este arquivo fica só como referência, caso o dono queira refazer algum.
+
 Para o dono fazer no Google Flow quando puder: **Frames to Video**, 16:9, 8 s. Em cada um, anexar o **quadro inicial** e o **quadro final** indicados (estão no repositório, branch `dev`). Depois de pronto, mandar o vídeo ao Claude, que coloca no jogo (cutscenes de no máximo ~10 s; o narrador continua por cima).
 
 ## C3 · Ren derrotado — o vira-lata salva

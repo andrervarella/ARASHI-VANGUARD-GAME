@@ -139,7 +139,7 @@ func _next() -> void:
 	_img2.modulate = _img.modulate
 	# (v0.34) a pintura (.jpg) vale antes da pixel art provisória (.png); se a cena ainda não chegou, usa a alternativa
 	var ip := ""
-	for nome in [String(s["img"]), String(s.get("alt", "lua"))]:
+	for nome in [String(s["depois"]) if s.has("depois") and _video_visto.has(_i) else String(s["img"]), String(s["img"]), String(s.get("alt", "lua"))]:
 		for ext in ["jpg", "png"]:
 			if ip == "" and ResourceLoader.exists("res://assets/story/%s.%s" % [nome, ext]):
 				ip = "res://assets/story/%s.%s" % [nome, ext]
@@ -215,6 +215,7 @@ func _type(l: Label, txt: String) -> void:
 # (v0.21) Cutscene curta em vídeo (só nos finais). Na web toca um <video> MP4 por cima do jogo,
 # baixado do servidor só quando a cena chega (não pesa no carregamento inicial).
 var _video_falhou := {}
+var _video_visto := {}   # (28/12) o vídeo tocou de verdade: o quadro continua na imagem em que ele terminou
 func _video_ok(s: Dictionary) -> bool:
 	if not s.has("video") or _video_falhou.has(_i):
 		return false
@@ -246,7 +247,7 @@ func _play_video(s: Dictionary) -> void:
 			  v.volume = %s;
 			  v.onended = fim; v.onerror = function(){ window._avDone = 'erro'; }; k.onclick = fim; w.onclick = fim;
 			  w.appendChild(v); w.appendChild(t); w.appendChild(k); document.body.appendChild(w);
-			  var p = v.play(); if (p && p.catch) p.catch(function(){ v.muted = true; v.play().catch(fim); });
+			  var p = v.play(); if (p && p.catch) p.catch(function(){ v.muted = true; v.play().catch(function(){ window._avDone = 'erro'; }); });
 			})();
 		""" % [s["video"], txt, tr("PULAR CENA ▶▶"), "0.3" if _voz.playing else "0.9"])   # (v0.26) com narrador por cima, o som do vídeo fica baixo
 		return
@@ -270,6 +271,13 @@ func _end_video() -> void:
 		_video.queue_free()
 		_video = null
 	else:
+		return
+	_video_visto[_i] = true
+	# nos finais, o próximo quadro já é a imagem em que o vídeo termina: se o narrador acabou, segue direto
+	if _slides[_i].has("depois") and not _voz.playing:
+		Game.music_volume_fade(-10.0, 0.6)
+		_video_falhou[_i] = true
+		_next()
 		return
 	# depois do vídeo, o mesmo quadro aparece como imagem, com o texto e a narração seguindo (web e PC iguais)
 	Game.music_volume_fade(-18.0 if _voz.playing else -10.0, 0.6)
@@ -307,6 +315,10 @@ func _process(dt: float) -> void:
 			_next()
 		elif JavaScriptBridge.eval("window._avDone === true"):
 			_end_video()
+		return
+	# nos finais: o narrador passou da duração do vídeo; quando ele termina, segue sozinho
+	if _video_visto.has(_i) and _i < _slides.size() and _slides[_i].has("depois") and not _voz.playing and _timer > 0.8:
+		_next()
 		return
 	# o texto só avança quando o jogador toca (quem quer ler tem tempo)
 	var h: Label = get_node("hint")
