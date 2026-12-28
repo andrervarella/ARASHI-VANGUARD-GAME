@@ -216,8 +216,8 @@ CORTES = {int(round(t * FPS)) for t in (1.53, 4.8, 8.45, 10.1, 11.4, 12.1, 14.07
 
 # logo do jogo (recorte da tela de título) e da AV Games
 def logos():
-    tit = cv2.imread(f"{REPO}/godot/assets/ui/title.jpg")
-    lg = Image.open(f"{REPO}/godot/assets/ui/title.jpg").convert("RGB").crop((412, 22, 888, 224))
+    tit = cv2.imread(f"{REPO}/marketing/titulo_com_logo_v1.jpg")
+    lg = Image.open(f"{REPO}/marketing/titulo_com_logo_v1.jpg").convert("RGB").crop((412, 22, 888, 224))
     lum = np.asarray(lg).astype(int).max(axis=2)
     logo = lg.convert("RGBA"); logo.putalpha(Image.fromarray(np.clip((lum - 70) * 2.2, 0, 255).astype("uint8")).filter(ImageFilter.GaussianBlur(0.8)))
     logo = logo.resize((960, int(logo.height * 960 / logo.width)), Image.LANCZOS)

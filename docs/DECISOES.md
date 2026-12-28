@@ -232,6 +232,7 @@ Aplicado nas v0.34 e v0.35 (versões de teste).
 - P23 a P53 integradas; nenhuma pixel art provisória restou nas cenas de história.
 - **Flor de 12 pétalas = cidade de Arashi** (portão). **Flor de 5 pétalas = Sete Casas.**
 - **Portão oficial de Arashi:** telhas curvas com frontão, folhas avermelhadas, uma engrenagem em cada folha, flor de 12 pétalas. O de `ruim_ciclo` é diferente de propósito: é "outra cidade".
-- **Forma Carmesim:** vale a ficha AV-FIC-002 (cabelo longo prateado com pontas vermelhas), agora em `assets/referencias-aprovadas/protagonistas/`. A pintura atual diverge e está no P54.
+- **Forma Carmesim:** vale a ficha AV-FIC-002 (cabelo longo prateado com pontas vermelhas), agora em `assets/referencias-aprovadas/protagonistas/`. A pintura foi corrigida no P54 (28/12).
 - O fundo da recompensa de cada demônio é a pintura do selo dele, no lugar do pôster com título escrito.
-- **Vídeos:** C6 liberado (P51 chegou). C5 espera o P54.
+- **Vídeos:** C6 liberado (P51 chegou). C5 liberado (P54 chegou em 28/12).
+- **Tela-título (28/12):** a pintura vem sem letreiro e o jogo põe o logotipo oficial por cima (`ui/logo_alpha.png`, agora a versão da capa aprovada da Steam). A arte antiga com letreiro ficou em `marketing/titulo_com_logo_v1.jpg`, só para refazer os vídeos já prontos.

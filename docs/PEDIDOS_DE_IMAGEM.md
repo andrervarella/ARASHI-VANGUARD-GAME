@@ -485,6 +485,10 @@ NO FIM: abra a pasta pedidos_27-12 e me diga quais das 3 você realmente vê lá
 
 ---
 
+**Lote 5 encerrado (28/12):** P54 a P56 recebidas, conferidas e no jogo (`forma_carmesim.jpg`, `ui/title.jpg`, `portraits/guarda.jpg`). **Nenhum pedido de imagem em aberto: P01 a P56 atendidos.**
+
+---
+
 ## Depois (o dono faz no Google Flow, "Frames to Video", 16:9, 8 s)
 Não é para o ChatGPT. Quando as imagens chegarem, o Claude manda cada prompt de vídeo, um por vez, com os dois quadros.
 

@@ -52,6 +52,7 @@ func _ready() -> void:
 	# logo do jogo (recorte da capa com transparência)
 	var logo := TextureRect.new()
 	logo.texture = load("res://assets/ui/logo_alpha.png")
+	logo.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	logo.size = Vector2(300, 112)

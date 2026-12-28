@@ -2,6 +2,7 @@ extends CanvasLayer
 # Tela-título: arte oficial da capa, pétalas caindo e menu.
 
 var _bg: TextureRect
+var _logo: TextureRect
 var _t := 0.0
 var _menu: HBoxContainer
 var _creditos: Control
@@ -31,6 +32,14 @@ func _ready() -> void:
 	_bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_bg.pivot_offset = Vector2(480, 270)
 	add_child(_bg)
+	# (v0.36) a pintura vem sem letreiro; o logotipo oficial fica preso a ela (mesmo zoom, em qualquer tela)
+	_logo = TextureRect.new()
+	_logo.texture = load("res://assets/ui/logo_alpha.png")
+	_logo.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	_logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_logo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_bg.add_child(_logo)
 	var shade := ColorRect.new()
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	shade.color = Color(0, 0, 0, 0)
@@ -121,6 +130,9 @@ func _input(e: InputEvent) -> void:
 func _layout() -> void:
 	var vs := get_viewport().get_visible_rect().size
 	_bg.pivot_offset = vs / 2.0
+	var esc: float = minf(vs.x / 1672.0, vs.y / 941.0)
+	_logo.size = Vector2(622, 258) * esc
+	_logo.position = (vs - Vector2(1672, 941) * esc) / 2.0 + Vector2(538, 29) * esc
 	_menu.reset_size()
 	_menu2.reset_size()
 	_menu2.position = Vector2((vs.x - _menu2.size.x) / 2.0, vs.y - _menu2.size.y - 12.0)

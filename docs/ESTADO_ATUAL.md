@@ -6,15 +6,21 @@
 - **Demo pública (para divulgar):** https://arashi-vanguard-demo.vercel.app (branch `demo-build`, projeto Vercel `arashi-vanguard-demo`)
 - Fonte de verdade: https://github.com/andrervarella/ARASHI-VANGUARD-GAME
 - Branch canônica: `main` (só docs antigos até o dono aprovar o PR) · **Branch de trabalho: `dev`** (tem tudo)
-- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.35 TESTE** · antes: v0.34 · v0.33 · v0.32 · **v0.29 · 22 imagens pintadas e corrente animada** · antes: v0.24 · finais com imagens cinematográficas (estilo pintado)**, versão visível na tela-título e na pausa)
+- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.36 TESTE** · antes: v0.35 · v0.34 · v0.33 · v0.32 · **v0.29 · 22 imagens pintadas e corrente animada** · antes: v0.24 · finais com imagens cinematográficas (estilo pintado)**, versão visível na tela-título e na pausa)
 - Método: Prompt Mestre Universal **V4.4** (`andrervarella/PROMPT-MESTRE-CRIACAO-DE-GAMES-GAMES`)
 - Estágio: **demo jogável das fases 1 a 6 (T-026/T-027)**, aguardando o dono jogar no celular
 - Quem está com a vez: dono (jogar e dar retorno)
 
+## v0.36 TESTE — 28/12/2026 — Lote 5, imagens concluídas
+- P54 (Forma Carmesim), P55 (tela-título sem letreiro) e P56 (elmo do soldado) no jogo. **Nenhum pedido de imagem em aberto.**
+- Logotipo oficial preso à pintura da tela-título; conferido em 20:9 e 16:9, em português e inglês, com o menu cheio.
+- Faltam: vídeos C3 a C7 (dono, no Google Flow; todos liberados) e a regravação do quadro 2 da narração `cicatriz`.
+- Demo pública não mudou. Não testado: Android de verdade.
+
 ## v0.35 TESTE — 27/12/2026 — Lote 4 e auditoria de todas as imagens (DEC-037)
 - P50–P53 no jogo. Recompensas de Wu, Kairen, Mei, Shuyin e Seiran sem pôster com texto; retrato do Executor centralizado e com fundo; filtro suave também na tela-título, recompensa, Desafio e cenas dentro das fases.
 - Auditados: 56 cenas, 13 fundos, 33 ícones, 23 retratos, interface, objetos, efeitos e 35 personagens (pose parada e parte dos golpes; as animações não foram revistas quadro a quadro).
-- Pendente: P54 (Forma Carmesim), P55 (remendo na tela-título), P56 (elmo do soldado). `bg/vila.png` não é usado por nenhuma fase.
+- P54, P55 e P56 chegaram na v0.36. `bg/vila.png` não é usado por nenhuma fase.
 - Demo pública não mudou. Não testado: Android de verdade.
 
 ## v0.34 TESTE — 27/12/2026 — imagens pintadas em toda a história
