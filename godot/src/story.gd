@@ -17,7 +17,7 @@ var _bars: Array = []
 var _fill: TextureRect
 var _voz: AudioStreamPlayer
 # (v0.18) cenas do dono que devem aparecer inteiras, sem corte nem zoom
-const INTEIRAS := ["intro_heroi", "sete_silhuetas", "pingente_luz", "cerco", "tetsu_morte", "tumulo", "wu", "kairen", "mei", "shuyin", "seiran", "esperanca", "fortaleza", "revelacao", "shin_memoria", "escolha", "bom_reforja", "bom_portao", "bom_epilogo", "ruim_trono", "ruim_luke", "ruim_ciclo", "selos_forjados", "seita", "luke_grades", "selos_rompidos", "tetsu_forja", "forma_carmesim", "reconstrucao", "marcas_ren", "shin_trono", "aliados_selos", "sete_marcas", "ren_caido", "ren_luke_juntos", "luke_traz_de_volta", "selos_adormecidos", "dois_selos", "selo_preguica", "selo_avareza", "selo_inveja", "selo_luxuria", "selo_soberba", "casas_fogem", "forja_refugio", "povo_ergue_olhar", "heranca_ren"]
+const INTEIRAS := ["intro_heroi", "sete_silhuetas", "pingente_luz", "cerco", "tetsu_morte", "tumulo", "wu", "kairen", "mei", "shuyin", "seiran", "esperanca", "fortaleza", "revelacao", "shin_memoria", "escolha", "bom_reforja", "bom_portao", "bom_epilogo", "ruim_trono", "ruim_luke", "ruim_ciclo", "selos_forjados", "seita", "luke_grades", "selos_rompidos", "tetsu_forja", "forma_carmesim", "reconstrucao", "marcas_ren", "shin_trono", "aliados_selos", "sete_marcas", "ren_caido", "ren_luke_juntos", "luke_traz_de_volta", "selos_adormecidos", "dois_selos", "selo_preguica", "selo_avareza", "selo_inveja", "selo_luxuria", "selo_soberba", "casas_fogem", "forja_refugio", "povo_ergue_olhar", "heranca_ren", "mapa", "ritual", "riqueza", "dominio", "humildes", "aldeia", "lua_vermelha", "portao_trancado", "fuga", "ren_luke_estrada", "refugio", "mapa_paz", "nasce_maldicao"]
 var _subbg: TextureRect
 var _voz_idx: Array = []   # demo: índice original de cada quadro (para achar a narração certa)
 
@@ -98,6 +98,7 @@ func _make_img() -> TextureRect:
 	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	t.set_anchors_preset(Control.PRESET_FULL_RECT)
+	t.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR   # (v0.34) pinturas: o filtro de pixel art do projeto serrilhava
 	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(t)
 	return t
@@ -136,15 +137,15 @@ func _next() -> void:
 	_img2.scale = _img.scale
 	_img2.position = _img.position
 	_img2.modulate = _img.modulate
-	var ip := "res://assets/story/%s.png" % s["img"]
-	if not ResourceLoader.exists(ip):
-		ip = "res://assets/story/%s.jpg" % s["img"]
-	if not ResourceLoader.exists(ip):
-		# imagem de cena ainda não entregue: usa a alternativa do quadro
-		ip = "res://assets/story/%s.jpg" % s.get("alt", "lua")
-		if not ResourceLoader.exists(ip):
-			ip = "res://assets/story/%s.png" % s.get("alt", "lua")
+	# (v0.34) a pintura (.jpg) vale antes da pixel art provisória (.png); se a cena ainda não chegou, usa a alternativa
+	var ip := ""
+	for nome in [String(s["img"]), String(s.get("alt", "lua"))]:
+		for ext in ["jpg", "png"]:
+			if ip == "" and ResourceLoader.exists("res://assets/story/%s.%s" % [nome, ext]):
+				ip = "res://assets/story/%s.%s" % [nome, ext]
 	_img.texture = load(ip)
+	if _auto:
+		print("QUADRO %d %s" % [_i, ip.get_file()])   # teste: prova de qual arquivo foi carregado
 	_img.modulate.a = 0.0
 	var dim: bool = s.get("texto_tela", false) or s.get("titulo", false)
 	var target_mod := Color(0.42, 0.38, 0.42, 1) if dim else Color(1, 1, 1, 1)
@@ -158,7 +159,7 @@ func _next() -> void:
 	_fill.visible = inteira
 	if inteira:
 		# imagem inteira acima da legenda; o fundo escurecido da própria imagem preenche as laterais
-		_fill.texture = _img.texture
+		_fill.texture = _desfocada(_img.texture)
 		_img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		_img.set_anchors_preset(Control.PRESET_TOP_LEFT)
 		_img.position = Vector2.ZERO
@@ -345,3 +346,16 @@ func _finish() -> void:
 		JavaScriptBridge.eval("var e=document.getElementById('avcut'); if(e) e.remove();")
 	set_process_input(false)
 	Game.advance(story_id)
+
+# (v0.34) laterais: miniatura da cena esticada com filtro suave = desfoque sem custo.
+# Antes a cópia nítida repetia personagens (pareciam nove demônios em vez de sete).
+func _desfocada(t: Texture2D) -> Texture2D:
+	var im := t.get_image()
+	if im == null:
+		return t
+	if im.is_compressed():
+		im.decompress()
+	im.resize(209, 118, Image.INTERPOLATE_BILINEAR)
+	im.resize(26, 15, Image.INTERPOLATE_LANCZOS)
+	im.resize(104, 60, Image.INTERPOLATE_CUBIC)
+	return ImageTexture.create_from_image(im)

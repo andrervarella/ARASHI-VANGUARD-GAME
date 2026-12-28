@@ -25,6 +25,7 @@ func _ready() -> void:
 	_frame.add_theme_stylebox_override("panel", fs)
 	add_child(_frame)
 	_portrait = TextureRect.new()
+	_portrait.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR   # retratos são pinturas
 	_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	_frame.add_child(_portrait)

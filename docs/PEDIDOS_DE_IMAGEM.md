@@ -387,6 +387,58 @@ Mande uma tabela com P23 a P49: número, nome do arquivo, situação (salvo no D
 
 ---
 
+## Lote 4 (27/12/2026, 22h) — P50 a P53, da auditoria com tudo integrado
+**Lotes 2 e 3 encerrados:** P23 a P49 recebidas (27 de 27), conferidas e no jogo. Originais no Drive (`pedidos_25-12/` e `pedidos_27-12/`).
+
+Os dois arquivos `_corrigid*` entram no jogo com o nome original (`fuga.jpg`, `bom_portao.jpg`). O jogo já procura `nasce_maldicao.jpg` e `mapa_paz.jpg`; enquanto não chegam, usa `ritual.jpg` e `mapa.jpg`.
+
+```
+Você é o artista de imagens do meu jogo ARASHI VANGUARD. Repositório: andrervarella/ARASHI-VANGUARD-GAME, branch dev. Os caminhos abaixo são desse repositório: abra cada referência antes de gerar. Se não conseguir abrir alguma, pare e me diga qual.
+
+As imagens P23 a P49 foram recebidas. NÃO refaça nenhuma outra. Faltam só estas 4, sendo 3 por EDIÇÃO.
+
+Destino: Google Drive andrervarella@gmail.com, GAMES_IA/ARASHI VANGUARD/01_ASSETS_EM_PRODUCAO/pedidos_27-12/
+Formato: JPG de qualidade máxima, 16:9, 1672x941. Nomes exatos.
+
+REGRAS DAS 4
+- Mesma pintura digital cinematográfica das P23 a P48. Sem texto, letras, logo, moldura, marca d'água ou sangue.
+- Mãos com cinco dedos. Personagens principais inteiros.
+- FLOR DA CIDADE DE ARASHI: dourada, cheia, com 12 pétalas (a do portão em godot/assets/story/portao_trancado.jpg).
+- FLOR DAS SETE CASAS: dourada, com 5 pétalas (a dos mantos em godot/assets/story/ritual.jpg). Não troque uma pela outra.
+
+P50 · fuga_corrigida.jpg (EDIÇÃO de godot/assets/story/fuga.jpg)
+Uso: "Enquanto Ren enfrentava a Ira, o povo de Arashi fugia rumo às montanhas".
+Problema: as pessoas sorriem e riem no meio de uma fuga, com a cidade cercada.
+Mude SÓ as expressões: medo, cansaço e urgência, com um fio de esperança no homem da lanterna. Uma ou duas pessoas olham para trás, para a cidade. Ninguém sorri nem mostra os dentes. A mãe segura firme a mão do menino.
+Mantenha iguais: composição, roupas, portão aberto, lanternas, chuva, lua vermelha e luz.
+Conferir: nenhum sorriso, nem nas pessoas menores da fila.
+
+P51 · bom_portao_corrigido.jpg (EDIÇÃO de godot/assets/story/bom_portao.jpg)
+Uso: final bom, "Ao amanhecer, a cicatriz tinha sumido. E o portão de Arashi voltou a ser só um portão".
+Problema: o portão é outro, diferente do resto do jogo, e os estandartes têm a flor das Sete Casas numa cidade já livre.
+Troque o portão ao fundo pelo portão oficial de Arashi, ABERTO, igual ao de godot/assets/story/fuga.jpg e godot/assets/story/aldeia.jpg: telhado de telhas curvas com frontão ondulado, folhas de madeira avermelhada com ferragens, uma engrenagem de ferro em cada folha, flor dourada de 12 pétalas no alto, duas lanternas, muro de pedra com reboco claro. Estandartes: tire-os ou use a flor de 12 pétalas.
+Mantenha iguais: Ren SEM cicatriz, Luke saltando, as famílias, as cerejeiras, o amanhecer e a pose de todos.
+Referências: assets/referencias-aprovadas/protagonistas/Ren_Guerreiro_Errante_prancha_OFICIAL.png e assets/referencias-aprovadas/luke/Luke_ficha_conceitual_original.png.
+Conferir: portão igual ao de fuga.jpg; Ren sem cicatriz; Luke com medalhão dourado e lenço vermelho.
+
+P52 · nasce_maldicao.jpg (imagem NOVA)
+Uso: segundo quadro da abertura, "Do coração corrompido dos homens nasceu uma maldição. E da maldição nasceram demônios". Hoje o jogo repete aqui a imagem do ritual das Sete Casas, que só aparecem depois na história.
+Cena: tempos antigos, muito antes das Casas. Um campo de batalha abandonado ao anoitecer, com lanças e bandeiras rasgadas sem símbolo fincadas no chão. No centro, um homem comum ajoelhado, visto de costas, com as mãos no peito; de dentro dele sai uma fumaça negra e vermelha que sobe em espiral e, no alto, começa a formar chifres, garras e olhos de brasa, ainda sem corpo definido. Outras pessoas ao longe soltam fios da mesma fumaça, que se juntam no céu. Clima de lenda e pavor.
+NÃO colocar: Ren, Luke, túnicas das Sete Casas, flores douradas, os sete demônios já formados, corpos ou ferimentos.
+Referência de céu e cor: godot/assets/story/sete_silhuetas.jpg.
+Conferir: a fumaça sai do peito do homem; nenhuma figura encapuzada.
+
+P53 · mapa_paz.jpg (EDIÇÃO de godot/assets/story/mapa.jpg)
+Uso: tela de FIM do final bom. A atual mostra a névoa da maldição avançando, com a história já resolvida.
+Mude: apague toda a névoa negra e vermelha; luz quente da manhã entrando de lado; os sete pontos de brasa viram sete pequenas flores de cerejeira rosadas; a lua do palácio passa de roxa para prateada. Algumas pétalas caídas sobre a madeira. Centro um pouco mais calmo, porque a palavra FIM aparece por cima.
+Mantenha iguais: o mesmo pergaminho, as sete regiões nas mesmas posições e o ângulo.
+Conferir: sete regiões e sete flores; nenhuma névoa; nenhuma letra.
+
+NO FIM: abra a pasta pedidos_27-12 e me diga quais das 4 você realmente vê lá, com nome e tamanho. Se o Drive der erro, entregue o link de download de cada uma aqui na conversa.
+```
+
+---
+
 ## Depois (o dono faz no Google Flow, "Frames to Video", 16:9, 8 s)
 Não é para o ChatGPT. Quando as imagens chegarem, o Claude manda cada prompt de vídeo, um por vez, com os dois quadros.
 

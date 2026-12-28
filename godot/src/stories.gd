@@ -16,9 +16,9 @@ const S := {
 		"musica": "abertura",
 		"demo": [1, 2, 11, 12, 13, 14],   # (v0.31) na demo: só o essencial (~1 min até jogar)
 		"quadros": [
-			{"img": "mapa", "txt": "Houve um tempo em que as trevas cobriram as Sete Terras.", "texto_tela": true},
-			{"img": "ritual", "txt": "Do coração corrompido dos homens nasceu uma maldição. E da maldição nasceram demônios.", "texto_tela": true},
-			{"img": "sete_silhuetas", "txt": "Eram sete. Cada um trazia na carne um pecado: Ira, Gula, Preguiça, Avareza, Inveja, Luxúria e Soberba.", "texto_tela": true},
+			{"img": "mapa", "txt": "Houve um tempo em que as trevas cobriram as Sete Terras."},
+			{"img": "nasce_maldicao", "alt": "ritual", "txt": "Do coração corrompido dos homens nasceu uma maldição. E da maldição nasceram demônios."},
+			{"img": "sete_silhuetas", "txt": "Eram sete. Cada um trazia na carne um pecado: Ira, Gula, Preguiça, Avareza, Inveja, Luxúria e Soberba."},
 			{"img": "selos_forjados", "alt": "forja", "txt": "Então os povos se uniram. Sacerdotes ergueram torii e cordas sagradas. Ferreiros forjaram correntes de aço consagrado."},
 			{"img": "selos_adormecidos", "alt": "torii", "txt": "E sete selos aprisionaram os sete demônios, cada um numa região do mundo. Por gerações, houve paz."},
 			{"img": "seita", "alt": "familias", "txt": "Mas o poder dos selos despertou outra fome. Os senhores das Sete Casas formaram uma seita secreta."},
@@ -136,7 +136,7 @@ const S := {
 			{"img": "bom_portao", "alt": "pobres", "txt": "Ao amanhecer, a cicatriz tinha sumido. E o portão de Arashi voltou a ser só um portão."},
 			{"img": "povo_ergue_olhar", "alt": "dominio", "txt": "Sem demônios para servir, as Sete Casas perderam o domínio sobre as mentes. O povo olhou para cima pela primeira vez."},
 			{"img": "bom_epilogo", "alt": "esperanca", "txt": "Ren voltou à forja. O túmulo do mestre Tetsu floresceu. E Luke dormia ao sol, como qualquer cão."},
-			{"img": "mapa", "txt": "FIM\nObrigado por jogar ARASHI VANGUARD.", "titulo": true},
+			{"img": "mapa_paz", "alt": "mapa", "txt": "FIM\nObrigado por jogar ARASHI VANGUARD.", "titulo": true},
 		],
 	},
 	"final_ruim": {
