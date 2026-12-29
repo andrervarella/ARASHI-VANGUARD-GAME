@@ -6,10 +6,17 @@
 - **Demo pública (para divulgar):** https://arashi-vanguard-demo.vercel.app (branch `demo-build`, projeto Vercel `arashi-vanguard-demo`)
 - Fonte de verdade: https://github.com/andrervarella/ARASHI-VANGUARD-GAME
 - Branch canônica: `main` (só docs antigos até o dono aprovar o PR) · **Branch de trabalho: `dev`** (tem tudo)
-- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.39 TESTE** · antes: v0.38 · v0.37 · v0.36 · v0.35 · v0.34 · v0.33 · v0.32 · **v0.29 · 22 imagens pintadas e corrente animada** · antes: v0.24 · finais com imagens cinematográficas (estilo pintado)**, versão visível na tela-título e na pausa)
+- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.40 TESTE** · antes: v0.39 · v0.38 · v0.37 · v0.36 · v0.35 · v0.34 · v0.33 · v0.32 · **v0.29 · 22 imagens pintadas e corrente animada** · antes: v0.24 · finais com imagens cinematográficas (estilo pintado)**, versão visível na tela-título e na pausa)
 - Método: Prompt Mestre Universal **V4.4** (`andrervarella/PROMPT-MESTRE-CRIACAO-DE-GAMES-GAMES`)
 - Estágio: **demo jogável das fases 1 a 6 (T-026/T-027)**, aguardando o dono jogar no celular
 - Quem está com a vez: dono (jogar e dar retorno)
+
+## v0.40 TESTE — 28/12/2026 — vídeos do Luke e do Tetsu refeitos
+
+- `luke_salva` (7,5 s) e `tetsu` (8 s) refeitos no vidIQ (MiniMax H3, 96 créditos aprovados) com as imagens corrigidas como referência. Ren igual à ficha do começo ao fim; Luke em cena desde o primeiro quadro.
+- **Receita que funcionou:** referência de composição = ilustração final já com o rosto certo + recorte `ren_rosto.jpg`; nenhuma imagem antiga do Ren junto (o Baku veio de `referencias_video/baku_praca.jpg`, recorte sem ele); pedir "sem coque, sem rabo de cavalo".
+- Edição: só um corte seco de 0,6 s em `luke_salva` (o Baku deformava ao baixar a espada). Nenhum retoque, zoom ou desfoque.
+- Testado: os dois tocando nas fases `ferreiros` e `cerco`, no Chrome de celular emulado. Som não ouvido.
 
 ## v0.39 TESTE — 28/12/2026 — cinco imagens com o rosto oficial do Ren
 
@@ -18,7 +25,7 @@
 - Ajuste do Claude: medalhão do Luke em `esperanca` era verde; agora é o dourado oficial (copiado de `bom_epilogo`).
 - Vídeo `final_bom`: a parte da marreta (aprovada pelo dono) não mudou; o trecho do portão gerado em vídeo saiu (rosto com cara de boneco) e deu lugar à pintura `bom_portao` com câmera abrindo devagar (`tools/video/final_bom_portao_pintado.py`).
 - Testes: 15 histórias e 14 fases sem erro de script; `final_bom` e `tetsu` tocando no Chrome de celular emulado.
-- Pendente: refazer `luke_salva` e `tetsu` usando `pingente_luz` e `tetsu_morte` novas (96 créditos vidIQ, **aguarda ok do dono**); regravar o quadro 2 da narração `cicatriz` (dono); jogar em Android de verdade (dono); decidir a demo pública (dono).
+- Pendente (os vídeos foram refeitos na v0.40): regravar o quadro 2 da narração `cicatriz` (dono); jogar em Android de verdade (dono); decidir a demo pública (dono).
 
 ## v0.38 TESTE — 28/12/2026 — rosto do Ren travado e cena do ferreiro refeita
 
