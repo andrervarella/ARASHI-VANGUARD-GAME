@@ -1,6 +1,7 @@
 # PEDIDO DE CORREÇÃO — ROSTO DO REN (28/12/2026)
 
-> Pedido aberto. São **5 correções** de imagens que já existem no jogo. Nenhuma cena nova.
+> **CONCLUÍDO em 28/12/2026 (v0.39): R1 a R5 recebidos, aprovados na auditoria e no jogo.** Não refazer.
+> Eram **5 correções** de imagens que já existem no jogo. Nenhuma cena nova.
 > Repositório `andrervarella/ARASHI-VANGUARD-GAME`, branch **`dev`**. Todos os caminhos abaixo são dele.
 
 ## Para o ChatGPT: como fazer e entregar

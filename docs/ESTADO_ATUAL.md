@@ -2,14 +2,23 @@
 
 > Leitura obrigatória de quem chega. Se divergir do Git, vale o Git.
 
-- Atualizado em: 2026-12-27 (America/Sao_Paulo)
+- Atualizado em: 2026-12-28 (America/Sao_Paulo)
 - **Demo pública (para divulgar):** https://arashi-vanguard-demo.vercel.app (branch `demo-build`, projeto Vercel `arashi-vanguard-demo`)
 - Fonte de verdade: https://github.com/andrervarella/ARASHI-VANGUARD-GAME
 - Branch canônica: `main` (só docs antigos até o dono aprovar o PR) · **Branch de trabalho: `dev`** (tem tudo)
-- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.38 TESTE** · antes: v0.37 · v0.36 · v0.35 · v0.34 · v0.33 · v0.32 · **v0.29 · 22 imagens pintadas e corrente animada** · antes: v0.24 · finais com imagens cinematográficas (estilo pintado)**, versão visível na tela-título e na pausa)
+- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.39 TESTE** · antes: v0.38 · v0.37 · v0.36 · v0.35 · v0.34 · v0.33 · v0.32 · **v0.29 · 22 imagens pintadas e corrente animada** · antes: v0.24 · finais com imagens cinematográficas (estilo pintado)**, versão visível na tela-título e na pausa)
 - Método: Prompt Mestre Universal **V4.4** (`andrervarella/PROMPT-MESTRE-CRIACAO-DE-GAMES-GAMES`)
 - Estágio: **demo jogável das fases 1 a 6 (T-026/T-027)**, aguardando o dono jogar no celular
 - Quem está com a vez: dono (jogar e dar retorno)
+
+## v0.39 TESTE — 28/12/2026 — cinco imagens com o rosto oficial do Ren
+
+- Integradas do Drive (`pedidos_28-12`): `tetsu_morte`, `pingente_luz`, `esperanca` (com cicatriz), `bom_portao`, `bom_epilogo` (sem cicatriz).
+- Auditoria: 1672x941; comparação pixel a pixel mostra mudança só na cabeça do Ren (até 1,2% da imagem). Rosto, barba, cabelo e cicatriz batem com a ficha.
+- Ajuste do Claude: medalhão do Luke em `esperanca` era verde; agora é o dourado oficial (copiado de `bom_epilogo`).
+- Vídeo `final_bom`: a parte da marreta (aprovada pelo dono) não mudou; o trecho do portão gerado em vídeo saiu (rosto com cara de boneco) e deu lugar à pintura `bom_portao` com câmera abrindo devagar (`tools/video/final_bom_portao_pintado.py`).
+- Testes: 15 histórias e 14 fases sem erro de script; `final_bom` e `tetsu` tocando no Chrome de celular emulado.
+- Pendente: refazer `luke_salva` e `tetsu` usando `pingente_luz` e `tetsu_morte` novas (96 créditos vidIQ, **aguarda ok do dono**); regravar o quadro 2 da narração `cicatriz` (dono); jogar em Android de verdade (dono); decidir a demo pública (dono).
 
 ## v0.38 TESTE — 28/12/2026 — rosto do Ren travado e cena do ferreiro refeita
 
