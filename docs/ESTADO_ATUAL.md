@@ -20,6 +20,7 @@
 - Edição: planos com rosto antigo do Ren cortados ou escurecidos (`luke_salva`, `tetsu`); fiapo vermelho removido (`carmesim`); barras laterais cortadas e último plano espelhado para a cicatriz ficar do lado certo (`final_bom`).
 - As ilustrações paradas da história (ex.: `bom_portao`, `tetsu_morte`, `pingente_luz`) não foram alteradas.
 - **28/12 à noite:** `final_bom` corrigido: a cicatriz do Ren foi apagada no amanhecer (`tools/video/apagar_cicatriz_final_bom.py`), porque a história diz que ela sumiu. Aberto o pedido `PEDIDO_ROSTO_REN.md` (5 imagens). A marca na testa em `luke_grades` é a marca de sacrifício do pedido P16: **não apagar**.
+- **28/12, 22h:** o dono reprovou as correções. Retirados a câmera lenta por interpolação (`final_bom`, criava blocos tremendo) e os zooms (`tetsu` cortava a cabeça do Ren; `carmesim` cortava o Luke). **Lição:** não esconder rosto errado com zoom, desfoque ou câmera lenta; refazer o plano. `luke_salva` e `tetsu` ainda têm o Ren com rosto diferente da ficha: refazer depois que `pingente_luz` e `tetsu_morte` corrigidas chegarem, usando-as como referência (créditos só com aprovação).
 - Falta: aprovação do dono, som ouvido por alguém, Android de verdade.
 
 ## v0.37 TESTE — 28/12/2026 — vídeos C3 a C7 no jogo (vidIQ)

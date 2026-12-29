@@ -36,8 +36,7 @@ def c4():
         t=i/24
         if t>=4.45:
             x,y=np.interp(t,[4.6,5.2,5.6,6.4,8],[255,280,292,336,333]),np.interp(t,[4.6,5.2,5.6,6.4,8],[260,235,186,152,145])
-            f=mix(f,cv2.GaussianBlur(f,(0,0),2.2),elipse(x-20,y+100,140,200,30))
-            z=s(5.3,6.7,t); f=crop(f,395*z,220*z,W-395*z) if z>0 else f
+            f=mix(f,cv2.GaussianBlur(f,(0,0),1.6),elipse(x-20,y+100,140,200,30))
         o.w(f)
     o.fim()
 def c5():
@@ -50,9 +49,6 @@ def c5():
             lim=int(np.interp(t,[6.05,6.3,8],[100,100,102])); m[:,lim:]=0
             k=cv2.dilate(m,np.ones((11,11),np.uint8)); k[:,lim+4:]=0; f=f.copy()
             f[60:250,450:590]=cv2.inpaint(f[60:250,450:590].copy(),k,7,cv2.INPAINT_TELEA)
-        z=s(6.0,7.7,t)
-        if z>0:
-            w=W-(W-800)*z; f=crop(f,(665-400)*z,20*z,w)
         o.w(f)
     o.fim()
 def c6():
