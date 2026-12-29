@@ -1,5 +1,7 @@
 # PEDIDOS DE IMAGEM — ARASHI VANGUARD (22/12/2026)
 
+> **28/12/2026: o único pedido aberto é [`PEDIDO_ROSTO_REN.md`](PEDIDO_ROSTO_REN.md) (5 correções de rosto).** Tudo neste arquivo já foi entregue.
+
 > Ponte de imagens (regra do dono, 17/12): o Claude escreve aqui tudo o que falta; o dono manda o ChatGPT ler este arquivo, gerar e deixar no Drive; depois avisa o Claude, que confere e põe no jogo.
 > Este arquivo substitui `docs/PROMPTS_IMAGENS_FINAL_E_HISTORIA.md` (29/11) para tudo o que ainda não foi feito.
 

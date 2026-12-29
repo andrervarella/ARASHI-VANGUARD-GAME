@@ -19,6 +19,7 @@
 - Cena do Tetsu: Luke entre os dois desde o início, chefe mira no Luke, Tetsu larga o martelo e se joga por cima, clarão, Ren chega tarde.
 - Edição: planos com rosto antigo do Ren cortados ou escurecidos (`luke_salva`, `tetsu`); fiapo vermelho removido (`carmesim`); barras laterais cortadas e último plano espelhado para a cicatriz ficar do lado certo (`final_bom`).
 - As ilustrações paradas da história (ex.: `bom_portao`, `tetsu_morte`, `pingente_luz`) não foram alteradas.
+- **28/12 à noite:** `final_bom` corrigido: a cicatriz do Ren foi apagada no amanhecer (`tools/video/apagar_cicatriz_final_bom.py`), porque a história diz que ela sumiu. Aberto o pedido `PEDIDO_ROSTO_REN.md` (5 imagens). A marca na testa em `luke_grades` é a marca de sacrifício do pedido P16: **não apagar**.
 - Falta: aprovação do dono, som ouvido por alguém, Android de verdade.
 
 ## v0.37 TESTE — 28/12/2026 — vídeos C3 a C7 no jogo (vidIQ)
