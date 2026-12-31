@@ -950,7 +950,7 @@ const COMENTARIOS := [
 	["item:coroa_pontas", "Usa a coroa daquele monarca? Então que ela machuque quem merece."],
 	["quedas:15", "Você já caiu tantas vezes que a terra devia saber o seu nome. E olha você aí, de pé."],
 	["venc:4", "Quatro demônios. Eu parei de contar os dias e comecei a contar as noites em que dormi."],
-	["venc:2", "Dois selos dormindo... Ontem alguém cantou aqui. Fazia um ano que ninguém cantava."],
+	["venc:2", "Dois selos dormindo... Ontem alguém cantou aqui. Desde a fuga ninguém cantava."],
 	["venc:1", "Falam do seu cachorro mais do que de você, sabia? Não fique bravo."],
 ]
 const RESGATE := {

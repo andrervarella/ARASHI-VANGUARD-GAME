@@ -6,10 +6,35 @@
 - **Demo pública (para divulgar):** https://arashi-vanguard-demo.vercel.app (branch `demo-build`, projeto Vercel `arashi-vanguard-demo`)
 - Fonte de verdade: https://github.com/andrervarella/ARASHI-VANGUARD-GAME
 - Branch canônica: `main` (só docs antigos até o dono aprovar o PR) · **Branch de trabalho: `dev`** (tem tudo)
-- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.42 TESTE** · antes: v0.41 · v0.40 · v0.39 · v0.38 · v0.37 · v0.36 · v0.35 · v0.34 · v0.33 · v0.32 · **v0.29 · 22 imagens pintadas e corrente animada** · antes: v0.24 · finais com imagens cinematográficas (estilo pintado)**, versão visível na tela-título e na pausa)
+- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.43 TESTE** · antes: v0.42 · v0.41 · v0.40 · v0.39 · v0.38 · v0.37 · v0.36 · v0.35 · v0.34 · v0.33 · v0.32 · **v0.29 · 22 imagens pintadas e corrente animada** · antes: v0.24 · finais com imagens cinematográficas (estilo pintado)**, versão visível na tela-título e na pausa)
 - Método: Prompt Mestre Universal **V4.4** (`andrervarella/PROMPT-MESTRE-CRIACAO-DE-GAMES-GAMES`)
 - Estágio: **demo jogável das fases 1 a 6 (T-026/T-027)**, aguardando o dono jogar no celular
 - Quem está com a vez: dono (jogar e dar retorno)
+
+## v0.43 TESTE — 31/12/2026 — variedade dentro do que já existe (T-047, DEC-040)
+
+O dono pediu tudo o que foi sugerido, **menos o desafio do dia**. Nenhuma fase, chefe, vídeo ou imagem nova; nenhum crédito gasto. Toda a arte é do próprio jogo.
+
+**Chefes**
+- **Roda das fraquezas:** Baku → Xui → Wu → Seiran → Mei → Shuyin → Kairen → Baku (o poder de um derruba o seguinte). Tira 8% da vida e abre a guarda por 2,8 s; só repete depois de 9 s. Shin-Oni é fraco ao poder do pecado que está usando. Ao lado da vida do chefe aparece "?" e, depois de descoberta, o ícone. Quem já caiu e tem o poder certo recebe uma pista do Luke. Dados em `fraquezas.gd`.
+- **Brecha própria** (dano ×2,5): Baku crava a lâmina se Ren sair no último instante · Xui engole o prato podre rebatido · Wu só acorda tonto com golpe forte · Kairen corre atrás da relíquia rebatida · Mei perde o espelho (3 golpes) · Shuyin não aceita que rolem pelo encanto · Seiran cai com 3 golpes no ar.
+- **Golpe final:** o tempo para, um anel se fecha; ESPADA na hora certa devolve 3 de vida e a Ruptura inteira. Sem toque, o chefe cai do mesmo jeito.
+
+**Equipamentos:** 7 itens repetidos ou de número viraram efeito (Fio, Sandálias, Rosário, Colar, Coroa, Coração, Manto Alado). **Cinco famílias**: dois itens da mesma família acordam um efeito extra.
+
+**Luke:** botão próprio acima do direcional (R no teclado, SELECT no controle). Busca item solto ou distrai inimigos; espera 10 s. Não busca a lasca de vida: essa é segredo.
+
+**Fases** (`brinca.gd`, campo `brinca`): Torii portões do vento · Palácio mesa chutada · Mosteiro três sinos · Porto balsas · Cerco moradores · Lâminas espelho verdadeiro · Zafir plataformas de miragem · Lua Roxa luar que alivia o peso · Fortaleza mistura três.
+
+**Ritmo e história:** a abertura caiu de 15 para 4 quadros; os outros 11 viraram a lenda contada pelo Tetsu, com as mesmas pinturas e narração. Dois guardas já na masmorra. Cada demônio vencido deixa um objeto no Refúgio; moradores comentam itens, quedas e golpes do jogador. Cena nova **A Última Noite** (fogueira e carinho no Luke) antes da Fortaleza.
+
+**Leitura:** mundo 14% mais claro que o fundo, bordas menos escuras, opção **Brilho** (normal, claro, sol forte); buraco agora é preto de verdade e, no Porto, é água. Lanternas, bandeiras e enfeites balançam com a pancada; o chão racha.
+
+**Corrigido junto:** inimigo que caía no abismo ficava caindo para sempre e podia prender uma emboscada.
+
+- Testes novos: `tools/testes/chefes.gd` e `novidades.gd`, dentro do `tudo.sh`.
+- **Não testado por gente:** dificuldade das novidades, toque do botão do Luke, janela do golpe final, FPS no Android.
+- **Roteiro para os 5 jogadores:** `docs/TESTE_COM_JOGADORES.md` (quem chama é o dono).
 
 ## v0.42 TESTE — 31/12/2026 — sensação de impacto e cinema (T-046, DEC-039)
 

@@ -247,3 +247,10 @@ Aplicado nas v0.34 e v0.35 (versões de teste).
 - Centelha no Ren é **cor de brasa**, nunca vermelha, para não parecer sangue.
 - Pintura nova na história: medir o foco e pôr em `godot/src/focos.gd`; se a cena inteira for o assunto, deixar sem foco.
 - Fase nova: campo `cor` (alto, chão) entre 0,82 e 1,0 por canal. Sutil: não pode esconder inimigo.
+
+## DEC-040 — Variedade dentro do que já existe (dono pediu em 31/12/2026) — aguarda o dono jogar
+- Nada de fase, chefe ou cutscene nova por enquanto. **Desafio do dia: recusado pelo dono.**
+- Fraqueza ajuda, nunca obriga: todo chefe tem de cair sem ela.
+- Item novo ou mudado precisa mudar o jeito de jogar; "+1" sozinho não entra.
+- Cada fase tem uma brincadeira própria, sempre com saída e sem repetir a de outra terra (a Fortaleza é a exceção: mistura).
+- O golpe final nunca pode prender a luta.
