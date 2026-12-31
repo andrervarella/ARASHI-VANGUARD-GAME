@@ -283,7 +283,9 @@ func _draw_lanterna(ln: Dictionary) -> void:
 	_shadow(Vector2(x, GY), 70.0)
 	if t:
 		var w := h * t.get_width() / float(t.get_height())
-		draw_texture_rect(t, Rect2(x - w / 2.0, GY - h + 4.0, w, h), false, Color.WHITE if ln["on"] else Color(0.45, 0.4, 0.45))
+		draw_set_transform_matrix(Transform2D(Vector2(1, 0), Vector2(-level.balanco(x) * 0.05, 1), Vector2(x, GY + 4.0)))
+		draw_texture_rect(t, Rect2(-w / 2.0, -h, w, h), false, Color.WHITE if ln["on"] else Color(0.45, 0.4, 0.45))
+		draw_set_transform(Vector2.ZERO)
 	else:
 		draw_rect(Rect2(x - 5, GY - h, 10, h), Color(0.25, 0.12, 0.08))
 		draw_rect(Rect2(x - 26, GY - h + 10, 52, 70), Color(0.75, 0.12, 0.25) if ln["on"] else Color(0.3, 0.2, 0.22))
@@ -313,7 +315,7 @@ func _draw_estandarte(bn: Dictionary) -> void:
 			draw_texture_rect(t, Rect2(-w2 / 2.0, -h * 0.15, w2, h), false, Color(0.5, 0.45, 0.55))
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 		return
-	var sw := sin(_t * 1.8 + x) * 0.02
+	var sw: float = sin(_t * 1.8 + x) * 0.02 + level.balanco(x) * 0.05
 	draw_set_transform(Vector2(x, GY + 4.0), sw, Vector2.ONE)
 	if t:
 		var w := h * t.get_width() / float(t.get_height())

@@ -5,6 +5,7 @@ signal broken(id)
 
 var kind := "caixa"
 var id := ""
+var dica := ""   # (v0.43) lacre: o que ele pede
 var size := Vector2(120, 120)
 var hp := 2
 var level: Node
@@ -25,7 +26,19 @@ func _ready() -> void:
 func get_rect() -> Rect2:
 	return Rect2(global_position + Vector2(0, -size.y), size)
 
+# (v0.43) o lacre só cede ao enigma da fase
+func abre() -> void:
+	hp = 0
+	_break()
+	level.shake(8.0)
+	Game.sfx("chains", 0.0)
+
 func hit_by(k: String) -> void:
+	if kind == "lacre":
+		_shake = 0.2
+		Game.sfx("clash", -6.0)
+		level.toast(dica)
+		return
 	if kind == "nevoa":
 		_shake = 0.2
 		Game.sfx("absorb", -10.0)
@@ -97,7 +110,7 @@ func _draw() -> void:
 	if kind == "nevoa":
 		_draw_nevoa(r, o)
 		return
-	if kind == "selo":
+	if kind in ["selo", "lacre"]:
 		_draw_selo(r, o)
 		return
 	if _tex and kind in ["nevoa", "selo"]:

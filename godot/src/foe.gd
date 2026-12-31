@@ -302,6 +302,15 @@ func _physics_process(dt: float) -> void:
 		return
 	if level == null or level.frozen or finalizando:
 		return
+	if uses_gravity and not is_boss and global_position.y > level.GY + 420.0:
+		# (v0.43) caiu na água ou no abismo: sai da luta (antes ficava caindo para sempre e podia prender uma emboscada)
+		Game.sfx("land", -8.0)
+		load("res://src/fx.gd").spawn(level, "dust", Vector2(global_position.x, level.GY + 40.0), {"r": 80.0, "life": 0.5, "col": Color(0.7, 0.85, 0.95)})
+		dead = true
+		remove_from_group("foes")
+		defeated.emit()
+		queue_free()
+		return
 	brecha_t = maxf(0.0, brecha_t - dt)
 	fraq_cd = maxf(0.0, fraq_cd - dt)
 	brecha_cd = maxf(0.0, brecha_cd - dt)

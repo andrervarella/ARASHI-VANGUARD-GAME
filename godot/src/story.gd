@@ -21,11 +21,22 @@ const INTEIRAS := ["intro_heroi", "sete_silhuetas", "pingente_luz", "cerco", "te
 var _subbg: TextureRect
 const FOCOS := preload("res://src/focos.gd")
 var _foco_tw: Tween
+var _voz_de := ""
 var _voz_idx: Array = []   # demo: índice original de cada quadro (para achar a narração certa)
 
 func _ready() -> void:
 	var st: Dictionary = load("res://src/stories.gd").S.get(story_id, {})
+	if st.has("usa"):
+		# mesma pintura e mesma voz de outra história
+		_voz_de = st["usa"]
+		st = load("res://src/stories.gd").S[st["usa"]].merged({"jogo": st["jogo"], "musica": st["musica"]}, true)
 	_slides = st.get("quadros", [])
+	if not Game.DEMO and st.has("jogo"):
+		var sel_j: Array = []
+		for k in st["jogo"]:
+			sel_j.append(_slides[k])
+		_voz_idx = st["jogo"]
+		_slides = sel_j
 	if Game.DEMO and st.has("demo"):
 		var sel: Array = []
 		for k in st["demo"]:
@@ -203,7 +214,7 @@ func _narrar(s: Dictionary) -> void:
 		_manter_voz = false   # o vídeo acabou: o quadro volta como imagem e a voz continua
 		return
 	_voz.stop()
-	var p := Game.voz_path(story_id, int(_voz_idx[_i]) if _i < _voz_idx.size() else _i)
+	var p := Game.voz_path(_voz_de if _voz_de != "" else story_id, int(_voz_idx[_i]) if _i < _voz_idx.size() else _i)
 	if ResourceLoader.exists(p):
 		_voz.stream = load(p)
 		_voz.volume_db = 2.0

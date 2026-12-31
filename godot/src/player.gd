@@ -608,7 +608,8 @@ func _physics_process(dt: float) -> void:
 		position.y += 4
 	if not _inp("jump_down") and velocity.y < -300.0 and not _plunge:
 		velocity.y = -300.0
-	velocity.y = minf(velocity.y + GRAVITY * dt, FALL_MAX)
+	var leve: bool = level.brinca != null and not _plunge and level.brinca.pesa_menos(global_position.x)
+	velocity.y = minf(velocity.y + GRAVITY * dt * (0.5 if leve else 1.0), FALL_MAX * (0.5 if leve else 1.0))
 	if Game.has_item("manto_alado") and not on_floor and not _plunge and velocity.y > 0.0:
 		# (v0.43) Manto Alado: plana segurando PULAR; o golpe no ar o segura no lugar
 		if state == "attack":
@@ -878,6 +879,8 @@ func _hit_check(dmg: int, rect: Rect2, kind: String) -> void:
 				load("res://src/golpe_forte.gd").spawn(level, c.get_center(), facing, 2 if cheio else (1 if atk_kind == "carga" else 0))
 				if cheio:
 					Game.conquista("carregado")
+				if is_on_floor():
+					level.racha(c.get_center().x, 1.3 if cheio else 0.8)
 			load("res://src/fxsprite.gd").play(level, "acerto" if dmg < 3 else "aparo", Vector2(clampf(rect.get_center().x, c.position.x, c.end.x), rect.get_center().y), {"scale_px": 2.2 if dmg < 3 else 1.8})
 			# pausa de impacto que cresce com a sequência (peso de luta)
 			level.hitstop((0.065 + minf(hit_count, 6) * 0.006) if dmg < 3 else 0.13)
@@ -1189,6 +1192,7 @@ func _plunge_land() -> void:
 	FX.spawn(level, "ring", global_position + Vector2(0, -20), {"col": Color(0.72, 0.5, 1.0), "r": 300.0, "life": 0.5})
 	FX.spawn(level, "spark", global_position + Vector2(0, -30), {"col": Color(0.85, 0.7, 1.0), "r": 160.0, "life": 0.35})
 	load("res://src/fxsprite.gd").play(level, "choque", global_position, {"scale_px": 2.6, "tint": Color(0.8, 0.6, 1.0)})
+	level.racha(global_position.x, 1.5)
 	for f in get_tree().get_nodes_in_group("foes"):
 		if not is_instance_valid(f) or f.get("dead"):
 			continue

@@ -20,6 +20,9 @@ var lang := "pt"
 var vol_musica := 0.8
 var vol_efeitos := 1.0
 var vibrar := true
+var brilho := 0            # (v0.43) 0 normal · 1 claro · 2 sol forte
+const BRILHOS := [1.14, 1.34, 1.58]
+const BRILHO_NOME := ["Brilho: NORMAL", "Brilho: CLARO", "Brilho: SOL FORTE"]
 var mostrar_fps := false   # (v0.33) medidor de fluidez na tela
 var _traducoes := {}
 
@@ -40,6 +43,7 @@ func _init_lang() -> void:
 			vol_efeitos = clampf(float(d.get("vol_efeitos", 1.0)), 0.0, 1.0)
 			vibrar = bool(d.get("vibrar", true))
 			mostrar_fps = bool(d.get("mostrar_fps", false))
+			brilho = clampi(int(d.get("brilho", 0)), 0, 2)
 	if not l in LANGS:
 		var so := OS.get_locale_language()
 		l = so if so in ["en", "zh"] else "pt"
@@ -67,7 +71,7 @@ func set_lang(l: String, gravar := true) -> void:
 func salvar_cfg() -> void:
 	var f := FileAccess.open(CFG_PATH, FileAccess.WRITE)
 	if f:
-		f.store_string(JSON.stringify({"lang": lang, "vol_musica": vol_musica, "vol_efeitos": vol_efeitos, "vibrar": vibrar, "mostrar_fps": mostrar_fps}))
+		f.store_string(JSON.stringify({"lang": lang, "vol_musica": vol_musica, "vol_efeitos": vol_efeitos, "vibrar": vibrar, "mostrar_fps": mostrar_fps, "brilho": brilho}))
 	aplicar_volumes()
 
 # volumes por barramento (sem efeitos de áudio nos barramentos: na web o filtro silenciava tudo, v0.13.1)
@@ -141,6 +145,13 @@ func abrir_opcoes(ao_fechar := Callable()) -> void:
 	_txt_vib.call()
 	bv.pressed.connect(func(): vibrar = not vibrar; _txt_vib.call(); vibra(60); sfx("ui_ok"))
 	vb.add_child(bv)
+	var bbr := button(BRILHO_NOME[brilho], func(): pass, 18)
+	bbr.pressed.connect(func():
+		brilho = (brilho + 1) % 3
+		bbr.text = BRILHO_NOME[brilho]
+		if current != null and current.has_method("aplica_brilho"):
+			current.aplica_brilho())
+	vb.add_child(bbr)
 	var bfps := button("", func(): pass, 18)
 	var _txt_fps := func(): bfps.text = tr("Mostrar fluidez (FPS): SIM") if mostrar_fps else tr("Mostrar fluidez (FPS): NÃO")
 	_txt_fps.call()
@@ -513,11 +524,14 @@ func advance(from: String) -> void:
 			else:
 				data["etapa"] = "vila"; save(); goto("level", "vila")
 		"memoria": mark("memoria"); data["etapa"] = "vila"; data["cp"] = {}; save(); goto("level", "vila")
-		"vila_chegada": data["etapa"] = "vila"; save(); goto("level", "vila")
+		"vila_chegada": data["etapa"] = "lenda"; save(); goto("story", "lenda")
+		"lenda": data["etapa"] = "vila"; save(); goto("level", "vila")
 		"palacio": goto("reward", "xui")
 		"mosteiro": goto("reward", "wu")
 		"porto": goto("reward", "kairen")
-		"sete_chefes": data["etapa"] = "fortaleza"; data["cp"] = {}; save(); goto("level", "fortaleza")
+		# (v0.43) a última noite com o Luke antes da Fortaleza
+		"sete_chefes": data["etapa"] = "vigilia"; data["cp"] = {}; save(); goto("level", "vigilia")
+		"vigilia": mark("vigilia"); data["etapa"] = "fortaleza"; data["cp"] = {}; save(); goto("level", "fortaleza")
 		"dois_chefes", "cinco_chefes", "pos_shuyin", "pos_seiran", "seis_chefes": data["etapa"] = "vila"; save(); goto("level", "vila")
 		# v0.18: depois do 4º demônio, as Casas atacam o Refúgio (fase 5)
 		"quatro_chefes": data["etapa"] = "cerco"; data["cp"] = {}; save(); goto("level", "cerco")
@@ -543,7 +557,7 @@ func continue_game() -> void:
 	if e.begins_with("reward_"):
 		goto("reward", e.trim_prefix("reward_")); return
 	match e:
-		"abertura", "cicatriz", "vila_chegada", "dois_chefes", "quatro_chefes", "luto", "cinco_chefes", "pos_shuyin", "pos_seiran", "seis_chefes", "sete_chefes", "revelacao", "final_bom", "final_ruim": goto("story", e)
+		"abertura", "cicatriz", "vila_chegada", "lenda", "dois_chefes", "quatro_chefes", "luto", "cinco_chefes", "pos_shuyin", "pos_seiran", "seis_chefes", "sete_chefes", "revelacao", "final_bom", "final_ruim": goto("story", e)
 		"demo_fim": goto("demo_fim")
 		_: goto("level", e)
 

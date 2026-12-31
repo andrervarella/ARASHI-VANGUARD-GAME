@@ -51,8 +51,9 @@ const L := {
 		"ground": [[0, 1800], [2050, 3600], [3880, 5200], [5420, 8200]],
 		"plats": [[1840, 160, 170], [2400, 230, 260], [2800, 380, 260], [3620, 200, 220], [4300, 220, 300], [5240, 180, 160], [5900, 230, 280], [6200, 300, 380]],
 		"blocks": [[1300, 120, 160, 120, "pedra"], [3200, 140, 180, 140, "pedra"], [6200, 110, 140, 110, "pedra"]],
+		"brinca": [["vento", 3990], ["vento", 4300], ["vento", 4610]],
 		"foes": [["guarda", 900], ["oni", 1500], ["oni", 2850, 380], ["guarda", 3000], ["oni", 3400], ["guarda", 4200], ["guarda", 4600], ["oni", 4400, 220], ["oni", 5700], ["guarda", 6000], ["oni", 6400]],
-		"prompts": [[150, "Fase 1 — Vale das Torii"]],
+		"prompts": [[150, "Fase 1 — Vale das Torii"], [3890, "Portões do vento: atravesse os três com o ARRANQUE. Um recarrega o próximo."]],
 		"events": [[40, "intro_torii"]],
 		"breakables": [[6250, 100, 520, "nevoa", "nevoa", 300], [2300, 110, 100, "caixa", "caixa_1"], [4700, 110, 100, "caixa", "caixa_2"], [1640, 90, 120, "jaula", "jaula_1"], [2620, 90, 120, "jaula", "jaula_2"], [6680, 90, 120, "jaula", "jaula_3"]],
 		"pickups": [[2850, 470, "cura"], [4350, 300, "ki"], [6500, 60, "cura"], [6470, 300, "vida"]],
@@ -79,8 +80,9 @@ const L := {
 		"plats": [[2330, 200, 200], [1500, 230, 280], [3300, 210, 240], [3700, 400, 240], [4720, 200, 200], [5600, 230, 300], [5920, 300, 380]],
 		# mesas de banquete na altura real (~0,85 m)
 		"blocks": [[900, 78, 220, 78, "mesa"], [4200, 78, 240, 78, "mesa"], [6100, 78, 220, 78, "mesa"]],
+		"brinca": [["mesa", 640], ["mesa", 2700], ["mesa", 5150]],
 		"foes": [["servo", 800], ["espirito", 1400, 360], ["servo", 1900], ["servo", 2900], ["espirito", 3500, 400], ["servo", 3900], ["espirito", 4500, 300], ["servo", 5300], ["servo", 5800], ["espirito", 6300, 320], ["servo", 6500]],
-		"prompts": [[150, "Fase 2 — Palácio de Xui"], [3950, "Uma parede rachada... só um golpe de fúria a derruba."]],
+		"prompts": [[150, "Fase 2 — Palácio de Xui"], [420, "O banquete de Xui: dê um CHUTE na mesa e ela varre os servos."], [3950, "Uma parede rachada... só um golpe de fúria a derruba."]],
 		"events": [[40, "intro_palacio"]],
 		"breakables": [[4000, 200, 300, "rachada", "segredo"], [5970, 100, 520, "selo", "selo_carmesim", 300], [2150, 90, 120, "jaula", "jaula_1"], [3550, 90, 120, "jaula", "jaula_2"], [6650, 90, 120, "jaula", "jaula_3"]],
 		"pickups": [[3750, 480, "cura"], [5650, 340, "ki"], [6700, 60, "cura"], [6220, 300, "vida"]],
@@ -109,8 +111,10 @@ const L := {
 		# névoa da apatia: Ren fica lento dentro dela; o sino grande a dissipa por um tempo
 		"nevoas": [[1000.0, 1450.0], [2900.0, 3500.0], [5150.0, 5700.0], [6250.0, 6750.0]],
 		"sinos": [880.0, 2780.0, 5050.0, 6150.0],
+		# puzzle dos sinos: [x, altura, escala, ordem]
+		"brinca": [["sino", 5600, 240, 1.0, 1], ["sino", 5830, 0, 0.72, 0], ["sino", 6060, 330, 1.35, 2], ["lacre", 6200, "Um lacre de silêncio. Três sinos o quebram: do menor ao maior."]],
 		"foes": [["monge", 1200], ["espirito", 1900, 320], ["guarda", 2600], ["monge", 3300], ["monge", 4100], ["espirito", 4400, 300], ["monge", 5400], ["guarda", 6000], ["monge", 6500]],
-		"prompts": [[150, "Mosteiro de Wu"], [900, "A névoa violeta deixa Ren lento. Toque ESPADA perto do sino para dissipá-la."]],
+		"prompts": [[150, "Mosteiro de Wu"], [5420, "Três sinos dormem aqui. Toque-os do menor ao maior."], [900, "A névoa violeta deixa Ren lento. Toque ESPADA perto do sino para dissipá-la."]],
 		"events": [[40, "intro_mosteiro"], [3650, "aliado_mosteiro"]],
 		"breakables": [[2380, 110, 100, "caixa", "caixa_1"], [4700, 110, 100, "caixa", "caixa_2"], [1700, 90, 120, "jaula", "jaula_1"], [3600, 90, 120, "jaula", "jaula_2"], [6820, 90, 120, "jaula", "jaula_3"]],
 		"pickups": [[3150, 490, "cura"], [4650, 290, "ki"], [6600, 60, "cura"], [5950, 420, "vida"]],
@@ -134,24 +138,25 @@ const L := {
 		"chao": Color(0.12, 0.09, 0.07), "borda": Color(0.36, 0.26, 0.18),
 		"largura": 8200.0, "inicio": 200.0, "luke_inicio": true,
 		# cais com vãos de água entre um píer e outro
-		"ground": [[0, 1600], [1820, 3300], [3560, 5000], [5250, 8200]],
-		"plats": [[1610, 160, 200], [2400, 230, 260], [2800, 370, 240], [3330, 190, 220], [4300, 230, 280], [5020, 180, 220], [5800, 250, 300]],
+		"ground": [[0, 1600], [1820, 3300], [3560, 5000], [5660, 8200]],
+		"plats": [[1610, 160, 200], [2400, 230, 260], [2800, 370, 240], [3330, 190, 220], [4300, 230, 280], [5800, 250, 300]],
 		"blocks": [[1150, 110, 150, 110, "caixas"], [3900, 110, 150, 110, "caixas"], [6300, 110, 150, 110, "caixas"]],
 		# baús da cobiça: abrir dá prêmio... e chama os ladrões
 		"baus": [1350.0, 4450.0, 6050.0],
-		"foes": [["ladrao", 900], ["guarda", 1400], ["ladrao", 2600], ["ladrao", 2900, 370], ["guarda", 3700], ["ladrao", 4200], ["guarda", 4700], ["ladrao", 5600], ["guarda", 6100], ["ladrao", 6500]],
-		"prompts": [[150, "Porto de Qinglong"], [1250, "Um baú de tesouro... ESPADA perto dele para abrir. A cobiça cobra o seu preço."]],
+		"brinca": [["balsa", 5110, 170, 4], ["balsa", 5330, 170, 4], ["balsa", 5550, 170, 4]],
+		"foes": [["ladrao", 900], ["guarda", 1400], ["ladrao", 2600], ["ladrao", 2900, 370], ["guarda", 3700], ["ladrao", 4200], ["guarda", 4700], ["ladrao", 5330, 20], ["ladrao", 5800], ["guarda", 6100], ["ladrao", 6500]],
+		"prompts": [[150, "Porto de Qinglong"], [4860, "O cais acabou. As balsas balançam com o seu peso... e derrubam quem cai na água."], [1250, "Um baú de tesouro... ESPADA perto dele para abrir. A cobiça cobra o seu preço."]],
 		"events": [[40, "intro_porto"], [3650, "aliado_porto"]],
-		"breakables": [[2300, 110, 100, "caixa", "caixa_1"], [5400, 110, 100, "caixa", "caixa_2"], [2050, 90, 120, "jaula", "jaula_1"], [4000, 90, 120, "jaula", "jaula_2"], [6780, 90, 120, "jaula", "jaula_3"]],
+		"breakables": [[2300, 110, 100, "caixa", "caixa_1"], [5960, 110, 100, "caixa", "caixa_2"], [2050, 90, 120, "jaula", "jaula_1"], [4000, 90, 120, "jaula", "jaula_2"], [6780, 90, 120, "jaula", "jaula_3"]],
 		"pickups": [[2850, 460, "cura"], [4350, 320, "ki"], [6650, 60, "cura"], [5850, 340, "vida"]],
-		"altares": [5450.0],
+		"altares": [5740.0],
 		"emboscadas": [{"x": 2700.0, "x0": 1900.0, "x1": 3250.0, "ondas": [[["ladrao", 3200], ["ladrao", 1960, 0, "puxao"]], [["guarda", 3180], ["ladrao", 2000]]]}],
-		"decor": [["caixas_porto", 500, 150], ["ancora", 2200, 140], ["caixas_porto", 3700, 150], ["ancora", 5700, 140], ["caixas_porto", 6900, 150]],
+		"decor": [["caixas_porto", 500, 150], ["ancora", 2200, 140], ["caixas_porto", 3700, 150], ["ancora", 6650, 140], ["caixas_porto", 6900, 150]],
 		"aliado": [3700.0, "pescador"],
 		# "puxao" = ladrão que lança a mão de jade e puxa Ren: ensina a pergunta de Kairen
 		"arranjos": [
-			[["ladrao", 900], ["guarda", 1400], ["ladrao", 2600, 0, "puxao"], ["ladrao", 2900, 370], ["guarda", 3700], ["ladrao", 4200, 0, "puxao"], ["guarda", 4700], ["ladrao", 5600], ["guarda", 6100], ["ladrao", 6500, 0, "puxao"]],
-			[["guarda", 900], ["ladrao", 1400, 0, "puxao"], ["ladrao", 2600], ["guarda", 3000], ["ladrao", 3800, 0, "puxao"], ["ladrao", 4300], ["guarda", 4750], ["ladrao", 5650, 0, "puxao"], ["ladrao", 6150], ["guarda", 6500]],
+			[["ladrao", 900], ["guarda", 1400], ["ladrao", 2600, 0, "puxao"], ["ladrao", 2900, 370], ["guarda", 3700], ["ladrao", 4200, 0, "puxao"], ["guarda", 4700], ["ladrao", 5330, 20], ["ladrao", 5800], ["guarda", 6100], ["ladrao", 6500, 0, "puxao"]],
+			[["guarda", 900], ["ladrao", 1400, 0, "puxao"], ["ladrao", 2600], ["guarda", 3000], ["ladrao", 3800, 0, "puxao"], ["ladrao", 4300], ["guarda", 4750], ["ladrao", 5330, 20], ["ladrao", 5800, 0, "puxao"], ["ladrao", 6150], ["guarda", 6500]],
 		],
 		"chefe": "kairen", "arena": [7050.0, 8150.0],
 	},
@@ -170,8 +175,9 @@ const L := {
 		"ground": [[0, 2600], [2820, 7600]],
 		"plats": [[2620, 170, 220], [3400, 230, 280], [3800, 360, 240], [5200, 220, 300]],
 		"blocks": [[1500, 110, 150, 110, "caixas"], [4500, 120, 160, 120, "pedra"]],
+		"brinca": [["morador", 1950, "mae"], ["morador", 3950, "velho_verde"], ["morador", 5950, "menino"]],
 		"foes": [["guarda", 900], ["guarda", 1700, 0, "tocha"], ["guarda", 2300], ["guarda", 3100], ["guarda", 3500, 230], ["guarda", 4100, 0, "tocha"], ["guarda", 4800], ["guarda", 5500, 0, "tocha"], ["guarda", 5900]],
-		"prompts": [[150, "Fase 5 — O Cerco do Refúgio"]],
+		"prompts": [[150, "Fase 5 — O Cerco do Refúgio"], [1500, "Um morador encurralado! Derrote os guardas em volta e chegue perto dele."]],
 		"events": [[40, "intro_cerco"], [3000, "cerco_meio"]],
 		"breakables": [[1250, 90, 120, "jaula", "jaula_1"], [3650, 90, 120, "jaula", "jaula_2"], [5700, 90, 120, "jaula", "jaula_3"], [2100, 110, 100, "caixa", "caixa_1"]],
 		"pickups": [[3850, 450, "cura"], [5250, 320, "ki"], [6000, 60, "cura"]],
@@ -197,8 +203,9 @@ const L := {
 		"blocks": [[1300, 110, 160, 110, "bloco_laminas"], [3900, 120, 170, 120, "bloco_laminas"]],
 		# espelhos da inveja: ao passar, o reflexo de Ren sai do vidro e luta
 		"espelhos": [1000.0, 2700.0, 4300.0, 5400.0, 6500.0],
+		"brinca": [["espelho", 5640, 0, 0], ["espelho", 5840, 0, 1], ["espelho", 6040, 0, 2], ["lacre", 6200, "Três espelhos, um caminho. Só o verdadeiro reflete quem anda com você."]],
 		"foes": [["guarda", 1500], ["espirito", 2000, 320], ["guarda", 3100], ["guarda", 3600], ["espirito", 4200, 300], ["guarda", 5100], ["guarda", 6000], ["espirito", 6300, 320]],
-		"prompts": [[150, "Cidade das Lâminas"], [900, "Um espelho... o seu reflexo tem inveja de você. Ele sai do vidro e copia os seus golpes."]],
+		"prompts": [[150, "Cidade das Lâminas"], [5480, "Três espelhos, um caminho. Só o verdadeiro reflete quem anda com você. Golpeie-o."], [900, "Um espelho... o seu reflexo tem inveja de você. Ele sai do vidro e copia os seus golpes."]],
 		"events": [[40, "intro_laminas"], [3650, "aliado_laminas"]],
 		"breakables": [[2300, 110, 100, "caixa", "caixa_1"], [1750, 90, 120, "jaula", "jaula_1"], [3700, 90, 120, "jaula", "jaula_2"], [6820, 90, 120, "jaula", "jaula_3"]],
 		"pickups": [[3350, 490, "cura"], [4560, 290, "ki"], [6700, 60, "cura"], [6050, 460, "vida"]],
@@ -220,21 +227,23 @@ const L := {
 		"bg": "zafir", "chao_de": "zafir", "musica": "fase_zafir", "amb": "", "particulas": "petalas",
 		"chao": Color(0.14, 0.08, 0.08), "borda": Color(0.55, 0.36, 0.22),
 		"largura": 8200.0, "inicio": 200.0, "luke_inicio": true,
-		"ground": [[0, 2300], [2560, 5000], [5260, 8200]],
-		"plats": [[2320, 180, 220], [3100, 250, 260], [3500, 390, 220], [5020, 190, 220], [5900, 260, 280], [6300, 380, 240]],
+		"ground": [[0, 2300], [2560, 5000], [5660, 8200]],
+		"plats": [[2320, 180, 220], [3100, 250, 260], [3500, 390, 220], [5900, 260, 280], [6300, 380, 240]],
 		"blocks": [[1400, 110, 140, 110, "bloco_zafir"], [4300, 120, 160, 120, "bloco_zafir"]],
 		# lanternas do desejo: a fumaça rosa troca esquerda e direita (apagar com a katana)
-		"lanternas": [1100.0, 2000.0, 2900.0, 3900.0, 4700.0, 5600.0, 6500.0],
-		"foes": [["veu", 1600], ["espirito", 2200, 320], ["miragem", 3000], ["veu", 3700], ["espirito", 4400, 300], ["miragem", 4850], ["veu", 5700], ["miragem", 6200], ["espirito", 6600, 320]],
-		"prompts": [[150, "Zafir, a cidade-miragem"], [850, "Lanterna do desejo: a fumaça rosa troca esquerda e direita. Golpeie a lanterna para apagá-la."]],
+		"lanternas": [1100.0, 2000.0, 2900.0, 3900.0, 4700.0, 5980.0, 6500.0],
+		# plataformas de miragem: [x, largura, altura, vez]
+		"brinca": [["miragem", 5090, 140, 30, 0], ["miragem", 5250, 140, 100, 1], ["miragem", 5410, 140, 100, 0], ["miragem", 5570, 140, 30, 1]],
+		"foes": [["veu", 1600], ["espirito", 2200, 320], ["miragem", 3000], ["veu", 3700], ["espirito", 4400, 300], ["miragem", 4850], ["veu", 5850], ["miragem", 6200], ["espirito", 6600, 320]],
+		"prompts": [[150, "Zafir, a cidade-miragem"], [4860, "Plataformas de miragem: piscam antes de sumir. Espere a próxima se firmar."], [850, "Lanterna do desejo: a fumaça rosa troca esquerda e direita. Golpeie a lanterna para apagá-la."]],
 		"events": [[40, "intro_zafir"], [3800, "aliado_zafir"]],
 		"breakables": [[2700, 110, 100, "caixa", "caixa_1"], [1800, 90, 120, "jaula", "jaula_1"], [4000, 90, 120, "jaula", "jaula_2"], [6850, 90, 120, "jaula", "jaula_3"]],
 		"pickups": [[3550, 480, "cura"], [5060, 290, "ki"], [6800, 60, "cura"], [6350, 480, "vida"]],
-		"altares": [5400.0],
+		"altares": [5760.0],
 		"emboscadas": [{"x": 3250.0, "x0": 2700.0, "x1": 3650.0, "ondas": [[["veu", 3600], ["miragem", 2750]], [["espirito", 3000, 300], ["veu", 2760]]]}],
 		"aliado": [3850.0, "idosa"],
 		"arranjos": [
-			[["veu", 1600], ["espirito", 2200, 320], ["miragem", 3000], ["veu", 3700], ["espirito", 4400, 300], ["miragem", 4850], ["veu", 5700], ["miragem", 6200], ["espirito", 6600, 320]],
+			[["veu", 1600], ["espirito", 2200, 320], ["miragem", 3000], ["veu", 3700], ["espirito", 4400, 300], ["miragem", 4850], ["veu", 5850], ["miragem", 6200], ["espirito", 6600, 320]],
 		],
 		"chefe": "shuyin", "arena": [7050.0, 8150.0],
 	},
@@ -252,8 +261,9 @@ const L := {
 		"blocks": [[1350, 110, 100, 110, "bloco_luaroxa"], [4800, 120, 100, 120, "bloco_luaroxa"]],
 		# estandartes da soberba: enquanto de pé, lâminas da lua caem sobre Ren (cortar o estandarte)
 		"estandartes": [[1100.0, 500.0, 1900.0], [3300.0, 2400.0, 3850.0], [5300.0, 4300.0, 5950.0], [6900.0, 6400.0, 7250.0]],
+		"brinca": [["luar", 4620, 5780], ["luar", 2500, 3200]],
 		"foes": [["guardalua", 1300], ["guardalua", 1800], ["arqueiro", 3300], ["guardalua", 3450], ["guardalua", 4500], ["arqueiro", 5700], ["guardalua", 5650], ["guardalua", 6650], ["guardalua", 7050]],
-		"prompts": [[150, "Corte da Lua Roxa"], [700, "Estandarte da Soberba: enquanto estiver de pé, lâminas da lua caem sobre você. Corte o estandarte."]],
+		"prompts": [[150, "Corte da Lua Roxa"], [2360, "Onde o luar toca o chão, o corpo pesa menos. Pule alto."], [700, "Estandarte da Soberba: enquanto estiver de pé, lâminas da lua caem sobre você. Corte o estandarte."]],
 		"events": [[40, "intro_luaroxa"], [4450, "aliado_luaroxa"]],
 		"breakables": [[4900, 110, 100, "caixa", "caixa_1"], [1600, 90, 120, "jaula", "jaula_1"], [3550, 90, 120, "jaula", "jaula_2"], [7150, 90, 120, "jaula", "jaula_3"]],
 		"pickups": [[3080, 560, "cura"], [5470, 690, "ki"], [7200, 60, "cura"], [5070, 540, "vida"]],
@@ -284,6 +294,7 @@ const L := {
 		"espelhos": [5300.0, 5900.0],
 		"lanternas": [6500.0, 6950.0],
 		"estandartes": [[7700.0, 7450.0, 8350.0]],
+		"brinca": [["mesa", 2420], ["luar", 7600, 8300], ["vento", 1250], ["vento", 1530], ["vento", 1810]],
 		"foes": [["oni", 600], ["guarda", 1150, 0, "tocha"], ["oni", 1700], ["servo", 2200], ["servo", 2550, 0, "arremesso"], ["monge", 3100], ["monge", 3600, 0, "sino"], ["ladrao", 3950], ["ladrao", 4450, 0, "puxao"], ["espirito", 5150, 320], ["espirito", 5650, 360], ["veu", 6300], ["miragem", 6800], ["guardalua", 7550], ["arqueiro", 7950], ["guardalua", 8050]],
 		"prompts": [[150, "Fase Final — A Fortaleza de Shin-Oni"], [500, "Salão da IRA"], [1900, "Salão da GULA"], [2500, "Salão da PREGUIÇA"], [3800, "Salão da AVAREZA"], [4950, "Salão da INVEJA"], [6150, "Salão da LUXÚRIA"], [7350, "Salão da SOBERBA"]],
 		"events": [[40, "intro_fortaleza"], [4300, "meio_fortaleza"]],
@@ -325,8 +336,9 @@ const L := {
 		"ground": [[0, 2700]],
 		"plats": [], "blocks": [],
 		"decor": [["barris", 1500, 150], ["barris", 2050, 150]],
-		"foes": [],
-		"prompts": [],
+		# (v0.43) o primeiro inimigo já aparece no primeiro minuto
+		"foes": [["guarda", 1480], ["guarda", 2080]],
+		"prompts": [[1080, "ESPADA para golpear, CHUTE para empurrar. Toques seguidos viram combo."]],
 		"events": [[40, "intro_masmorra"], [2480, "saida_masmorra"]],
 		"breakables": [], "pickups": [],
 	},
@@ -345,6 +357,23 @@ const L := {
 		"events": [[650, "memoria_1"], [1500, "memoria_2"], [2350, "memoria_3"], [3050, "memoria_porta"]],
 		"portao_x": 3450.0,
 		"breakables": [], "pickups": [],
+	},
+	# ---- v0.43: a última noite antes da Fortaleza. Nenhum inimigo: só o Ren, o Luke e o fogo ----
+	"vigilia": {
+		"cor": [Color(0.86, 0.9, 1), Color(1, 0.93, 0.82)],
+		"bg_chao": 0.896,
+		"nevoa_chao": Color(0.08, 0.08, 0.15),
+		"nome": "A Última Noite",
+		"bg": "refugio", "chao_de": "vila", "musica": "memoria", "amb": "", "particulas": "brasas",
+		"chao": Color(0.13, 0.11, 0.12), "borda": Color(0.40, 0.31, 0.25),
+		"largura": 1900.0, "inicio": 260.0, "luke_inicio": true,
+		"ground": [[0, 1900]],
+		"plats": [], "blocks": [], "foes": [],
+		"decor": [["barris", 420, 120], ["carroca", 1560, 130]],
+		"prompts": [[120, "A Última Noite"]],
+		"events": [[60, "intro_vigilia"]],
+		"breakables": [], "pickups": [],
+		"fogueira": 1050.0,
 	},
 	"vila": {
 		"cor": [Color(0.96, 0.97, 1), Color(1, 0.96, 0.9)],
@@ -379,6 +408,23 @@ const L := {
 
 # Diálogos: [quem, fala]. Retratos: ren, baku, xui, luke, tetsu. Linguagem épica (DEC-019).
 const D := {
+	"intro_vigilia": [
+		["ren", "Amanhã a Fortaleza. Hoje não tem demônio, Luke. Só o fogo e nós dois."],
+	],
+	"vigilia_1": [
+		["ren", "Lembra das grades? Você podia ter ido embora. Não tinha dono, não tinha dívida com ninguém."],
+		["luke", "Au."],
+		["ren", "Dizem que eu salvei uma cidade. Mentira. Eu só segui um cachorro."],
+	],
+	"vigilia_2": [
+		["ren", "São sete vozes aqui dentro agora. A Ira grita. A Soberba ri. De noite elas falam todas juntas."],
+		["ren", "Aí você ronca do meu lado... e elas calam."],
+		["ren", "Se amanhã eu esquecer o meu nome, late. Do jeito que você latia. Eu volto."],
+		["luke", "Au! Au!"],
+	],
+	"vigilia_3": [
+		["ren", "Dorme, pequeno. Eu fico com o primeiro turno."],
+	],
 	"intro_masmorra": [
 		["ren", "As masmorras das Sete Casas... Trancam aqui os marcados até a hora do sacrifício."],
 		["ren", "A marca na testa de cada um de nós. Venderam Arashi inteira ao selo da Ira."],
@@ -387,6 +433,7 @@ const D := {
 	],
 	"masmorra_chave": [
 		["ren", "As chaves do carcereiro! Pequeno... você é mais esperto que todos os guardas desta masmorra."],
+		["ren", "E a minha espada, largada na mesa. Erro deles."],
 		["ren", "Agora, o portão da cidade. Eu sei onde fica o ponto fraco das engrenagens. Vamos!"],
 	],
 	"intro_ferreiros_2": [
@@ -880,6 +927,32 @@ const D := {
 }
 
 # Prisioneiros libertados: a história contada jogando. Cada terra prende o povo do jeito do seu pecado.
+# (v0.43) o que cada vitória traz para o Refúgio: [objeto, x, altura, frase]
+const CONQUISTADO := {
+	"baku": ["torii", 1840, 250, "Um torii do Vale. As crianças passam por baixo correndo; dizem que dá coragem."],
+	"xui": ["mesa", 2320, 112, "A mesa de Xui. Agora quem serve come primeiro."],
+	"wu": ["sino_grande", 2800, 190, "O sino do Mosteiro. Toca ao amanhecer, e ninguém mais acorda com medo."],
+	"kairen": ["caixas_porto", 3280, 150, "O tesouro de Kairen virou farinha, remédio e pregos."],
+	"mei": ["espelho", 3760, 200, "Um espelho da Cidade das Lâminas. Ele só mostra quem está na frente. Demorou para acreditarem."],
+	"shuyin": ["lanterna_desejo", 4240, 210, "A lanterna de Zafir. Sem encanto, é só uma luz bonita. É o bastante."],
+	"seiran": ["estandarte", 4720, 240, "O estandarte da Lua Roxa, costurado de novo. Virou a bandeira da escola."],
+}
+# o que os moradores dizem das escolhas do jogador: [condição, frase]; o primeiro ainda não dito
+const COMENTARIOS := [
+	["finais:3", "Contam que você espera o demônio cair e corta uma vez só. As crianças brincam disso com gravetos."],
+	["fraq:3", "Você usa o poder de um contra o outro. Meu avô diria: ferreiro esperto deixa o metal brigar com o metal."],
+	["fam:brasa", "Suas coisas cheiram a brasa. A gente sente você chegando antes de ver."],
+	["fam:escudo", "Todo esse aço em cima de você... e ainda assim é você quem protege a gente."],
+	["fam:vento", "Um menino jurou que viu você correr no ar. Eu mandei ele dormir. Era verdade?"],
+	["fam:sino", "Quando você passa, os sinos do acampamento respondem sozinhos."],
+	["fam:espelho", "Ontem vi dois de você atravessando a ponte. Não me explique. Prefiro não saber."],
+	["item:omamori", "Esse omamori vermelho era da minha mãe. Fica melhor em você."],
+	["item:coroa_pontas", "Usa a coroa daquele monarca? Então que ela machuque quem merece."],
+	["quedas:15", "Você já caiu tantas vezes que a terra devia saber o seu nome. E olha você aí, de pé."],
+	["venc:4", "Quatro demônios. Eu parei de contar os dias e comecei a contar as noites em que dormi."],
+	["venc:2", "Dois selos dormindo... Ontem alguém cantou aqui. Fazia um ano que ninguém cantava."],
+	["venc:1", "Falam do seu cachorro mais do que de você, sabia? Não fique bravo."],
+]
 const RESGATE := {
 	"torii": {
 		"grito": "Os soldados das Sete Casas nos prenderam aqui para a Ira!",

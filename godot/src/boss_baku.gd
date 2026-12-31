@@ -141,6 +141,7 @@ func ai(dt: float) -> void:
 				spr.play_anim("land", true)
 				Game.sfx("slam", 0.0)
 				level.shake(14.0)
+				level.racha(global_position.x, 1.4)
 				# pisão: cair em cima de Ren é um golpe (com aviso no preparo), não "contato"
 				# (v0.43) brecha de Baku: esperar embaixo e sair no último instante. A lâmina crava no chão vazio.
 				var perto: bool = dist_x() < 190.0

@@ -30,6 +30,7 @@ func _process(_dt: float) -> void:
 	if level and level.cam:
 		position.x = -level.cam.get_screen_center_position().x * K
 		var c: Vector2 = level.cam.get_screen_center_position()
+		_topo.skew = sin(Time.get_ticks_msec() * 0.0009) * 0.012 + level.balanco(c.x) * 0.05
 		_topo.position.y = c.y - get_viewport().get_visible_rect().size.y * 0.5 / level.cam.zoom.y
 
 func _draw() -> void:

@@ -111,6 +111,7 @@ func _ready() -> void:
 	_layout_ui()
 	_build_vignette()
 	_build_foreground()
+	aplica_brilho()
 	if D.has("luz") and not ("--sem-luz" in OS.get_cmdline_user_args()):   # luz HD-2D leve, USO PONTUAL (docs/LUZ_HD2D_PONTUAL.md)
 		var lz: Node2D = load("res://src/luz_hd2d.gd").new()
 		lz.name = "LuzHd2d"
@@ -166,6 +167,13 @@ func _muda_cor(alto: Color, baixo: Color, dur: float) -> void:
 		_cor_mat.set_shader_parameter("alto", a0.lerp(alto, k))
 		_cor_mat.set_shader_parameter("baixo", b0.lerp(baixo, k)), 0.0, 1.0, dur)
 
+# (v0.43) leitura no celular: o mundo (Ren, inimigos, chão) clareia mais que o fundo pintado
+func aplica_brilho() -> void:
+	var b: float = Game.BRILHOS[Game.brilho]
+	modulate = Color(b, b, b)
+	var f := 1.0 + (b - 1.0) * 0.55
+	_bg.modulate = Color(0.82 * f, 0.8 * f, 0.85 * f)
+
 func _build_vignette() -> void:
 	var l := CanvasLayer.new()
 	l.layer = 1
@@ -178,7 +186,7 @@ func _build_vignette() -> void:
 	gt.fill_to = Vector2(1.05, 1.05)
 	var g := Gradient.new()
 	g.set_color(0, Color(0, 0, 0, 0))
-	g.set_color(1, Color(0, 0, 0, 0.55))
+	g.set_color(1, Color(0, 0, 0, 0.36))   # (v0.43) era 0,55: no sol as bordas viravam um borrão
 	gt.gradient = g
 	tr.texture = gt
 	tr.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -326,6 +334,10 @@ func _build_world() -> void:
 		terra = load("res://src/terra.gd").new()
 		add_child(terra)
 		terra.setup(self)
+	if D.has("brinca") and not Game.em_desafio():
+		brinca = load("res://src/brinca.gd").new()
+		add_child(brinca)
+		brinca.setup(self)
 	# hub
 	for n in D.get("npcs", []):
 		if n[0] == "tetsu" and Game.seen("tetsu_morte"):
@@ -335,6 +347,9 @@ func _build_world() -> void:
 			_add_npc(n[0], n[1])
 	if D.get("hub", false):
 		_spawn_refugees()
+		_poe_conquistas()
+	if D.has("fogueira"):
+		_setup_fogueira(D["fogueira"])
 	for d in D.get("portas", []):
 		_add_door(d)
 	if level_id == "ferreiros" and not Game.seen("luke_salvo"):
@@ -346,6 +361,7 @@ func _build_world() -> void:
 
 var _luke_caged := Vector2.ZERO
 var terra: Node2D = null
+var brinca: Node2D = null   # (v0.43) a brincadeira própria da fase
 
 # névoa da apatia criada em luta (Wu, monge do sino)
 func add_fog(x0: float, x1: float, life: float) -> void:
@@ -457,11 +473,137 @@ func _spawn_refugees() -> void:
 				tw.tween_property(v, "position:x", x, 2.2)
 				tw.tween_callback(func(): v.play_anim("idle"))
 				tw.tween_interval(1.5)
-		_interactables.append({"rect": Rect2(x - 70, GY - 170, 140, 170), "prompt": "ESPADA: ouvir", "cb": func(): banner(fala), "pos": Vector2(x, GY - 170)})
+		_interactables.append({"rect": Rect2(x - 70, GY - 170, 140, 170), "prompt": "ESPADA: ouvir", "cb": func(): _ouve(String(key), fala), "pos": Vector2(x, GY - 170)})
 		i += 1
 	if lst.size() > 0 and int(Game.data.get("refugio_visto", 0)) < lst.size():
 		Game.data["refugio_visto"] = lst.size()
 		call_deferred("banner", tr("O Refúgio cresce: %d almas libertas.") % lst.size())
+
+# (v0.43) primeiro ele conta a própria história; depois comenta o que o jogador andou fazendo
+func _ouve(key: String, fala: String) -> void:
+	if not Game.seen("ouviu_" + key):
+		Game.mark("ouviu_" + key)
+		Game.save()
+		banner(fala)
+		return
+	for c in load("res://src/levels.gd").COMENTARIOS:
+		if Game.seen("coment_" + c[0]) or not _vale(c[0]):
+			continue
+		Game.mark("coment_" + c[0])
+		Game.save()
+		banner(c[1])
+		return
+	banner(fala)
+
+func _vale(cond: String) -> bool:
+	var p := cond.split(":")
+	match p[0]:
+		"finais": return int(Game.data.get("finais_perfeitos", 0)) >= int(p[1])
+		"fraq": return (Game.data.get("fraquezas", []) as Array).size() >= int(p[1])
+		"fam": return Game.familia_ativa(p[1])
+		"item": return Game.has_item(p[1])
+		"quedas": return int(Game.data.get("quedas", 0)) >= int(p[1])
+		"venc": return Game.data["vencidos"].size() >= int(p[1])
+	return false
+
+# (v0.43) cada demônio vencido deixa uma coisa da terra dele no Refúgio
+func _poe_conquistas() -> void:
+	var C: Dictionary = load("res://src/levels.gd").CONQUISTADO
+	for b in Game.data["vencidos"]:
+		if not C.has(b):
+			continue
+		var c: Array = C[b]
+		_trofeus.append(c)
+		var x := float(c[1])
+		_interactables.append({"rect": Rect2(x - 70, GY - 200, 140, 200), "prompt": "ESPADA: olhar", "cb": func(): banner(c[3]), "pos": Vector2(x, GY - float(c[2]) - 24.0)})
+
+var _trofeus: Array = []
+func _draw_trofeus() -> void:
+	for c in _trofeus:
+		var t := prop(c[0])
+		if t == null:
+			continue
+		var h := float(c[2])
+		var w := h * t.get_width() / float(t.get_height())
+		_shadow(Vector2(c[1], GY), w * 0.8)
+		draw_texture_rect(t, Rect2(float(c[1]) - w * 0.5, GY - h + 4.0, w, h), false, Color(0.9, 0.87, 0.88))
+
+# ---------------- v0.43: a última noite (fogueira, carinho no Luke) ----------------
+var _carinhos := 0
+var _sentado := false
+func _setup_fogueira(x: float) -> void:
+	_interactables.append({"rect": Rect2(x - 170, GY - 200, 340, 200), "prompt": "ESPADA: sentar com o Luke", "cb": func(): _senta(x), "pos": Vector2(x, GY - 190)})
+
+func _senta(x: float) -> void:
+	if _sentado:
+		return
+	_sentado = true
+	_interactables.clear()
+	frozen = true
+	player.locked = true
+	hud.release_all()
+	hud.show_controls = false
+	player.velocity = Vector2.ZERO
+	player.global_position = Vector2(x - 95.0, GY - 2.0)
+	player.facing = 1
+	player.spr.set_facing(1)
+	player.pose("crouch")
+	luke.target = null
+	luke.spr.play_anim("run", true, 1.0)
+	luke.spr.set_facing(-1)
+	var tw := create_tween()
+	tw.tween_property(luke, "global_position", Vector2(x - 38.0, GY), 0.7)
+	await tw.finished
+	luke.spr.play_anim("idle")
+	await _fala_sentado("vigilia_1")
+	await _carinho()
+	await _fala_sentado("vigilia_2")
+	await _carinho()
+	await _fala_sentado("vigilia_3")
+	Game.stop_music()
+	await get_tree().create_timer(1.6).timeout
+	Game.advance("vigilia")
+
+func _fala_sentado(id: String) -> void:
+	await say(id)
+	frozen = true
+	player.locked = true
+	hud.show_controls = false
+	player.pose("crouch")
+
+# espera um toque (ou 6 s): o Luke encosta, e o fogo sobe um pouco
+func _carinho() -> void:
+	banner("ESPADA: fazer carinho no Luke")
+	hud.show_controls = true
+	var t := 0.0
+	while t < 6.0 and not hud.attack_pressed:
+		await get_tree().process_frame
+		t += get_process_delta_time()
+	hud.show_controls = false
+	_carinhos += 1
+	Game.sfx("bark", -12.0)
+	Game.vibra(30)
+	var y0 := luke.position.y
+	var tw := create_tween()
+	for i in range(3):
+		tw.tween_property(luke, "position:y", y0 - 8.0, 0.09)
+		tw.tween_property(luke, "position:y", y0, 0.11)
+	for i in range(3):
+		load("res://src/fx.gd").spawn(self, "text", luke.global_position + Vector2(-20.0 + i * 20.0, -70.0 - i * 10.0), {"txt": "♥", "col": Color(1, 0.5, 0.55), "life": 1.1 + i * 0.2})
+	await get_tree().create_timer(1.3).timeout
+
+func _draw_fogueira(x: float) -> void:
+	var FS = load("res://src/fxsprite.gd")
+	var t := Time.get_ticks_msec() * 0.001
+	draw_circle(Vector2(x, GY - 30.0), 170.0 + 6.0 * sin(t * 7.0), Color(1, 0.55, 0.2, 0.05))
+	draw_circle(Vector2(x, GY - 30.0), 100.0 + 5.0 * sin(t * 9.0), Color(1, 0.6, 0.25, 0.08))
+	for l in [[-34.0, -3.0, 30.0, -12.0], [34.0, -3.0, -28.0, -12.0], [-24.0, -1.0, 26.0, -3.0]]:
+		draw_line(Vector2(x + l[0], GY + l[1]), Vector2(x + l[2], GY + l[3]), Color(0.10, 0.05, 0.03), 13.0)
+		draw_line(Vector2(x + l[0], GY + l[1] - 1.0), Vector2(x + l[2], GY + l[3] - 1.0), Color(0.36, 0.2, 0.11), 8.0)
+	var m: Array = FS.SHEETS["onda_brasa"]
+	for i in range(3):
+		var n := (int(t * 11.0) + i * 3) % int(m[3])
+		FS.draw_sheet(self, "onda_brasa", Rect2((n % int(m[2])) * m[0], (n / int(m[2])) * m[1], m[0], m[1]), Vector2(x - 12.0 + i * 12.0, GY - 8.0), 1.7 - absf(i - 1) * 0.5, false)
 
 func _talk_tetsu() -> void:
 	var v: Array = Game.data["vencidos"]
@@ -589,17 +731,35 @@ func _draw_ground_tex(g: Array, t: Texture2D) -> void:
 		draw_colored_polygon(pts, D["chao"].darkened(0.35))
 		draw_polyline(PackedVector2Array([Vector2(ex, GY - 6), Vector2(ex + dir * 10, GY + 30), Vector2(ex + dir * 4, GY + 70), Vector2(ex + dir * 16, GY + 120), Vector2(ex + dir * 8, GY + 200)]), D["borda"].darkened(0.2), 4.0)
 
-# abismo entre trechos de chão: escuridão com névoa, para parecer buraco de verdade
+# (v0.43) abismo entre trechos de chão: preto de verdade logo abaixo do piso, com a beirada acesa.
+# Antes o chão pintado do fundo aparecia dentro do buraco e ele parecia piso. No Porto é água.
 func _draw_pits() -> void:
 	var gs: Array = D["ground"]
+	var tt := Time.get_ticks_msec() * 0.001
+	var agua: bool = level_id == "porto"
 	for i in range(gs.size() - 1):
 		var x0: float = gs[i][1]
 		var x1: float = gs[i + 1][0]
 		var w := x1 - x0
+		if agua:
+			draw_rect(Rect2(x0, GY - 4.0, w, 40.0), Color(0.01, 0.03, 0.05, 0.72))
+			draw_rect(Rect2(x0, GY + 30.0, w, 400.0), Color(0.03, 0.10, 0.14))
+			for k in range(5):
+				draw_rect(Rect2(x0, GY + 62.0 + k * 34.0, w, 400.0), Color(0.0, 0.02, 0.04, 0.32))
+			var pts := PackedVector2Array()
+			var x := x0
+			while x <= x1:
+				pts.append(Vector2(x, GY + 31.0 + sin(x * 0.045 + tt * 2.0) * 4.0))
+				x += 14.0
+			pts.append(Vector2(x1, GY + 31.0))
+			draw_polyline(pts, Color(0.6, 0.85, 0.95, 0.75), 3.5)
+			for k in range(int(w / 60.0)):
+				var rx := x0 + fmod(k * 97.0 + tt * (10.0 + k % 3 * 7.0), w - 40.0)
+				draw_line(Vector2(rx, GY + 56.0 + (k % 4) * 22.0), Vector2(rx + 34.0, GY + 56.0 + (k % 4) * 22.0), Color(0.45, 0.7, 0.8, 0.28), 2.0)
+			continue
 		for k in range(12):
-			var y := GY - 6.0 + k * 22.0
-			draw_rect(Rect2(x0, y, w, 22.0), Color(0.02, 0.01, 0.03, clampf(0.15 + k * 0.08, 0.0, 0.95)))
-		var tt := Time.get_ticks_msec() * 0.001
+			draw_rect(Rect2(x0, GY - 5.0 + k * 22.0, w, 22.0), Color(0.015, 0.005, 0.02, clampf(0.74 + k * 0.07, 0.0, 1.0)))
+		draw_rect(Rect2(x0, GY + 259.0, w, 500.0), Color(0.015, 0.005, 0.02))
 		for k in range(5):
 			var fx := x0 + fmod(k * 53.0 + tt * 18.0, w)
 			draw_circle(Vector2(fx, GY + 120.0 + sin(tt + k) * 8.0), 34.0, Color(0.6, 0.55, 0.7, 0.07))
@@ -647,6 +807,9 @@ func _draw() -> void:
 			draw_line(r.position + Vector2(30 + k * 60, 5), r.position + Vector2(30 + k * 60, 17), Color(0.2, 0.11, 0.07), 2.0)
 		draw_line(r.position + Vector2(8, 22), r.position + Vector2(8, 60), Color(0.45, 0.35, 0.25), 3.0)
 		draw_line(r.position + Vector2(r.size.x - 8, 22), r.position + Vector2(r.size.x - 8, 60), Color(0.45, 0.35, 0.25), 3.0)
+	_draw_trofeus()
+	if D.has("fogueira"):
+		_draw_fogueira(D["fogueira"])
 	_draw_rachas()
 	_draw_actor_shadows()
 	for rf in _refugees:
@@ -708,7 +871,15 @@ func _draw_decor() -> void:
 		var w := h * float(t.get_width()) / float(t.get_height())
 		var x := float(d[1])
 		_shadow(Vector2(x, GY), w * 0.8)
-		draw_texture_rect(t, Rect2(x - w / 2.0, GY - h + 4.0, w, h), false, Color(0.78, 0.74, 0.78))
+		var bal := balanco(x)
+		if absf(bal) > 0.01:
+			# o que é leve balança com a pancada (o pé fica no chão)
+			var am: float = {"casa": 0.004, "forja": 0.004, "santuario_quebrado": 0.006}.get(d[0], 0.035)
+			draw_set_transform_matrix(Transform2D(Vector2(1, 0), Vector2(-bal * am, 1), Vector2(x, GY + 4.0)))
+			draw_texture_rect(t, Rect2(-w / 2.0, -h, w, h), false, Color(0.78, 0.74, 0.78))
+			draw_set_transform(Vector2.ZERO)
+		else:
+			draw_texture_rect(t, Rect2(x - w / 2.0, GY - h + 4.0, w, h), false, Color(0.78, 0.74, 0.78))
 
 func _shadow(c: Vector2, w: float, a_ := 0.38) -> void:
 	var pts := PackedVector2Array()
@@ -1007,6 +1178,29 @@ func racha(x: float, forca := 1.0) -> void:
 	if _rachas.size() > 6:
 		_rachas.pop_front()
 	sacode(x, 520.0 * forca, 1.0)
+	# palha, folhas e lascas voam do chão, na cor do lugar
+	var pa := CPUParticles2D.new()
+	pa.one_shot = true
+	pa.emitting = true
+	pa.amount = 10
+	pa.lifetime = 1.3
+	pa.explosiveness = 0.95
+	pa.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	pa.emission_rect_extents = Vector2(110.0 * forca, 4.0)
+	pa.direction = Vector2(0, -1)
+	pa.spread = 55.0
+	pa.initial_velocity_min = 90.0
+	pa.initial_velocity_max = 260.0
+	pa.gravity = Vector2(0, 210)
+	pa.angular_velocity_min = -360.0
+	pa.angular_velocity_max = 360.0
+	pa.scale_amount_min = 3.0
+	pa.scale_amount_max = 6.0
+	pa.color = {"torii": Color(0.8, 0.15, 0.2), "palacio": Color(0.85, 0.68, 0.3), "mosteiro": Color(0.6, 0.55, 0.75), "porto": Color(0.6, 0.72, 0.78), "laminas": Color(0.8, 0.72, 0.95), "zafir": Color(0.95, 0.6, 0.7), "luaroxa": Color(0.75, 0.65, 0.95)}.get(level_id, Color(0.82, 0.66, 0.38))
+	pa.position = Vector2(x, GY - 4.0)
+	pa.z_index = 6
+	add_child(pa)
+	get_tree().create_timer(2.0).timeout.connect(pa.queue_free)
 
 func _draw_rachas() -> void:
 	for r in _rachas:
@@ -1033,6 +1227,8 @@ func balanco(x: float) -> float:
 	return clampf(s, -1.5, 1.5)
 
 func shake(a: float) -> void:
+	if a >= 10.0 and player:
+		sacode(player.global_position.x, 760.0, a / 16.0)
 	_shake = maxf(_shake, a)
 
 func _no_final() -> bool:

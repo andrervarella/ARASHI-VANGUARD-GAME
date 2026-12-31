@@ -186,6 +186,7 @@ func _marca() -> void:
 		level.luke_alert()
 
 func _pouso() -> void:
+	level.racha(global_position.x, 1.2)
 	level.shake(14.0)
 	level.hitstop(0.08)
 	Game.sfx("impact", 0.0)

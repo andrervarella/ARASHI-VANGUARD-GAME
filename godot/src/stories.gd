@@ -14,6 +14,7 @@ const S := {
 	},
 	"abertura": {
 		"musica": "abertura",
+		"jogo": [11, 12, 13, 14],   # (v0.43) ação antes de texto: a lenda dos selos passou para a boca do Tetsu ("lenda")
 		"demo": [1, 2, 11, 12, 13, 14],   # (v0.31) na demo: só o essencial (~1 min até jogar)
 		"quadros": [
 			{"img": "mapa", "txt": "Houve um tempo em que as trevas cobriram as Sete Terras."},
@@ -52,6 +53,8 @@ const S := {
 			{"img": "tetsu_forja", "alt": "pobres", "txt": "Ali vive Tetsu, um velho mestre ferreiro. Dizem que ele conhece os selos como ninguém, e que guarda segredos."},
 		],
 	},
+	# (v0.43) a lenda dos sete selos, contada na forja do Tetsu: mesmas pinturas e mesma narração da abertura
+	"lenda": {"musica": "abertura", "usa": "abertura", "jogo": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]},
 	"dois_chefes": {
 		"musica": "vila",
 		"quadros": [

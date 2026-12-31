@@ -27,6 +27,7 @@ var luke_down := false
 var luke_pressed := false
 var _luke_prev := false
 var _luke_tex: Texture2D
+var _luke_src := Rect2()
 var _dash_prev := false
 var guard_pressed := false
 var _guard_prev := false
@@ -510,21 +511,22 @@ func _fraqueza_hud(c: Vector2) -> void:
 func _draw_luke(on: bool) -> void:
 	var c: Vector2 = BTN["luke"]["pos"]
 	var r: float = BTN["luke"]["r"] * (0.93 if on else 1.0)
-	if _luke_tex == null:
-		_luke_tex = load("res://assets/portraits/luke.jpg")
 	var lk = _luke()
 	var f := 1.0 if lk == null or lk.pronto() else clampf(1.0 - lk.cd / lk.ESPERA, 0.0, 1.0)
 	if lk and lk._ordem != "":
 		f = 0.0
-	var pts := PackedVector2Array()
-	var uv := PackedVector2Array()
-	for i in range(28):
-		var a := TAU * i / 28.0
-		pts.append(c + Vector2(cos(a), sin(a)) * r)
-		uv.append(Vector2(0.5, 0.5) + Vector2(cos(a), sin(a)) * 0.5)
+	var br := 1.0 if f >= 1.0 else 0.45
 	draw_circle(c + Vector2(0, 3), r + 4.0, Color(0, 0, 0, 0.4))
-	var br := 1.0 if f >= 1.0 else 0.42
-	draw_colored_polygon(pts, Color(br, br, br, 0.95), uv, _luke_tex)
+	draw_circle(c, r, Color(0.46 * br, 0.16 * br, 0.10 * br, 0.95))
+	if _luke_tex == null and lk:
+		_luke_tex = lk.spr.sprite_frames.get_frame_texture("idle", 0)
+	if _luke_tex:
+		# cabeça do Luke, recortada do mesmo sprite que anda com o Ren
+		if _luke_src.size.x == 0.0:
+			var ur := Rect2(_luke_tex.get_image().get_used_rect())
+			var l := ur.size.y * 0.60
+			_luke_src = Rect2(ur.end.x - l, ur.position.y - l * 0.04, l, l)
+		draw_texture_rect_region(_luke_tex, Rect2(c - Vector2(r, r) * 0.80, Vector2(r, r) * 1.6), _luke_src, Color(br, br, br))
 	draw_arc(c, r + 1.5, 0, TAU, 40, Color(0.25, 0.15, 0.08), 6.0)
 	draw_arc(c, r + 1.5, -PI / 2.0, -PI / 2.0 + TAU * f, 40, GOLD if f < 1.0 else Color(1, 0.85, 0.45), 3.5)
 
