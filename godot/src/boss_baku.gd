@@ -50,6 +50,13 @@ func on_hurt() -> void:
 	elif randf() < 0.3:
 		Game.sfx_voz("baku", "hurt", "boss_hurt", -6.0)
 
+# (v0.43) guarda aberta por "dur" segundos
+func _abre(dur: float) -> void:
+	state = "tired"
+	t = (1.8 if phase == 1 else 1.3) - dur
+	velocity.x = 0.0
+	spr.play_anim("tired")
+
 func ai(dt: float) -> void:
 	t += dt
 	match state:
@@ -135,6 +142,11 @@ func ai(dt: float) -> void:
 				Game.sfx("slam", 0.0)
 				level.shake(14.0)
 				# pisão: cair em cima de Ren é um golpe (com aviso no preparo), não "contato"
+				# (v0.43) brecha de Baku: esperar embaixo e sair no último instante. A lâmina crava no chão vazio.
+				var perto: bool = dist_x() < 190.0
+				var area := Rect2(global_position + Vector2(-w * 0.5 - 20.0, -h * 0.55), Vector2(w + 40.0, h * 0.55))
+				if perto and player() and (player().state == "roll" or not area.intersects(player().hurt_rect())) and not prologo:
+					ganha_brecha(tr("LÂMINA CRAVADA!"))
 				hit_player(Rect2(global_position + Vector2(-w * 0.5 - 20.0, -h * 0.55), Vector2(w + 40.0, h * 0.55)), 2)
 				for d in [-1, 1]:
 					shoot(global_position + Vector2(d * 60.0, 0), Vector2(d * 520.0, 0), {"kind": "wave", "ground_wave": true, "radius": 26.0, "dmg": 2, "life": 1.4, "col": Color(1, 1, 1), "absorbable": false})

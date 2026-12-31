@@ -56,6 +56,44 @@ func _exposta(dur: float) -> void:
 	spr.play_anim(_anim("exposta"), true, 0.8)
 	load("res://src/fx.gd").spawn(level, "spark", global_position + Vector2(0, -150), {"col": Color(0.85, 0.7, 1.0), "r": 130.0, "life": 0.4})
 
+# (v0.43) guarda aberta por "dur" segundos
+func _abre(dur: float) -> void:
+	_clones = 0
+	_exposta(dur)
+
+# (v0.43) brecha de Mei: o espelho de onde saem os reflexos fica ao lado dela; quebre-o
+var _esp: Node2D
+func _poe_espelho() -> void:
+	if is_instance_valid(_esp):
+		return
+	var p := player()
+	var lado := 1.0 if p and p.global_position.x > global_position.x else -1.0
+	var a = load("res://src/alvo.gd").new()
+	a.level = level
+	a.size = Vector2(96, 170)
+	a.hp = 3
+	a.vida = 6.0
+	a.position = Vector2(clampf(global_position.x + lado * 130.0, level.arena_x0 + 80.0, level.arena_x1 - 80.0), level.GY)
+	a.desenha = func(n: Node2D):
+		var tx: Texture2D = level.prop("espelho")
+		if tx:
+			var alt := 190.0
+			var larg := alt * tx.get_width() / float(tx.get_height())
+			n.draw_texture_rect(tx, Rect2(-larg * 0.5, -alt + 4.0, larg, alt), false)
+		for i in range(3 - n.hp):
+			n.draw_polyline(PackedVector2Array([Vector2(-8 + i * 12, -150), Vector2(12 - i * 20, -112), Vector2(-14 + i * 16, -76), Vector2(6, -46)]), Color(1, 1, 1, 0.9), 3.0)
+	a.quebrou.connect(func():
+		Game.sfx("break", 0.0)
+		level.IMP_FX.faiscas(level, a.global_position + Vector2(0, -90), 1, Color(0.8, 1.0, 0.95), 10)
+		if not dead:
+			for s in get_tree().get_nodes_in_group("enemy_shot"):
+				if s.kind == "clone":
+					s.queue_free()
+			Game.sfx_voz("mei", "hurt", "boss_hurt", 0.0)
+			ganha_brecha(tr("ESPELHO PARTIDO!")))
+	_esp = a
+	level.add_child(a)
+
 func ai(dt: float) -> void:
 	t += dt
 	_bob += dt
@@ -91,6 +129,7 @@ func ai(dt: float) -> void:
 		"pausa":
 			if t > 0.8:
 				_clones = 2 if phase == 1 else 3
+				_poe_espelho()
 				state = "clones"
 				t = 0.6
 		"clones":

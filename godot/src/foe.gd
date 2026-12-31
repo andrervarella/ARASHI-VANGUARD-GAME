@@ -36,6 +36,13 @@ var _sq_f := 0.0
 var _sq_base := Vector2.ONE
 var _ult_dir := 0
 var _ult_forte := false
+# (v0.43) fraquezas, brecha própria e golpe final
+const FRAQ := preload("res://src/fraquezas.gd")
+var quem := ""               # "baku", "xui"... (só chefes)
+var brecha_t := 0.0          # brecha conquistada pelo jogador: dano x2,5
+var fraq_cd := 0.0
+var brecha_cd := 0.0
+var finalizando := false
 const GRAVITY := 2700.0
 
 func setup_sprite(set_name: String, first_anim: String) -> void:
@@ -56,6 +63,8 @@ func setup_sprite(set_name: String, first_anim: String) -> void:
 	cs.position = Vector2(0, -h / 2.0)
 	add_child(cs)
 	add_to_group("foes")
+	if is_boss:
+		quem = String(get_script().resource_path).get_file().get_basename().trim_prefix("boss_")
 
 func hurt_rect() -> Rect2:
 	return Rect2(global_position + Vector2(-w / 2.0, -h), Vector2(w, h))
@@ -77,7 +86,7 @@ func damage_mult() -> float:
 	return 1.0
 
 func take_hit(dmg: int, dir: int, _kind: String) -> void:
-	if dead:
+	if dead or finalizando:
 		return
 	if damage_mult() <= 0.0:
 		# imune (Baku no prólogo): a lâmina ricocheteia
@@ -86,7 +95,7 @@ func take_hit(dmg: int, dir: int, _kind: String) -> void:
 		load("res://src/fx.gd").spawn(level, "text", global_position + Vector2(0, -h - 10), {"txt": "IMUNE", "col": Color(0.85, 0.85, 0.9), "life": 0.6})
 		return
 	# postura quebrada: dano +50% (não acumula com o cansaço do chefe)
-	var d := int(ceil(dmg * maxf(damage_mult(), 1.5 if broken_t > 0.0 else 0.0)))
+	var d := int(ceil(dmg * maxf(damage_mult(), maxf(1.5 if broken_t > 0.0 else 0.0, 2.5 if brecha_t > 0.0 else 0.0))))
 	hp -= d
 	flash_t = 0.12
 	_jit_until = Time.get_ticks_msec() + 150
@@ -113,7 +122,10 @@ func take_hit(dmg: int, dir: int, _kind: String) -> void:
 			velocity.y = -200.0 * knock_mult
 	if hp <= 0:
 		hp = 0
-		die()
+		if is_boss and FRAQ.FINAL.has(quem) and level.player.state != "dead":
+			_golpe_final()
+		else:
+			die()
 	else:
 		on_hurt()
 
@@ -155,8 +167,70 @@ func _esmaga(f: float) -> void:
 func on_hurt() -> void:
 	pass
 
+# abre a guarda do chefe por "dur" segundos (cada chefe sabe como ele fica aberto)
+func _abre(_dur: float) -> void:
+	pass
+
+# quem o poder p derruba agora (Shin-Oni troca conforme o pecado)
+func _fraco_a(p: String) -> bool:
+	return FRAQ.DE.get(quem, "") == p
+
+# um poder acertou este chefe: se for a fraqueza dele, a guarda cai
+func fraqueza(p: String) -> bool:
+	if not is_boss or dead or finalizando or fraq_cd > 0.0 or damage_mult() <= 0.0 or not _fraco_a(p):
+		return false
+	fraq_cd = 9.0
+	hp = maxi(1, hp - maxi(1, int(round(hp_max * 0.08))))
+	on_hurt()
+	brecha_t = 2.8
+	_abre(2.8)
+	var cor: Color = Game.POWERS[p]["cor"]
+	Game.flash(Color(cor.r, cor.g, cor.b, 0.45), 0.25)
+	_festa(tr("FRAQUEZA!"), cor.lightened(0.35))
+	level.toast(FRAQ.FALA.get(quem, ""))
+	FRAQ.aprende(quem)
+	return true
+
+# o jogador achou a brecha própria deste chefe (rebater, quebrar o espelho, esquivar no limite...)
+func ganha_brecha(txt: String, dur := 2.4) -> bool:
+	if dead or finalizando or brecha_cd > 0.0 or damage_mult() <= 0.0:
+		return false
+	brecha_cd = 5.0
+	brecha_t = dur
+	_abre(dur)
+	_festa(txt, Color(1, 0.85, 0.35))
+	if not Game.seen("dica_brecha"):
+		Game.mark("dica_brecha")
+		level.toast("Você achou a brecha dele! Dano muito maior enquanto durar.")
+	return true
+
+func _festa(txt: String, cor: Color) -> void:
+	telegraph_t = 0.0
+	level.hitstop(0.14)
+	level.shake(12.0)
+	Game.sfx("clash", 0.0)
+	Game.sfx("hit_big", -2.0)
+	Game.vibra(50)
+	var FX = load("res://src/fx.gd")
+	FX.spawn(level, "ring", global_position + Vector2(0, -h * 0.55), {"col": cor, "r": 200.0, "life": 0.45})
+	FX.spawn(level, "text", global_position + Vector2(0, -h - 34), {"txt": txt, "col": cor, "life": 1.3})
+
+func _golpe_final() -> void:
+	finalizando = true
+	telegraph_t = 0.0
+	velocity = Vector2.ZERO
+	spr.pause()
+	for s in get_tree().get_nodes_in_group("enemy_shot"):
+		s.queue_free()
+	var g = load("res://src/golpe_final.gd").new()
+	g.level = level
+	g.foe = self
+	g.ren = level.player
+	g.info = FRAQ.FINAL[quem]
+	level.add_child(g)
+
 func add_posture(v: float) -> void:
-	if not is_boss or dead or broken_t > 0.0:
+	if not is_boss or dead or finalizando or broken_t > 0.0:
 		return
 	posture = minf(posture_max, posture + v)
 	_posture_idle = 0.0
@@ -226,8 +300,11 @@ func _physics_process(dt: float) -> void:
 	mat.set_shader_parameter("flash", 0.85 if flash_t > 0.0 else _telegraph())
 	if dead:
 		return
-	if level == null or level.frozen:
+	if level == null or level.frozen or finalizando:
 		return
+	brecha_t = maxf(0.0, brecha_t - dt)
+	fraq_cd = maxf(0.0, fraq_cd - dt)
+	brecha_cd = maxf(0.0, brecha_cd - dt)
 	if broken_t > 0.0:
 		broken_t -= dt
 	elif is_boss and posture > 0.0:

@@ -823,6 +823,8 @@ func _hit_check(dmg: int, rect: Rect2, kind: String) -> void:
 				dd += 2
 			if atk_kind in ["low", "anti", "carga", "ascendente", "investida"]:
 				k2 = {"low": "rasteira", "investida": "rasteira", "ascendente": "anti"}.get(atk_kind, atk_kind)
+			if k2 == "furia" and f.get("is_boss"):
+				f.fraqueza("furia")
 			f.take_hit(dd, facing, k2)
 			hit_count += 1
 			if hit_count == 20:
@@ -843,6 +845,13 @@ func _hit_check(dmg: int, rect: Rect2, kind: String) -> void:
 			level.hitstop((0.065 + minf(hit_count, 6) * 0.006) if dmg < 3 else 0.13)
 			level.shake((4.0 + minf(hit_count, 6) * 0.6) if dmg < 3 else 12.0)
 			FX_dir_spark(Vector2(clampf(rect.get_center().x, c.position.x, c.end.x), rect.get_center().y), dmg, IMP.cor_de(f))
+	# relíquias de Kairen podem ser rebatidas
+	for sh in get_tree().get_nodes_in_group("enemy_shot"):
+		if sh.kind == "reliquia" and rect.has_point(sh.global_position):
+			Game.sfx("clash", -2.0)
+			if level.boss and is_instance_valid(level.boss) and level.boss.has_method("reliquia_rebatida"):
+				level.boss.reliquia_rebatida(sh.global_position)
+			sh.queue_free()
 	for b in get_tree().get_nodes_in_group("breakable"):
 		if hit_done.has(b):
 			continue
@@ -1011,6 +1020,8 @@ func _use_power() -> void:
 			for f in get_tree().get_nodes_in_group("foes"):
 				if is_instance_valid(f) and absf(f.global_position.x - global_position.x) < 1000.0:
 					f.slow_t = 2.5 if f.get("is_boss") else 5.0
+					if f.get("is_boss"):
+						f.fraqueza("vazio")
 			for s in get_tree().get_nodes_in_group("enemy_shot"):
 				s.slow_t = 5.0
 		"reflexo":
@@ -1085,6 +1096,7 @@ func _use_power() -> void:
 				MF.spawn(level, hand, f.global_position + Vector2(0, -f.h * 0.5), Color(0.35, 1.0, 0.6), 0.45)
 				if f.get("is_boss"):
 					f.add_posture(40.0)
+					f.fraqueza("coleta")
 					continue
 				var tx: float = global_position.x + facing * 110.0
 				if not f.test_move(f.global_transform, Vector2(tx - f.global_position.x, -4.0)):
@@ -1138,6 +1150,7 @@ func _plunge_land() -> void:
 				f.stun_t = maxf(f.stun_t, 1.0)
 			else:
 				f.add_posture(30.0)
+				f.fraqueza("aereo")
 	for b in get_tree().get_nodes_in_group("breakable"):
 		if b.get_rect().intersects(Rect2(global_position + Vector2(-270, -200), Vector2(540, 220))):
 			b.hit_by("furia")
@@ -1157,6 +1170,8 @@ func absorbs(p: Vector2) -> bool:
 		hp += 1
 		hp_changed.emit()
 	gain_ki(8.0)
+	if level.get("boss") and is_instance_valid(level.boss):
+		level.boss.fraqueza("jade")
 	return true
 
 func _draw() -> void:
@@ -1245,7 +1260,7 @@ func take_damage(n: int, src_x: float, src: Node = null, heavy := false) -> void
 	if invuln > 0.0 or state == "dead" or locked:
 		return
 	var bs = level.get("boss")
-	if bs != null and is_instance_valid(bs) and bs.dead:
+	if bs != null and is_instance_valid(bs) and (bs.dead or bs.finalizando):
 		return   # o chefe já caiu: nada mais tira a vitória do jogador
 	if guarding and (src_x - global_position.x) * facing >= 0.0:
 		var front := global_position + Vector2(facing * 34.0, -78.0)

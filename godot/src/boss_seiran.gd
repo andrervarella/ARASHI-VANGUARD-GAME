@@ -65,6 +65,26 @@ func _exposto(dur: float) -> void:
 	spr.play_anim(_anim("exposto"), true, 0.8)
 	load("res://src/fx.gd").spawn(level, "spark", global_position + Vector2(0, -60), {"col": Color(0.85, 0.7, 1.0), "r": 130.0, "life": 0.4})
 
+# (v0.43) guarda aberta por "dur" segundos
+func _abre(dur: float) -> void:
+	_aviso = 0.0
+	_mergulhos = 0
+	if global_position.y < _gy() - 4.0:
+		create_tween().tween_property(self, "global_position:y", _gy(), 0.22)
+	_exposto(dur)
+
+# (v0.43) brecha de Seiran: alcance-o no céu. Três golpes no ar racham a coroa e ele cai.
+var _no_ar := 0
+func take_hit(dmg: int, dir: int, k: String) -> void:
+	super(dmg, dir, k)
+	if dead or finalizando or state in ["exposto", "mergulho", "intro"] or global_position.y > _gy() - 40.0:
+		return
+	_no_ar += 1
+	if _no_ar >= 3 and ganha_brecha(tr("COROA RACHADA!")):
+		_no_ar = 0
+	elif _no_ar < 3:
+		load("res://src/fx.gd").spawn(level, "text", global_position + Vector2(0, -h - 40), {"txt": "%d/3" % _no_ar, "col": Color(0.85, 0.7, 1.0), "life": 0.7})
+
 func ai(dt: float) -> void:
 	t += dt
 	_bob += dt

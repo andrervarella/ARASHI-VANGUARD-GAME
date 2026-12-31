@@ -377,6 +377,7 @@ func _draw() -> void:
 		draw_string_outline(font, bp + Vector2(0, -2), tr(boss_name), HORIZONTAL_ALIGNMENT_CENTER, bw2, _cabe(tr(boss_name), bw2, 16), 5, Color(0, 0, 0, 0.95))
 		draw_string(font, bp + Vector2(0, -2), tr(boss_name), HORIZONTAL_ALIGNMENT_CENTER, bw2, _cabe(tr(boss_name), bw2, 16), Color(1, 0.88, 0.7))
 		_bar(bp + Vector2(0, 6), Vector2(bw2, 12), float(boss.hp) / float(boss.hp_max) * boss_fill, Color(0.7, 0.05, 0.1), Color(1, 0.5, 0.2))
+		_fraqueza_hud(bp + Vector2(bw2 + 22.0, 12.0))
 		# postura: enche com aparos e golpes seguidos; cheia = chefe atordoado
 		var pf: float = float(boss.get("posture")) / float(boss.get("posture_max"))
 		var brk: bool = float(boss.get("broken_t")) > 0.0
@@ -464,6 +465,24 @@ func _draw() -> void:
 		if on:
 			draw_circle(bc, rad - 6.0, Color(ring.r, ring.g, ring.b, 0.30))
 		_icon(k, bc, rad, on)
+
+# (v0.43) fraqueza do chefe: "?" até o jogador descobrir, depois o ícone do poder
+func _fraqueza_hud(c: Vector2) -> void:
+	var FR = load("res://src/fraquezas.gd")
+	var q: String = boss.get("quem")
+	if not FR.DE.has(q):
+		return
+	var sabe: bool = FR.conhecida(q)
+	draw_circle(c, 17.0, Color(0.05, 0.02, 0.04, 0.8))
+	draw_arc(c, 17.0, 0, TAU, 32, GOLD if sabe else Color(0.6, 0.5, 0.4, 0.8), 2.0)
+	if sabe:
+		var ip := "res://assets/icons/%s.png" % FR.DE[q]
+		if not _icons.has(ip) and ResourceLoader.exists(ip):
+			_icons[ip] = load(ip)
+		if _icons.has(ip):
+			draw_texture_rect(_icons[ip], Rect2(c - Vector2(13, 13), Vector2(26, 26)), false)
+	else:
+		draw_string(Game.FONT_SERIF, c + Vector2(-17, 7), "?", HORIZONTAL_ALIGNMENT_CENTER, 34.0, 18, Color(1, 0.88, 0.6, 0.85))
 
 func _bar(p: Vector2, s: Vector2, f: float, col: Color, hi: Color) -> void:
 	f = clampf(f, 0.0, 1.0)

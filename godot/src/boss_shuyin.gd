@@ -60,6 +60,10 @@ func _exposta(dur: float) -> void:
 	spr.play_anim(_anim("exposta"), true, 0.8)
 	load("res://src/fx.gd").spawn(level, "spark", global_position + Vector2(0, -140), {"col": Color(1, 0.7, 0.85), "r": 130.0, "life": 0.4})
 
+# (v0.43) guarda aberta por "dur" segundos
+func _abre(dur: float) -> void:
+	_exposta(dur)
+
 func ai(dt: float) -> void:
 	t += dt
 	_bob += dt
@@ -123,9 +127,9 @@ func ai(dt: float) -> void:
 			velocity.x = 0.0
 			if t >= (0.9 if phase == 1 else 0.7):
 				telegraph_t = 0.0
-				_encanto()
 				state = "pos_encanto"
 				t = 0.0
+				_encanto()
 		"pos_encanto":
 			if t > 0.5:
 				state = "avanco_wind"
@@ -191,6 +195,10 @@ func _encanto() -> void:
 		get_tree().create_timer(k * 0.1).timeout.connect(func():
 			FX.spawn(level, "ring", global_position + Vector2(0, -110), {"col": Color(1, 0.45, 0.7), "r": 260.0 + k * 200.0, "life": 0.5}))
 	var p := player()
+	# (v0.43) brecha de Shuyin: rolar através da fumaça no instante exato. Ela não aceita ser ignorada.
+	if p and p.state == "roll" and absf(p.global_position.x - global_position.x) < 700.0:
+		ganha_brecha(tr("ENCANTO RECUSADO!"))
+		return
 	if p and absf(p.global_position.x - global_position.x) < 700.0 and p.invuln <= 0.0 and p.state != "roll":
 		p.apply_charm(3.0 if phase == 1 else 2.0)
 

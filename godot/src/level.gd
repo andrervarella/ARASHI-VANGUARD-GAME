@@ -646,6 +646,7 @@ func _draw() -> void:
 			draw_line(r.position + Vector2(30 + k * 60, 5), r.position + Vector2(30 + k * 60, 17), Color(0.2, 0.11, 0.07), 2.0)
 		draw_line(r.position + Vector2(8, 22), r.position + Vector2(8, 60), Color(0.45, 0.35, 0.25), 3.0)
 		draw_line(r.position + Vector2(r.size.x - 8, 22), r.position + Vector2(r.size.x - 8, 60), Color(0.45, 0.35, 0.25), 3.0)
+	_draw_rachas()
 	_draw_actor_shadows()
 	for rf in _refugees:
 		var tx: Texture2D = rf[1]
@@ -899,6 +900,14 @@ func _process(dt: float) -> void:
 	_update_bg()
 	_sync_cela()
 	queue_redraw()
+	for r in _rachas:
+		r["t"] += dt
+	if not _rachas.is_empty() and _rachas[0]["t"] > 5.0:
+		_rachas.pop_front()
+	for q in _sacudidas:
+		q[3] += dt
+	if not _sacudidas.is_empty() and _sacudidas[0][3] > 2.2:
+		_sacudidas.pop_front()
 	if _shake > 0.0:
 		_shake = maxf(0.0, _shake - 40.0 * dt)
 		cam.offset = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * _shake
@@ -971,13 +980,63 @@ func _fell() -> void:
 		player.global_position = Vector2(_safe_x - 60.0 * player.facing, GY - 4.0)
 		player.invuln = 1.2
 
+const IMP_FX := preload("res://src/impacto.gd")
+# (v0.43) o chão racha nos golpes pesados: marcas que somem sozinhas (no máximo 6)
+var _rachas: Array = []
+func racha(x: float, forca := 1.0) -> void:
+	if ground_at(x) > 5000.0:
+		return
+	var ramos := []
+	for i in range(5):
+		var pts := PackedVector2Array([Vector2.ZERO])
+		var d := lerpf(-1.0, 1.0, i / 4.0)
+		var p := Vector2.ZERO
+		for j in range(4):
+			p += Vector2(d * randf_range(14.0, 30.0) * forca + randf_range(-5, 5), randf_range(2.0, 9.0))
+			pts.append(p)
+		ramos.append(pts)
+	_rachas.append({"x": x, "t": 0.0, "r": ramos})
+	if _rachas.size() > 6:
+		_rachas.pop_front()
+	sacode(x, 520.0 * forca, 1.0)
+
+func _draw_rachas() -> void:
+	for r in _rachas:
+		var a := clampf((5.0 - r["t"]) / 1.5, 0.0, 1.0)
+		for pts in r["r"]:
+			draw_set_transform(Vector2(r["x"], GY + 2.0))
+			draw_polyline(pts, Color(0.02, 0.01, 0.02, 0.9 * a), 5.0)
+			draw_polyline(pts, Color(1.0, 0.55, 0.2, 0.8 * maxf(0.0, 1.0 - r["t"] * 1.6)), 2.0)
+	draw_set_transform(Vector2.ZERO)
+
+# (v0.43) cenário que reage: lanternas, bandeiras e palha perto do impacto balançam
+var _sacudidas: Array = []
+func sacode(x: float, raio: float, forca: float) -> void:
+	_sacudidas.append([x, raio, forca, 0.0])
+	if _sacudidas.size() > 5:
+		_sacudidas.pop_front()
+
+func balanco(x: float) -> float:
+	var s := 0.0
+	for q in _sacudidas:
+		var d := absf(x - q[0])
+		if d < q[1]:
+			s += sin(q[3] * 13.0 - d * 0.01) * exp(-q[3] * 2.4) * q[2] * (1.0 - d / q[1])
+	return clampf(s, -1.5, 1.5)
+
 func shake(a: float) -> void:
 	_shake = maxf(_shake, a)
 
+func _no_final() -> bool:
+	return boss != null and is_instance_valid(boss) and boss.get("finalizando") == true
+
 func hitstop(t: float) -> void:
+	if _no_final():
+		return   # o golpe final cuida do próprio tempo
 	Engine.time_scale = 0.08
 	await get_tree().create_timer(t, true, false, true).timeout
-	Engine.time_scale = 1.0
+	if not _no_final():
+		Engine.time_scale = 1.0
 
 func toast(t: String) -> void:
 	if OS.get_cmdline_user_args().has("--gravar"):
@@ -1936,6 +1995,10 @@ func _start_arena() -> void:
 	if not Game.em_desafio() and n_mortes >= 3 and n_mortes % 3 == 0 and LV_D().has("dica_" + ch):
 		await say("dica_" + ch)
 	# (v0.31) ajuda honesta: a partir da 3ª queda no mesmo chefe, ele começa ferido (-20% de vida)
+	# (v0.43) pista da fraqueza: só depois de cair uma vez e só para quem já tem o poder certo
+	var FR = load("res://src/fraquezas.gd")
+	if not Game.em_desafio() and n_mortes >= 1 and FR.PISTA.has(ch) and not FR.conhecida(ch) and Game.data["poderes"].has(FR.DE[ch]):
+		banner(tr(FR.PISTA[ch]))
 	if n_mortes >= 3 and Game.dif() != "lenda" and not Game.em_desafio() and boss.get("hp_max") != null:
 		boss.hp = maxi(1, int(round(float(boss.hp_max) * 0.8)))
 		toast(tr("Cada queda te ensinou algo: o demônio começa ferido."))

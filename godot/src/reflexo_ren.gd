@@ -48,6 +48,8 @@ func _physics_process(dt: float) -> void:
 				continue
 			if r.intersects(f.hurt_rect()):
 				_done[f] = true
+				if f.get("is_boss"):
+					f.fraqueza("reflexo")
 				f.take_hit(maxi(1, int(ren.atk_dmg) - 1), ren.facing, "katana")
 				load("res://src/fx.gd").spawn(level, "spark", r.get_center(), {"col": Color(0.8, 0.55, 1.0), "r": 70.0, "life": 0.2})
 	elif ren.state != "attack":

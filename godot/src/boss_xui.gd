@@ -45,6 +45,56 @@ func on_hurt() -> void:
 		if level.has_method("carmesim_awaken"):
 			level.carmesim_awaken()
 
+# (v0.43) guarda aberta por "dur" segundos
+func _abre(dur: float) -> void:
+	state = "tired"
+	t = (2.0 if phase == 1 else 1.5) - dur
+	velocity.x = 0.0
+	spr.play_anim("idle", true, 0.35)
+
+# (v0.43) brecha de Xui: um prato podre cai perto do Ren; golpeado, voa para a boca aberta do glutão
+func _prato() -> void:
+	var p := player()
+	if p == null or not get_tree().get_nodes_in_group("prato").is_empty():
+		return
+	var a = load("res://src/alvo.gd").new()
+	a.level = level
+	a.size = Vector2(74, 74)
+	a.vida = 4.2
+	a.add_to_group("prato")
+	var lado := 1.0 if global_position.x > p.global_position.x else -1.0
+	a.position = Vector2(clampf(p.global_position.x + lado * 100.0, level.arena_x0 + 70.0, level.arena_x1 - 70.0), level.GY - 700.0)
+	a.desenha = _desenha_prato
+	level.add_child(a)
+	a.create_tween().tween_property(a, "position:y", level.GY, 0.55).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	a.quebrou.connect(_arremessa_prato.bind(a))
+
+func _desenha_prato(a: Node2D) -> void:
+	var c := Vector2(0, -32)
+	a.draw_circle(c, 27.0, Color(0.1, 0.06, 0.03))
+	a.draw_circle(c, 24.0, Color(0.45, 0.6, 0.18))
+	a.draw_circle(c + Vector2(-8, -7), 8.0, Color(0.72, 0.85, 0.35))
+	for i in range(4):
+		var g: float = a.t * 2.0 + i * 1.57
+		a.draw_circle(c + Vector2(cos(g) * 15.0, sin(g) * 12.0), 3.5, Color(0.3, 0.12, 0.35))
+	for i in range(3):
+		var y := fmod(a.t * 30.0 + i * 16.0, 48.0)
+		a.draw_circle(c + Vector2(sin(a.t * 3.0 + i) * 9.0, -28.0 - y), 5.0, Color(0.55, 0.8, 0.3, 0.45 * (1.0 - y / 48.0)))
+
+func _arremessa_prato(a: Node2D) -> void:
+	var b := Node2D.new()
+	b.position = a.global_position
+	b.z_index = 23
+	b.set_script(load("res://src/voador.gd"))
+	b.cor = Color(0.5, 0.7, 0.2)
+	b.alvo = self
+	b.chegou.connect(func():
+		if not dead:
+			hp = maxi(1, hp - 2)
+			Game.sfx_voz("xui", "hurt", "boss_hurt", 0.0)
+			ganha_brecha(tr("ENGOLIU PODRE!"), 2.6))
+	level.add_child(b)
+
 func ai(dt: float) -> void:
 	t += dt
 	if phase == 2 and state != "intro":
@@ -66,6 +116,7 @@ func ai(dt: float) -> void:
 				_did = false
 				if _cycle % 2 == 1:
 					state = "breath"
+					_prato()
 					spr.play_anim("breath", true, 1.0)
 					Game.sfx_voz("xui", "laugh", "xui_laugh", -6.0)
 				else:

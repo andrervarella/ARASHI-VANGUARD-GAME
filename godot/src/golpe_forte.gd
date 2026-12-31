@@ -21,6 +21,19 @@ static func spawn(parent: Node, pos: Vector2, d: int, n: int) -> void:
 	g.z_index = 24
 	parent.add_child(g)
 
+# (v0.43) golpe final dos chefes: as duas pinceladas na cor do demônio e, se o corte foi perfeito, o ideograma do pecado
+var letra := "嵐"
+var tinta: Variant = null
+static func final(parent: Node, pos: Vector2, d: int, ideo: String, cor: Color) -> void:
+	var g = load("res://src/golpe_forte.gd").new()
+	g.nivel = 2
+	g.dir = d
+	g.letra = ideo
+	g.tinta = cor
+	g.position = pos
+	g.z_index = 24
+	parent.add_child(g)
+
 func _ready() -> void:
 	if _tx == null:
 		_tx = load("res://assets/fx/pincel.png")
@@ -38,7 +51,7 @@ func _ready() -> void:
 	_brilho.draw.connect(func():
 		var k := t / vida
 		var r: float = [90.0, 130.0, 210.0][nivel] * (0.7 + 0.5 * k)
-		var c: Color = CORES[nivel]
+		var c: Color = tinta if tinta != null else CORES[nivel]
 		_brilho.draw_texture_rect(_bx, Rect2(-r, -r, r * 2, r * 2), false, Color(c.r, c.g, c.b, 0.75 * (1.0 - k) * (1.0 - k))))
 	add_child(_brilho)
 
@@ -65,16 +78,16 @@ func _traco(ang: float, comp: float, larg: float, atraso: float, cor: Color) -> 
 
 func _draw() -> void:
 	var k := t / vida
-	var cor: Color = CORES[nivel]
-	if nivel == 2:
+	var cor: Color = tinta if tinta != null else CORES[nivel]
+	if nivel == 2 and letra != "":
 		var tam := 200
 		var font := Game.FONT_SERIF
 		var s := 1.5 - 0.5 * minf(1.0, k * 6.0)
 		var a := minf(1.0, k * 8.0) * minf(1.0, (1.0 - k) * 2.5)
 		var off := Vector2(-tam * 0.5, tam * 0.36)
 		draw_set_transform(Vector2(0, -150), -0.06, Vector2(s, s))
-		draw_string_outline(font, off, "嵐", HORIZONTAL_ALIGNMENT_LEFT, -1, tam, 16, Color(0.04, 0.0, 0.01, 0.8 * a))
-		draw_string(font, off, "嵐", HORIZONTAL_ALIGNMENT_LEFT, -1, tam, Color(cor.r, cor.g, cor.b, a))
+		draw_string_outline(font, off, letra, HORIZONTAL_ALIGNMENT_LEFT, -1, tam, 16, Color(0.04, 0.0, 0.01, 0.8 * a))
+		draw_string(font, off, letra, HORIZONTAL_ALIGNMENT_LEFT, -1, tam, Color(cor.r, cor.g, cor.b, a))
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	_traco(-0.5, [260.0, 380.0, 540.0][nivel], [44.0, 62.0, 84.0][nivel], 0.0, cor)
 	if nivel == 2:

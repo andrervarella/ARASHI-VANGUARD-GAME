@@ -57,6 +57,17 @@ func _medita() -> void:
 	velocity.x = 0.0
 	spr.play_anim(_anim("medita"), true, 0.8)
 
+# (v0.43) guarda aberta por "dur" segundos
+func _abre(dur: float) -> void:
+	_medita()
+	t = (2.6 if phase == 1 else 1.9) - dur
+
+# (v0.43) brecha de Wu: na meditação, golpe comum mal o incomoda; golpe forte o acorda tonto
+func take_hit(dmg: int, dir: int, k: String) -> void:
+	if state == "medita" and brecha_t <= 0.0 and (k in ["carga", "anti"] or dmg >= 3) and k != "teste":
+		ganha_brecha(tr("ACORDADO À FORÇA!"))
+	super(dmg, dir, k)
+
 func ai(dt: float) -> void:
 	t += dt
 	_bob += dt

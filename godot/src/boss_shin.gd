@@ -83,6 +83,20 @@ func _exposto(dur: float) -> void:
 	spr.play_anim(_anim("cansado"), true, 0.7)
 	load("res://src/fx.gd").spawn(level, "spark", global_position + Vector2(0, -140), {"col": Color(1, 0.8, 0.5), "r": 140.0, "life": 0.4})
 
+# (v0.43) guarda aberta por "dur" segundos
+func _abre(dur: float) -> void:
+	_exposto(dur)
+
+# (v0.43) Shin-Oni é fraco ao poder que quebra o pecado que ele está usando agora
+var _agora: Array = []
+func _fraco_a(p: String) -> bool:
+	if state != "pecado":
+		return false
+	for pk in _agora:
+		if FRAQ.PECADO.get(pk, "") == p:
+			return true
+	return false
+
 func ai(dt: float) -> void:
 	t += dt
 	_aura_t = maxf(0.0, _aura_t - dt)
@@ -220,6 +234,7 @@ func _escolhe_pecados() -> void:
 			_pecados = PECADOS.keys()
 			_pecados.shuffle()
 		lista.append(_pecados.pop_front())
+	_agora = lista.duplicate()
 	var nomes := []
 	for pk in lista:
 		nomes.append(tr(PECADOS[pk]["nome"]))

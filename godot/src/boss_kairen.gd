@@ -56,6 +56,26 @@ func _recolhe() -> void:
 	velocity.x = 0.0
 	spr.play_anim(_anim("recolhe"), true, 0.8)
 
+# (v0.43) guarda aberta por "dur" segundos
+func _abre(dur: float) -> void:
+	no_push = false
+	spr.position.y = 0.0
+	_recolhe()
+	t = (2.3 if phase == 1 else 1.7) - dur
+
+# (v0.43) brecha de Kairen: rebata uma relíquia com a katana e a ganância o obriga a catá-la
+func reliquia_rebatida(de: Vector2) -> void:
+	var b := Node2D.new()
+	b.position = de
+	b.z_index = 23
+	b.set_script(load("res://src/voador.gd"))
+	b.cor = Color(0.95, 0.75, 0.25)
+	b.alvo = self
+	b.chegou.connect(func():
+		if not dead:
+			ganha_brecha(tr("A RELÍQUIA CAIU!")))
+	level.add_child(b)
+
 func ai(dt: float) -> void:
 	t += dt
 	_bob += dt
@@ -98,9 +118,9 @@ func ai(dt: float) -> void:
 			face_player()
 			if t >= 0.65:
 				telegraph_t = 0.0
-				_maos()
 				state = "pausa"
 				t = 0.0
+				_maos()
 		"pausa":
 			velocity.x = 0.0
 			if t > 0.6:
@@ -182,6 +202,9 @@ func _arremesso_wind() -> void:
 
 # Mãos espectrais: viajam rente ao chão e à altura do peito; a fase 2 manda uma terceira por cima
 func _maos() -> void:
+	# miragem do Véu da Ilusão em cena: as mãos agarram o vazio
+	if not get_tree().get_nodes_in_group("isca").is_empty() and fraqueza("ilusao"):
+		return
 	var src := global_position + Vector2(facing * 60.0, 0)
 	var MF = load("res://src/mao_fx.gd")
 	var alturas := [-95.0, -40.0] if phase == 1 else [-95.0, -40.0, -170.0]
