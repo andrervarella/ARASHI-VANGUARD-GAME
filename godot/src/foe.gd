@@ -342,7 +342,7 @@ func _physics_process(dt: float) -> void:
 			velocity.x = move_toward(velocity.x, (signf(dx) * 90.0 if absf(dx) > 50.0 else 0.0), 900.0 * dt)
 			facing = 1 if dx > 0.0 else -1
 			spr.set_facing(facing)
-			spr.self_modulate = Color(1.0, 0.7, 0.85)
+			spr.self_modulate = isca.get("tom") if isca.get("tom") != null else Color(1.0, 0.7, 0.85)
 			if spr.has_anim("walk"):
 				spr.play_anim("walk")
 		else:

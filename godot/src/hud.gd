@@ -23,6 +23,10 @@ var power_down := false
 var guard_down := false
 var dash_down := false
 var dash_pressed := false
+var luke_down := false
+var luke_pressed := false
+var _luke_prev := false
+var _luke_tex: Texture2D
 var _dash_prev := false
 var guard_pressed := false
 var _guard_prev := false
@@ -100,6 +104,8 @@ func _layout() -> void:
 		"power": {"pos": Vector2((atk.x + jmp.x) / 2.0 - 8.0, h - 160.0), "r": 34.0},
 		"guard": {"pos": Vector2(atk.x - 86.0, h - 170.0), "r": 32.0},
 		"dash": {"pos": Vector2(jmp.x + 32.0, h - 164.0), "r": 32.0},
+		# (v0.43) Luke: do lado esquerdo, acima do direcional, ao alcance do mesmo polegar
+		"luke": {"pos": Vector2(STICK_C.x + 58.0, STICK_C.y - STICK_R - 44.0), "r": 27.0},
 		"kick": {"pos": Vector2(atk.x - ra * 2.0 - 12.0, h - MARGIN - ra + 4.0), "r": 36.0},
 	}
 
@@ -111,8 +117,12 @@ func _pause_rect() -> Rect2:
 	return Rect2(Vector2(vs.x - 64, 8), Vector2(52, 44))
 
 # botões que ainda não existem para o jogador: poder (antes do 1º demônio) e arranque (antes do Vale das Torii)
+func _luke():
+	var lv = player.level if player and player.get("level") != null else null
+	return lv.luke if lv and lv.get("luke") != null and is_instance_valid(lv.luke) else null
+
 func _oculto(k: String) -> bool:
-	return (k == "power" and Game.data["poderes"].is_empty()) or (k == "dash" and not (player and player.has_method("pode_arrancar") and player.pode_arrancar()))
+	return (k == "luke" and (_luke() == null or not player.has_method("pode_arrancar") or not player.pode_arrancar() or player.level.D.get("hub", false))) or (k == "power" and Game.data["poderes"].is_empty()) or (k == "dash" and not (player and player.has_method("pode_arrancar") and player.pode_arrancar()))
 
 func _button_at(p: Vector2) -> String:
 	var best := ""
@@ -178,6 +188,7 @@ func _process(_dt: float) -> void:
 	var gd := false
 	var kk := false
 	var ds := false
+	var lk := false
 	for idx in _fingers:
 		match _fingers[idx]:
 			"jump": j = true
@@ -186,6 +197,7 @@ func _process(_dt: float) -> void:
 			"power": pw = true
 			"guard": gd = true
 			"dash": ds = true
+			"luke": lk = true
 	var v := _stick_vec if _stick_finger != -1 else _demo_vec
 	var dead := STICK_R * 0.30
 	var l := v.x < -dead
@@ -217,6 +229,7 @@ func _process(_dt: float) -> void:
 		if Input.is_joy_button_pressed(d, JOY_BUTTON_B): kk = true
 		if Input.is_joy_button_pressed(d, JOY_BUTTON_RIGHT_SHOULDER) or Input.get_joy_axis(d, JOY_AXIS_TRIGGER_RIGHT) > 0.5: gd = true
 		if Input.get_joy_axis(d, JOY_AXIS_TRIGGER_LEFT) > 0.5: ds = true
+		if Input.is_joy_button_pressed(d, JOY_BUTTON_RIGHT_STICK) or Input.is_joy_button_pressed(d, JOY_BUTTON_BACK): lk = true
 		var lb := Input.is_joy_button_pressed(d, JOY_BUTTON_LEFT_SHOULDER)
 		if lb and not _lb_prev:
 			power_cycle_requested.emit()
@@ -234,6 +247,7 @@ func _process(_dt: float) -> void:
 	if Input.is_key_pressed(KEY_U) or Input.is_key_pressed(KEY_Z): kk = true
 	if Input.is_key_pressed(KEY_L) or Input.is_key_pressed(KEY_V): gd = true
 	if Input.is_key_pressed(KEY_E) or (Input.is_key_pressed(KEY_CTRL) and not OS.has_feature("web")): ds = true
+	if Input.is_key_pressed(KEY_R): lk = true
 	var q := Input.is_key_pressed(KEY_Q)
 	if q and not _q_prev:
 		power_cycle_requested.emit()
@@ -298,6 +312,11 @@ func _process(_dt: float) -> void:
 	dash_pressed = ds and not _dash_prev
 	_dash_prev = ds
 	dash_down = ds
+	luke_pressed = lk and not _luke_prev
+	_luke_prev = lk
+	luke_down = lk
+	if luke_pressed and not _oculto("luke") and player and not player.locked:
+		_luke().mandar()
 	_sl = l
 	_sr = r
 	_sd = dn
@@ -440,7 +459,10 @@ func _draw() -> void:
 	for k in BTN:
 		if _oculto(k):
 			continue
-		var on: bool = {"jump": jump_down, "attack": attack_down, "power": power_down, "guard": guard_down, "kick": kick_down, "dash": dash_down}[k]
+		var on: bool = {"jump": jump_down, "attack": attack_down, "power": power_down, "guard": guard_down, "kick": kick_down, "dash": dash_down, "luke": luke_down}[k]
+		if k == "luke":
+			_draw_luke(on)
+			continue
 		var bc: Vector2 = BTN[k]["pos"]
 		var rad: float = BTN[k]["r"] * (0.94 if on else 1.0)
 		var ring := RED
@@ -483,6 +505,28 @@ func _fraqueza_hud(c: Vector2) -> void:
 			draw_texture_rect(_icons[ip], Rect2(c - Vector2(13, 13), Vector2(26, 26)), false)
 	else:
 		draw_string(Game.FONT_SERIF, c + Vector2(-17, 7), "?", HORIZONTAL_ALIGNMENT_CENTER, 34.0, 18, Color(1, 0.88, 0.6, 0.85))
+
+# botão do Luke: o retrato dele no aro dourado; escurece e enche de novo durante a espera
+func _draw_luke(on: bool) -> void:
+	var c: Vector2 = BTN["luke"]["pos"]
+	var r: float = BTN["luke"]["r"] * (0.93 if on else 1.0)
+	if _luke_tex == null:
+		_luke_tex = load("res://assets/portraits/luke.jpg")
+	var lk = _luke()
+	var f := 1.0 if lk == null or lk.pronto() else clampf(1.0 - lk.cd / lk.ESPERA, 0.0, 1.0)
+	if lk and lk._ordem != "":
+		f = 0.0
+	var pts := PackedVector2Array()
+	var uv := PackedVector2Array()
+	for i in range(28):
+		var a := TAU * i / 28.0
+		pts.append(c + Vector2(cos(a), sin(a)) * r)
+		uv.append(Vector2(0.5, 0.5) + Vector2(cos(a), sin(a)) * 0.5)
+	draw_circle(c + Vector2(0, 3), r + 4.0, Color(0, 0, 0, 0.4))
+	var br := 1.0 if f >= 1.0 else 0.42
+	draw_colored_polygon(pts, Color(br, br, br, 0.95), uv, _luke_tex)
+	draw_arc(c, r + 1.5, 0, TAU, 40, Color(0.25, 0.15, 0.08), 6.0)
+	draw_arc(c, r + 1.5, -PI / 2.0, -PI / 2.0 + TAU * f, 40, GOLD if f < 1.0 else Color(1, 0.85, 0.45), 3.5)
 
 func _bar(p: Vector2, s: Vector2, f: float, col: Color, hi: Color) -> void:
 	f = clampf(f, 0.0, 1.0)
@@ -541,9 +585,9 @@ func _dica_teclas(vs: Vector2) -> void:
 	if player == null or not (player.level.level_id in ["masmorra", "ferreiros", "torii"]):
 		return
 	var pad := not Input.get_connected_joypads().is_empty()
-	var t := tr("A/D andar · S agachar · ESPAÇO pular · J espada · U chute · L defesa · K poder · Q trocar poder · E arranque · ESC pausa")
+	var t := tr("A/D andar · S agachar · ESPAÇO pular · J espada · U chute · L defesa · K poder · Q trocar poder · E arranque · R Luke · ESC pausa")
 	if pad:
-		t = tr("X espada · B chute · A pular · RB defesa · Y poder · LB trocar poder · LT arranque · START pausa")
+		t = tr("X espada · B chute · A pular · RB defesa · Y poder · LB trocar poder · LT arranque · SELECT Luke · START pausa")
 	var font := Game.FONT_SANS
 	var tam := _cabe(t, vs.x - 40.0, 13)
 	draw_string_outline(font, Vector2(20, vs.y - 12), t, HORIZONTAL_ALIGNMENT_CENTER, vs.x - 40.0, tam, 5, Color(0, 0, 0, 0.85))

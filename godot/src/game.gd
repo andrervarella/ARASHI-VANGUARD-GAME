@@ -195,14 +195,14 @@ func voz_path(story_id: String, n: int) -> String:
 	return "res://assets/voz/%s/%s_%d.ogg" % [lang, story_id, n]
 
 const ITEMS := {
-	"coracao": {"nome": "Coração de Brasa", "desc": "+3 de vida máxima.", "cor": Color(0.95, 0.35, 0.2)},
+	"coracao": {"nome": "Coração de Brasa", "desc": "+2 de vida máxima. Com 3 de vida ou menos, cada golpe de Ren queima: +1 de dano.", "cor": Color(0.95, 0.35, 0.2)},
 	"pena": {"nome": "Pena de Corvo", "desc": "Pulo duplo no ar.", "cor": Color(0.45, 0.4, 0.6)},
-	"fio": {"nome": "Fio Temperado", "desc": "Todos os golpes causam +1 de dano.", "cor": Color(0.85, 0.85, 0.95)},
+	"fio": {"nome": "Fio Temperado", "desc": "O último golpe do combo solta uma onda cortante que atravessa a tela.", "cor": Color(0.85, 0.85, 0.95)},
 	"omamori": {"nome": "Omamori Vermelho", "desc": "Uma vez por vida, volta com metade da vida.", "cor": Color(0.9, 0.15, 0.2)},
-	"sandalia": {"nome": "Sandálias do Vento", "desc": "Corre 15% mais rápido.", "cor": Color(0.5, 0.85, 0.75)},
+	"sandalia": {"nome": "Sandálias do Vento", "desc": "O arranque deixa um rastro de fogo que queima quem pisar.", "cor": Color(0.5, 0.85, 0.75)},
 	"sino": {"nome": "Sino do Templo", "desc": "A Ruptura enche 50% mais rápido.", "cor": Color(0.95, 0.8, 0.35)},
 	# Wu (Preguiça)
-	"contas": {"nome": "Rosário de Sinos", "desc": "Chutes causam +1 de dano.", "cor": Color(0.85, 0.8, 0.7)},
+	"contas": {"nome": "Rosário de Sinos", "desc": "O terceiro chute seguido ecoa como um sino e atordoa quem estiver perto.", "cor": Color(0.85, 0.8, 0.7)},
 	"incensario": {"nome": "Incensário da Apatia", "desc": "Imune à névoa lenta. Levar dano não tira Ruptura.", "cor": Color(0.62, 0.42, 0.85)},
 	"sandalia_nevoa": {"nome": "Sandálias da Névoa", "desc": "O rolamento vai mais longe e a esquiva perfeita fica mais fácil.", "cor": Color(0.7, 0.6, 0.9)},
 	# Kairen (Avareza)
@@ -215,12 +215,12 @@ const ITEMS := {
 	"anel_imitacao": {"nome": "Anel da Imitação", "desc": "O Reflexo do Ferreiro dura o dobro.", "cor": Color(0.85, 0.65, 0.95)},
 	# Shuyin (Luxúria)
 	"leque_rubro": {"nome": "Leque do Encanto Rubro", "desc": "Golpes em inimigos tontos ou encantados causam o dobro de dano.", "cor": Color(0.95, 0.25, 0.45)},
-	"colar_protetor": {"nome": "Colar Protetor", "desc": "Uma vez por vida, um golpe que derrubaria Ren o deixa com 1 de vida.", "cor": Color(0.95, 0.75, 0.4)},
+	"colar_protetor": {"nome": "Colar Protetor", "desc": "Depois de 9 segundos sem apanhar, um véu de luz segura o próximo golpe.", "cor": Color(0.95, 0.75, 0.4)},
 	"manto_ocultador": {"nome": "Manto Ocultador", "desc": "Imune ao encanto (esquerda e direita trocadas) e o Véu da Ilusão dura o dobro.", "cor": Color(0.85, 0.45, 0.7)},
 	# Seiran (Soberba)
 	"espada_superior": {"nome": "Espada Superior", "desc": "Golpes da katana dados no ar causam +2 de dano.", "cor": Color(0.8, 0.8, 1.0)},
-	"coroa_pontas": {"nome": "Coroa de Pontas", "desc": "+2 de vida máxima. Cada aparo perfeito enche +10 de Ruptura.", "cor": Color(0.95, 0.8, 0.35)},
-	"manto_alado": {"nome": "Manto Alado", "desc": "Um pulo extra no ar (soma com a Pena de Corvo).", "cor": Color(0.6, 0.45, 0.95)},
+	"coroa_pontas": {"nome": "Coroa de Pontas", "desc": "Quem fere Ren de perto leva 2 de dano de volta. Aparo perfeito: +10 de Ruptura.", "cor": Color(0.95, 0.8, 0.35)},
+	"manto_alado": {"nome": "Manto Alado", "desc": "Segurar PULAR na descida faz Ren planar. Golpes no ar o mantêm suspenso.", "cor": Color(0.6, 0.45, 0.95)},
 }
 
 # Trio exclusivo de cada chefe: Força · Defesa · Técnica/Mobilidade (T-013, docs/10).
@@ -233,6 +233,31 @@ const TRIOS := {
 	"shuyin": ["leque_rubro", "colar_protetor", "manto_ocultador"],
 	"seiran": ["espada_superior", "coroa_pontas", "manto_alado"],
 }
+# (v0.43) Famílias: dois itens da mesma família acordam um efeito extra. Cada trio de chefe mistura famílias.
+const FAMILIAS := {
+	"brasa": {"nome": "Família da Brasa", "desc": "O golpe carregado enche duas vezes mais rápido.", "cor": Color(1.0, 0.5, 0.2), "itens": ["fio", "luva", "leque_rubro", "espada_superior"]},
+	"escudo": {"nome": "Família do Escudo", "desc": "Ren entra na luta contra um demônio protegido do primeiro golpe.", "cor": Color(1.0, 0.82, 0.4), "itens": ["coracao", "omamori", "incensario", "talisma", "colar_protetor", "coroa_pontas"]},
+	"vento": {"nome": "Família do Vento", "desc": "Um segundo arranque no ar.", "cor": Color(0.55, 0.9, 0.85), "itens": ["sandalia", "pena", "sandalia_nevoa", "manto_alado"]},
+	"sino": {"nome": "Família do Sino", "desc": "O aparo perfeito toca um sino que atordoa todos por perto.", "cor": Color(0.95, 0.8, 0.35), "itens": ["sino", "contas", "anel"]},
+	"espelho": {"nome": "Família do Espelho", "desc": "A esquiva perfeita deixa um reflexo que luta por 4 segundos.", "cor": Color(0.7, 0.55, 1.0), "itens": ["espelho_obsidiana", "manto_reflexo", "anel_imitacao", "manto_ocultador"]},
+}
+
+func familia_de(item: String) -> String:
+	for f in FAMILIAS:
+		if FAMILIAS[f]["itens"].has(item):
+			return f
+	return ""
+
+func na_familia(f: String) -> int:
+	var n := 0
+	for k in FAMILIAS[f]["itens"]:
+		if has_item(k):
+			n += 1
+	return n
+
+func familia_ativa(f: String) -> bool:
+	return na_familia(f) >= 2
+
 const POWERS := {
 	"": {"nome": "Ren", "desc": "Forma base.", "cor": Color(0.70, 0.05, 0.12), "custo": 0},
 	"furia": {"nome": "Golpe da Fúria", "desc": "Investida em brasa que atravessa inimigos e quebra paredes rachadas. (poder de Baku)", "cor": Color(1.0, 0.42, 0.05), "custo": 40},
@@ -376,7 +401,7 @@ func has_item(k: String) -> bool:
 	return data["itens"].has(k)
 
 func hp_max() -> int:
-	return 10 + (6 if dif() == "historia" else 0) + (3 if has_item("coracao") else 0) + (2 if has_item("coroa_pontas") else 0) + int(data.get("vida_extra", 0))
+	return 10 + (6 if dif() == "historia" else 0) + (2 if has_item("coracao") else 0) + int(data.get("vida_extra", 0))
 
 # (v0.34) retrato do Ren: a cicatriz só existe depois do ferimento de Baku (história "cicatriz").
 # No prólogo e na lembrança do portão, o rosto ainda está limpo.

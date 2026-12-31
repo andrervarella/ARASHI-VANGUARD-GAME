@@ -20,7 +20,8 @@ var mat: ShaderMaterial
 var hp := 10
 var ki := 40.0
 var charm_t := 0.0            # encanto de Shuyin: esquerda e direita trocadas (nunca o pulo)
-var colar_usado := false
+var veu := false              # (v0.43) véu de luz: segura o próximo golpe (Colar Protetor / Família do Escudo)
+var _sem_apanhar := 0.0
 var _plunge := false          # Queda do Monarca (poder de Seiran)
 var _plunge_t := 0.0
 var facing := 1
@@ -77,7 +78,8 @@ const ARR_VEL := 1080.0
 const ARR_ESPERA := 0.40
 var arr_t := 0.0
 var arr_cd := 0.0
-var arr_ar := true
+var arr_ar := 1               # arranques no ar que ainda restam
+var _fogo_ja := {}
 var arr_buf := 0.0
 var impulso := false          # pulou no meio do arranque: leva a velocidade para o ar
 var levou_dano := false       # para a conquista "Intocável" (zerado quando a luta com o chefe começa)
@@ -208,10 +210,10 @@ func gain_ki(v: float) -> void:
 	ki = clampf(ki + v, 0.0, 100.0)
 
 func dmg_bonus() -> int:
-	return (1 if Game.has_item("fio") else 0) + (2 if carmesim else 0)
+	return (1 if Game.has_item("coracao") and hp <= 3 else 0) + (2 if carmesim else 0)
 
 func speed() -> float:
-	return SPEED * (1.15 if Game.has_item("sandalia") else 1.0) * (1.2 if carmesim else 1.0) * (0.5 if slow_t > 0.0 else 1.0)
+	return SPEED * (1.2 if carmesim else 1.0) * (0.5 if slow_t > 0.0 else 1.0)
 
 # névoa da apatia: o Incensário da Apatia deixa Ren imune
 func apply_slow(t: float) -> void:
@@ -304,7 +306,8 @@ func _start_arranque(dir: float) -> void:
 	arr_cd = ARR_ESPERA
 	arr_buf = 0.0
 	if not is_on_floor():
-		arr_ar = false
+		arr_ar -= 1
+	_fogo_ja = {}
 	guarding = false
 	impulso = false
 	spr.position.y = 0.0
@@ -365,6 +368,14 @@ func _physics_process(dt: float) -> void:
 	set_collision_mask_value(3, drop_t <= 0.0)
 	if not carmesim:
 		gain_ki(1.0 * dt)
+	if Game.has_item("colar_protetor") and not veu and state != "dead":
+		_sem_apanhar += dt
+		if _sem_apanhar >= 9.0:
+			veu = true
+			Game.sfx("powerup", -14.0)
+	if veu or _veu_desenhado:
+		_veu_desenhado = veu
+		queue_redraw()
 	if jade_t > 0.0:
 		jade_t -= dt
 		queue_redraw()
@@ -373,10 +384,10 @@ func _physics_process(dt: float) -> void:
 	var on_floor := is_on_floor()
 	if on_floor:
 		coyote = 0.1
-		arr_ar = true
+		arr_ar = 2 if Game.familia_ativa("vento") else 1
 		if velocity.y >= 0.0:
 			impulso = false
-		air_jumps = (1 if Game.has_item("pena") else 0) + (1 if Game.has_item("manto_alado") else 0)
+		air_jumps = (1 if Game.has_item("pena") else 0)
 		if _plunge and _plunge_t > 0.2:
 			_plunge_land()
 	else:
@@ -437,6 +448,13 @@ func _physics_process(dt: float) -> void:
 			move_and_slide()
 			if Engine.get_physics_frames() % 2 == 0:
 				_rastro()
+			if Game.has_item("sandalia") and Engine.get_physics_frames() % 3 == 0:
+				var fg = load("res://src/fogo_rastro.gd").new()
+				fg.level = level
+				fg.ja = _fogo_ja
+				fg.position = global_position
+				fg.z_index = 2
+				level.add_child(fg)
 			was_floor = is_on_floor()
 			if _inp("attack_pressed"):
 				# espada no meio do arranque: estocada com o embalo
@@ -472,7 +490,7 @@ func _physics_process(dt: float) -> void:
 			return
 	var dir: float = _inp("move")
 	# arranque: no chão ou no ar; também corta o fim de um golpe
-	if arr_buf > 0.0 and arr_cd <= 0.0 and (on_floor or arr_ar) and not _plunge and _can_stand() and (state == "normal" or (state == "attack" and atk_t > atk_to)):
+	if arr_buf > 0.0 and arr_cd <= 0.0 and (on_floor or arr_ar > 0) and not _plunge and _can_stand() and (state == "normal" or (state == "attack" and atk_t > atk_to)):
 		_start_arranque(dir)
 		return
 	if roll_buf > 0.0 and is_on_floor() and state == "normal" and not _plunge:
@@ -524,7 +542,7 @@ func _physics_process(dt: float) -> void:
 			_press("K", on_floor)
 	# golpe carregado: depois do corte, continuar segurando ATAQUE acumula força (estilo Mega Man)
 	if _inp("attack_down") and state == "normal":
-		charge_t += dt
+		charge_t += dt * (2.0 if Game.familia_ativa("brasa") else 1.0)
 		_charge_fx()
 	elif state == "normal" and not _inp("attack_down") and charge_t > 0.0:
 		if charge_t >= 0.45:
@@ -591,6 +609,12 @@ func _physics_process(dt: float) -> void:
 	if not _inp("jump_down") and velocity.y < -300.0 and not _plunge:
 		velocity.y = -300.0
 	velocity.y = minf(velocity.y + GRAVITY * dt, FALL_MAX)
+	if Game.has_item("manto_alado") and not on_floor and not _plunge and velocity.y > 0.0:
+		# (v0.43) Manto Alado: plana segurando PULAR; o golpe no ar o segura no lugar
+		if state == "attack":
+			velocity.y = minf(velocity.y, 60.0)
+		elif _inp("jump_down"):
+			velocity.y = minf(velocity.y, 210.0)
 	move_and_slide()
 	if is_on_floor() and not was_floor:
 		Game.sfx("land", -10.0)
@@ -701,7 +725,7 @@ func _start_kick(on_floor: bool) -> void:
 	if crouching:
 		atk_kind = "low"
 	var c: Array = KCHAIN[2 if not on_floor else kchain - 1]
-	atk_dmg = int(c[5]) + dmg_bonus() + (1 if Game.has_item("contas") else 0)
+	atk_dmg = int(c[5]) + dmg_bonus()
 	atk_len = c[2]
 	atk_from = c[3]
 	atk_to = c[4]
@@ -723,6 +747,10 @@ func _start_kick(on_floor: bool) -> void:
 			load("res://src/fx.gd").spawn(self, "slash", Vector2(facing * 70.0, kh), {"dir": facing, "col": Color(1, 0.97, 0.9), "r": 120.0, "life": 0.18}))
 	if kchain == 3:
 		Game.sfx("ren_effort", -8.0)
+		if Game.has_item("contas"):
+			get_tree().create_timer(atk_from + 0.05).timeout.connect(func():
+				if state == "attack" and atk_kind == "kick":
+					badalada(250.0, 1.0))
 	_furia_trail()
 
 func _start_mix(kind: String) -> void:
@@ -804,6 +832,16 @@ func _start_attack(on_floor: bool) -> void:
 			5: FX.spawn(self, "slash", Vector2(facing * 50.0, -80.0), {"dir": facing, "col": col.lightened(0.2), "r": 165.0, "life": 0.3})
 			_: FX.spawn(self, "slash", Vector2(facing * 40.0, -80.0), {"dir": facing, "col": col, "r": 100.0, "life": 0.16})
 	_furia_trail(combo >= 5)
+	if combo == 5 and atk_kind == "stand" and Game.has_item("fio"):
+		# (v0.43) Fio Temperado: a lâmina solta uma onda no instante do corte
+		get_tree().create_timer(atk_from).timeout.connect(func():
+			if state == "attack" and combo == 5:
+				var o = load("res://src/onda.gd").new()
+				o.level = level
+				o.dir = facing
+				o.dmg = 1 + dmg_bonus()
+				o.position = global_position + Vector2(facing * 60.0, -95.0)
+				level.add_child(o))
 
 func _hit_check(dmg: int, rect: Rect2, kind: String) -> void:
 	for f in get_tree().get_nodes_in_group("foes"):
@@ -858,6 +896,18 @@ func _hit_check(dmg: int, rect: Rect2, kind: String) -> void:
 		if rect.intersects(b.get_rect()):
 			hit_done[b] = true
 			b.hit_by(kind)
+
+# (v0.43) badalada: atordoa os inimigos comuns por perto e abala a postura do chefe
+func badalada(raio: float, dur: float) -> void:
+	Game.sfx("sino", -3.0, 0.03)
+	load("res://src/fx.gd").spawn(level, "ring", global_position + Vector2(0, -80), {"col": Color(1, 0.85, 0.4), "r": raio, "life": 0.4})
+	level.sacode(global_position.x, 420.0, 0.7)
+	for f in get_tree().get_nodes_in_group("foes"):
+		if is_instance_valid(f) and not f.get("dead") and f.global_position.distance_to(global_position) < raio + 60.0:
+			if f.get("is_boss"):
+				f.add_posture(14.0)
+			else:
+				f.stun_t = maxf(f.stun_t, dur)
 
 # rastro de fogo do corte quando a Fúria está equipada
 func _furia_trail(big := false) -> void:
@@ -1174,7 +1224,16 @@ func absorbs(p: Vector2) -> bool:
 		level.boss.fraqueza("jade")
 	return true
 
+var _veu_desenhado := false
 func _draw() -> void:
+	if veu and state != "dead":
+		var vt := Time.get_ticks_msec() * 0.003
+		var vp := PackedVector2Array()
+		for i in range(33):
+			var va := TAU * i / 32.0
+			vp.append(Vector2(cos(va) * (46.0 + 2.0 * sin(vt)), -78.0 + sin(va) * 92.0))
+		draw_colored_polygon(vp, Color(1, 0.88, 0.5, 0.07))
+		draw_polyline(vp, Color(1, 0.88, 0.5, 0.45 + 0.2 * sin(vt)), 2.5)
 	if charm_t > 0.0 and state != "dead":
 		# encanto: pétalas rosadas girando sobre a cabeça e uma seta dupla
 		for i in range(5):
@@ -1253,6 +1312,13 @@ func take_damage(n: int, src_x: float, src: Node = null, heavy := false) -> void
 		gain_ki(15.0)
 		if src and src.has_method("add_posture"):
 			src.add_posture(12.0)
+		if Game.familia_ativa("espelho"):
+			var rfx = load("res://src/reflexo_ren.gd").new()
+			rfx.ren = self
+			rfx.level = level
+			rfx.life = 4.0
+			rfx.position = global_position
+			level.add_child(rfx)
 		Game.sfx("esquiva", -2.0)
 		level.hitstop(0.12)
 		load("res://src/fx.gd").spawn(level, "text", global_position + Vector2(0, -170), {"txt": "Esquiva perfeita!", "col": Color(0.85, 0.95, 1.0), "life": 0.7})
@@ -1287,6 +1353,8 @@ func take_damage(n: int, src_x: float, src: Node = null, heavy := false) -> void
 				for f in get_tree().get_nodes_in_group("foes"):
 					if is_instance_valid(f) and not f.get("dead") and Rect2(front + Vector2(0 if facing > 0 else -240, -100), Vector2(240, 170)).intersects(f.hurt_rect()):
 						f.take_hit(2, facing, "katana")
+			if Game.familia_ativa("sino"):
+				badalada(260.0, 1.1)
 			if Game.has_item("coroa_pontas"):
 				gain_ki(10.0)
 			if Game.has_item("talisma") and hp < Game.hp_max():
@@ -1307,6 +1375,20 @@ func take_damage(n: int, src_x: float, src: Node = null, heavy := false) -> void
 		level.toast("Guarda quebrada!")
 		n = int(ceil(n / 2.0))
 		guarding = false
+	_sem_apanhar = 0.0
+	if veu:
+		# o véu se quebra no lugar do Ren
+		veu = false
+		invuln = 0.7
+		Game.sfx("break", -4.0)
+		Game.sfx("sino", -8.0)
+		level.hitstop(0.08)
+		IMP.faiscas(level, global_position + Vector2(0, -84.0), -facing, Color(1, 0.92, 0.7), 10)
+		load("res://src/fx.gd").spawn(level, "ring", global_position + Vector2(0, -80), {"col": Color(1, 0.88, 0.6), "r": 130.0, "life": 0.35})
+		queue_redraw()
+		return
+	if Game.has_item("coroa_pontas") and src and is_instance_valid(src) and src.has_method("take_hit") and absf(src.global_position.x - global_position.x) < 260.0:
+		src.take_hit(2, 1 if src.global_position.x > global_position.x else -1, "espinho")
 	n = Game.dano_recebido(n)
 	levou_dano = true
 	hp -= n
@@ -1333,14 +1415,6 @@ func take_damage(n: int, src_x: float, src: Node = null, heavy := false) -> void
 		state = "hurt"
 		hurt_t = 0.5
 		return
-	if hp <= 0 and Game.has_item("colar_protetor") and not colar_usado:
-		colar_usado = true
-		hp = 1
-		hp_changed.emit()
-		invuln = 1.6
-		_pisca = true
-		Game.flash(Color(1, 0.6, 0.7, 0.6), 0.5)
-		level.toast("O Colar Protetor segurou o golpe!")
 	if hp <= 0:
 		if Game.has_item("omamori") and not revived:
 			revived = true

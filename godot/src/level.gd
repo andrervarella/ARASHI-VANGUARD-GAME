@@ -33,6 +33,7 @@ var _pause: Control
 var _dead := false
 var _dica_arr := false
 var _dica_arr_t := 0.0
+var _dica_luke := false
 
 func _ready() -> void:
 	var LV = load("res://src/levels.gd")
@@ -925,6 +926,13 @@ func _process(dt: float) -> void:
 			if not Game.seen("dica_arranque"):
 				Game.mark("dica_arranque")
 				banner("ARRANQUE (botão do corredor): dispara para a frente, no chão ou no ar. Pule e arranque para ir mais longe.")
+	if _dica_arr and not _dica_luke and luke and player.pode_arrancar() and not D.get("hub", false):
+		_dica_arr_t += dt
+		if _dica_arr_t > 26.0:
+			_dica_luke = true
+			if not Game.seen("dica_luke"):
+				Game.mark("dica_luke")
+				banner("LUKE (botão com o rosto dele): busca um item solto ou distrai os inimigos por perto.")
 	_check_ambush(px)
 	if player.is_on_floor() and ground_at(px) < 5000.0:
 		_safe_x = px
@@ -1954,6 +1962,8 @@ func _baku_prologue() -> void:
 
 func _start_arena() -> void:
 	_arena_on = true
+	if Game.familia_ativa("escudo"):
+		player.veu = true
 	if D.has("cor"):
 		_muda_cor(D["cor"][0] * Color(1.0, 0.94, 0.93), D["cor"][1] * Color(1.0, 0.91, 0.88), 1.6)
 	player.levou_dano = false
@@ -2238,6 +2248,9 @@ func _toggle_pause() -> void:
 	var pw := tr("Poderes: Ren")
 	for k in Game.data["poderes"]:
 		pw += ", " + tr(Game.POWERS[k]["nome"])
+	for fam in Game.FAMILIAS:
+		if Game.familia_ativa(fam):
+			inv += "\n★ " + tr(Game.FAMILIAS[fam]["nome"]) + ": " + tr(Game.FAMILIAS[fam]["desc"])
 	var info := Game.label(inv + "\n" + pw, 15, Color(0.9, 0.88, 0.85), false)
 	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	info.custom_minimum_size = Vector2(540, 0)

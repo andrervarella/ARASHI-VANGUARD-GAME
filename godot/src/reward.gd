@@ -67,7 +67,14 @@ func _ready() -> void:
 	for i in range(mini(3, pool.size())):
 		var k: String = pool[i]
 		var it: Dictionary = Game.ITEMS[k]
-		var b := Game.button("%s\n%s" % [tr(it["nome"]), tr(it["desc"])], func(): _pick(k), 15)
+		# (v0.43) família do item; se for o segundo, mostra o efeito que ele acorda
+		var fam := Game.familia_de(k)
+		var linha := ""
+		if fam != "":
+			linha = "\n" + tr(Game.FAMILIAS[fam]["nome"])
+			if Game.na_familia(fam) == 1:
+				linha = "\n★ " + tr(Game.FAMILIAS[fam]["nome"]) + ": " + tr(Game.FAMILIAS[fam]["desc"])
+		var b := Game.button("%s\n%s%s" % [tr(it["nome"]), tr(it["desc"]), linha], func(): _pick(k), 14)
 		b.custom_minimum_size = Vector2((vs.x * 0.84 - 30.0) / 3.0, 170)
 		var ip := "res://assets/icons/%s.png" % k
 		if ResourceLoader.exists(ip):
