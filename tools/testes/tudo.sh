@@ -8,7 +8,8 @@ roda() { # nome, roteiro, opções...
     echo "FALHOU  $nome"; grep -E "SCRIPT ERROR|Parse Error|^ERRO |^FALHA|x=" "$LOG" | head -12; falhou=1
   else echo "passou  $nome ($(grep -c '^CENA ' "$LOG") cenas)"; fi
 }
-OK="RESULTADO PASSOU"
+OK="RESULTADO:? PASSOU"
+roda "sensação de impacto (queda, esmagamento, rastro, foco, cor)" impacto --go level torii --x 900 --nodlg --vistos intro_torii
 roda "jogo salvo (arquivo estragado, cópia, jogo preso)" salvamento
 roda "campanha, final bom" campanha --final bom
 roda "campanha, final ruim, fechando na recompensa" campanha --final ruim --fechar recompensa

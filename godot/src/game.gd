@@ -1,7 +1,7 @@
 extends Node
 # Autoload "Game": progresso, troca de cenas, sprites, sons e música.
 
-const VERSION := "v0.41 · TESTE · 30/12/2026"
+const VERSION := "v0.42 · TESTE · 31/12/2026"
 # (v0.30) demo pública: build com o recurso "demo" (preset WebDemo). Começo da história + 1º chefe e tela de resultado para compartilhar.
 var DEMO := OS.has_feature("demo") or OS.get_cmdline_user_args().has("--demo")
 var SAVE_PATH := "user://arashi_demo.json" if (OS.has_feature("demo") or OS.get_cmdline_user_args().has("--demo")) else "user://arashi_save.json"
@@ -439,9 +439,9 @@ func goto(kind: String, arg = null) -> void:
 
 # (v0.31) demo: marco de progresso para a contagem do Vercel (cada marco vira uma "página" no painel)
 func marco(nome: String) -> void:
-	if not DEMO or not OS.has_feature("web"):
+	if not OS.has_feature("web") or em_desafio():
 		return
-	_visita_marco(nome)
+	_visita_marco(nome if DEMO else "teste-" + nome)   # (v0.42) o link de teste também conta quem abriu, começou e chegou em cada fase
 
 # conta como "página vista" e devolve o endereço original: recarregar a página continua funcionando
 func _visita_marco(nome: String) -> void:

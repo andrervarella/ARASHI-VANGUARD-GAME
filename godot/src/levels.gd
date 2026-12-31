@@ -12,6 +12,7 @@ const GY := 900.0
 
 const L := {
 	"ferreiros": {
+		"cor": [Color(1, 0.97, 0.92), Color(1, 0.93, 0.85)],
 		"bg_chao": 0.896,
 		"nevoa_chao": Color(0.28, 0.09, 0.05),
 		"nome": "Prólogo — Cidade de Arashi",
@@ -40,6 +41,7 @@ const L := {
 		"pickups": [[2800, 60, "cura"], [3680, 380, "ki"], [5500, 60, "cura"]],
 	},
 	"torii": {
+		"cor": [Color(1, 0.95, 0.95), Color(1, 0.92, 0.87)],
 		"bg_chao": 0.857,
 		"nevoa_chao": Color(0.22, 0.05, 0.12),
 		"nome": "Fase 1 — Vale das Torii",
@@ -66,6 +68,7 @@ const L := {
 		"chefe": "baku", "arena": [7000.0, 8150.0],
 	},
 	"palacio": {
+		"cor": [Color(1, 0.96, 0.88), Color(1, 0.93, 0.82)],
 		"bg_chao": 0.812,
 		"nevoa_chao": Color(0.22, 0.13, 0.06),
 		"nome": "Fase 2 — Palácio de Xui",
@@ -93,6 +96,7 @@ const L := {
 		"chefe": "xui", "arena": [7050.0, 8150.0],
 	},
 	"mosteiro": {
+		"cor": [Color(0.89, 0.94, 1), Color(0.92, 0.96, 1)],
 		"bg_chao": 0.862,
 		"nevoa_chao": Color(0.16, 0.10, 0.22),
 		"nome": "Mosteiro de Wu",
@@ -122,6 +126,7 @@ const L := {
 		"chefe": "wu", "arena": [7050.0, 8150.0],
 	},
 	"porto": {
+		"cor": [Color(0.88, 0.95, 1), Color(0.9, 0.98, 0.98)],
 		"bg_chao": 0.862,
 		"nevoa_chao": Color(0.06, 0.10, 0.12),
 		"nome": "Porto de Qinglong",
@@ -180,6 +185,7 @@ const L := {
 	},
 	# ---- v0.18: Fase 6 — Cidade das Lâminas, Mei Shian (Inveja) ----
 	"laminas": {
+		"cor": [Color(0.9, 0.98, 0.97), Color(0.93, 1, 0.95)],
 		"bg_chao": 0.862,
 		"nevoa_chao": Color(0.16, 0.06, 0.22),
 		"nome": "Cidade das Lâminas",
@@ -207,6 +213,7 @@ const L := {
 	},
 	# ---- v0.19: Fase 7 — Zafir, a cidade-miragem, Shuyin (Luxúria) ----
 	"zafir": {
+		"cor": [Color(1, 0.97, 0.88), Color(1, 0.93, 0.84)],
 		"bg_chao": 0.86,
 		"nevoa_chao": Color(0.24, 0.05, 0.11),
 		"nome": "Zafir, a cidade-miragem",
@@ -233,6 +240,7 @@ const L := {
 	},
 	# ---- v0.19: Fase 8 — Corte da Lua Roxa, Seiran (Soberba) ----
 	"luaroxa": {
+		"cor": [Color(0.92, 0.92, 1), Color(0.96, 0.92, 1)],
 		"bg_chao": 0.86,
 		"nevoa_chao": Color(0.13, 0.05, 0.22),
 		"nome": "Corte da Lua Roxa",
@@ -259,6 +267,7 @@ const L := {
 	},
 	# ---- v0.20: Fase final — A Fortaleza de Shin-Oni (sete salões, um por pecado) ----
 	"fortaleza": {
+		"cor": [Color(1, 0.93, 0.92), Color(1, 0.91, 0.87)],
 		"bg_chao": 0.86,
 		"nevoa_chao": Color(0.22, 0.03, 0.04),
 		"nome": "Fase Final — A Fortaleza de Shin-Oni",
@@ -289,6 +298,7 @@ const L := {
 	},
 	# ---- v0.20: a escolha final (depois da revelação) ----
 	"trono": {
+		"cor": [Color(0.97, 0.93, 1), Color(1, 0.92, 0.9)],
 		"bg_chao": 0.86,
 		"nevoa_chao": Color(0.22, 0.03, 0.04),
 		"nome": "O Trono Vazio",
@@ -337,6 +347,7 @@ const L := {
 		"breakables": [], "pickups": [],
 	},
 	"vila": {
+		"cor": [Color(0.96, 0.97, 1), Color(1, 0.96, 0.9)],
 		"bg_chao": 0.896,
 		"nevoa_chao": Color(0.12, 0.1, 0.15),
 		"nome": "Refúgio de Arashi",

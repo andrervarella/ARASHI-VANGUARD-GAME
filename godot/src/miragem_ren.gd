@@ -62,6 +62,7 @@ func _estoura() -> void:
 			f.isca = null
 		if absf(f.global_position.x - global_position.x) < 240.0:
 			f.take_hit(3, 1 if f.global_position.x > global_position.x else -1, "katana")
+			f.IMP.faiscas(level, f.hurt_rect().get_center(), 1 if f.global_position.x > global_position.x else -1, f.IMP.cor_de(f))
 			if f.get("is_boss"):
 				f.add_posture(30.0)
 			else:

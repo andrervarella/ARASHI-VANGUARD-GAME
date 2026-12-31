@@ -29,6 +29,13 @@ var no_push := false         # flutuando por cima de Ren (Kairen): sem empurrão
 var encanto_t := 0.0         # Véu da Ilusão (poder de Shuyin): segue a miragem e esquece Ren
 var isca: Node = null
 var _jit_until := 0
+# (v0.42) esmagamento e queda: último golpe levado
+const IMP := preload("res://src/impacto.gd")
+var _sq_ms := 0
+var _sq_f := 0.0
+var _sq_base := Vector2.ONE
+var _ult_dir := 0
+var _ult_forte := false
 const GRAVITY := 2700.0
 
 func setup_sprite(set_name: String, first_anim: String) -> void:
@@ -83,6 +90,9 @@ func take_hit(dmg: int, dir: int, _kind: String) -> void:
 	hp -= d
 	flash_t = 0.12
 	_jit_until = Time.get_ticks_msec() + 150
+	_ult_dir = dir
+	_ult_forte = dmg >= 3 or _kind in ["anti", "carga"]
+	_esmaga(0.2 if _ult_forte else 0.1)
 	add_posture(4.0 + 3.0 * dmg + (10.0 if _kind == "rasteira" else 0.0))
 	if not is_boss:
 		match _kind:
@@ -133,6 +143,15 @@ func parried() -> void:
 	stun_t = 0.9
 	velocity.x = -facing * 200.0
 
+# escala normal do sprite, mesmo no meio do esmagamento
+func escala_base() -> Vector2:
+	return _sq_base if _sq_ms > 0 else spr.scale
+
+func _esmaga(f: float) -> void:
+	_sq_base = escala_base()
+	_sq_f = f * (0.6 if is_boss else 1.0)   # chefe é mais pesado: amassa menos
+	_sq_ms = Time.get_ticks_msec()
+
 func on_hurt() -> void:
 	pass
 
@@ -164,9 +183,15 @@ func _process(_dt: float) -> void:
 		return
 	# tremida do corpo no impacto (estilo luta) e postura que se recupera com o tempo
 	if Time.get_ticks_msec() < _jit_until and not dead:
-		spr.position.x = 3.0 if (Time.get_ticks_msec() / 30) % 2 == 0 else -3.0
+		var amp := 5.0 if _ult_forte else 3.0
+		spr.position.x = amp if (Time.get_ticks_msec() / 30) % 2 == 0 else -amp
 	elif spr.position.x != 0.0 and not dead:
 		spr.position.x = 0.0
+	if _sq_ms > 0:
+		var fq := IMP.fator(_sq_ms, _sq_f)
+		spr.scale = _sq_base * fq
+		if fq == Vector2.ONE:
+			_sq_ms = 0
 	# pose de aviso: o corpo inclina para trás enquanto prepara o golpe
 	var lean := -float(facing) * 0.14 if telegraph_t > 0.0 and not dead else 0.0
 	spr.skew = lerpf(spr.skew, lean, 0.25)
@@ -185,7 +210,13 @@ func die() -> void:
 	elif r < cura + 0.17:
 		level.spawn_pickup("ki", global_position + Vector2(0, -40))
 	var tw := create_tween()
-	tw.tween_property(spr, "modulate", Color(1, 0.3, 0.3, 0.0), 0.4)
+	if uses_gravity and not is_boss:
+		# (v0.42) o corpo cai, quica e rola em vez de só sumir no lugar
+		load("res://src/queda.gd").criar(self, _ult_dir if _ult_dir != 0 else -facing, _ult_forte)
+		spr.visible = false
+		tw.tween_interval(0.4)
+	else:
+		tw.tween_property(spr, "modulate", Color(1, 0.3, 0.3, 0.0), 0.4)   # espírito: não tem corpo, se desfaz no ar
 	tw.tween_callback(queue_free)
 	defeated.emit()
 

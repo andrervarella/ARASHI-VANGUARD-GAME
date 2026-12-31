@@ -2,14 +2,34 @@
 
 > Leitura obrigatória de quem chega. Se divergir do Git, vale o Git.
 
-- Atualizado em: 2026-12-30 (America/Sao_Paulo)
+- Atualizado em: 2026-12-31 (America/Sao_Paulo)
 - **Demo pública (para divulgar):** https://arashi-vanguard-demo.vercel.app (branch `demo-build`, projeto Vercel `arashi-vanguard-demo`)
 - Fonte de verdade: https://github.com/andrervarella/ARASHI-VANGUARD-GAME
 - Branch canônica: `main` (só docs antigos até o dono aprovar o PR) · **Branch de trabalho: `dev`** (tem tudo)
-- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.41 TESTE** · antes: v0.40 · v0.39 · v0.38 · v0.37 · v0.36 · v0.35 · v0.34 · v0.33 · v0.32 · **v0.29 · 22 imagens pintadas e corrente animada** · antes: v0.24 · finais com imagens cinematográficas (estilo pintado)**, versão visível na tela-título e na pausa)
+- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.42 TESTE** · antes: v0.41 · v0.40 · v0.39 · v0.38 · v0.37 · v0.36 · v0.35 · v0.34 · v0.33 · v0.32 · **v0.29 · 22 imagens pintadas e corrente animada** · antes: v0.24 · finais com imagens cinematográficas (estilo pintado)**, versão visível na tela-título e na pausa)
 - Método: Prompt Mestre Universal **V4.4** (`andrervarella/PROMPT-MESTRE-CRIACAO-DE-GAMES-GAMES`)
 - Estágio: **demo jogável das fases 1 a 6 (T-026/T-027)**, aguardando o dono jogar no celular
 - Quem está com a vez: dono (jogar e dar retorno)
+
+## v0.42 TESTE — 31/12/2026 — sensação de impacto e cinema (T-046, DEC-039)
+
+Só somou ao que existia (os "5 do acerto", tremida e centelhas da espada já estavam no jogo). Nenhuma imagem foi criada nem alterada.
+
+| Pedido | Já existia | Entrou agora | Onde |
+|---|---|---|---|
+| 1. Sombra de contato | oval que encolhe no pulo | clareia no ar, abre 0,14 s no pouso; espírito flutuante e corpo caído também têm | `level.gd` `_draw_actor_shadows` |
+| 2. Esmagamento e tremida | tremida do corpo e da tela | 2 quadros achatado + 70 ms voltando (10% leve, 20% pesado, chefe 60% disso); Ren também; golpe pesado treme mais | `impacto.gd`, `foe.gd`, `player.gd` |
+| 3. Rastro | só no arranque | até 3 cópias em cada golpe | `player.gd` `_rastro` |
+| 4. Centelhas | 10 na espada (22 no golpe pesado) | 8 no leve e 10 no pesado, maiores; cor por inimigo; 7 a 10 cor de brasa quando Ren leva golpe; Onda, Miragem e Queda do Monarca também | `impacto.gd` |
+| 5. Queda | sumia no lugar | voa, quica até 2 vezes, às vezes rola, deita e some; no máximo 6 corpos; sem sangue. Chefes mantêm a morte deles; espírito se desfaz no ar | `queda.gd` |
+| 6. Profundidade de campo | não | 34 das 57 pinturas; as outras 23 ficam nítidas porque a cena inteira é o assunto (multidão, mapa, sete demônios) | `focos.gd`, `foco.gdshader` |
+| 7. Cor por fase | não | 11 fases; aperta na luta com o chefe e alivia na vitória. Cerco, Masmorra e Memória já têm tratamento próprio e ficaram como estavam | campo `cor` em `levels.gd`, `cor_fase.gdshader` |
+
+- **Peso:** nada lê a tela inteira; a cor é uma multiplicação e o desfoque só roda em cena parada. **FPS no Android ainda não medido.**
+- **Contador:** o link de teste agora conta quem abriu (`/`), começou (`/teste-comecou`) e entrou em cada fase (`/teste-<fase>`), no painel do Vercel.
+- Teste novo: `tools/testes/impacto.gd`, dentro do `tudo.sh`.
+- **Revisão independente:** aprovado; os 4 apontamentos (corpo invisível da Guarda da Miragem, corpo entrando no bloco, centelhas demais, leitura dupla da pintura) foram corrigidos.
+- **Pendências:** dono jogar e medir a fluidez no Android (Opções > mostrar FPS); ajustar força do desfoque e da cor pelo gosto dele; pendências da v0.41 continuam.
 
 ## v0.41 TESTE — 30/12/2026 — jogo salvo à prova de falhas e testes automáticos (T-007, DEC-038)
 

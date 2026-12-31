@@ -140,10 +140,36 @@ func _build_bg() -> void:
 	_bg.modulate = Color(0.82, 0.8, 0.85)
 	_bg_layer.add_child(_bg)
 
+# (v0.42) correção de cor sutil por fase (campo "cor" em levels.gd): [alto da tela, chão]. Fica abaixo dos botões e textos.
+var _cor_mat: ShaderMaterial
+func _build_cor(l: CanvasLayer) -> void:
+	if not D.has("cor"):
+		return
+	var cr := ColorRect.new()
+	cr.set_anchors_preset(Control.PRESET_FULL_RECT)
+	cr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_cor_mat = ShaderMaterial.new()
+	_cor_mat.shader = load("res://src/cor_fase.gdshader")
+	_cor_mat.set_shader_parameter("alto", D["cor"][0])
+	_cor_mat.set_shader_parameter("baixo", D["cor"][1])
+	cr.material = _cor_mat
+	l.add_child(cr)
+
+# a cor acompanha a situação: aperta na luta com o chefe e alivia na vitória
+func _muda_cor(alto: Color, baixo: Color, dur: float) -> void:
+	if _cor_mat == null:
+		return
+	var a0: Color = _cor_mat.get_shader_parameter("alto")
+	var b0: Color = _cor_mat.get_shader_parameter("baixo")
+	create_tween().tween_method(func(k: float):
+		_cor_mat.set_shader_parameter("alto", a0.lerp(alto, k))
+		_cor_mat.set_shader_parameter("baixo", b0.lerp(baixo, k)), 0.0, 1.0, dur)
+
 func _build_vignette() -> void:
 	var l := CanvasLayer.new()
 	l.layer = 1
 	add_child(l)
+	_build_cor(l)
 	var tr := TextureRect.new()
 	var gt := GradientTexture2D.new()
 	gt.fill = GradientTexture2D.FILL_RADIAL
@@ -682,12 +708,12 @@ func _draw_decor() -> void:
 		_shadow(Vector2(x, GY), w * 0.8)
 		draw_texture_rect(t, Rect2(x - w / 2.0, GY - h + 4.0, w, h), false, Color(0.78, 0.74, 0.78))
 
-func _shadow(c: Vector2, w: float) -> void:
+func _shadow(c: Vector2, w: float, a_ := 0.38) -> void:
 	var pts := PackedVector2Array()
 	for i in range(18):
 		var a := TAU * i / 18.0
 		pts.append(c + Vector2(cos(a) * w * 0.5, sin(a) * 7.0))
-	draw_colored_polygon(pts, Color(0, 0, 0, 0.38))
+	draw_colored_polygon(pts, Color(0, 0, 0, a_))
 
 # sombra sob quem está no chão (Ren, Luke, inimigos)
 func _draw_actor_shadows() -> void:
@@ -697,8 +723,10 @@ func _draw_actor_shadows() -> void:
 	if luke and is_instance_valid(luke):
 		list.append([luke, 52.0])
 	for f in get_tree().get_nodes_in_group("foes"):
-		if f.get("uses_gravity") and not f.get("dead"):
-			list.append([f, float(f.get("w")) * 1.4])
+		if not f.get("dead") and (f.get("uses_gravity") or not f.get("is_boss")):
+			list.append([f, float(f.get("w")) * 1.4])   # (v0.42) o espírito que flutua também marca o chão
+	for q in get_tree().get_nodes_in_group("queda"):
+		list.append([q, 90.0 * q.modulate.a])
 	for it in list:
 		var n: Node2D = it[0]
 		var p := n.global_position
@@ -717,7 +745,15 @@ func _draw_actor_shadows() -> void:
 			continue
 		var h := clampf(fy - p.y, 0.0, 260.0)
 		var k := 1.0 - h / 300.0
-		_shadow(Vector2(p.x, fy + 1.0), float(it[1]) * k)
+		# (v0.42) no ar a sombra encolhe e clareia; no pouso ela abre por um instante e assenta
+		var ag := Time.get_ticks_msec()
+		if h > 24.0:
+			n.set_meta("_no_ar", true)
+		elif h < 6.0 and n.has_meta("_no_ar"):
+			n.remove_meta("_no_ar")
+			n.set_meta("_pouso", ag)
+		var pq := 1.0 - clampf(float(ag - int(n.get_meta("_pouso", -9999))) / 140.0, 0.0, 1.0)
+		_shadow(Vector2(p.x, fy + 1.0), float(it[1]) * k * (1.0 + 0.28 * pq), 0.38 * (0.35 + 0.65 * k))
 
 # faixa de névoa no pé do cenário: o fundo pintado "desce" até o piso
 func _draw_ground_fog(g: Array) -> void:
@@ -1859,6 +1895,8 @@ func _baku_prologue() -> void:
 
 func _start_arena() -> void:
 	_arena_on = true
+	if D.has("cor"):
+		_muda_cor(D["cor"][0] * Color(1.0, 0.94, 0.93), D["cor"][1] * Color(1.0, 0.91, 0.88), 1.6)
 	player.levou_dano = false
 	Game.data["cp"] = {"fase": level_id, "x": arena_x0 + 120.0}
 	Game.save()
@@ -2012,6 +2050,7 @@ func _on_boss_defeated() -> void:
 	if _boss_done or _dead:
 		return
 	_boss_done = true
+	_muda_cor(Color(1.0, 0.985, 0.95), Color(1.0, 0.97, 0.91), 2.5)
 	hud.boss = null
 	Game.stop_music()
 	Game.sfx("victory", -2.0)

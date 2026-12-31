@@ -97,6 +97,10 @@ var _charge_lvl := 0
 var _carga_cheia := false
 var _jade_fx: Node2D
 var slow_t := 0.0             # névoa da apatia (Wu): Ren fica lento
+const IMP := preload("res://src/impacto.gd")
+var _sq_ms := 0               # (v0.42) esmagamento ao levar golpe
+var _sq_f := 0.0
+var _rst_n := 0               # (v0.42) cópias do rastro já soltas neste golpe (no máximo 3)
 var chain_t := 0.0            # Corrente do Ferreiro: tempo firmando os pés
 
 func _ready() -> void:
@@ -315,18 +319,18 @@ func _start_arranque(dir: float) -> void:
 		load("res://src/fx.gd").spawn(level, "dust", global_position + Vector2(-facing * 20.0, 0), {"r": 70.0, "life": 0.35})
 
 # rastro do arranque: cópias do quadro atual que somem depressa
-func _rastro() -> void:
+func _rastro(cor := Color(1.0, 0.25, 0.2, 0.5), desvio := Vector2.ZERO, dura := 0.22) -> void:
 	var g := Sprite2D.new()
 	g.texture = spr.sprite_frames.get_frame_texture(spr.animation, spr.frame)
 	g.centered = false
 	g.offset = spr.offset
 	g.flip_h = spr.flip_h
-	g.global_position = spr.global_position
-	g.modulate = Color(1.0, 0.25, 0.2, 0.5) if not carmesim else Color(1.0, 0.1, 0.15, 0.65)
+	g.position = spr.global_position + desvio
+	g.modulate = cor if not carmesim else Color(1.0, 0.1, 0.15, 0.65)
 	g.z_index = -1
 	level.add_child(g)
 	var tw := g.create_tween()
-	tw.tween_property(g, "modulate:a", 0.0, 0.22)
+	tw.tween_property(g, "modulate:a", 0.0, dura)
 	tw.tween_callback(g.queue_free)
 
 func _physics_process(dt: float) -> void:
@@ -541,6 +545,11 @@ func _physics_process(dt: float) -> void:
 			velocity.x = facing * atk_lunge
 		else:
 			velocity.x = move_toward(velocity.x, dir * speed() * mult * (1.45 if impulso else 1.0), 3000.0 * dt)
+		if atk_t < atk_from:
+			_rst_n = 0
+		elif atk_t <= atk_to + 0.05 and _rst_n < 3 and Engine.get_physics_frames() % 2 == 0:
+			_rst_n += 1
+			_rastro(Color(1.0, 0.42, 0.34, 0.42), Vector2(-facing * 9.0 * _rst_n, 0), 0.16)
 		if atk_t >= atk_from and atk_t <= atk_to:
 			_hit_check(atk_dmg, attack_rect(), "chute" if atk_kind in ["kick", "kick_air", "trovao", "ascendente"] else "katana")
 			if atk_kind == "giratoria":
@@ -833,7 +842,7 @@ func _hit_check(dmg: int, rect: Rect2, kind: String) -> void:
 			# pausa de impacto que cresce com a sequência (peso de luta)
 			level.hitstop((0.065 + minf(hit_count, 6) * 0.006) if dmg < 3 else 0.13)
 			level.shake((4.0 + minf(hit_count, 6) * 0.6) if dmg < 3 else 12.0)
-			FX_dir_spark(Vector2(clampf(rect.get_center().x, c.position.x, c.end.x), rect.get_center().y), dmg)
+			FX_dir_spark(Vector2(clampf(rect.get_center().x, c.position.x, c.end.x), rect.get_center().y), dmg, IMP.cor_de(f))
 	for b in get_tree().get_nodes_in_group("breakable"):
 		if hit_done.has(b):
 			continue
@@ -871,11 +880,11 @@ func _furia_trail(big := false) -> void:
 	get_tree().create_timer(0.8).timeout.connect(f.queue_free)
 
 # faíscas que voam na direção do golpe (além do clarão do acerto)
-func FX_dir_spark(at: Vector2, dmg: int) -> void:
+func FX_dir_spark(at: Vector2, dmg: int, cor := IMP.COR_LACA) -> void:
 	var sp := CPUParticles2D.new()
 	sp.one_shot = true
 	sp.emitting = true
-	sp.amount = 10 if dmg < 3 else 22
+	sp.amount = 8 if dmg < 3 else 10   # (v0.42) pesado: mais rápidas e maiores, não mais numerosas
 	sp.lifetime = 0.28
 	sp.explosiveness = 1.0
 	sp.direction = Vector2(facing, -0.25)
@@ -884,8 +893,8 @@ func FX_dir_spark(at: Vector2, dmg: int) -> void:
 	sp.initial_velocity_max = 720.0 if dmg < 3 else 1000.0
 	sp.gravity = Vector2(0, 900)
 	sp.scale_amount_min = 3.0
-	sp.scale_amount_max = 6.0
-	sp.color = Color(1, 0.93, 0.7)
+	sp.scale_amount_max = 6.0 if dmg < 3 else 9.0
+	sp.color = cor
 	sp.global_position = at
 	sp.z_index = 22
 	level.add_child(sp)
@@ -1124,6 +1133,7 @@ func _plunge_land() -> void:
 		if absf(f.global_position.x - global_position.x) < 270.0 and absf(f.global_position.y - global_position.y) < 320.0:
 			var d := 5 + dmg_bonus() + (2 if Game.has_item("espada_superior") else 0)
 			f.take_hit(d, 1 if f.global_position.x > global_position.x else -1, "anti")
+			IMP.faiscas(level, f.hurt_rect().get_center(), 1 if f.global_position.x > global_position.x else -1, IMP.cor_de(f), 10)
 			if not f.get("is_boss"):
 				f.stun_t = maxf(f.stun_t, 1.0)
 			else:
@@ -1293,8 +1303,12 @@ func take_damage(n: int, src_x: float, src: Node = null, heavy := false) -> void
 	Game.vibra(70 if heavy else 40)
 	Game.sfx("ren_hurt", -4.0)
 	Game.sfx("hit2", -6.0)
-	level.shake(8.0)
+	level.shake(12.0 if heavy else 8.0)
 	level.hitstop(0.06)
+	_sq_ms = Time.get_ticks_msec()
+	_sq_f = 0.2 if heavy else 0.12
+	var lado := -1 if src_x > global_position.x else 1
+	IMP.faiscas(level, global_position + Vector2(-lado * 14.0, -84.0), lado, IMP.COR_BRASA, 10 if heavy else 7)
 	if hp <= 0 and level and level.has_method("luke_resgate") and level.luke_resgate(src):
 		# o Luke salvou o Ren: volta com um pouco de vida
 		hp = 3
@@ -1350,6 +1364,10 @@ func _die() -> void:
 	tw.tween_callback(func(): died.emit())
 
 func _blink() -> void:
+	if _sq_ms > 0:
+		spr.scale = IMP.fator(_sq_ms, _sq_f)
+		if spr.scale == Vector2.ONE:
+			_sq_ms = 0
 	if state == "dead":
 		spr.modulate.a = 1.0
 		return

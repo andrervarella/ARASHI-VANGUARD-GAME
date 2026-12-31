@@ -19,6 +19,8 @@ var _voz: AudioStreamPlayer
 # (v0.18) cenas do dono que devem aparecer inteiras, sem corte nem zoom
 const INTEIRAS := ["intro_heroi", "sete_silhuetas", "pingente_luz", "cerco", "tetsu_morte", "tumulo", "wu", "kairen", "mei", "shuyin", "seiran", "esperanca", "fortaleza", "revelacao", "shin_memoria", "escolha", "bom_reforja", "bom_portao", "bom_epilogo", "ruim_trono", "ruim_luke", "ruim_ciclo", "selos_forjados", "seita", "luke_grades", "selos_rompidos", "tetsu_forja", "forma_carmesim", "reconstrucao", "marcas_ren", "shin_trono", "aliados_selos", "sete_marcas", "ren_caido", "ren_luke_juntos", "luke_traz_de_volta", "selos_adormecidos", "dois_selos", "selo_preguica", "selo_avareza", "selo_inveja", "selo_luxuria", "selo_soberba", "casas_fogem", "forja_refugio", "povo_ergue_olhar", "heranca_ren", "mapa", "ritual", "riqueza", "dominio", "humildes", "aldeia", "lua_vermelha", "portao_trancado", "fuga", "ren_luke_estrada", "refugio", "mapa_paz", "nasce_maldicao"]
 var _subbg: TextureRect
+const FOCOS := preload("res://src/focos.gd")
+var _foco_tw: Tween
 var _voz_idx: Array = []   # demo: índice original de cada quadro (para achar a narração certa)
 
 func _ready() -> void:
@@ -137,6 +139,7 @@ func _next() -> void:
 	_img2.scale = _img.scale
 	_img2.position = _img.position
 	_img2.modulate = _img.modulate
+	_img2.material = _img.material   # a cena que sai mantém o foco dela
 	# (v0.34) a pintura (.jpg) vale antes da pixel art provisória (.png); se a cena ainda não chegou, usa a alternativa
 	var ip := ""
 	for nome in [String(s["depois"]) if s.has("depois") and _video_visto.has(_i) else String(s["img"]), String(s["img"]), String(s.get("alt", "lua"))]:
@@ -146,6 +149,7 @@ func _next() -> void:
 	_img.texture = load(ip)
 	if _auto:
 		print("QUADRO %d %s" % [_i, ip.get_file()])   # teste: prova de qual arquivo foi carregado
+	_focar(ip.get_file().get_basename())
 	_img.modulate.a = 0.0
 	var dim: bool = s.get("texto_tela", false) or s.get("titulo", false)
 	var target_mod := Color(0.42, 0.38, 0.42, 1) if dim else Color(1, 1, 1, 1)
@@ -359,14 +363,50 @@ func _finish() -> void:
 	set_process_input(false)
 	Game.advance(story_id)
 
+# a leitura da pintura é a parte cara: uma vez por quadro, para o foco e para as laterais
+var _lida: Image
+var _lida_de: Texture2D
+func _ler(t: Texture2D) -> Image:
+	if _lida_de != t:
+		_lida_de = t
+		_lida = t.get_image()
+		if _lida != null and _lida.is_compressed():
+			_lida.decompress()
+	return _lida
+
+# (v0.42) profundidade de campo: a cena abre nítida e, em 1,4 s, o fundo sai de foco em volta do personagem
+func _focar(nome: String) -> void:
+	if _foco_tw:
+		_foco_tw.kill()
+	_img.material = null
+	if not FOCOS.F.has(nome):
+		return
+	var im := _ler(_img.texture)
+	if im == null:
+		return
+	im = im.duplicate()
+	im.clear_mipmaps()
+	im.shrink_x2()
+	im.shrink_x2()
+	var m := ShaderMaterial.new()
+	m.shader = load("res://src/foco.gdshader")
+	m.set_shader_parameter("borrada", ImageTexture.create_from_image(im))
+	m.set_shader_parameter("px", Vector2(1.0 / im.get_width(), 1.0 / im.get_height()))
+	var fs: Array = FOCOS.F[nome]
+	for i in range(3):
+		var e: Array = fs[i] if i < fs.size() else [0.0, 0.0, 0.0, 0.0]
+		m.set_shader_parameter("f%d" % (i + 1), Vector4(e[0], e[1], e[2], e[3]))
+	_img.material = m
+	_foco_tw = create_tween()
+	_foco_tw.tween_method(func(k: float): m.set_shader_parameter("forca", k), 0.0, 1.0, 1.4).set_delay(0.5).set_trans(Tween.TRANS_SINE)
+
 # (v0.34) laterais: miniatura da cena esticada com filtro suave = desfoque sem custo.
 # Antes a cópia nítida repetia personagens (pareciam nove demônios em vez de sete).
 func _desfocada(t: Texture2D) -> Texture2D:
-	var im := t.get_image()
+	var im := _ler(t)
 	if im == null:
 		return t
-	if im.is_compressed():
-		im.decompress()
+	im = im.duplicate()
 	im.resize(209, 118, Image.INTERPOLATE_BILINEAR)
 	im.resize(26, 15, Image.INTERPOLATE_LANCZOS)
 	im.resize(104, 60, Image.INTERPOLATE_CUBIC)

@@ -23,6 +23,7 @@ func _physics_process(dt: float) -> void:
 			f.take_hit(dmg, dir, "onda")
 			load("res://src/fxsprite.gd").play(level, "acerto", f.hurt_rect().get_center(), {"scale_px": 2.0})
 			level.hitstop(0.07)
+			f.IMP.faiscas(level, f.hurt_rect().get_center(), dir, f.IMP.cor_de(f))
 	for b in get_tree().get_nodes_in_group("breakable"):
 		if not _hit.has(b) and r.intersects(b.get_rect()):
 			_hit[b] = true

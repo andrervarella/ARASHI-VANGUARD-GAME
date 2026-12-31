@@ -241,3 +241,9 @@ Aplicado nas v0.34 e v0.35 (versões de teste).
 - A vitória grava a etapa `reward_<chefe>`: a recompensa nunca se perde. Todo salvamento vai para dois arquivos.
 - Toque guardado da esquiva: 0,15 s, fora do próprio rolamento (não muda o tempo intocável da DEC-035).
 - `tools/testes/tudo.sh` tem de passar antes de publicar versão nova.
+
+## DEC-039 — Sensação de impacto e cinema (dono pediu em 31/12/2026) — aguarda o dono jogar
+- Técnicas 3D traduzidas para 2D, sem HD-2D. Tabela do que entrou em `docs/ESTADO_ATUAL.md` (v0.42).
+- Centelha no Ren é **cor de brasa**, nunca vermelha, para não parecer sangue.
+- Pintura nova na história: medir o foco e pôr em `godot/src/focos.gd`; se a cena inteira for o assunto, deixar sem foco.
+- Fase nova: campo `cor` (alto, chão) entre 0,82 e 1,0 por canal. Sutil: não pode esconder inimigo.

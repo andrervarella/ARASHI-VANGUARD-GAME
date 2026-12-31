@@ -1,0 +1,43 @@
+extends RefCounted
+# (v0.42) Onde fica o foco de cada cena pintada: até 3 elipses [centro x, centro y, raio x, raio y], de 0 a 1 da imagem.
+# Medido a olho em cada pintura. As imagens NÃO são alteradas: o desfoque é feito na hora de mostrar.
+const F := {
+	"aldeia": [[0.28, 0.5, 0.18, 0.46]],
+	"bom_epilogo": [[0.4, 0.5, 0.25, 0.48], [0.77, 0.8, 0.14, 0.18]],
+	"bom_portao": [[0.36, 0.55, 0.14, 0.5], [0.59, 0.75, 0.1, 0.22]],
+	"bom_reforja": [[0.5, 0.3, 0.2, 0.36], [0.5, 0.72, 0.2, 0.25], [0.83, 0.8, 0.14, 0.25]],
+	"cerco": [[0.47, 0.5, 0.2, 0.5]],
+	"escolha": [[0.45, 0.5, 0.16, 0.48], [0.35, 0.85, 0.08, 0.18]],
+	"esperanca": [[0.47, 0.45, 0.15, 0.46], [0.6, 0.8, 0.08, 0.2]],
+	"forma_carmesim": [[0.52, 0.5, 0.2, 0.5], [0.83, 0.74, 0.11, 0.2]],
+	"fuga": [[0.77, 0.45, 0.24, 0.4]],
+	"intro_heroi": [[0.52, 0.65, 0.2, 0.4], [0.34, 0.85, 0.1, 0.16]],
+	"luke_grades": [[0.33, 0.3, 0.17, 0.33], [0.55, 0.5, 0.1, 0.12], [0.78, 0.65, 0.2, 0.33]],
+	"luke_traz_de_volta": [[0.42, 0.45, 0.2, 0.44], [0.67, 0.56, 0.14, 0.26]],
+	"marcas_ren": [[0.45, 0.42, 0.26, 0.48], [0.76, 0.72, 0.2, 0.36]],
+	"nasce_maldicao": [[0.38, 0.6, 0.14, 0.34]],
+	"pingente_luz": [[0.2, 0.6, 0.19, 0.36], [0.52, 0.65, 0.16, 0.26]],
+	"reconstrucao": [[0.52, 0.6, 0.15, 0.42]],
+	"ren_caido": [[0.25, 0.75, 0.28, 0.26], [0.46, 0.62, 0.05, 0.1], [0.75, 0.4, 0.23, 0.44]],
+	"ren_luke_estrada": [[0.48, 0.5, 0.18, 0.46], [0.64, 0.72, 0.09, 0.18], [0.12, 0.3, 0.1, 0.24]],
+	"ren_luke_juntos": [[0.24, 0.35, 0.12, 0.32], [0.34, 0.45, 0.07, 0.13]],
+	"ren_vs_shin": [[0.25, 0.62, 0.22, 0.4], [0.47, 0.8, 0.1, 0.15], [0.64, 0.16, 0.2, 0.26]],
+	"revelacao": [[0.35, 0.6, 0.25, 0.44], [0.8, 0.45, 0.12, 0.44], [0.84, 0.8, 0.09, 0.18]],
+	"ruim_ciclo": [[0.46, 0.47, 0.11, 0.44], [0.59, 0.78, 0.1, 0.18]],
+	"ruim_luke": [[0.21, 0.57, 0.15, 0.4]],
+	"ruim_trono": [[0.48, 0.42, 0.3, 0.48]],
+	"selo_luxuria": [[0.33, 0.42, 0.12, 0.32], [0.55, 0.55, 0.26, 0.18]],
+	"selo_preguica": [[0.46, 0.52, 0.1, 0.32], [0.72, 0.4, 0.22, 0.4]],
+	"selo_soberba": [[0.17, 0.5, 0.16, 0.42], [0.52, 0.55, 0.2, 0.32], [0.79, 0.28, 0.14, 0.3]],
+	"sete_marcas": [[0.5, 0.55, 0.2, 0.46]],
+	"shin_memoria": [[0.34, 0.5, 0.2, 0.46], [0.45, 0.82, 0.11, 0.18]],
+	"shin_sombra": [[0.2, 0.45, 0.2, 0.5]],
+	"shin_trono": [[0.48, 0.5, 0.21, 0.48], [0.8, 0.8, 0.18, 0.22]],
+	"tetsu_forja": [[0.46, 0.45, 0.16, 0.44], [0.68, 0.6, 0.18, 0.22]],
+	"tetsu_morte": [[0.55, 0.58, 0.3, 0.42], [0.23, 0.35, 0.12, 0.3]],
+	"tumulo": [[0.33, 0.45, 0.2, 0.46], [0.46, 0.78, 0.1, 0.24], [0.63, 0.5, 0.08, 0.3]],
+}
+# Sem foco de propósito, porque a cena inteira é o assunto (multidão, sete demônios, mapa, paisagem, selos lado a lado):
+# aliados_selos, casas_fogem, dois_selos, dominio, forja_refugio, fortaleza, heranca_ren, humildes, lua_vermelha, mapa, mapa_paz,
+# portao_trancado, povo_ergue_olhar, refugio, riqueza, ritual, seita, selo_avareza, selo_inveja, selos_adormecidos, selos_forjados,
+# selos_rompidos, sete_silhuetas.
