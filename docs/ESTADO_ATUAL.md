@@ -2,14 +2,23 @@
 
 > Leitura obrigatória de quem chega. Se divergir do Git, vale o Git.
 
-- Atualizado em: 2026-12-28 (America/Sao_Paulo)
+- Atualizado em: 2026-12-30 (America/Sao_Paulo)
 - **Demo pública (para divulgar):** https://arashi-vanguard-demo.vercel.app (branch `demo-build`, projeto Vercel `arashi-vanguard-demo`)
 - Fonte de verdade: https://github.com/andrervarella/ARASHI-VANGUARD-GAME
 - Branch canônica: `main` (só docs antigos até o dono aprovar o PR) · **Branch de trabalho: `dev`** (tem tudo)
-- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.40 TESTE** · antes: v0.39 · v0.38 · v0.37 · v0.36 · v0.35 · v0.34 · v0.33 · v0.32 · **v0.29 · 22 imagens pintadas e corrente animada** · antes: v0.24 · finais com imagens cinematográficas (estilo pintado)**, versão visível na tela-título e na pausa)
+- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.41 TESTE** · antes: v0.40 · v0.39 · v0.38 · v0.37 · v0.36 · v0.35 · v0.34 · v0.33 · v0.32 · **v0.29 · 22 imagens pintadas e corrente animada** · antes: v0.24 · finais com imagens cinematográficas (estilo pintado)**, versão visível na tela-título e na pausa)
 - Método: Prompt Mestre Universal **V4.4** (`andrervarella/PROMPT-MESTRE-CRIACAO-DE-GAMES-GAMES`)
 - Estágio: **demo jogável das fases 1 a 6 (T-026/T-027)**, aguardando o dono jogar no celular
 - Quem está com a vez: dono (jogar e dar retorno)
+
+## v0.41 TESTE — 30/12/2026 — jogo salvo à prova de falhas e testes automáticos (T-007, DEC-038)
+
+- **Defeito grave corrigido:** fechar o jogo na tela de recompensa fazia perder o poder e o item; no 4º demônio, o jogo travava para sempre (todas as portas seladas ou vencidas). Agora a etapa `reward_<chefe>` é gravada na vitória e CONTINUAR volta à recompensa. Jogos já presos são consertados ao abrir (`Game.premio_pendente()`).
+- **Jogo salvo em duas cópias** (`arashi_save.json` e `.bak`): arquivo cortado, vazio ou estragado abre pela cópia. Antes, CONTINUAR recomeçava do zero sem avisar.
+- **Esquiva com toque guardado (0,15 s):** DEFESA duas vezes no fim de um golpe, tombo ou queda não se perde mais. Não dá para emendar rolamentos.
+- **Testes automáticos:** `tools/testes/tudo.sh` (~1,5 min) joga a campanha inteira 3 vezes (dois finais, ordens diferentes, celular fechando em cada cena), a demo e o jogo salvo. O GitHub roda a cada envio (`.github/workflows/testes.yml`). **Rodar antes de todo export.** O jogador automático anda aos saltos e derruba os inimigos: não prova dificuldade, controles nem ritmo.
+- **A demo pública (v0.31) ainda tem o defeito** de perder a recompensa do Baku ao fechar; só muda com o ok do dono.
+- Pendente (dono): jogar no Android com som; regravar o quadro 2 da narração `cicatriz`; decidir a demo pública.
 
 ## v0.40 TESTE — 28/12/2026 — vídeos do Luke e do Tetsu refeitos
 

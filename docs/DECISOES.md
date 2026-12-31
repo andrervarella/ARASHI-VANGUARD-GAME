@@ -236,3 +236,8 @@ Aplicado nas v0.34 e v0.35 (versões de teste).
 - O fundo da recompensa de cada demônio é a pintura do selo dele, no lugar do pôster com título escrito.
 - **Vídeos:** C6 liberado (P51 chegou). C5 liberado (P54 chegou em 28/12).
 - **Tela-título (28/12):** a pintura vem sem letreiro e o jogo põe o logotipo oficial por cima (`ui/logo_alpha.png`, agora a versão da capa aprovada da Steam). A arte antiga com letreiro ficou em `marketing/titulo_com_logo_v1.jpg`, só para refazer os vídeos já prontos.
+
+## DEC-038 — Jogo salvo e testes automáticos (30/12/2026) — aguarda o dono jogar
+- A vitória grava a etapa `reward_<chefe>`: a recompensa nunca se perde. Todo salvamento vai para dois arquivos.
+- Toque guardado da esquiva: 0,15 s, fora do próprio rolamento (não muda o tempo intocável da DEC-035).
+- `tools/testes/tudo.sh` tem de passar antes de publicar versão nova.

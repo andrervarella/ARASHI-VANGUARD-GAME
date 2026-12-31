@@ -2055,6 +2055,7 @@ func _on_boss_defeated() -> void:
 	await _sussurro(D["chefe"])
 	Game.data["vencidos"].append(D["chefe"])
 	Game.data["cp"] = {}
+	Game.data["etapa"] = "reward_" + String(D["chefe"])   # (v0.41) fechou o jogo na recompensa: continua dela
 	Game.save()
 	Game.advance(level_id)
 

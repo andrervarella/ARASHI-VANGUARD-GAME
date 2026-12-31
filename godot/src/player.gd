@@ -56,6 +56,7 @@ var was_floor := true
 var drop_t := 0.0
 var guarding := false
 var _last_guard_tap := -10.0
+var roll_buf := 0.0   # (v0.41) esquiva pedida no fim de um golpe, tombo ou queda: sai assim que der
 var roll_t := 0.0
 # (v0.32) invencibilidade fixa, no espírito do Mega Man (DEC-035): o jogador aprende o tempo e confia nele.
 # Esquiva: intocável do primeiro ao último instante do rolamento, nem mais nem menos (o corpo fica azulado).
@@ -331,6 +332,16 @@ func _rastro() -> void:
 func _physics_process(dt: float) -> void:
 	arr_cd = maxf(0.0, arr_cd - dt)
 	arr_buf = 0.12 if (_inp("dash_pressed") and pode_arrancar()) else maxf(0.0, arr_buf - dt)
+	# esquiva: tocar DEFESA duas vezes rápido = rolamento. O toque fica guardado 0,15 s (como o pulo e o arranque).
+	# Durante o próprio rolamento os toques não contam: emendar um no outro deixaria Ren intocável para sempre.
+	roll_buf = maxf(0.0, roll_buf - dt)
+	if _inp("guard_pressed") and state != "roll" and state != "dead":
+		var agora := Time.get_ticks_msec() / 1000.0
+		if agora - _last_guard_tap < 0.32:
+			roll_buf = 0.15
+			_last_guard_tap = -10.0
+		else:
+			_last_guard_tap = agora
 	invuln = maxf(0.0, invuln - dt)
 	_blink()
 	slow_t = maxf(0.0, slow_t - dt)
@@ -460,14 +471,10 @@ func _physics_process(dt: float) -> void:
 	if arr_buf > 0.0 and arr_cd <= 0.0 and (on_floor or arr_ar) and not _plunge and _can_stand() and (state == "normal" or (state == "attack" and atk_t > atk_to)):
 		_start_arranque(dir)
 		return
-	# esquiva: tocar DEFESA duas vezes rápido = rolamento
-	if _inp("guard_pressed") and is_on_floor() and state == "normal":
-		var now := Time.get_ticks_msec() / 1000.0
-		if now - _last_guard_tap < 0.32:
-			_start_roll(dir)
-			_last_guard_tap = -10.0
-			return
-		_last_guard_tap = now
+	if roll_buf > 0.0 and is_on_floor() and state == "normal" and not _plunge:
+		roll_buf = 0.0
+		_start_roll(dir)
+		return
 	# defesa: segurar DEFESA no chão
 	if _inp("guard_down") and is_on_floor() and state == "normal":
 		if not guarding:

@@ -1,7 +1,7 @@
 extends Node
 # Autoload "Game": progresso, troca de cenas, sprites, sons e música.
 
-const VERSION := "v0.40 · TESTE · 28/12/2026"
+const VERSION := "v0.41 · TESTE · 30/12/2026"
 # (v0.30) demo pública: build com o recurso "demo" (preset WebDemo). Começo da história + 1º chefe e tela de resultado para compartilhar.
 var DEMO := OS.has_feature("demo") or OS.get_cmdline_user_args().has("--demo")
 var SAVE_PATH := "user://arashi_demo.json" if (OS.has_feature("demo") or OS.get_cmdline_user_args().has("--demo")) else "user://arashi_save.json"
@@ -284,10 +284,9 @@ func _ready() -> void:
 	aplicar_volumes()
 	new_game()
 	_carregar_perfil()
-	if has_save():
-		var ds = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH))
-		if typeof(ds) == TYPE_DICTIONARY:
-			_retroativo(ds)
+	var ds := _ler_save()
+	if not ds.is_empty():
+		_retroativo(ds)
 	_preparar_pc()
 	var la := OS.get_cmdline_user_args().find("--lang")
 	if la != -1:
@@ -323,27 +322,55 @@ func _process(dt: float) -> void:
 		data["tempo"] = float(data.get("tempo", 0.0)) + dt
 
 func has_save() -> bool:
-	return FileAccess.file_exists(SAVE_PATH)
+	return not _ler_save().is_empty()
 
+# (v0.41) o jogo é gravado duas vezes: se o celular morrer no meio de uma gravação, a outra cópia vale.
 func save() -> void:
 	if em_desafio():
 		return   # o desafio nunca mexe no jogo salvo
-	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
-	if f:
-		f.store_string(JSON.stringify(data))
+	var txt := JSON.stringify(data)
+	for arq in [SAVE_PATH + ".bak", SAVE_PATH]:
+		var f := FileAccess.open(arq, FileAccess.WRITE)
+		if f:
+			f.store_string(txt)
+			f.close()
+
+# lê o jogo salvo; arquivo cortado ou estragado = tenta a cópia; {} = não há jogo salvo que sirva
+func _ler_save() -> Dictionary:
+	for arq in [SAVE_PATH, SAVE_PATH + ".bak"]:
+		if not FileAccess.file_exists(arq):
+			continue
+		var j := JSON.new()
+		if j.parse(FileAccess.get_file_as_string(arq)) != OK or typeof(j.data) != TYPE_DICTIONARY:
+			continue
+		var d: Dictionary = j.data
+		if typeof(d.get("etapa")) == TYPE_STRING and typeof(d.get("vencidos")) == TYPE_ARRAY and typeof(d.get("poderes")) == TYPE_ARRAY:
+			return d
+	return {}
 
 func load_save() -> bool:
-	if not has_save():
-		return false
-	var f := FileAccess.open(SAVE_PATH, FileAccess.READ)
-	var d = JSON.parse_string(f.get_as_text())
-	if typeof(d) != TYPE_DICTIONARY:
+	var d := _ler_save()
+	if d.is_empty():
 		return false
 	new_game()
 	for k in d:
 		data[k] = d[k]
 	_retroativo(data)
+	# (v0.41) demônio vencido sem o poder dele: o jogo foi fechado na tela de recompensa. Volta a ela.
+	var falta := premio_pendente()
+	if falta != "":
+		data["etapa"] = "reward_" + falta
 	return true
+
+# demônio vencido cujo poder ainda não foi recebido ("" = nenhum). Depois do final bom Ren abre mão dos poderes: não conta.
+func premio_pendente() -> String:
+	if seen("shin_vencido"):
+		return ""
+	var poder_de: Dictionary = load("res://src/reward.gd").POWER_OF
+	for b in data["vencidos"]:
+		if poder_de.has(b) and not data["poderes"].has(poder_de[b]):
+			return b
+	return ""
 
 func has_item(k: String) -> bool:
 	return data["itens"].has(k)
@@ -437,6 +464,9 @@ func advance(from: String) -> void:
 		"torii": goto("reward", "baku")
 		"reward_baku", "reward_xui", "reward_wu", "reward_kairen", "reward_mei", "reward_shuyin", "reward_seiran":
 			data["cp"] = {}
+			var falta := premio_pendente()
+			if falta != "":
+				data["etapa"] = "reward_" + falta; save(); goto("reward", falta); return
 			var nv: int = data["vencidos"].size()
 			# v0.19: marcos por número de demônios (docs/13): 6 = esperança, 7 = a fortaleza aguarda
 			if nv >= 7 and not seen("sete_chefes"):
@@ -485,6 +515,8 @@ func advance(from: String) -> void:
 
 func continue_game() -> void:
 	var e: String = data["etapa"]
+	if e.begins_with("reward_"):
+		goto("reward", e.trim_prefix("reward_")); return
 	match e:
 		"abertura", "cicatriz", "vila_chegada", "dois_chefes", "quatro_chefes", "luto", "cinco_chefes", "pos_shuyin", "pos_seiran", "seis_chefes", "sete_chefes", "revelacao", "final_bom", "final_ruim": goto("story", e)
 		"demo_fim": goto("demo_fim")
