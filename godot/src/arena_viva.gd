@@ -62,6 +62,8 @@ func _process(dt: float) -> void:
 	_t += dt
 	k = move_toward(k, 0.0 if _fim else 1.0, dt / 2.4)
 	_mat.set_shader_parameter("k", smoothstep(0.0, 1.0, k))
+	if _ps and is_instance_valid(_ps):
+		_ps.modulate.a = k
 	if _fim and k <= 0.0:
 		_mat.set_shader_parameter("raio", 0.0)
 		for s in _sinais.values():
@@ -127,7 +129,7 @@ func _chuva() -> void:
 	p.lifetime = 4.0
 	p.amount = 34
 	p.color = tema["cor"]
-	p.z_index = 18
+	p.z_index = -2   # atrás da luta: não confunde com ataque nem com item
 	match tema["chuva"]:
 		"brasas":
 			p.position = Vector2(0, 260)
@@ -175,9 +177,12 @@ func _chuva() -> void:
 			p.scale_amount_max = 2.6
 			p.amount = 20
 			p.color = Color.WHITE
-			p.z_index = -2   # atrás da luta: não confunde com ataque nem com item
 			if tema["chuva"] == "moedas":
+				# ouro velho e miúdo: as relíquias que Kairen joga são grandes e brilham
 				p.lifetime = 2.2
+				p.color = Color(0.5, 0.42, 0.3, 0.65)
+				p.scale_amount_min = 1.0
+				p.scale_amount_max = 1.6
 		"petalas":
 			p.texture = _losango(false, true)
 			p.position = Vector2(560, -60)
@@ -193,7 +198,6 @@ func _chuva() -> void:
 			p.scale_amount_max = 3.0
 			p.amount = 34
 			p.color = Color.WHITE
-			p.z_index = -2
 		"sobe":
 			p.position = Vector2(0, 270)
 			p.direction = Vector2(0, -1)

@@ -2,6 +2,7 @@ extends Node2D
 # Projétil inimigo: brasa (arco), vapor (lento), onda no chão, comida caindo.
 
 const BRILHA := ["ember", "mao", "sino", "feixe", "petala", "lamina_lua"]
+static var _clone: Texture2D   # guardada: textura carregada só dentro do desenho se perde
 var level: Node
 var vel := Vector2.ZERO
 var grav := 0.0
@@ -123,7 +124,7 @@ func _draw() -> void:
 			draw_texture_rect(FX.tex("estocada"), Rect2(0, -18, 140, 36), false, Color(col.r, col.g, col.b, 0.85))
 			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 			draw_texture_rect(FX.tex("brilho"), Rect2(-radius * 2.2, -radius * 2.2, radius * 4.4, radius * 4.4), false, Color(col.r, col.g, col.b, 0.8))
-			var ht: Texture2D = load("res://assets/fx/mao.png") if ResourceLoader.exists("res://assets/fx/mao.png") else null
+			var ht: Texture2D = FX.tex("mao")   # guardada: carregada só aqui dentro, virava um quadrado branco
 			if ht:
 				draw_set_transform(Vector2.ZERO, d.angle(), Vector2(1, 1))
 				draw_texture_rect(ht, Rect2(-radius * 1.6, -radius * 1.6, radius * 3.2, radius * 3.2), false, Color(0.75, 1, 0.85, 1))
@@ -153,7 +154,9 @@ func _draw() -> void:
 			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 		"clone":
 			# reflexo de Mei correndo, translúcido, com rastro
-			var ct: Texture2D = load("res://assets/sprites/mei/idle_00.png") if ResourceLoader.exists("res://assets/sprites/mei/idle_00.png") else null
+			if _clone == null and ResourceLoader.exists("res://assets/sprites/mei/idle_00.png"):
+				_clone = load("res://assets/sprites/mei/idle_00.png")
+			var ct: Texture2D = _clone
 			if ct:
 				var hh := 210.0
 				var ww := hh * ct.get_width() / float(ct.get_height())

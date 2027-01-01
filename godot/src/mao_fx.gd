@@ -34,7 +34,7 @@ func _draw() -> void:
 	draw_texture_rect(FX.tex("estocada"), Rect2(0, -16, ln, 32), false, Color(col.r, col.g, col.b, 0.85 * a))
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	draw_texture_rect(FX.tex("brilho"), Rect2(h - Vector2(40, 40), Vector2(80, 80)), false, Color(col.r, col.g, col.b, 0.8 * a))
-	var ht: Texture2D = load("res://assets/fx/mao.png") if ResourceLoader.exists("res://assets/fx/mao.png") else null
+	var ht: Texture2D = FX.tex("mao")   # guardada: carregada só aqui dentro, virava um quadrado branco
 	if ht:
 		draw_set_transform(h, (h - o).angle(), Vector2.ONE)
 		draw_texture_rect(ht, Rect2(-30, -30, 60, 60), false, Color(0.8, 1, 0.9, a))

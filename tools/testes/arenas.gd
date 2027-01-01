@@ -28,6 +28,14 @@ func _ready() -> void:
 		await q(20)
 		lv.frozen = false; p.locked = false; p.invuln = 9999.0
 		ok((lv._meio != null) == (F[id] != "cerco"), id + ": plano do meio no lugar certo")
+		if lv._meio:
+			var PM = lv._meio.P[F[id]][0].map(func(x): return x[0])
+			ok(PM.filter(func(x): return x in ["props/lanterna_desejo", "props/estandarte", "props/espelho", "props/sino_grande", "props/caixas_porto", "props/barris"]).is_empty(), id + ": nenhuma peça do fundo imita objeto de golpear")
+			for g in lv.D["ground"]:
+				if float(g[1]) < float(lv.D["largura"]) - 50.0:
+					p.global_position = Vector2(float(g[1]) - 60.0, lv.GY - 2.0); lv.cam.reset_smoothing()
+					await q(40)
+			ok(lv._meio._pecas.filter(func(x): return x[0].modulate.a > 0.05 and lv.ground_at(x[0].position.x + lv._meio.position.x) > 5000.0).is_empty(), id + ": nenhuma peça em pé sobre buraco")
 		p.global_position = Vector2(lv.arena_x0 + 420.0, lv.GY - 2.0)
 		for i in range(1200):
 			await q(1); lv.frozen = false
@@ -44,7 +52,9 @@ func _ready() -> void:
 			await q(30)
 			ok(lv._viva._sinais.size() == 7 and lv._viva._sinais["gula"].modulate.a > lv._viva._sinais["ira"].modulate.a + 0.2, "shin: o sinal do pecado da vez acende")
 		for i in range(7): b.shoot(p.global_position + Vector2(300, -300), Vector2.ZERO, {"kind": "ember", "grav": 0.0, "life": 1.0})
+		b.shoot(Vector2(p.global_position.x, -900), Vector2.ZERO, {"kind": "mao", "life": 0.3})
 		await q(2)
+		ok(load("res://src/fx.gd").tex("mao").get_width() > 1, "a mão de Kairen tem desenho")
 		ok(lv._luzes.acesas() > 0 and lv._luzes.get_child_count() <= 4, id + ": no máximo 4 luzes (%d)" % lv._luzes.get_child_count())
 		Game.efeitos = 1
 		lv._luzes.apaga(); await q(2)

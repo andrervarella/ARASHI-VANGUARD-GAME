@@ -1,5 +1,6 @@
 # PEDIDOS DE IMAGEM — ARASHI VANGUARD (22/12/2026)
 
+> **01/01/2027: aberto só o P57 (fim do arquivo). É opcional: o jogo funciona sem ele.**
 > **28/12/2026: nenhum pedido aberto.** As 5 correções de rosto de `PEDIDO_ROSTO_REN.md` foram entregues e integradas (v0.39).
 
 > Ponte de imagens (regra do dono, 17/12): o Claude escreve aqui tudo o que falta; o dono manda o ChatGPT ler este arquivo, gerar e deixar no Drive; depois avisa o Claude, que confere e põe no jogo.
@@ -520,3 +521,29 @@ Entrega do ChatGPT: 22 de 22, pasta do Drive `pedidos_22-12/` (originais ficam l
 
 ### Ainda em pixel art provisória (não estavam neste lote)
 `aldeia`, `dominio`, `fuga`, `humildes`, `lua_vermelha`, `mapa`, `portao_trancado`, `refugio`, `ren_luke_estrada`, `riqueza`, `ritual`, `sete_silhuetas` (`godot/assets/story/*.png`). Candidatas a um próximo lote, se o dono quiser tudo pintado.
+
+## Lote 6 (01/01/2027) — P57, peças do plano do meio — ABERTO, OPCIONAL
+
+Para que serve: hoje Porto, Zafir, Lua Roxa e Fortaleza usam no plano do meio (`godot/src/plano_meio.gd`) peças emprestadas de outras terras. Estas dão peças próprias a cada uma. Anexar: `godot/assets/bg/porto.png`, `zafir.png`, `luaroxa.png`, `fortaleza.png`. Salvar no Drive, na pasta `pedidos_22-12`. Depois o Claude recorta o magenta, reduz e coloca no jogo.
+
+```
+Crie 4 imagens separadas para um jogo 2D de ação em pixel art (ARASHI VANGUARD). Cada imagem é uma folha de peças de cenário que vão ficar ENTRE o fundo pintado e o chão onde o herói luta, para dar profundidade.
+
+Anexei 4 fundos do jogo. Use cada um só como referência de estilo, cores e tamanho de pixel. Não copie o fundo inteiro.
+
+Imagem 1 (referência: fundo_porto): mastro de junco com vela rasgada; guindaste de madeira com corda e gancho; poste de cais com redes de pesca penduradas; proa de barco antigo vista de lado.
+Imagem 2 (referência: fundo_zafir): coluna de pavilhão com cortina de seda cor-de-rosa ao vento; palmeira do deserto; biombo alto com pintura de galhos; arco de pedra com cúpula pequena.
+Imagem 3 (referência: fundo_lua_roxa): cerejeira de flores lilases inteira, com tronco e raízes; coluna de pedra com dragão esculpido; torre de pagode fina; balaustrada com leão de pedra.
+Imagem 4 (referência: fundo_fortaleza): corrente gigante presa a um pilar de ferro; braseiro alto de ferro com fogo; pilar negro com máscara de demônio; torre de vigia de madeira queimada.
+
+Regras para as 4 imagens:
+- Exatamente 4 peças por imagem, lado a lado, sem encostar uma na outra, com bastante espaço entre elas.
+- Cada peça inteira, da base ao topo, sem cortar nada, vista de lado, com a base reta no mesmo nível, como se estivesse no chão.
+- Peças grandes e altas, ocupando quase toda a altura da imagem.
+- Pixel art detalhada, contorno escuro, cores mais escuras e apagadas que as do fundo, porque ficam atrás do herói.
+- Fundo liso de uma cor só, magenta puro (#FF00FF), sem sombra, sem chão, sem degradê.
+- Nenhum personagem, nenhum texto, nenhuma marca.
+- Estilo feudal do leste asiático. Nada europeu ou gótico.
+- Formato paisagem 16:9, maior tamanho possível, PNG.
+- Nomes dos arquivos: meio_porto.png, meio_zafir.png, meio_lua_roxa.png, meio_fortaleza.png.
+```

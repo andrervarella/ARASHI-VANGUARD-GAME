@@ -164,10 +164,10 @@ func abrir_opcoes(ao_fechar := Callable()) -> void:
 			current.aplica_brilho())
 	l1.add_child(bbr)
 	var bef := button("", func(): pass, 18)
-	var _txt_ef := func(): bef.text = tr("Efeitos de luz: LEVES") if efeitos == 1 else tr("Efeitos de luz: COMPLETOS")
+	var _txt_ef := func(): bef.text = tr("Efeitos de luz: LEVES") if leve() else tr("Efeitos de luz: COMPLETOS")
 	_txt_ef.call()
 	bef.pressed.connect(func():
-		efeitos = 1 - efeitos
+		efeitos = 0 if leve() else 1
 		_leve_auto = false
 		_txt_ef.call()
 		if current != null and current.has_method("aplica_efeitos"):

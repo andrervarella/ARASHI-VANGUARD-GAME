@@ -21,6 +21,8 @@ Ideias tiradas do Street Fighter II HD de fã (Alex Cruz), adaptadas sem 3D e **
 - **Fundo vivo:** fogo e lanternas pintados tremulam.
 - **Opções:** Efeitos de luz completos ou leves. Se o celular ficar abaixo de 38 quadros por segundo por 8 segundos, as luzes se apagam sozinhas.
 - **Descartado no teste:** calcular a profundidade da pintura por IA (errou nas pinturas em pixel) e fendas desenhadas no chão (ficaram feias).
+- **Revisão independente (reprovou a 1ª versão; corrigido):** peças do fundo imitavam lanterna e estandarte de golpear; peças em pé sobre buracos; moedas do céu pareciam ataque; névoa em listras; brasas na frente da luta; **a mão espectral de Kairen aparecia como quadrado branco (erro antigo)**.
+- **Imagens opcionais pedidas:** P57 em `docs/PEDIDOS_DE_IMAGEM.md` (peças próprias para quatro terras).
 - Teste novo: `tools/testes/arenas.gd`. Sem placa de vídeo, o quadro ficou 10 a 15% mais pesado. **Falta medir no Android.**
 
 ## Demo pública atualizada para a v0.43 — 01/01/2027 (dono autorizou)

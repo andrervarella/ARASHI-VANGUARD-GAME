@@ -14,8 +14,13 @@ func acende(quem: Node2D, cor: Color, raio := 260.0, energia := 0.8, dur := 0.6,
 			livre = o   # a mesma fonte só renova
 	if livre == null:
 		if _l.size() >= MAX:
-			var v: Dictionary = _l.pop_front()
-			livre = v
+			# lotou: a magia mais antiga cede o lugar; a aura do chefe e a luz de Ren ficam
+			for o in _l:
+				if not is_instance_valid(o["quem"]) or o["quem"].is_in_group("enemy_shot"):
+					livre = o
+					break
+			if livre == null:
+				return
 		else:
 			var n := PointLight2D.new()
 			n.texture = LUZ.halo()
@@ -48,6 +53,7 @@ func acende(quem: Node2D, cor: Color, raio := 260.0, energia := 0.8, dur := 0.6,
 
 # os personagens são escuros: a luz precisa de força para aparecer neles
 func _forca(luz: PointLight2D, e: float) -> void:
+	e *= Game.BRILHOS[0] / Game.BRILHOS[Game.brilho]   # no SOL FORTE o mundo já está claro: não estoura
 	luz.energy = e * 2.4
 	luz.get_child(0).modulate = Color(luz.color.r, luz.color.g, luz.color.b, 0.3 * e)
 
