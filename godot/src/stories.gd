@@ -40,7 +40,7 @@ const S := {
 		"quadros": [
 			{"img": "fuga", "txt": "Enquanto Ren enfrentava a Ira, o povo de Arashi fugia rumo às montanhas."},
 			{"img": "ren_caido", "alt": "baku2", "txt": "Ren caiu ferido. A lâmina de Baku deixou em seu rosto uma marca que arde como brasa."},
-			{"img": "pingente_luz", "txt": "Mas o pingente do pequeno cão brilhou com uma luz antiga. A Ira recuou para as trevas, e a cidade não foi tomada."},
+			{"img": "pingente_luz", "txt": "Mas o pingente do pequeno cão brilhou com uma luz antiga. A Ira recuou para as trevas. E Ren sobreviveu."},
 			{"img": "selos_rompidos", "alt": "lua_vermelha", "txt": "O sacrifício interrompido rompeu o equilíbrio dos selos. Naquela noite, os sete demônios se libertaram."},
 			{"img": "ren_luke_estrada", "txt": "E as Sete Casas, para esconder o próprio crime, apontaram um único culpado: Ren Arashi."},
 			{"img": "ren_luke_juntos", "alt": "ren_luke", "txt": "Para salvar o seu povo, ele libertou sete demônios. Agora, ao lado de Luke, vai caçar cada um deles."},
