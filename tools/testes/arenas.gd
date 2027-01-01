@@ -31,11 +31,15 @@ func _ready() -> void:
 		if lv._meio:
 			var PM = lv._meio.P[F[id]][0].map(func(x): return x[0]) if lv._meio.P.has(F[id]) else lv._meio.P2[F[id]]["perto"] + lv._meio.P2[F[id]]["longe"]
 			ok(PM.filter(func(x): return x in ["props/lanterna_desejo", "props/estandarte", "props/espelho", "props/sino_grande", "props/caixas_porto", "props/barris"]).is_empty(), id + ": nenhuma peça do fundo imita objeto de golpear")
-			for g in lv.D["ground"]:
-				if float(g[1]) < float(lv.D["largura"]) - 50.0:
-					p.global_position = Vector2(float(g[1]) - 60.0, lv.GY - 2.0); lv.cam.reset_smoothing()
-					await q(40)
-			ok(lv._meio._pecas.filter(func(x): return x[0].modulate.a > 0.05 and lv.ground_at(x[0].global_position.x) > 5000.0).is_empty(), id + ": nenhuma peça em pé sobre buraco")
+			var pior := 0.0; var em_buraco := 0
+			for x in lv._meio._pecas:
+				var ant: float = lv._meio.alfa(x, 0.0)
+				for cx in range(0, int(lv.D["largura"]), 10):
+					var a: float = lv._meio.alfa(x, float(cx))
+					pior = maxf(pior, absf(a - ant)); ant = a
+					if x[2] != lv._meio._longe and a > 0.02 and lv.ground_at(x[0].position.x + cx * lv._meio.K) > 5000.0 and x[0].position.x + cx * lv._meio.K < lv.D["largura"]: em_buraco += 1
+			ok(em_buraco == 0, id + ": nenhuma peça em pé sobre buraco")
+			ok(pior < 0.06, id + ": nenhuma peça surge ou some de repente (%.3f por 10 px)" % pior)
 		p.global_position = Vector2(lv.arena_x0 + 420.0, lv.GY - 2.0)
 		for i in range(1200):
 			await q(1); lv.frozen = false

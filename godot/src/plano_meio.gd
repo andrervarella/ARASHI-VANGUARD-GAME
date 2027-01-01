@@ -15,16 +15,16 @@ const P := {
 # (v0.45) Terras com peças próprias (P57, desenhadas pelo ChatGPT): dois planos. "perto" anda com a câmera um pouco,
 # "longe" anda mais e some na névoa. Escala fixa, para o pixel ficar do tamanho do pixel da pintura do fundo.
 const KL := 0.66
-const E_PERTO := 1.5
-const E_LONGE := 1.15
+const E_PERTO := 1.3   # cabe inteira na tela com Ren no chão
+const E_LONGE := 1.05
 const P2 := {
-	"porto": {"perto": ["porto_guindaste", "porto_barco", "porto_poste_redes"], "longe": ["porto_mastro", "porto_guindaste", "porto_mastro"],
+	"porto": {"perto": ["porto_guindaste", "porto_barco", "porto_poste_redes"], "longe": ["porto_mastro"],
 		"tom": Color(0.62, 0.72, 0.78), "fundo": Color(0.15, 0.25, 0.3), "nevoa": Color(0.16, 0.26, 0.3, 0.55)},
-	"zafir": {"perto": ["zafir_coluna_seda", "zafir_palmeira", "zafir_biombo"], "longe": ["zafir_arco", "zafir_palmeira"],
+	"zafir": {"perto": ["zafir_coluna_seda", "zafir_palmeira", "zafir_biombo"], "longe": ["zafir_arco"],
 		"tom": Color(0.66, 0.56, 0.6), "fundo": Color(0.36, 0.1, 0.18), "nevoa": Color(0.5, 0.14, 0.26, 0.45)},
-	"luaroxa": {"perto": ["luaroxa_cerejeira", "luaroxa_coluna_dragao", "luaroxa_leao"], "longe": ["luaroxa_pagode", "luaroxa_cerejeira"],
+	"luaroxa": {"perto": ["luaroxa_cerejeira", "luaroxa_coluna_dragao", "luaroxa_leao"], "longe": ["luaroxa_pagode"],
 		"tom": Color(0.72, 0.68, 0.82), "fundo": Color(0.24, 0.13, 0.42), "nevoa": Color(0.3, 0.16, 0.5, 0.5)},
-	"fortaleza": {"perto": ["fortaleza_pilar_corrente", "fortaleza_braseiro", "fortaleza_pilar_mascara"], "longe": ["fortaleza_torre", "fortaleza_pilar_corrente"],
+	"fortaleza": {"perto": ["fortaleza_pilar_corrente", "fortaleza_braseiro", "fortaleza_pilar_mascara"], "longe": ["fortaleza_torre"],
 		"tom": Color(0.78, 0.66, 0.68), "fundo": Color(0.32, 0.06, 0.1), "nevoa": Color(0.4, 0.06, 0.1, 0.5)},
 }
 var level: Node
@@ -36,7 +36,8 @@ var _pecas: Array = []   # [sprite, meia largura, plano]
 var _longe: Node2D
 var limpa := false   # luta com Shin-Oni: nada na frente dos sinais do céu
 var _mats: Array = []   # [material, cor da névoa]
-var _pronto := false   # no primeiro quadro as peças já nascem certas, sem aparecer e sumir
+var _some := 0.0
+var _vaos: Array = []   # buracos: [começo, fim]
 
 static func tem(id: String) -> bool:
 	return P.has(id) or P2.has(id)
@@ -46,6 +47,10 @@ func setup(lv: Node) -> void:
 	GY = lv.GY
 	largura = float(lv.D["largura"])
 	z_index = -5
+	var g: Array = lv.D["ground"].duplicate()
+	g.sort_custom(func(a, b): return a[0] < b[0])
+	for i in range(g.size() - 1):
+		_vaos.append([float(g[i][1]), float(g[i + 1][0])])
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	var cor_nevoa: Color
 	if P2.has(lv.level_id):
@@ -53,8 +58,9 @@ func setup(lv: Node) -> void:
 		cor_nevoa = d2["nevoa"]
 		_longe = Node2D.new()
 		add_child(_longe)
-		_fileira(_longe, d2["longe"], E_LONGE, KL, 0.5, d2, 620.0, 1050.0, 560.0)
+		_fileira(_longe, d2["longe"], E_LONGE, KL, 0.5, d2, 700.0, 1150.0, 520.0)
 		_fileira(self, d2["perto"], E_PERTO, K, 0.16, d2, 620.0, 980.0, 240.0)
+		_afasta_na_arena()
 	else:
 		cor_nevoa = P[lv.level_id][2]
 		for p in P[lv.level_id][0]:
@@ -78,20 +84,45 @@ func tinge(k: float, baixo: Vector3, brasa: Vector3) -> void:
 		var n: Color = m[1]
 		m[0].set_shader_parameter("nevoa", n.lerp(Color(n.get_luminance() * baixo.x + brasa.x * 0.35, n.get_luminance() * baixo.y + brasa.y * 0.35, n.get_luminance() * baixo.z + brasa.z * 0.35), k))
 
-func _process(dt: float) -> void:
+# quanto a peça aparece com a câmera em cx. Perto de um buraco ela se dissolve conforme a DISTÂNCIA, nunca de repente:
+# nada pode parecer chão onde não há. O plano longe fica sempre: está na névoa, do outro lado do vão.
+func alfa(p: Array, cx: float) -> float:
+	if p[2] == _longe:
+		return 1.0
+	var x: float = p[0].position.x + cx * K
+	var d := 9999.0
+	for b in _vaos:
+		d = minf(d, maxf(b[0] - (x + p[1]), (x - p[1]) - b[1]))
+	return smoothstep(0.0, 170.0, d)
+
+# com a câmera parada na arena, uma peça longe não pode ficar escondida atrás de uma perto
+func _afasta_na_arena() -> void:
+	if not level.D.has("arena"):
+		return
+	var cx: float = (float(level.D["arena"][0]) + float(level.D["arena"][1])) * 0.5
+	for l in _pecas:
+		if l[2] != _longe:
+			continue
+		for p in _pecas:
+			if p[2] == _longe:
+				continue
+			var dx: float = (l[0].position.x + cx * KL) - (p[0].position.x + cx * K)
+			var falta: float = l[1] + p[1] + 60.0 - absf(dx)
+			if falta > 0.0 and absf(dx) < 700.0:
+				l[0].position.x += falta * (1.0 if dx >= 0.0 else -1.0)
+
+func _process(_dt: float) -> void:
 	if level and level.cam:
 		var cx: float = level.cam.get_screen_center_position().x
 		position.x = cx * K
 		if _longe:
 			_longe.position.x = cx * (KL - K)
 		_nev.position.x = fmod(Time.get_ticks_msec() * 0.008, 768.0)
-		# sobre um buraco a peça se apaga: nada pode parecer chão onde não há
+		_some = move_toward(_some, 1.0 if limpa else 0.0, _dt * 1.2)
 		for p in _pecas:
-			var x: float = p[0].position.x + (position.x if p[2] == self else position.x + _longe.position.x)
-			var ok: bool = level.ground_at(x - p[1] - 30.0) < 5000.0 and level.ground_at(x + p[1] + 30.0) < 5000.0 and level.ground_at(x) < 5000.0
-			p[0].modulate.a = move_toward(p[0].modulate.a, 1.0 if ok and not limpa else 0.0, dt * 3.5 if _pronto else 1.0)
-			p[0].visible = p[0].modulate.a > 0.0
-		_pronto = true
+			var a := alfa(p, cx) * (1.0 - _some)
+			p[0].modulate.a = a
+			p[0].visible = a > 0.01
 
 func _planta() -> void:
 	var d: Array = P[level.level_id]
@@ -139,6 +170,8 @@ func _fileira(onde: Node2D, nomes: Array, esc: float, k: float, longe: float, d:
 				saco[j] = tmp
 			if saco.size() > 1 and saco[-1] == ult:
 				saco.push_front(saco.pop_back())
+		if saco.size() > 1 and saco[-1] == ult:
+			saco.push_front(saco.pop_back())
 		ult = saco.pop_back()
 		var e := Sprite2D.new()
 		e.texture = load("res://assets/meio/%s.png" % ult)

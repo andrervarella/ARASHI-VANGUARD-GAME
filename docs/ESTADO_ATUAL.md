@@ -17,15 +17,17 @@ As 4 folhas do ChatGPT (16 peças) entraram no jogo. Porto, Zafir, Lua Roxa e Fo
 
 | Fase | Perto (anda 42% com a câmera) | Longe (66%, na névoa) |
 |---|---|---|
-| Porto | guindaste, barco amarrado ao poste, poste com redes | mastro de junco, guindaste |
-| Zafir | coluna com seda, palmeira, biombo | arco com cúpula, palmeira |
-| Lua Roxa | cerejeira, coluna do dragão, leão de pedra | pagode, cerejeira |
-| Fortaleza | pilar com corrente, braseiro aceso, pilar com máscara | torre queimada, pilar |
+| Porto | guindaste, barco amarrado ao poste, poste com redes | mastro de junco |
+| Zafir | coluna com seda, palmeira, biombo | arco com cúpula |
+| Lua Roxa | cerejeira, coluna do dragão, leão de pedra | pagode |
+| Fortaleza | pilar com corrente, braseiro aceso, pilar com máscara | torre queimada |
 
 - **Recorte:** `tools/arte/recorta_meio.py` (repetível). Volta ao pixel nativo (a folha vem 4x) e reduz pela metade escolhendo pixel que já existe, sem média. Zero magenta nas 16 peças, conferido por contagem. Saída em `godot/assets/meio/`; originais no Drive, `pedidos_22-12`.
 - **Proa do barco:** veio cortada reta atrás. Foi montada com o poste de redes cobrindo o corte (`porto_barco.png`).
-- **Regras:** escala fixa (pixel do tamanho do da pintura), sem repetir a vizinha, some sobre buraco, acompanha a cor da arena do chefe. Com Shin-Oni as peças somem para não tapar os sinais do céu.
-- Fogo do braseiro tremula. Código: `plano_meio.gd` (`P2`) e `meio.gdshader`.
+- **Regras:** escala fixa e peça inteira na tela (1,3 perto · 1,05 longe), sem repetir a vizinha nem a mesma arte nos dois planos. Perto de um buraco a peça de perto se dissolve conforme a distância, nunca de repente; a de longe fica. Na arena os dois planos não se escondem. Acompanha a cor da arena do chefe. Com Shin-Oni as peças somem para não tapar os sinais do céu.
+- Fogo do braseiro tremula. Código: `plano_meio.gd` (`P2`) e `meio.gdshader`. A cor da arena também passa a tingir as peças das quatro terras antigas.
+- **Revisão independente (reprovou a 1ª versão; corrigido e com teste):** peças surgiam e sumiam no meio da tela; topo cortado; a mesma peça nos dois planos; peso à toa na demo.
+- **Custo:** até 3,5 ms a mais por quadro no Porto, sem placa de vídeo. **Falta medir no Android.**
 
 ## v0.44 TESTE — 01/01/2027 — arenas que mudam, luz dos poderes e profundidade (T-048, DEC-041)
 

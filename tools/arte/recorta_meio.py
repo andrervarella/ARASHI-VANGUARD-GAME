@@ -44,8 +44,9 @@ for folha, nomes in NOMES.items():
         print(folha, nome, rgba.shape[1::-1], "magenta:", int((m & (r - g > 150) & (b - g > 150)).sum()))
 
 # a proa veio cortada reta atrás: fica amarrada a um poste com redes, que cobre o corte
-b, p = [Image.open(os.path.join(SAIDA, f"porto_{n}.png")) for n in ("proa", "poste_redes")]
+b, p = [Image.open(os.path.join(SAIDA, f"porto_{n}.png")).copy() for n in ("proa", "poste_redes")]
 p = p.transpose(Image.FLIP_LEFT_RIGHT)
 S = Image.new("RGBA", (70 + b.width, max(b.height, p.height)))
 S.alpha_composite(b, (70, S.height - b.height)); S.alpha_composite(p, (0, S.height - p.height))
 S.save(os.path.join(SAIDA, "porto_barco.png"), optimize=True)
+os.remove(os.path.join(SAIDA, "porto_proa.png"))   # sozinha não vai para o jogo
