@@ -11,6 +11,10 @@
 - Estágio: **demo jogável das fases 1 a 6 (T-026/T-027)**, aguardando o dono jogar no celular
 - Quem está com a vez: dono (jogar e dar retorno)
 
+## Demo pública atualizada para a v0.43 — 01/01/2027 (dono autorizou)
+
+Link: https://arashi-vanguard-demo.vercel.app (branch `demo-build`). Era v0.31. Corrige a perda da recompensa do Baku ao fechar o jogo nessa tela e leva as melhorias da v0.32 à v0.43 que cabem no trecho da demo. O pacote exportado foi jogado inteiro pelo jogador automático, fechando na recompensa, sem erro. Para voltar atrás: commit `79f0d61` da `demo-build`. **Não jogada por gente no Android.**
+
 ## v0.43 TESTE — 31/12/2026 — variedade dentro do que já existe (T-047, DEC-040)
 
 O dono pediu tudo o que foi sugerido, **menos o desafio do dia**. Nenhuma fase, chefe, vídeo ou imagem nova; nenhum crédito gasto. Toda a arte é do próprio jogo.

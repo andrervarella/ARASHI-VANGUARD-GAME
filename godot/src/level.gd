@@ -2470,7 +2470,7 @@ func _toggle_pause() -> void:
 	vb2.custom_minimum_size = Vector2(290, 0)
 	hb.add_child(vb2)
 	vb.add_child(Game.label(tr("PAUSA — ") + tr(D["nome"]), 26, Color(1, 0.9, 0.7)))
-	vb.add_child(Game.label(Game.VERSION, 12, Color(1, 1, 1, 0.5), false))
+	vb.add_child(Game.label(("DEMO GRATUITA · " + Game.VERSION.get_slice(" ", 0)) if Game.DEMO else Game.VERSION, 12, Color(1, 1, 1, 0.5), false))
 	var inv := tr("Itens: ")
 	if Game.data["itens"].is_empty():
 		inv += tr("nenhum")
