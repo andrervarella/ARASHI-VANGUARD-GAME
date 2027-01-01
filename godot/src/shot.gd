@@ -1,6 +1,7 @@
 extends Node2D
 # Projétil inimigo: brasa (arco), vapor (lento), onda no chão, comida caindo.
 
+const BRILHA := ["ember", "mao", "sino", "feixe", "petala", "lamina_lua"]
 var level: Node
 var vel := Vector2.ZERO
 var grav := 0.0
@@ -27,6 +28,8 @@ func _ready() -> void:
 		m.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 		material = m
 	z_index = 15
+	if kind in BRILHA and level and level.has_method("luz"):
+		level.luz(self, col if kind != "mao" else Color(1, 0.8, 0.35), 190.0, 0.6, life, Vector2.ZERO)
 
 func _physics_process(dt: float) -> void:
 	if level and level.frozen:

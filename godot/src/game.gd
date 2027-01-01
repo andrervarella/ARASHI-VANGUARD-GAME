@@ -1,7 +1,7 @@
 extends Node
 # Autoload "Game": progresso, troca de cenas, sprites, sons e música.
 
-const VERSION := "v0.43.1 · TESTE · 01/01/2027"
+const VERSION := "v0.44 · TESTE · 01/01/2027"
 # (v0.30) demo pública: build com o recurso "demo" (preset WebDemo). Começo da história + 1º chefe e tela de resultado para compartilhar.
 var DEMO := OS.has_feature("demo") or OS.get_cmdline_user_args().has("--demo")
 var SAVE_PATH := "user://arashi_demo.json" if (OS.has_feature("demo") or OS.get_cmdline_user_args().has("--demo")) else "user://arashi_save.json"
@@ -23,6 +23,10 @@ var vibrar := true
 var brilho := 0            # (v0.43) 0 normal · 1 claro · 2 sol forte
 const BRILHOS := [1.14, 1.34, 1.58]
 const BRILHO_NOME := ["Brilho: NORMAL", "Brilho: CLARO", "Brilho: SOL FORTE"]
+var efeitos := 0             # (v0.44) 0 completos · 1 leves (celular simples)
+var _leve_auto := false
+func leve() -> bool:
+	return efeitos == 1 or _leve_auto
 var mostrar_fps := false   # (v0.33) medidor de fluidez na tela
 var _traducoes := {}
 
@@ -43,6 +47,7 @@ func _init_lang() -> void:
 			vol_efeitos = clampf(float(d.get("vol_efeitos", 1.0)), 0.0, 1.0)
 			vibrar = bool(d.get("vibrar", true))
 			mostrar_fps = bool(d.get("mostrar_fps", false))
+			efeitos = clampi(int(d.get("efeitos", 0)), 0, 1)
 			brilho = clampi(int(d.get("brilho", 0)), 0, 2)
 	if not l in LANGS:
 		var so := OS.get_locale_language()
@@ -71,7 +76,7 @@ func set_lang(l: String, gravar := true) -> void:
 func salvar_cfg() -> void:
 	var f := FileAccess.open(CFG_PATH, FileAccess.WRITE)
 	if f:
-		f.store_string(JSON.stringify({"lang": lang, "vol_musica": vol_musica, "vol_efeitos": vol_efeitos, "vibrar": vibrar, "mostrar_fps": mostrar_fps, "brilho": brilho}))
+		f.store_string(JSON.stringify({"lang": lang, "vol_musica": vol_musica, "vol_efeitos": vol_efeitos, "vibrar": vibrar, "mostrar_fps": mostrar_fps, "brilho": brilho, "efeitos": efeitos}))
 	aplicar_volumes()
 
 # volumes por barramento (sem efeitos de áudio nos barramentos: na web o filtro silenciava tudo, v0.13.1)
@@ -144,19 +149,38 @@ func abrir_opcoes(ao_fechar := Callable()) -> void:
 	var _txt_vib := func(): bv.text = tr("Vibração: LIGADA") if vibrar else tr("Vibração: DESLIGADA")
 	_txt_vib.call()
 	bv.pressed.connect(func(): vibrar = not vibrar; _txt_vib.call(); vibra(60); sfx("ui_ok"))
-	vb.add_child(bv)
+	# (v0.44) dois por linha: cabe na tela do celular mesmo com a dificuldade embaixo
+	var l1 := HBoxContainer.new()
+	var l2 := HBoxContainer.new()
+	for l in [l1, l2]:
+		l.add_theme_constant_override("separation", 10)
+		vb.add_child(l)
+	l1.add_child(bv)
 	var bbr := button(BRILHO_NOME[brilho], func(): pass, 18)
 	bbr.pressed.connect(func():
 		brilho = (brilho + 1) % 3
 		bbr.text = BRILHO_NOME[brilho]
 		if current != null and current.has_method("aplica_brilho"):
 			current.aplica_brilho())
-	vb.add_child(bbr)
+	l1.add_child(bbr)
+	var bef := button("", func(): pass, 18)
+	var _txt_ef := func(): bef.text = tr("Efeitos de luz: LEVES") if efeitos == 1 else tr("Efeitos de luz: COMPLETOS")
+	_txt_ef.call()
+	bef.pressed.connect(func():
+		efeitos = 1 - efeitos
+		_leve_auto = false
+		_txt_ef.call()
+		if current != null and current.has_method("aplica_efeitos"):
+			current.aplica_efeitos())
+	l2.add_child(bef)
 	var bfps := button("", func(): pass, 18)
 	var _txt_fps := func(): bfps.text = tr("Mostrar fluidez (FPS): SIM") if mostrar_fps else tr("Mostrar fluidez (FPS): NÃO")
 	_txt_fps.call()
 	bfps.pressed.connect(func(): mostrar_fps = not mostrar_fps; _txt_fps.call())
-	vb.add_child(bfps)
+	l2.add_child(bfps)
+	for bt in [bv, bbr, bef, bfps]:
+		bt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		bt.custom_minimum_size.x = 290.0
 	# (v0.33) dificuldade: só dentro de uma fase (vale para os próximos inimigos); a demo e o desafio são sempre no Normal
 	var nova := {"d": ""}
 	if not DEMO and not em_desafio() and current != null and current.get("level_id") != null:
@@ -1109,6 +1133,7 @@ func sair_desafio() -> void:
 # Conta o tempo real entre quadros durante as fases. No link de teste e na demo, manda só a média
 # e a mínima para o contador de visitas (sem nenhum dado da pessoa), para medirmos em celulares de verdade.
 var _fl_ant := 0
+var _lento := 0.0
 var _fl_hist := PackedInt32Array()
 var _fl_n := 0
 var _fl_soma := 0.0
@@ -1141,6 +1166,12 @@ func _medir_fluidez() -> void:
 	if current == null or current.get("level_id") == null or get_tree().paused or _going or d > 250.0:
 		return
 	_fl_hist[int(d)] += 1
+	# (v0.44) celular sofrendo (menos de 38 quadros por segundo por 8 segundos): os efeitos de luz se apagam sozinhos
+	_lento = minf(8.0, _lento + d / 1000.0) if d > 26.0 else maxf(0.0, _lento - d / 500.0)
+	if _lento >= 8.0 and not _leve_auto and OS.has_feature("web"):
+		_leve_auto = true
+		if current.has_method("aplica_efeitos"):
+			current.aplica_efeitos()
 	_fl_n += 1
 	_fl_soma += d
 

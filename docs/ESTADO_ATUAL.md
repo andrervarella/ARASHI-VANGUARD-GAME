@@ -6,10 +6,22 @@
 - **Demo pública (para divulgar):** https://arashi-vanguard-demo.vercel.app (branch `demo-build`, projeto Vercel `arashi-vanguard-demo`)
 - Fonte de verdade: https://github.com/andrervarella/ARASHI-VANGUARD-GAME
 - Branch canônica: `main` (só docs antigos até o dono aprovar o PR) · **Branch de trabalho: `dev`** (tem tudo)
-- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.43 TESTE** · antes: v0.42 · v0.41 · v0.40 · v0.39 · v0.38 · v0.37 · v0.36 · v0.35 · v0.34 · v0.33 · v0.32 · **v0.29 · 22 imagens pintadas e corrente animada** · antes: v0.24 · finais com imagens cinematográficas (estilo pintado)**, versão visível na tela-título e na pausa)
+- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.44 TESTE** · antes: v0.43 · v0.42 · v0.41 · v0.40 · v0.39 · v0.38 · v0.37 · v0.36 · v0.35 · v0.34 · v0.33 · v0.32 · **v0.29 · 22 imagens pintadas e corrente animada** · antes: v0.24 · finais com imagens cinematográficas (estilo pintado)**, versão visível na tela-título e na pausa)
 - Método: Prompt Mestre Universal **V4.4** (`andrervarella/PROMPT-MESTRE-CRIACAO-DE-GAMES-GAMES`)
 - Estágio: **demo jogável das fases 1 a 6 (T-026/T-027)**, aguardando o dono jogar no celular
 - Quem está com a vez: dono (jogar e dar retorno)
+
+## v0.44 TESTE — 01/01/2027 — arenas que mudam, luz dos poderes e profundidade (T-048, DEC-041)
+
+Ideias tiradas do Street Fighter II HD de fã (Alex Cruz), adaptadas sem 3D e **sem refazer nada**: nenhuma pintura ou personagem foi alterado, nenhum crédito gasto.
+
+- **Arena que muda** (`arena_viva.gd`, `ceu_vivo.gdshader`): na metade da vida do demônio o céu troca de cor, a lua cresce e algo toma o lugar. Baku brasas e calor no chão · Xui verde podre e vapor · Wu noite e cinzas · Kairen chuva de moedas e relâmpago · Executor brasas · Mei cacos de espelho · Shuyin vento de pétalas · Seiran tudo sobe · Shin-Oni os sete ideogramas no céu. **O sinal do pecado que ele está usando acende**, e isso diz qual poder o quebra. Na vitória o céu volta ao normal.
+- **Luz dos poderes** (`luzes.gd`): os poderes de Ren e as magias dos chefes iluminam personagens, chão e ar. No máximo 4 ao mesmo tempo.
+- **Plano do meio** (`plano_meio.gd`): árvores, pilares, lanternas e estandartes entre o fundo e o chão, andando mais devagar. Peças que já existiam (`assets/props`) e 4 recortes das próprias pinturas (`assets/meio`). Não entra no Cerco, Refúgio e memórias.
+- **Fundo vivo:** fogo e lanternas pintados tremulam.
+- **Opções:** Efeitos de luz completos ou leves. Se o celular ficar abaixo de 38 quadros por segundo por 8 segundos, as luzes se apagam sozinhas.
+- **Descartado no teste:** calcular a profundidade da pintura por IA (errou nas pinturas em pixel) e fendas desenhadas no chão (ficaram feias).
+- Teste novo: `tools/testes/arenas.gd`. Sem placa de vídeo, o quadro ficou 10 a 15% mais pesado. **Falta medir no Android.**
 
 ## Demo pública atualizada para a v0.43 — 01/01/2027 (dono autorizou)
 

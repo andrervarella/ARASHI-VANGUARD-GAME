@@ -143,6 +143,44 @@ func _build_bg() -> void:
 	# fundo um pouco mais escuro que os personagens: eles saltam da tela (leitura)
 	_bg.modulate = Color(0.82, 0.8, 0.85)
 	_bg_layer.add_child(_bg)
+	var mv := ShaderMaterial.new()
+	mv.shader = load("res://src/ceu_vivo.gdshader")
+	_bg.material = mv
+	var PM = load("res://src/plano_meio.gd")
+	if PM.tem(level_id) and not OS.get_cmdline_user_args().has("--sem-meio"):
+		_meio = PM.new()
+		add_child(_meio)
+		_meio.setup(self)
+	_luzes = load("res://src/luzes.gd").new()
+	add_child(_luzes)
+	aplica_efeitos()
+
+# (v0.44) plano do meio, luz dos poderes e arena que muda
+var _meio: Node2D
+var _luzes: Node2D
+var _viva: Node2D
+func luz(quem: Node2D, cor: Color, raio := 260.0, energia := 0.8, dur := 0.6, desl := Vector2(0, -80)) -> void:
+	if _luzes:
+		_luzes.acende(quem, cor, raio, energia, dur, desl)
+
+func aplica_efeitos() -> void:
+	# onde já há luz de fogo (luz_hd2d), ela cuida das chamas pintadas
+	(_bg.material as ShaderMaterial).set_shader_parameter("pulso", 0.0 if D.has("luz") or Game.leve() else 0.16)
+	if Game.leve() and _luzes:
+		_luzes.apaga()
+
+func _ve_arena() -> void:
+	if boss == null or not is_instance_valid(boss) or _viva != null or not _arena_on:
+		return
+	var f = boss.get("phase")
+	if f == null or int(f) < 2 or boss.get("dead") or boss.get("finalizando") == true:
+		return
+	var AV = load("res://src/arena_viva.gd")
+	if not AV.T.has(D.get("chefe", "")):
+		return
+	_viva = AV.new()
+	add_child(_viva)
+	_viva.setup(self, D["chefe"])
 
 # (v0.42) correção de cor sutil por fase (campo "cor" em levels.gd): [alto da tela, chão]. Fica abaixo dos botões e textos.
 var _cor_mat: ShaderMaterial
@@ -1087,6 +1125,7 @@ func _process(dt: float) -> void:
 	if _escolha_t > 0.0:
 		_process_escolha(dt)
 	_update_bg()
+	_ve_arena()
 	_sync_cela()
 	queue_redraw()
 	for r in _rachas:
@@ -2357,6 +2396,8 @@ func _on_boss_defeated() -> void:
 	if _boss_done or _dead:
 		return
 	_boss_done = true
+	if _viva and is_instance_valid(_viva):
+		_viva.acaba()
 	_muda_cor(Color(1.0, 0.985, 0.95), Color(1.0, 0.97, 0.91), 2.5)
 	hud.boss = null
 	Game.stop_music()

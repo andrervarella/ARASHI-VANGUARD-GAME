@@ -254,3 +254,8 @@ Aplicado nas v0.34 e v0.35 (versões de teste).
 - Item novo ou mudado precisa mudar o jeito de jogar; "+1" sozinho não entra.
 - Cada fase tem uma brincadeira própria, sempre com saída e sem repetir a de outra terra (a Fortaleza é a exceção: mistura).
 - O golpe final nunca pode prender a luta.
+
+## DEC-041 — Arena que muda, luz dos poderes e profundidade (dono pediu em 01/01/2027) — aguarda o dono jogar
+- Amplia a DEC-033 só para combate: poderes, magias e chefe na segunda metade. Não é luz HD-2D como padrão.
+- Nada de cenário 3D e nada de refazer pintura ou personagem.
+- Efeito visual nunca parece ataque ou item: o que cai fica atrás da luta.

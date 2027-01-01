@@ -1043,6 +1043,7 @@ func _use_power() -> void:
 	ki -= cost
 	Game.sfx("power", -2.0)
 	_cutin({"furia": "GOLPE DA FÚRIA", "jade": "BOCARRA DE JADE", "carmesim": "FORMA CARMESIM", "vazio": "SINO DO VAZIO", "coleta": "MÃO COLETORA", "reflexo": "REFLEXO DO FERREIRO", "ilusao": "VÉU DA ILUSÃO", "aereo": "QUEDA DO MONARCA", "corrente": "CORRENTE DO FERREIRO"}.get(p, ""))
+	level.luz(self, Game.POWERS[p]["cor"], 360.0, 0.95, {"jade": 1.8, "carmesim": 1.2, "vazio": 0.9}.get(p, 0.6))
 	match p:
 		"furia":
 			state = "dash"
