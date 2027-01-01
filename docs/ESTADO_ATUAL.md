@@ -6,10 +6,26 @@
 - **Demo pública (para divulgar):** https://arashi-vanguard-demo.vercel.app (branch `demo-build`, projeto Vercel `arashi-vanguard-demo`)
 - Fonte de verdade: https://github.com/andrervarella/ARASHI-VANGUARD-GAME
 - Branch canônica: `main` (só docs antigos até o dono aprovar o PR) · **Branch de trabalho: `dev`** (tem tudo)
-- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.44 TESTE** · antes: v0.43 · v0.42 · v0.41 · v0.40 · v0.39 · v0.38 · v0.37 · v0.36 · v0.35 · v0.34 · v0.33 · v0.32 · **v0.29 · 22 imagens pintadas e corrente animada** · antes: v0.24 · finais com imagens cinematográficas (estilo pintado)**, versão visível na tela-título e na pausa)
+- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.45 TESTE** · antes: v0.44 · v0.43 · v0.42 · v0.41 · v0.40 · v0.39 · v0.38 · v0.37 · v0.36 · v0.35 · v0.34 · v0.33 · v0.32 · **v0.29 · 22 imagens pintadas e corrente animada** · antes: v0.24 · finais com imagens cinematográficas (estilo pintado)**, versão visível na tela-título e na pausa)
 - Método: Prompt Mestre Universal **V4.4** (`andrervarella/PROMPT-MESTRE-CRIACAO-DE-GAMES-GAMES`)
 - Estágio: **demo jogável das fases 1 a 6 (T-026/T-027)**, aguardando o dono jogar no celular
 - Quem está com a vez: dono (jogar e dar retorno)
+
+## v0.45 TESTE — 01/01/2027 — peças próprias no plano do meio (P57, T-049)
+
+As 4 folhas do ChatGPT (16 peças) entraram no jogo. Porto, Zafir, Lua Roxa e Fortaleza agora têm **dois** planos entre a pintura e o chão: um perto e um longe, com névoa. Os fundos, a física, as colisões e o combate não mudaram.
+
+| Fase | Perto (anda 42% com a câmera) | Longe (66%, na névoa) |
+|---|---|---|
+| Porto | guindaste, barco amarrado ao poste, poste com redes | mastro de junco, guindaste |
+| Zafir | coluna com seda, palmeira, biombo | arco com cúpula, palmeira |
+| Lua Roxa | cerejeira, coluna do dragão, leão de pedra | pagode, cerejeira |
+| Fortaleza | pilar com corrente, braseiro aceso, pilar com máscara | torre queimada, pilar |
+
+- **Recorte:** `tools/arte/recorta_meio.py` (repetível). Volta ao pixel nativo (a folha vem 4x) e reduz pela metade escolhendo pixel que já existe, sem média. Zero magenta nas 16 peças, conferido por contagem. Saída em `godot/assets/meio/`; originais no Drive, `pedidos_22-12`.
+- **Proa do barco:** veio cortada reta atrás. Foi montada com o poste de redes cobrindo o corte (`porto_barco.png`).
+- **Regras:** escala fixa (pixel do tamanho do da pintura), sem repetir a vizinha, some sobre buraco, acompanha a cor da arena do chefe. Com Shin-Oni as peças somem para não tapar os sinais do céu.
+- Fogo do braseiro tremula. Código: `plano_meio.gd` (`P2`) e `meio.gdshader`.
 
 ## v0.44 TESTE — 01/01/2027 — arenas que mudam, luz dos poderes e profundidade (T-048, DEC-041)
 
@@ -22,7 +38,6 @@ Ideias tiradas do Street Fighter II HD de fã (Alex Cruz), adaptadas sem 3D e **
 - **Opções:** Efeitos de luz completos ou leves. Se o celular ficar abaixo de 38 quadros por segundo por 8 segundos, as luzes se apagam sozinhas.
 - **Descartado no teste:** calcular a profundidade da pintura por IA (errou nas pinturas em pixel) e fendas desenhadas no chão (ficaram feias).
 - **Revisão independente (reprovou a 1ª versão; corrigido):** peças do fundo imitavam lanterna e estandarte de golpear; peças em pé sobre buracos; moedas do céu pareciam ataque; névoa em listras; brasas na frente da luta; **a mão espectral de Kairen aparecia como quadrado branco (erro antigo)**.
-- **Imagens opcionais pedidas:** P57 em `docs/PEDIDOS_DE_IMAGEM.md` (peças próprias para quatro terras).
 - Teste novo: `tools/testes/arenas.gd`. Sem placa de vídeo, o quadro ficou 10 a 15% mais pesado. **Falta medir no Android.**
 
 ## Demo pública atualizada para a v0.43 — 01/01/2027 (dono autorizou)

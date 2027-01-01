@@ -10,21 +10,36 @@ const P := {
 	"torii": [[["meio/pinheiro", 150], ["props/lanterna_pedra", 150], ["meio/arvore2", 300]], Color(0.5, 0.42, 0.55), Color(0.36, 0.12, 0.2, 0.5)],
 	"palacio": [[["meio/pilar", 620]], Color(0.42, 0.4, 0.42), Color(0.2, 0.12, 0.2, 0.45)],
 	"mosteiro": [[["meio/arvore", 470], ["props/estatua_monge", 190], ["meio/arvore2", 300]], Color(0.62, 0.58, 0.75), Color(0.42, 0.36, 0.55, 0.55)],
-	"porto": [[["props/ancora", 200], ["props/lanterna_pedra", 160], ["meio/arvore2", 300]], Color(0.34, 0.42, 0.48), Color(0.16, 0.26, 0.3, 0.55)],
 	"laminas": [[["props/espadas_quebradas", 150], ["props/lanterna_pedra", 170], ["meio/arvore2", 300]], Color(0.42, 0.34, 0.52), Color(0.3, 0.14, 0.36, 0.5)],
-	"zafir": [[["meio/pinheiro", 150], ["props/lanterna_pedra", 160]], Color(0.52, 0.32, 0.4), Color(0.5, 0.14, 0.26, 0.45)],
-	"luaroxa": [[["props/lanterna_pedra", 170], ["meio/arvore", 430], ["meio/pinheiro", 150]], Color(0.42, 0.36, 0.6), Color(0.3, 0.16, 0.5, 0.5)],
-	"fortaleza": [[["props/espadas_quebradas", 160], ["meio/arvore", 430], ["props/lanterna_pedra", 170]], Color(0.42, 0.26, 0.3), Color(0.4, 0.06, 0.1, 0.5)],
+}
+# (v0.45) Terras com peças próprias (P57, desenhadas pelo ChatGPT): dois planos. "perto" anda com a câmera um pouco,
+# "longe" anda mais e some na névoa. Escala fixa, para o pixel ficar do tamanho do pixel da pintura do fundo.
+const KL := 0.66
+const E_PERTO := 1.5
+const E_LONGE := 1.15
+const P2 := {
+	"porto": {"perto": ["porto_guindaste", "porto_barco", "porto_poste_redes"], "longe": ["porto_mastro", "porto_guindaste", "porto_mastro"],
+		"tom": Color(0.62, 0.72, 0.78), "fundo": Color(0.15, 0.25, 0.3), "nevoa": Color(0.16, 0.26, 0.3, 0.55)},
+	"zafir": {"perto": ["zafir_coluna_seda", "zafir_palmeira", "zafir_biombo"], "longe": ["zafir_arco", "zafir_palmeira"],
+		"tom": Color(0.66, 0.56, 0.6), "fundo": Color(0.36, 0.1, 0.18), "nevoa": Color(0.5, 0.14, 0.26, 0.45)},
+	"luaroxa": {"perto": ["luaroxa_cerejeira", "luaroxa_coluna_dragao", "luaroxa_leao"], "longe": ["luaroxa_pagode", "luaroxa_cerejeira"],
+		"tom": Color(0.72, 0.68, 0.82), "fundo": Color(0.24, 0.13, 0.42), "nevoa": Color(0.3, 0.16, 0.5, 0.5)},
+	"fortaleza": {"perto": ["fortaleza_pilar_corrente", "fortaleza_braseiro", "fortaleza_pilar_mascara"], "longe": ["fortaleza_torre", "fortaleza_pilar_corrente"],
+		"tom": Color(0.78, 0.66, 0.68), "fundo": Color(0.32, 0.06, 0.1), "nevoa": Color(0.4, 0.06, 0.1, 0.5)},
 }
 var level: Node
 var GY := 900.0
 var largura := 8000.0
 var _nev: Node2D
 var _tx := {}
-var _pecas: Array = []   # [sprite, meia largura]
+var _pecas: Array = []   # [sprite, meia largura, plano]
+var _longe: Node2D
+var limpa := false   # luta com Shin-Oni: nada na frente dos sinais do céu
+var _mats: Array = []   # [material, cor da névoa]
+var _pronto := false   # no primeiro quadro as peças já nascem certas, sem aparecer e sumir
 
 static func tem(id: String) -> bool:
-	return P.has(id)
+	return P.has(id) or P2.has(id)
 
 func setup(lv: Node) -> void:
 	level = lv
@@ -32,8 +47,18 @@ func setup(lv: Node) -> void:
 	largura = float(lv.D["largura"])
 	z_index = -5
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	for p in P[lv.level_id][0]:
-		_tx[p[0]] = load("res://assets/%s.png" % p[0])
+	var cor_nevoa: Color
+	if P2.has(lv.level_id):
+		var d2: Dictionary = P2[lv.level_id]
+		cor_nevoa = d2["nevoa"]
+		_longe = Node2D.new()
+		add_child(_longe)
+		_fileira(_longe, d2["longe"], E_LONGE, KL, 0.5, d2, 620.0, 1050.0, 560.0)
+		_fileira(self, d2["perto"], E_PERTO, K, 0.16, d2, 620.0, 980.0, 240.0)
+	else:
+		cor_nevoa = P[lv.level_id][2]
+		for p in P[lv.level_id][0]:
+			_tx[p[0]] = load("res://assets/%s.png" % p[0])
 	_tx["n"] = load("res://assets/fx/nevoa_faixa.png")
 	_nev = Node2D.new()
 	_nev.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -42,20 +67,31 @@ func setup(lv: Node) -> void:
 	_nev.draw.connect(func():
 		# uma fileira só, três vezes maior (repetir na altura fazia listras)
 		_nev.draw_set_transform(Vector2(-1600.0, GY - 120.0), 0.0, Vector2(3, 3))
-		_nev.draw_texture_rect(_tx["n"], Rect2(0, 0, (largura + 3200.0) / 3.0, 48.0), true, P[level.level_id][2]))
-	_planta()
+		_nev.draw_texture_rect(_tx["n"], Rect2(0, 0, (largura + 3200.0) / 3.0, 48.0), true, cor_nevoa))
+	if P.has(lv.level_id):
+		_planta()
+
+# a arena mudou de luz: as peças e a névoa delas acompanham
+func tinge(k: float, baixo: Vector3, brasa: Vector3) -> void:
+	modulate = Color.WHITE.lerp(Color(baixo.x, baixo.y, baixo.z), k)
+	for m in _mats:
+		var n: Color = m[1]
+		m[0].set_shader_parameter("nevoa", n.lerp(Color(n.get_luminance() * baixo.x + brasa.x * 0.35, n.get_luminance() * baixo.y + brasa.y * 0.35, n.get_luminance() * baixo.z + brasa.z * 0.35), k))
 
 func _process(dt: float) -> void:
 	if level and level.cam:
 		var cx: float = level.cam.get_screen_center_position().x
 		position.x = cx * K
+		if _longe:
+			_longe.position.x = cx * (KL - K)
 		_nev.position.x = fmod(Time.get_ticks_msec() * 0.008, 768.0)
 		# sobre um buraco a peça se apaga: nada pode parecer chão onde não há
 		for p in _pecas:
-			var x: float = p[0].position.x + position.x
+			var x: float = p[0].position.x + (position.x if p[2] == self else position.x + _longe.position.x)
 			var ok: bool = level.ground_at(x - p[1] - 30.0) < 5000.0 and level.ground_at(x + p[1] + 30.0) < 5000.0 and level.ground_at(x) < 5000.0
-			p[0].modulate.a = move_toward(p[0].modulate.a, 1.0 if ok else 0.0, dt * 3.5)
+			p[0].modulate.a = move_toward(p[0].modulate.a, 1.0 if ok and not limpa else 0.0, dt * 3.5 if _pronto else 1.0)
 			p[0].visible = p[0].modulate.a > 0.0
+		_pronto = true
 
 func _planta() -> void:
 	var d: Array = P[level.level_id]
@@ -77,6 +113,41 @@ func _planta() -> void:
 		e.modulate = d[1]
 		add_child(e)
 		move_child(e, 0)   # a névoa cobre os pés
-		_pecas.append([e, w * 0.5])
+		_pecas.append([e, w * 0.5, self])
 		x += w + rng.randf_range(430.0, 760.0)
 		i += 1
+
+# distribui as peças com espaço desigual, embaralhadas, sem repetir a vizinha
+func _fileira(onde: Node2D, nomes: Array, esc: float, k: float, longe: float, d: Dictionary, vao0: float, vao1: float, x0: float) -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(level.level_id + str(k))
+	var m := ShaderMaterial.new()
+	m.shader = load("res://src/meio.gdshader")
+	m.set_shader_parameter("nevoa", d["fundo"])
+	m.set_shader_parameter("f", longe)
+	_mats.append([m, d["fundo"]])
+	var x := x0
+	var ult := ""
+	var saco: Array = []
+	while x < largura * (1.0 - k) + 900.0:
+		if saco.is_empty():
+			saco = nomes.duplicate()
+			for i in range(saco.size() - 1, 0, -1):
+				var j := rng.randi_range(0, i)
+				var tmp = saco[i]
+				saco[i] = saco[j]
+				saco[j] = tmp
+			if saco.size() > 1 and saco[-1] == ult:
+				saco.push_front(saco.pop_back())
+		ult = saco.pop_back()
+		var e := Sprite2D.new()
+		e.texture = load("res://assets/meio/%s.png" % ult)
+		e.material = m
+		e.modulate = d["tom"]
+		e.scale = Vector2.ONE * esc
+		e.flip_h = rng.randf() < 0.5
+		var w := e.texture.get_width() * esc
+		e.position = Vector2(x + w * 0.5, GY - e.texture.get_height() * esc * 0.5 + 3.0)
+		onde.add_child(e)
+		_pecas.append([e, w * 0.5, onde])
+		x += w + rng.randf_range(vao0, vao1)

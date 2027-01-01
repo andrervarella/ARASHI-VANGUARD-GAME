@@ -1,7 +1,7 @@
 extends Node
 # Autoload "Game": progresso, troca de cenas, sprites, sons e música.
 
-const VERSION := "v0.44 · TESTE · 01/01/2027"
+const VERSION := "v0.45 · TESTE · 01/01/2027"
 # (v0.30) demo pública: build com o recurso "demo" (preset WebDemo). Começo da história + 1º chefe e tela de resultado para compartilhar.
 var DEMO := OS.has_feature("demo") or OS.get_cmdline_user_args().has("--demo")
 var SAVE_PATH := "user://arashi_demo.json" if (OS.has_feature("demo") or OS.get_cmdline_user_args().has("--demo")) else "user://arashi_save.json"

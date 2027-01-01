@@ -64,6 +64,10 @@ func _process(dt: float) -> void:
 	_mat.set_shader_parameter("k", smoothstep(0.0, 1.0, k))
 	if _ps and is_instance_valid(_ps):
 		_ps.modulate.a = k
+	if level._meio:
+		# as peças do plano do meio pegam a luz da arena, como a pintura
+		level._meio.tinge(k, tema["baixo"], tema["brasa"])
+		level._meio.limpa = not _sinais.is_empty() and not _fim
 	if _fim and k <= 0.0:
 		_mat.set_shader_parameter("raio", 0.0)
 		for s in _sinais.values():

@@ -1,6 +1,6 @@
 # PEDIDOS DE IMAGEM — ARASHI VANGUARD (22/12/2026)
 
-> **01/01/2027: aberto só o P57 (fim do arquivo). É opcional: o jogo funciona sem ele.**
+> **01/01/2027: nenhum pedido aberto.** P57 recebido, aprovado e no jogo (v0.45).
 > **28/12/2026: nenhum pedido aberto.** As 5 correções de rosto de `PEDIDO_ROSTO_REN.md` foram entregues e integradas (v0.39).
 
 > Ponte de imagens (regra do dono, 17/12): o Claude escreve aqui tudo o que falta; o dono manda o ChatGPT ler este arquivo, gerar e deixar no Drive; depois avisa o Claude, que confere e põe no jogo.
@@ -522,7 +522,7 @@ Entrega do ChatGPT: 22 de 22, pasta do Drive `pedidos_22-12/` (originais ficam l
 ### Ainda em pixel art provisória (não estavam neste lote)
 `aldeia`, `dominio`, `fuga`, `humildes`, `lua_vermelha`, `mapa`, `portao_trancado`, `refugio`, `ren_luke_estrada`, `riqueza`, `ritual`, `sete_silhuetas` (`godot/assets/story/*.png`). Candidatas a um próximo lote, se o dono quiser tudo pintado.
 
-## Lote 6 (01/01/2027) — P57, peças do plano do meio — ABERTO, OPCIONAL
+## Lote 6 (01/01/2027) — P57, peças do plano do meio — RECEBIDO E NO JOGO (v0.45)
 
 Para que serve: hoje Porto, Zafir, Lua Roxa e Fortaleza usam no plano do meio (`godot/src/plano_meio.gd`) peças emprestadas de outras terras. Estas dão peças próprias a cada uma. Não precisa anexar nada: o ChatGPT lê as referências no repositório. Depois o Claude recorta o magenta, reduz e coloca no jogo.
 
