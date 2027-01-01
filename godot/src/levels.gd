@@ -144,7 +144,7 @@ const L := {
 		# baús da cobiça: abrir dá prêmio... e chama os ladrões
 		"baus": [1350.0, 4450.0, 6050.0],
 		"brinca": [["balsa", 5110, 170, 4], ["balsa", 5330, 170, 4], ["balsa", 5550, 170, 4]],
-		"foes": [["ladrao", 900], ["guarda", 1400], ["ladrao", 2600], ["ladrao", 2900, 370], ["guarda", 3700], ["ladrao", 4200], ["guarda", 4700], ["ladrao", 5330, 20], ["ladrao", 5800], ["guarda", 6100], ["ladrao", 6500]],
+		"foes": [["ladrao", 900], ["guarda", 1400], ["ladrao", 2600], ["ladrao", 2900, 370], ["guarda", 3700], ["ladrao", 4200], ["guarda", 4700], ["ladrao", 5330, 20], ["ladrao", 6000], ["guarda", 6220], ["ladrao", 6500]],
 		"prompts": [[150, "Porto de Qinglong"], [4860, "O cais acabou. As balsas balançam com o seu peso... e derrubam quem cai na água."], [1250, "Um baú de tesouro... ESPADA perto dele para abrir. A cobiça cobra o seu preço."]],
 		"events": [[40, "intro_porto"], [3650, "aliado_porto"]],
 		"breakables": [[2300, 110, 100, "caixa", "caixa_1"], [5960, 110, 100, "caixa", "caixa_2"], [2050, 90, 120, "jaula", "jaula_1"], [4000, 90, 120, "jaula", "jaula_2"], [6780, 90, 120, "jaula", "jaula_3"]],
@@ -155,8 +155,8 @@ const L := {
 		"aliado": [3700.0, "pescador"],
 		# "puxao" = ladrão que lança a mão de jade e puxa Ren: ensina a pergunta de Kairen
 		"arranjos": [
-			[["ladrao", 900], ["guarda", 1400], ["ladrao", 2600, 0, "puxao"], ["ladrao", 2900, 370], ["guarda", 3700], ["ladrao", 4200, 0, "puxao"], ["guarda", 4700], ["ladrao", 5330, 20], ["ladrao", 5800], ["guarda", 6100], ["ladrao", 6500, 0, "puxao"]],
-			[["guarda", 900], ["ladrao", 1400, 0, "puxao"], ["ladrao", 2600], ["guarda", 3000], ["ladrao", 3800, 0, "puxao"], ["ladrao", 4300], ["guarda", 4750], ["ladrao", 5330, 20], ["ladrao", 5800, 0, "puxao"], ["ladrao", 6150], ["guarda", 6500]],
+			[["ladrao", 900], ["guarda", 1400], ["ladrao", 2600, 0, "puxao"], ["ladrao", 2900, 370], ["guarda", 3700], ["ladrao", 4200, 0, "puxao"], ["guarda", 4700], ["ladrao", 5330, 20], ["ladrao", 6000], ["guarda", 6220], ["ladrao", 6500, 0, "puxao"]],
+			[["guarda", 900], ["ladrao", 1400, 0, "puxao"], ["ladrao", 2600], ["guarda", 3000], ["ladrao", 3800, 0, "puxao"], ["ladrao", 4300], ["guarda", 4750], ["ladrao", 5330, 20], ["ladrao", 6000, 0, "puxao"], ["ladrao", 6250], ["guarda", 6500]],
 		],
 		"chefe": "kairen", "arena": [7050.0, 8150.0],
 	},
@@ -234,7 +234,7 @@ const L := {
 		"lanternas": [1100.0, 2000.0, 2900.0, 3900.0, 4700.0, 5980.0, 6500.0],
 		# plataformas de miragem: [x, largura, altura, vez]
 		"brinca": [["miragem", 5090, 140, 30, 0], ["miragem", 5250, 140, 100, 1], ["miragem", 5410, 140, 100, 0], ["miragem", 5570, 140, 30, 1]],
-		"foes": [["veu", 1600], ["espirito", 2200, 320], ["miragem", 3000], ["veu", 3700], ["espirito", 4400, 300], ["miragem", 4850], ["veu", 5850], ["miragem", 6200], ["espirito", 6600, 320]],
+		"foes": [["veu", 1600], ["espirito", 2200, 320], ["miragem", 3000], ["veu", 3700], ["espirito", 4400, 300], ["miragem", 4850], ["veu", 6020], ["miragem", 6320], ["espirito", 6600, 320]],
 		"prompts": [[150, "Zafir, a cidade-miragem"], [4860, "Plataformas de miragem: piscam antes de sumir. Espere a próxima se firmar."], [850, "Lanterna do desejo: a fumaça rosa troca esquerda e direita. Golpeie a lanterna para apagá-la."]],
 		"events": [[40, "intro_zafir"], [3800, "aliado_zafir"]],
 		"breakables": [[2700, 110, 100, "caixa", "caixa_1"], [1800, 90, 120, "jaula", "jaula_1"], [4000, 90, 120, "jaula", "jaula_2"], [6850, 90, 120, "jaula", "jaula_3"]],
@@ -243,7 +243,7 @@ const L := {
 		"emboscadas": [{"x": 3250.0, "x0": 2700.0, "x1": 3650.0, "ondas": [[["veu", 3600], ["miragem", 2750]], [["espirito", 3000, 300], ["veu", 2760]]]}],
 		"aliado": [3850.0, "idosa"],
 		"arranjos": [
-			[["veu", 1600], ["espirito", 2200, 320], ["miragem", 3000], ["veu", 3700], ["espirito", 4400, 300], ["miragem", 4850], ["veu", 5850], ["miragem", 6200], ["espirito", 6600, 320]],
+			[["veu", 1600], ["espirito", 2200, 320], ["miragem", 3000], ["veu", 3700], ["espirito", 4400, 300], ["miragem", 4850], ["veu", 6020], ["miragem", 6320], ["espirito", 6600, 320]],
 		],
 		"chefe": "shuyin", "arena": [7050.0, 8150.0],
 	},
@@ -294,11 +294,11 @@ const L := {
 		"espelhos": [5300.0, 5900.0],
 		"lanternas": [6500.0, 6950.0],
 		"estandartes": [[7700.0, 7450.0, 8350.0]],
-		"brinca": [["mesa", 2420], ["luar", 7600, 8300], ["vento", 1250], ["vento", 1530], ["vento", 1810]],
+		"brinca": [["mesa", 2452], ["luar", 7600, 8300], ["vento", 1250], ["vento", 1530], ["vento", 1810]],
 		"foes": [["oni", 600], ["guarda", 1150, 0, "tocha"], ["oni", 1700], ["servo", 2200], ["servo", 2550, 0, "arremesso"], ["monge", 3100], ["monge", 3600, 0, "sino"], ["ladrao", 3950], ["ladrao", 4450, 0, "puxao"], ["espirito", 5150, 320], ["espirito", 5650, 360], ["veu", 6300], ["miragem", 6800], ["guardalua", 7550], ["arqueiro", 7950], ["guardalua", 8050]],
 		"prompts": [[150, "Fase Final — A Fortaleza de Shin-Oni"], [500, "Salão da IRA"], [1900, "Salão da GULA"], [2500, "Salão da PREGUIÇA"], [3800, "Salão da AVAREZA"], [4950, "Salão da INVEJA"], [6150, "Salão da LUXÚRIA"], [7350, "Salão da SOBERBA"]],
 		"events": [[40, "intro_fortaleza"], [4300, "meio_fortaleza"]],
-		"breakables": [[1500, 110, 100, "caixa", "caixa_1"], [5000, 110, 100, "caixa", "caixa_2"]],
+		"breakables": [[1960, 110, 100, "caixa", "caixa_1"], [5000, 110, 100, "caixa", "caixa_2"]],
 		"pickups": [[3330, 390, "cura"], [5830, 390, "ki"], [8030, 370, "cura"], [4740, 280, "vida"], [8550, 60, "cura"]],
 		"altares": [4300.0, 8500.0],
 		"emboscadas": [{"x": 5600.0, "x0": 4980.0, "x1": 6100.0, "ondas": [[["reflexo", 6050], ["espirito", 5100, 320]], [["veu", 6050], ["miragem", 5020]]]}],

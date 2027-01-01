@@ -6,7 +6,7 @@ const COR_LACA := Color(1.0, 0.93, 0.7)        # soldados e gente: a centelha do
 const COR_ENCANTO := Color(0.86, 0.72, 1.0)    # espíritos e a corte da Lua Roxa
 
 static func cor_de(f: Node) -> Color:
-	return COR_ENCANTO if String(f.get("kind")) in ["espirito", "reflexo", "guardalua", "miragem", "veu"] else COR_LACA
+	return COR_ENCANTO if str(f.get("kind")) in ["espirito", "reflexo", "guardalua", "miragem", "veu"] else COR_LACA
 
 # 6 a 10 centelhas com gravidade no ponto do golpe
 static func faiscas(level: Node, at: Vector2, dir: int, cor: Color, n := 8) -> void:

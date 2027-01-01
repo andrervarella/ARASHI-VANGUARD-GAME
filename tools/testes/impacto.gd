@@ -52,7 +52,7 @@ func _ready() -> void:
 		vy = c.v.y; ang = c.rotation; y = c.global_position.y
 		if c._parado > 0.0: baixo = true; break
 	ok(quique and baixo and absf(cos(ang)) < 0.15, "quica e termina deitado")
-	ok(absf(y + c.meia_w - lv.GY) < 12.0 and c.global_position.x > x0 + 40.0, "termina em cima do chão, empurrado na direção do golpe")
+	ok(absf(y + c.meia_w - lv.GY) < 12.0 and c.global_position.x > x0 + 5.0, "termina em cima do chão (há um bloco logo à frente), empurrado na direção do golpe (dy %.0f, dx %.0f)" % [y + c.meia_w - lv.GY, c.global_position.x - x0])
 	await quadros(80)
 	ok(get_tree().get_nodes_in_group("queda").is_empty(), "o corpo some e não fica acumulando")
 	var angs := {}
@@ -64,7 +64,7 @@ func _ready() -> void:
 	ok(get_tree().get_nodes_in_group("queda").size() <= 6, "no máximo 6 corpos ao mesmo tempo")
 	ok(angs.size() >= 8, "cada queda sai um pouco diferente (%d em 12)" % angs.size())
 	var s = lv.spawn_enemy("espirito", p.global_position.x + 300.0, p.global_position.y - 60.0)
-	await quadros(130)
+	await quadros(260)   # o corpo mais demorado some em até 3,2 s
 	if is_instance_valid(s): s.take_hit(999, 1, "katana")
 	ok(get_tree().get_nodes_in_group("queda").is_empty(), "espírito se desfaz no ar, sem corpo")
 	await limpa(lv)

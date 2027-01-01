@@ -12,6 +12,7 @@ OK="RESULTADO:? PASSOU"
 roda "sensação de impacto (queda, esmagamento, rastro, foco, cor)" impacto --go level torii --x 900 --nodlg --vistos intro_torii
 roda "chefes: fraqueza, brecha própria e golpe final" chefes
 roda "novidades: fases, itens, famílias, Luke, última noite" novidades
+roda "regressões da revisão" regressoes
 roda "jogo salvo (arquivo estragado, cópia, jogo preso)" salvamento
 roda "campanha, final bom" campanha --final bom
 roda "campanha, final ruim, fechando na recompensa" campanha --final ruim --fechar recompensa

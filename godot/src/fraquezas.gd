@@ -1,7 +1,10 @@
 extends RefCounted
 # (v0.43, DEC-040) A roda dos pecados: cada poder roubado quebra o orgulho de um demônio.
-# Baku → Xui → Wu → Seiran → Mei → Shuyin → Kairen → Baku. Ninguém é obrigado a usar: todo chefe cai sem isto.
-const DE := {"xui": "furia", "wu": "jade", "seiran": "vazio", "mei": "aereo", "shuyin": "reflexo", "kairen": "ilusao", "baku": "coleta"}
+# Baku abre Xui e Kairen; Xui → Wu → Seiran → Mei → Shuyin; as mãos de Kairen seguram Baku (só no desafio e no New Game+,
+# porque Baku é sempre o primeiro). Ninguém é obrigado a usar: todo chefe cai sem isto.
+const DE := {"xui": "furia", "wu": "jade", "seiran": "vazio", "mei": "aereo", "shuyin": "reflexo", "kairen": "furia", "baku": "coleta"}
+# segundo poder que também serve (quem já venceu Shuyin pode enganar as mãos de Kairen)
+const TAMBEM := {"kairen": "ilusao"}
 # contra Shin-Oni, vale o poder que quebra o pecado que ele está usando
 const PECADO := {"ira": "coleta", "gula": "furia", "preguica": "jade", "avareza": "ilusao", "inveja": "aereo", "luxuria": "reflexo", "soberba": "vazio"}
 # o que o jogador vê quando acerta a fraqueza
@@ -11,7 +14,7 @@ const FALA := {
 	"seiran": "O tempo pesa: o monarca despenca!",
 	"mei": "O impacto do alto trinca todos os espelhos!",
 	"shuyin": "Shuyin se perde no reflexo!",
-	"kairen": "As mãos agarram uma miragem!",
+	"kairen": "O ouro derrete nas mãos dele!",
 	"baku": "Mãos maiores que a ira o derrubam!",
 	"shin": "O pecado se volta contra ele!",
 }
@@ -22,7 +25,7 @@ const PISTA := {
 	"seiran": "Luke olha para cima: nem um rei voa se o tempo ficar pesado.",
 	"mei": "Luke late para o alto: espelho nenhum aguenta um impacto vindo de cima.",
 	"shuyin": "Luke rosna para o próprio reflexo: Shuyin também não resiste a um.",
-	"kairen": "Luke persegue uma sombra: mãos gananciosas agarram até o que não existe.",
+	"kairen": "Luke fareja o ouro de Kairen: metal nenhum aguenta a fúria da forja.",
 	"baku": "Luke puxa a barra do manto: contra um gigante, mãos maiores.",
 }
 # golpe final de cada demônio: nome, ideograma do pecado e cor

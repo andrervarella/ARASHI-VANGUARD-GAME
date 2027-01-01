@@ -47,13 +47,15 @@ func _ready() -> void:
 	var start_x: float = D["inicio"]
 	var cp: Dictionary = Game.data.get("cp", {})
 	if cp.get("fase", "") == level_id:
-		start_x = float(cp["x"])
+		start_x = _chao_perto(float(cp["x"]))   # jogo salvo antigo: o altar pode ter mudado de lugar
 	if Game.em_desafio():
 		start_x = float(D["arena"][0]) + 270.0   # direto na arena
 		_carm_done = true
 	player.position = Vector2(start_x, GY - 2.0)
 	add_child(player)
 	player.died.connect(_on_player_died)
+	if cp.get("fase", "") == level_id:
+		player.invuln = 2.0   # recomeço na lanterna: dois segundos de respiro
 	if Game.em_desafio() and int(Game.desafio["hp"]) > 0:
 		player.hp = mini(Game.hp_max(), int(Game.desafio["hp"]) + 5)   # um respiro entre um demônio e outro
 	_safe_x = start_x
@@ -67,7 +69,7 @@ func _ready() -> void:
 	# Luke
 	_luke_free = D.get("luke_inicio", false) or (level_id == "ferreiros" and Game.seen("luke_salvo"))
 	if _luke_free:
-		_spawn_luke(Vector2(start_x - 120.0, GY))
+		_spawn_luke(Vector2(start_x - (120.0 if ground_at(start_x - 120.0) < 5000.0 else 40.0), GY))
 	# câmera
 	cam = Camera2D.new()
 	cam.zoom = Vector2(1.2, 1.2)
@@ -173,6 +175,8 @@ func aplica_brilho() -> void:
 	modulate = Color(b, b, b)
 	var f := 1.0 + (b - 1.0) * 0.55
 	_bg.modulate = Color(0.82 * f, 0.8 * f, 0.85 * f)
+	if _cela_mirror:
+		_cela_mirror.modulate = _bg.modulate
 
 func _build_vignette() -> void:
 	var l := CanvasLayer.new()
@@ -447,7 +451,7 @@ var _refugees: Array = []   # [x, textura, flip]
 func _spawn_refugees() -> void:
 	var R: Dictionary = load("res://src/levels.gd").RESGATE
 	var lst: Array = Game.data.get("resgatados", [])
-	var xs := [400.0, 530.0, 660.0, 1120.0, 1250.0, 1380.0, 4680.0, 4760.0, 280.0]
+	var xs := [400.0, 530.0, 660.0, 1120.0, 1250.0, 1380.0, 4880.0, 5010.0, 280.0]
 	var i := 0
 	for key in lst:
 		if i >= xs.size():
@@ -699,10 +703,23 @@ func try_interact() -> bool:
 func _near_interactable() -> Variant:
 	if player == null:
 		return null
+	var best: Variant = null
+	var perto := 1e9
 	for it in _interactables:
 		if it["rect"].has_point(player.global_position + Vector2(0, -10)):
-			return it
-	return null
+			if it.has("altar") and _inimigo_perto(it["pos"].x):
+				continue   # (v0.43) com inimigo na lanterna, ESPADA é golpe; descanso só depois
+			var d := absf(it["rect"].get_center().x - player.global_position.x)
+			if d < perto:
+				perto = d
+				best = it
+	return best
+
+func _inimigo_perto(x: float) -> bool:
+	for f in get_tree().get_nodes_in_group("foes"):
+		if is_instance_valid(f) and not f.get("dead") and (f != boss or _arena_on) and absf(f.global_position.x - x) < 380.0:
+			return true
+	return false
 
 # ---------------- desenho do mundo ----------------
 var _tx := {}
@@ -1151,12 +1168,33 @@ func _update_bg() -> void:
 	var hgt := ts.y * s
 	_bg.position = Vector2(-(w - vs.x) * f, vs.y - hgt + (hgt - vs.y) * 0.25)
 
+# o ponto com chão mais perto de x
+func _chao_perto(x: float) -> float:
+	if ground_at(x) < 5000.0:
+		return x
+	var best := float(D["inicio"])
+	var dist := 1e9
+	for g in D["ground"]:
+		for bx in [float(g[0]) + 90.0, float(g[1]) - 90.0]:
+			if absf(bx - x) < dist:
+				dist = absf(bx - x)
+				best = bx
+	return best
+
+# recua até 60 px da beira, para o lado que tem chão (não importa para onde Ren olha)
+func _longe_da_beira(x: float) -> float:
+	x = _chao_perto(x)
+	for g in D["ground"]:
+		if x >= g[0] and x <= g[1]:
+			return clampf(x, float(g[0]) + minf(60.0, (g[1] - g[0]) * 0.5), float(g[1]) - minf(60.0, (g[1] - g[0]) * 0.5))
+	return x
+
 func _fell() -> void:
 	player.velocity = Vector2.ZERO
 	player.guarding = false
 	player.take_damage(2, player.global_position.x)
 	if player.hp > 0:
-		player.global_position = Vector2(_safe_x - 60.0 * player.facing, GY - 4.0)
+		player.global_position = Vector2(_longe_da_beira(_safe_x), GY - 4.0)
 		player.invuln = 1.2
 
 const IMP_FX := preload("res://src/impacto.gd")
@@ -2298,7 +2336,7 @@ func luke_alert() -> void:
 var _altar_tex: Texture2D
 func _add_altar(x: float) -> void:
 	var done := {"v": false}
-	_interactables.append({"rect": Rect2(x - 120, GY - 220, 240, 220), "prompt": "ESPADA: descansar na lanterna", "cb": func(): _rest_at_altar(x, done), "pos": Vector2(x, GY - 210)})
+	_interactables.append({"rect": Rect2(x - 120, GY - 220, 240, 220), "altar": true, "prompt": "ESPADA: descansar na lanterna", "cb": func(): _rest_at_altar(x, done), "pos": Vector2(x, GY - 210)})
 	_altares.append(x)
 
 var _altares: Array = []
@@ -2925,7 +2963,8 @@ func super_cutin(nome: String, carm := false) -> void:
 	tw.tween_interval(0.42)
 	tw.tween_property(c, "modulate:a", 0.0, 0.12)
 	await tw.finished
-	Engine.time_scale = 1.0
+	if not _no_final():
+		Engine.time_scale = 1.0   # (v0.43) se o golpe matou o chefe, o golpe final já cuida do tempo
 	c.queue_free()
 
 # LUKE AO RESGATE: uma vez por fase, quando Ren cairia, o Luke morde o inimigo e o arrasta

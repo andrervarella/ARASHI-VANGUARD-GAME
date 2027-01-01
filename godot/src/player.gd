@@ -292,6 +292,7 @@ func apply_charm(t: float) -> void:
 	charm_t = maxf(charm_t, t)
 	queue_redraw()
 
+var _suspenso := 0.0
 func pode_arrancar() -> bool:
 	# aprende no Vale das Torii: o prólogo já ensina coisas demais
 	return level != null and not (level.level_id in ["masmorra", "ferreiros"])
@@ -612,11 +613,14 @@ func _physics_process(dt: float) -> void:
 	velocity.y = minf(velocity.y + GRAVITY * dt * (0.5 if leve else 1.0), FALL_MAX * (0.5 if leve else 1.0))
 	if Game.has_item("manto_alado") and not on_floor and not _plunge and velocity.y > 0.0:
 		# (v0.43) Manto Alado: plana segurando PULAR; o golpe no ar o segura no lugar
-		if state == "attack":
+		if state == "attack" and _suspenso < 1.0:
+			_suspenso += dt   # um segundo por salto: suspende, mas não voa
 			velocity.y = minf(velocity.y, 60.0)
 		elif _inp("jump_down"):
 			velocity.y = minf(velocity.y, 210.0)
 	move_and_slide()
+	if is_on_floor():
+		_suspenso = 0.0
 	if is_on_floor() and not was_floor:
 		Game.sfx("land", -10.0)
 		load("res://src/fx.gd").spawn(level, "dust", global_position, {"r": 60.0, "life": 0.35})

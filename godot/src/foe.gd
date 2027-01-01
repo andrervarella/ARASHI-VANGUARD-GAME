@@ -173,10 +173,12 @@ func _abre(_dur: float) -> void:
 
 # quem o poder p derruba agora (Shin-Oni troca conforme o pecado)
 func _fraco_a(p: String) -> bool:
-	return FRAQ.DE.get(quem, "") == p
+	return FRAQ.DE.get(quem, "") == p or FRAQ.TAMBEM.get(quem, "") == p
 
 # um poder acertou este chefe: se for a fraqueza dele, a guarda cai
 func fraqueza(p: String) -> bool:
+	if get("state") == "intro" or level.get("_arena_on") != true:
+		return false   # antes da luta nenhum poder o alcança
 	if not is_boss or dead or finalizando or fraq_cd > 0.0 or damage_mult() <= 0.0 or not _fraco_a(p):
 		return false
 	fraq_cd = 9.0
@@ -193,7 +195,7 @@ func fraqueza(p: String) -> bool:
 
 # o jogador achou a brecha própria deste chefe (rebater, quebrar o espelho, esquivar no limite...)
 func ganha_brecha(txt: String, dur := 2.4) -> bool:
-	if dead or finalizando or brecha_cd > 0.0 or damage_mult() <= 0.0:
+	if get("state") == "intro" or dead or finalizando or brecha_cd > 0.0 or damage_mult() <= 0.0:
 		return false
 	brecha_cd = 5.0
 	brecha_t = dur

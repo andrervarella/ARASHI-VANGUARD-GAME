@@ -106,7 +106,7 @@ func _layout() -> void:
 		"guard": {"pos": Vector2(atk.x - 86.0, h - 170.0), "r": 32.0},
 		"dash": {"pos": Vector2(jmp.x + 32.0, h - 164.0), "r": 32.0},
 		# (v0.43) Luke: do lado esquerdo, acima do direcional, ao alcance do mesmo polegar
-		"luke": {"pos": Vector2(STICK_C.x + 58.0, STICK_C.y - STICK_R - 44.0), "r": 27.0},
+		"luke": {"pos": Vector2(STICK_C.x + 58.0, STICK_C.y - STICK_R - 54.0), "r": 27.0},
 		"kick": {"pos": Vector2(atk.x - ra * 2.0 - 12.0, h - MARGIN - ra + 4.0), "r": 36.0},
 	}
 
@@ -151,7 +151,10 @@ func _input(event: InputEvent) -> void:
 				return
 			if not show_controls or not Game.toque:
 				return
-			if _stick_finger == -1 and event.position.distance_to(STICK_C) <= STICK_R * 1.8:
+			# o botão do Luke mora perto do direcional: dentro do desenho dele, é dele
+			if not _oculto("luke") and event.position.distance_to(BTN["luke"]["pos"]) <= BTN["luke"]["r"] + 5.0:
+				_fingers[event.index] = "luke"
+			elif _stick_finger == -1 and event.position.distance_to(STICK_C) <= STICK_R * 1.8:
 				_stick_finger = event.index
 				_stick_vec = event.position - STICK_C
 			else:
@@ -496,6 +499,8 @@ func _fraqueza_hud(c: Vector2) -> void:
 	if not FR.DE.has(q):
 		return
 	var sabe: bool = FR.conhecida(q)
+	if q == "baku" and not sabe and not Game.data["poderes"].has("coleta"):
+		return   # o primeiro demônio: ainda não existe poder contra ele, então nada de prometer
 	draw_circle(c, 17.0, Color(0.05, 0.02, 0.04, 0.8))
 	draw_arc(c, 17.0, 0, TAU, 32, GOLD if sabe else Color(0.6, 0.5, 0.4, 0.8), 2.0)
 	if sabe:
