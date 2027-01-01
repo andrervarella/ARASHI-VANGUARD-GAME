@@ -524,12 +524,17 @@ Entrega do ChatGPT: 22 de 22, pasta do Drive `pedidos_22-12/` (originais ficam l
 
 ## Lote 6 (01/01/2027) — P57, peças do plano do meio — ABERTO, OPCIONAL
 
-Para que serve: hoje Porto, Zafir, Lua Roxa e Fortaleza usam no plano do meio (`godot/src/plano_meio.gd`) peças emprestadas de outras terras. Estas dão peças próprias a cada uma. Anexar: `godot/assets/bg/porto.png`, `zafir.png`, `luaroxa.png`, `fortaleza.png`. Salvar no Drive, na pasta `pedidos_22-12`. Depois o Claude recorta o magenta, reduz e coloca no jogo.
+Para que serve: hoje Porto, Zafir, Lua Roxa e Fortaleza usam no plano do meio (`godot/src/plano_meio.gd`) peças emprestadas de outras terras. Estas dão peças próprias a cada uma. Não precisa anexar nada: o ChatGPT lê as referências no repositório. Depois o Claude recorta o magenta, reduz e coloca no jogo.
 
 ```
 Crie 4 imagens separadas para um jogo 2D de ação em pixel art (ARASHI VANGUARD). Cada imagem é uma folha de peças de cenário que vão ficar ENTRE o fundo pintado e o chão onde o herói luta, para dar profundidade.
 
-Anexei 4 fundos do jogo. Use cada um só como referência de estilo, cores e tamanho de pixel. Não copie o fundo inteiro.
+As referências estão no repositório público do GitHub andrervarella/ARASHI-VANGUARD-GAME, branch dev. Abra cada uma antes de gerar:
+- fundo_porto: godot/assets/bg/porto.png
+- fundo_zafir: godot/assets/bg/zafir.png
+- fundo_lua_roxa: godot/assets/bg/luaroxa.png
+- fundo_fortaleza: godot/assets/bg/fortaleza.png
+Use cada uma só como referência de estilo, cores e tamanho de pixel. Não copie o fundo inteiro. Se não conseguir abrir alguma, pare e me avise antes de gerar.
 
 Imagem 1 (referência: fundo_porto): mastro de junco com vela rasgada; guindaste de madeira com corda e gancho; poste de cais com redes de pesca penduradas; proa de barco antigo vista de lado.
 Imagem 2 (referência: fundo_zafir): coluna de pavilhão com cortina de seda cor-de-rosa ao vento; palmeira do deserto; biombo alto com pintura de galhos; arco de pedra com cúpula pequena.
@@ -546,4 +551,5 @@ Regras para as 4 imagens:
 - Estilo feudal do leste asiático. Nada europeu ou gótico.
 - Formato paisagem 16:9, maior tamanho possível, PNG.
 - Nomes dos arquivos: meio_porto.png, meio_zafir.png, meio_lua_roxa.png, meio_fortaleza.png.
+- Salve as 4 no meu Google Drive, na pasta GAMES_IA/ARASHI VANGUARD/01_ASSETS_EM_PRODUCAO/pedidos_22-12. Se não conseguir salvar, me entregue aqui para baixar.
 ```
