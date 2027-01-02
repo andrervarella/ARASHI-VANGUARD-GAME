@@ -6,10 +6,18 @@
 - **Demo pública (para divulgar):** https://arashi-vanguard-demo.vercel.app (branch `demo-build`, projeto Vercel `arashi-vanguard-demo`)
 - Fonte de verdade: https://github.com/andrervarella/ARASHI-VANGUARD-GAME
 - Branch canônica: `main` (só docs antigos até o dono aprovar o PR) · **Branch de trabalho: `dev`** (tem tudo)
-- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.45 TESTE** · antes: v0.44 · v0.43 · v0.42 · v0.41 · v0.40 · v0.39 · v0.38 · v0.37 · v0.36 · v0.35 · v0.34 · v0.33 · v0.32 · **v0.29 · 22 imagens pintadas e corrente animada** · antes: v0.24 · finais com imagens cinematográficas (estilo pintado)**, versão visível na tela-título e na pausa)
+- Link jogável de teste: https://arashi-vanguard-prototipo.vercel.app (**v0.45.1 TESTE** · antes: v0.45 · v0.44 · v0.43 · v0.42 · v0.41 · v0.40 · v0.39 · v0.38 · v0.37 · v0.36 · v0.35 · v0.34 · v0.33 · v0.32 · **v0.29 · 22 imagens pintadas e corrente animada** · antes: v0.24 · finais com imagens cinematográficas (estilo pintado)**, versão visível na tela-título e na pausa)
 - Método: Prompt Mestre Universal **V4.4** (`andrervarella/PROMPT-MESTRE-CRIACAO-DE-GAMES-GAMES`)
 - Estágio: **demo jogável das fases 1 a 6 (T-026/T-027)**, aguardando o dono jogar no celular
 - Quem está com a vez: dono (jogar e dar retorno)
+
+## v0.45.1 TESTE — 01/01/2027 — o som voltou (T-050)
+
+- **Defeito:** na web o jogo ficou **sem som nenhum** (narração, música e efeitos) da v0.31 (25/12) à v0.45, e na demo pública v0.43. Nenhum arquivo foi perdido.
+- **Causa:** a v0.31 criou os volumes separados com `AudioServer.add_bus()`. Na web o Godot 4.4 troca a ordem dos canais e o Master passa a mandar o som para os outros canais, em círculo, em vez da saída.
+- **Correção:** `aplicar_volumes()` em `game.gd` cria os canais com `AudioServer.bus_count = 3`. Nunca usar `add_bus()`.
+- **Por que passou:** os testes conferiam só se o som era mandado tocar. Agora `tools/testes/som_web.py PASTA_DO_EXPORT` mede o que sai do navegador e é **obrigatório antes de toda publicação** (teste e demo).
+- **Medido:** v0.29 com som; v0.31, v0.45 e demo v0.43 com 0,000; v0.45.1 com som na abertura (voz e música) e na luta. Falta ouvir no Android.
 
 ## v0.45 TESTE — 01/01/2027 — peças próprias no plano do meio (P57, T-049)
 

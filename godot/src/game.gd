@@ -1,7 +1,7 @@
 extends Node
 # Autoload "Game": progresso, troca de cenas, sprites, sons e música.
 
-const VERSION := "v0.45 · TESTE · 01/01/2027"
+const VERSION := "v0.45.1 · TESTE · 01/01/2027"
 # (v0.30) demo pública: build com o recurso "demo" (preset WebDemo). Começo da história + 1º chefe e tela de resultado para compartilhar.
 var DEMO := OS.has_feature("demo") or OS.get_cmdline_user_args().has("--demo")
 var SAVE_PATH := "user://arashi_demo.json" if (OS.has_feature("demo") or OS.get_cmdline_user_args().has("--demo")) else "user://arashi_save.json"
@@ -80,14 +80,17 @@ func salvar_cfg() -> void:
 	aplicar_volumes()
 
 # volumes por barramento (sem efeitos de áudio nos barramentos: na web o filtro silenciava tudo, v0.13.1)
+# CUIDADO (v0.45.1): nunca usar AudioServer.add_bus(). Na web o Godot 4.4 troca a ordem dos canais e liga o Master em
+# círculo: tudo toca e nada sai. Mudar bus_count cria os canais na ordem certa. Teste: tools/testes/som_web.py
 func aplicar_volumes() -> void:
+	if AudioServer.bus_count < 3:
+		AudioServer.bus_count = 3
+		AudioServer.set_bus_name(1, "Musica")
+		AudioServer.set_bus_name(2, "Efeitos")
+		AudioServer.set_bus_send(1, "Master")
+		AudioServer.set_bus_send(2, "Master")
 	for par in [["Musica", vol_musica], ["Efeitos", vol_efeitos]]:
 		var i := AudioServer.get_bus_index(par[0])
-		if i == -1:
-			AudioServer.add_bus()
-			i = AudioServer.bus_count - 1
-			AudioServer.set_bus_name(i, par[0])
-			AudioServer.set_bus_send(i, "Master")
 		AudioServer.set_bus_volume_db(i, linear_to_db(maxf(float(par[1]), 0.001)))
 		AudioServer.set_bus_mute(i, float(par[1]) <= 0.01)
 
